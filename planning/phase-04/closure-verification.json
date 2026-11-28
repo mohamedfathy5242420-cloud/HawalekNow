@@ -1,0 +1,303 @@
+{
+  "phase": "P04",
+  "acceptance": "D022",
+  "reviewedHead": "989ab77a4e6464eebef350e014fd460fb15c1508",
+  "closureStatus": "Verified",
+  "userPersonalReview": "Deferred",
+  "educationalWalkthrough": "Deferred",
+  "reviewedHeadCi": {
+    "runId": 46148419172,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "headSha": "989ab77a4e6464eebef350e014fd460fb15c1508",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46148419172",
+    "jobs": [
+      {
+        "id": 140989430286,
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46148419172/job/140989430286"
+      },
+      {
+        "id": 140989430460,
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46148419172/job/140989430460"
+      },
+      {
+        "id": 140989430503,
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46148419172/job/140989430503"
+      }
+    ]
+  },
+  "initialGitHubInspection": {
+    "checkedAt": "2026-11-28T18:19:47.3382643+02:00",
+    "expectedHead": "989ab77a4e6464eebef350e014fd460fb15c1508",
+    "allow_squash_merge": true,
+    "delete_branch_on_merge": false,
+    "main_protected": false,
+    "main": "63b189618a9c856151920da7669a4e2c9af86461",
+    "rules": [],
+    "reviews": [],
+    "checks": [
+      {
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "989ab77a4e6464eebef350e014fd460fb15c1508",
+        "details_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46148419172/job/140989430503"
+      },
+      {
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "989ab77a4e6464eebef350e014fd460fb15c1508",
+        "details_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46148419172/job/140989430460"
+      },
+      {
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "989ab77a4e6464eebef350e014fd460fb15c1508",
+        "details_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46148419172/job/140989430286"
+      }
+    ],
+    "statuses": [],
+    "threads": {
+      "pageInfo": {
+        "hasNextPage": false
+      },
+      "nodes": []
+    },
+    "mergeable": true,
+    "mergeableState": "clean"
+  },
+  "docker": {
+    "run": "ed2b4a67f94b4e73a914096749b5e579",
+    "sourceHead": "989ab77a4e6464eebef350e014fd460fb15c1508",
+    "rulesSha256": "4BB69D525E3F57E071AD0E2B9D667BAB5E4596131C27B8111D047135F4A52BAF",
+    "status": "Passed",
+    "context": "Passed",
+    "forbidden": [],
+    "missing": [],
+    "unexpected": [],
+    "allowedCount": 211,
+    "forbiddenCount": 82,
+    "image": "hawaleknow/api:p04-closure-989ab77",
+    "artifacts": "Passed",
+    "imageId": "sha256:e72d64c240407b562f7b90d6a761e1bb9c1c9b9dc3612ac8c3572f4d28aee84b"
+  },
+  "checks": [
+    {
+      "status": "Passed",
+      "name": "LockedRestore",
+      "command": "dotnet restore backend/HawalekNow.slnx --locked-mode",
+      "exitCode": 0
+    },
+    {
+      "status": "Passed",
+      "name": "ReleaseBuild",
+      "errors": 0,
+      "warnings": 0,
+      "command": "dotnet build backend/HawalekNow.slnx --configuration Release --no-restore --disable-build-servers -m:1",
+      "exitCode": 0,
+      "detail": "Fresh build after bounded SqlDatabase lifecycle diagnostics:0 warnings/errors,exit0."
+    },
+    {
+      "status": "Passed",
+      "name": "Format",
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore",
+      "exitCode": 0,
+      "detail": "Fresh verify-no-changes after fixture diagnostics:exit0; focused SQL run began only after this succeeded."
+    },
+    {
+      "status": "Passed",
+      "name": "Docker",
+      "command": "./docker/test-api-build-context.ps1 -Image hawaleknow/api:p04-closure-989ab77 -KeepImage",
+      "exitCode": 0
+    },
+    {
+      "status": "Passed",
+      "name": "DockerRuntime",
+      "command": "./docker/smoke-api.ps1 -Image hawaleknow/api:p04-closure-989ab77",
+      "exitCode": 0
+    },
+    {
+      "status": "Passed",
+      "ownedVolumeRetained": true,
+      "name": "DockerStorage",
+      "command": "./docker/test-store-files.ps1 -Image hawaleknow/api:p04-closure-989ab77",
+      "exitCode": 0
+    },
+    {
+      "status": "Passed",
+      "name": "Roadmap",
+      "command": "./planning/verify-roadmap.ps1",
+      "exitCode": 0,
+      "detail": "Fresh Done state:76 source steps,1076 links/anchors,exit0."
+    },
+    {
+      "status": "Passed",
+      "name": "GitRules",
+      "command": "./planning/verify-git-workflow.ps1",
+      "exitCode": 0,
+      "detail": "Fresh staged closure:27 ignored+36 allowed path samples;all509 tracked files allowed,exit0."
+    },
+    {
+      "status": "Passed",
+      "name": "DiffCheck",
+      "command": "git diff --cached --check",
+      "exitCode": 0,
+      "detail": "Selected closure index passes after trimming one extra EOF blank line in CLOSURE.md."
+    },
+    {
+      "status": "Passed",
+      "name": "Tests",
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Diagnostics",
+      "exitCode": 0
+    },
+    {
+      "status": "Passed",
+      "name": "RejectionGates",
+      "command": "./planning/test-p04-gates.ps1",
+      "detail": "Fresh accepted Done baseline:30 invalid states rejected,exit0. Earlier full historical suite passed46 P01+27 P02+43 P03+25 pre-closure P04 cases; history retained.",
+      "exitCode": 0
+    }
+  ],
+  "limitations": [
+    "Git credential manager and Docker named pipe denied inside sandbox; appropriate escalated commands succeeded.",
+    "Reviewed-head CI and Docker do not prove a subsequent closure commit.",
+    "No application database migrations; test fixtures own random test databases.",
+    "Ready, Squash, post-merge verification and P05 have not started."
+  ],
+  "protectedArtifacts": {
+    "scheduleSha256": "26DC5102E591FA55D245C9294C3B2222B72DD6A57EA2E32AC29F999FDB5C2403",
+    "scheduleStaged": false,
+    "word": [
+      {
+        "file": "Hawalek_Now_Approved_Requirements_AR.docx",
+        "Hash": "364BAEDD73E1759ADE17CE5DB78722232A175DE6F05096CB3A1200CAD7682635"
+      },
+      {
+        "file": "Hawalek_Now_Backend_Master_Execution_Plan_AR.docx",
+        "Hash": "03925C464A065AC46473C951EC3D362B1B952C94722B76C17877100CC9CC01CC"
+      }
+    ],
+    "seedBytesAndLicenses": "Verified unchanged by Docker artifact probe",
+    "p04BranchRetained": true,
+    "verifiedFiles": [
+      {
+        "path": "Hawalek_Now_Approved_Requirements_AR.docx",
+        "sha256": "364BAEDD73E1759ADE17CE5DB78722232A175DE6F05096CB3A1200CAD7682635",
+        "status": "UnchangedFromReviewedDelivery"
+      },
+      {
+        "path": "Hawalek_Now_Backend_Master_Execution_Plan_AR.docx",
+        "sha256": "03925C464A065AC46473C951EC3D362B1B952C94722B76C17877100CC9CC01CC",
+        "status": "UnchangedFromReviewedDelivery"
+      },
+      {
+        "path": "global.json",
+        "sha256": "6A8E9044030D136BD4C04FFF9684111A3478B27559BFB6D19E4D380F0DE91510",
+        "status": "UnchangedFromReviewedDelivery"
+      },
+      {
+        "path": "backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/LICENSE.txt",
+        "sha256": "1A5399958B19341FA159BD73E03F798C89D49BA48D336B1C1C62F6BD95386994",
+        "status": "UnchangedFromReviewedDelivery"
+      },
+      {
+        "path": "backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/SOURCE.md",
+        "sha256": "A7CB4A166FB2657DDFDC7538A02E9B3EB9D1144BDF2900F15643D8A26E474F25",
+        "status": "UnchangedFromReviewedDelivery"
+      },
+      {
+        "path": "backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/all-district.json",
+        "sha256": "F265357BDF7248FD162F1CC23B7C8A68F966CA4BC2988FED408AEF078C1C01D8",
+        "status": "UnchangedFromReviewedDelivery"
+      },
+      {
+        "path": "backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/all-governorate.json",
+        "sha256": "EA86B0A7C7219D1DC7C79D6FAECF1C66325F78443277CC491D8D39A94CC9CA27",
+        "status": "UnchangedFromReviewedDelivery"
+      },
+      {
+        "path": "backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/all-shiyakha.json",
+        "sha256": "A4458361D556ADB1617C836D804FDE399757FA849D0ED7351A5C428E21A51002",
+        "status": "UnchangedFromReviewedDelivery"
+      }
+    ],
+    "productionSourceUnchangedFromReviewedHead": true,
+    "dependencyGraphUnchangedFromReviewedHead": true
+  },
+  "attempts": [
+    {
+      "name": "FullSolutionClosureAttempt1",
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4",
+      "status": "Failed",
+      "sessionId": 83949,
+      "observedFailure": "xUnit 00:17:02.68: Test Class Cleanup Failure (LocationPersistenceTests), Microsoft.Data.SqlClient.SqlException; terminal summary and details pending.",
+      "exitCode": 1,
+      "caseCounts": {
+        "passed": 597,
+        "failed": 0,
+        "skipped": 0,
+        "architecture": 47,
+        "integration": 352,
+        "unit": 198
+      },
+      "detail": "Terminal exit1 despite 597 green test-case counters: LocationPersistenceTests class cleanup raised SqlException. Minimal runner output did not expose the SQL error number. Integration duration45m36s. The run is Failed, not Passed. Next: rebuild fixture diagnostics and isolate LocationPersistenceTests before full revalidation.",
+      "postRunCleanupObservation": {
+        "remainingTestDatabasesCreatedSince": "2026-11-28T16:15:00",
+        "count": 0,
+        "source": "Read-only sys.databases count on the project SQL service after terminal exit1, before the focused rerun.",
+        "interpretation": "No new HN_P02_Test databases remain. The SqlException cause is still unproven and the original run remains Failed."
+      }
+    },
+    {
+      "name": "FocusedLocationLifecycle",
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 1 -Diagnostics -Filter FullyQualifiedName~LocationPersistenceTests",
+      "status": "Passed",
+      "sessionId": 27135,
+      "scope": "LocationPersistenceTests only; full solution revalidation remains required.",
+      "exitCode": 0,
+      "passed": 7
+    },
+    {
+      "name": "FullSolutionClosureAttempt2",
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Diagnostics",
+      "status": "Passed",
+      "resourceScheduling": "No simultaneous Docker build, format, or governance rejection suite; collection limit remains4 and explicit transaction races remain unchanged.",
+      "exitCode": 0,
+      "caseCounts": {
+        "passed": 597,
+        "failed": 0,
+        "skipped": 0,
+        "architecture": 47,
+        "integration": 352,
+        "unit": 198
+      },
+      "fixtureFailures": 0
+    },
+    {
+      "name": "InitialStagedWhitespaceCheck",
+      "status": "Failed",
+      "wrapperExitCode": 1,
+      "detail": "Git flagged one new blank line at EOF in planning/phase-04/CLOSURE.md. Trimmed only trailing whitespace, restaged that file, and the check passed. No source/test semantics changed."
+    }
+  ],
+  "tests": {
+    "passed": 597,
+    "failed": 0,
+    "skipped": 0,
+    "architecture": 47,
+    "integration": 352,
+    "unit": 198
+  }
+}

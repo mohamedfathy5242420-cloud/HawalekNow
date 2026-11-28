@@ -1,12 +1,16 @@
 # تقرير تسليم P04 وإيصال إغلاق P03
 
 Updated: 2026-11-28
-Status: InReview
-UserApproval: Pending
-V4: Pending
+Status: Done
+UserApproval: Approved
+V4: Approved
 PersonalTrial: Deferred
 EducationalWalkthrough: Deferred
 P05Handoff: Draft
+
+الحالة الحالية: إغلاق تقني محلي وفق D022؛ CI على رأس الإغلاق والدمج والتحقق بعده Pending؛ التجربة والشرح Deferred وتسليم P05 Draft. [سجل الإغلاق](CLOSURE.md) و[الدليل](closure-verification.json).
+
+## التسليم السابق قبل D022 — تاريخي
 
 P04 كاملة InReview وفق D021 على الفرع `codex/p04-implement-merchants-stores-and-branches` في [Draft PR #11](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/11). S01–S07 Verified تقنيًا مع597 اختبارًا وCI وDocker ناجحة على رأس التنفيذ. اعتماد المستخدم وV4 Pending، وتسليم P05 Draft. لا دمج P04 أو بدء P05، والشرح التعليمي التفصيلي مهمة مستقلة.
 
@@ -128,3 +132,13 @@ UserApproval وV4 Pending، والتجربة الشخصية والشرح Deferre
 
 ملفات Word وSeed وتراخيصها وبصماتها، والفروع والبيانات والـvolumes محفوظة. لم يُعدل أوstage ملف `docs/TARGET_SCHEDULE.md`؛ SHA256:
 `26DC5102E591FA55D245C9294C3B2222B72DD6A57EA2E32AC29F999FDB5C2403`.
+
+
+## تحديث القبول D022 — 2026-11-28
+
+اعتمد المستخدم P04 تقنيًا على الرأس 989ab77a4e6464eebef350e014fd460fb15c1508، وتأكد نجاح CI46148419172 عليه بالوظائف الثلاث. الإغلاق والدمج والتحقق بعدهما قيد التنفيذ؛ هذا التحديث لا يثبت إتمامها أوجاهزية P05. الحالة التاريخية السابقة محفوظة، والتجربة الشخصية والشرح Deferred وليسا Passed.
+
+
+## تحقق الإغلاق المحلي D022
+
+نجحت فحوص الإغلاق المحلية: locked restore وبناء Release بصفر تحذيرات وأخطاء، و597 اختبارًا (47 Architecture و352 Integration و198 Unit) دون فشل أوتخطٍّ، وFormat وفاحصا التوثيق وGit وdiff وDocker والتخزين وبوابات الرفض. الحالة Done/Approved قبول وإغلاق تقني؛ CI على Commit الإغلاق وReady/Squash وفحوص ما بعد الدمج ما زالت بوابات مستقلة قبل P05. لا تجربة شخصية أوشرح مكتمل: كلاهما Deferred.

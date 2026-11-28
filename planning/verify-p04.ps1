@@ -10,11 +10,41 @@ function P04-Field($text, $name, $prefix = '') {
 }
 function P04-Expect($text, $name, $expected, $prefix = '') { P04-Require ((P04-Field $text $name $prefix) -eq $expected) "P04 invalid $name" }
 $state = Read-P04 'docs/CURRENT_STATE.md'
-foreach ($pair in @(@('Phase', 'P04'), @('ExecutionMode', 'Phase'), @('ExecutionAuthorization', 'D021'), @('UserApproval', 'Pending'), @('ReviewStatus', 'Pending'), @('V4', 'Pending'), @('P05Status', 'NotStarted'), @('BaseMain', '63b189618a9c856151920da7669a4e2c9af86461'))) { P04-Expect $state $pair[0] $pair[1] '- ' }
+$accepted = $state -match '(?m)^- AcceptanceDecision: D022\r?$'
+$approval = if ($accepted) { 'Approved' } else { 'Pending' }
+function P04-AcceptanceFields($text, $prefix = '') {
+    foreach ($pair in @(@('AcceptanceDecision', 'D022'), @('ApprovalDate', '2026-11-28'), @('ReviewedHead', '989ab77a4e6464eebef350e014fd460fb15c1508'), @('AcceptanceBasis', 'CodeTestsCI'), @('UserScalarReview', 'Deferred'), @('UserPostmanReview', 'Deferred'), @('EducationalWalkthrough', 'Deferred'))) { P04-Expect $text $pair[0] $pair[1] $prefix }
+}
+if ($accepted) {
+    P04-AcceptanceFields $state '- '
+    $decision = [regex]::Match((Read-P04 'docs/DECISIONS.md'), '(?ms)^## D022 .*?(?=^## |\z)').Value
+    foreach ($pair in @(@('Status', 'Approved'), @('ApprovalDate', '2026-11-28'), @('ReviewedHead', '989ab77a4e6464eebef350e014fd460fb15c1508'), @('AcceptanceBasis', 'CodeTestsCI'), @('ClosureAuthorization', 'Approved'), @('MergeAuthorization', 'Approved'), @('P05Execution', 'ConditionalOnP04Closure'), @('P05MergeAuthorization', 'NotAuthorized'), @('P06Execution', 'NotAuthorized'), @('UserScalarReview', 'Deferred'), @('UserPostmanReview', 'Deferred'), @('EducationalWalkthrough', 'Deferred'))) { P04-Expect $decision $pair[0] $pair[1] }
+    P04-AcceptanceFields (Read-P04 'planning/phase-04/CLOSURE.md')
+    P04-Expect (Read-P04 'planning/phase-04/handoffs/S07-to-P05.md') 'AcceptanceDecision' 'D022'
+    P04-Expect (Read-P04 'planning/phase-04/handoffs/S07-to-P05.md') 'TransitionGate' 'Pending'
+}
+foreach ($pair in @(@('Phase', 'P04'), @('ExecutionMode', 'Phase'), @('ExecutionAuthorization', 'D021'), @('UserApproval', $approval), @('ReviewStatus', $approval), @('V4', $approval), @('P05Status', 'NotStarted'), @('BaseMain', '63b189618a9c856151920da7669a4e2c9af86461'))) { P04-Expect $state $pair[0] $pair[1] '- ' }
 $authorization = [regex]::Match((Read-P04 'docs/DECISIONS.md'), '(?ms)^## D021 .*?(?=^## |\z)').Value
 foreach ($pair in @(@('Status', 'Approved'), @('AuthorizedPhase', 'P04'), @('ExecutionMode', 'Phase'), @('PhaseUserApproval', 'Pending'), @('MergeAuthorization', 'NotAuthorized'), @('P05Execution', 'NotAuthorized'), @('BaseMain', '63b189618a9c856151920da7669a4e2c9af86461'), @('PredecessorAcceptance', 'D020'))) { P04-Expect $authorization $pair[0] $pair[1] }
 $status = P04-Field $state 'Status' '- '
-P04-Require ($status -in @('InProgress', 'InReview')) 'P04 cannot be approved or closed under execution authorization.'
+$closed = $status -eq 'Done'
+P04-Require ($status -in @('InProgress', 'InReview', 'Done')) 'Unsupported P04 status.'
+if ($closed) {
+    P04-Require $accepted 'Closing P04 requires explicit D022 acceptance.'
+    $closure = Read-P04 'planning/phase-04/closure-verification.json' | ConvertFrom-Json
+    P04-Require ($closure.phase -eq 'P04' -and $closure.acceptance -eq 'D022' -and $closure.reviewedHead -eq '989ab77a4e6464eebef350e014fd460fb15c1508' -and $closure.closureStatus -eq 'Verified') 'Fresh verified closure evidence required.'
+    P04-Require ($closure.userPersonalReview -eq 'Deferred' -and $closure.educationalWalkthrough -eq 'Deferred') 'Personal review and teaching must remain Deferred.'
+    foreach ($name in @('LockedRestore', 'ReleaseBuild', 'Tests', 'Format', 'Roadmap', 'GitRules', 'DiffCheck', 'Docker', 'DockerRuntime', 'DockerStorage', 'RejectionGates')) {
+        $actual = @($closure.checks | Where-Object name -eq $name)
+        P04-Require ($actual.Count -eq 1 -and $actual[0].status -eq 'Passed' -and $actual[0].exitCode -eq 0 -and -not [string]::IsNullOrWhiteSpace($actual[0].command)) "Missing fresh closure check $name"
+    }
+    $actualTests = $closure.tests
+    P04-Require ($actualTests.failed -eq 0 -and $actualTests.skipped -eq 0 -and $actualTests.passed -gt 0 -and $actualTests.passed -eq ($actualTests.architecture + $actualTests.integration + $actualTests.unit)) 'Fresh full solution closure test results required.'
+    $docker = $closure.docker
+    P04-Require ($docker.status -eq 'Passed' -and $docker.context -eq 'Passed' -and $docker.artifacts -eq 'Passed' -and $docker.sourceHead -eq $closure.reviewedHead -and @($docker.forbidden).Count -eq 0 -and @($docker.missing).Count -eq 0 -and @($docker.unexpected).Count -eq 0 -and $docker.forbiddenCount -ge 82) 'Actual closure Docker evidence required.'
+    $ci = $closure.reviewedHeadCi
+    P04-Require ($ci.headSha -eq $closure.reviewedHead -and $ci.event -eq 'pull_request' -and $ci.status -eq 'completed' -and $ci.conclusion -eq 'success' -and @($ci.jobs).Count -eq 3 -and @($ci.jobs | Where-Object conclusion -ne 'success').Count -eq 0) 'Reviewed-head CI required; subsequent closure-head CI is checked before Ready/merge.'
+}
 $stepId = P04-Field $state 'Step' '- '
 P04-Require ($stepId -match '^P04-S0[1-7]$') 'Only P04 S01 through S07 are authorized.'
 $number = [int]$stepId.Substring(5)
@@ -38,19 +68,21 @@ foreach ($index in 1..7) {
     $path = "planning/phase-04/steps/$id.md"
     if ($index -gt $number) { P04-Require (-not (Test-Path (Join-Path $Root $path))) 'A future P04 step started before its predecessor.'; continue }
     $step = Read-P04 $path
-    foreach ($pair in @(@('Phase', 'P04'), @('ExecutionMode', 'Phase'), @('UserApproval', 'Pending'), @('ReviewStatus', 'Pending'), @('V4', 'Pending'))) { P04-Expect $step $pair[0] $pair[1] }
+    foreach ($pair in @(@('Phase', 'P04'), @('ExecutionMode', 'Phase'), @('UserApproval', $approval), @('ReviewStatus', $approval), @('V4', $approval))) { P04-Expect $step $pair[0] $pair[1] }
+    if ($accepted) { P04-AcceptanceFields $step }
     P04-Expect $step 'PreviousStep' $(if ($index -eq 1) { 'P03-S07' } else { 'P04-S{0:d2}' -f ($index - 1) })
     P04-Expect $step 'NextStep' $(if ($index -eq 7) { 'PhaseReview' } else { 'P04-S{0:d2}' -f ($index + 1) })
     $stepStatus = P04-Field $step 'Status'
     $execution = P04-Field $step 'ExecutionStatus'
     $verification = P04-Field $step 'VerificationStatus'
-    P04-Require ($stepStatus -in @('InProgress', 'InReview') -and $execution -in @('InProgress', 'Verified') -and $verification -in @('Pending', 'Failed', 'Passed', 'Unavailable')) 'Invalid P04 step state.'
+    P04-Require ($stepStatus -in @('InProgress', 'InReview', 'Done') -and $execution -in @('InProgress', 'Verified') -and $verification -in @('Pending', 'Failed', 'Passed', 'Unavailable')) 'Invalid P04 step state.'
+    P04-Require (($stepStatus -eq 'Done') -eq $closed) 'Step closure must agree with phase closure.'
     P04-Require (($execution -eq 'Verified') -eq ($verification -eq 'Passed')) 'Verified requires Passed.'
     foreach ($heading in [regex]::Matches($template, '(?m)^## .+$')) { P04-Require ($step.Contains($heading.Value.Trim())) "Missing step heading $id" }
     $block = [regex]::Match($map, '(?ms)^### P04-' + $id + ' .*?(?=^### |\z)').Value
     P04-Require ($block -match ('(?m)^- Status: ' + $stepStatus + '؛')) "Roadmap differs for $id"
     if ($index -lt $number -or $execution -eq 'Verified') {
-        P04-Expect $step 'Status' 'InReview'
+        P04-Expect $step 'Status' $(if ($closed) { 'Done' } else { 'InReview' })
         P04-Expect $step 'ExecutionStatus' 'Verified'
         foreach ($kind in @('Build', 'Tests', 'Sql')) { P04-Require ($checks.ContainsKey("$id$kind") -and $checks["$id$kind"].status -eq 'Passed') "Missing $id$kind evidence" }
         if ($index -lt 7) {
@@ -60,9 +92,10 @@ foreach ($index in 1..7) {
     }
 }
 $review = Read-P04 'planning/phase-04/PHASE_REVIEW.md'
-foreach ($field in @('UserApproval', 'ReviewStatus', 'V4')) { P04-Expect $review $field 'Pending' }
+foreach ($field in @('UserApproval', 'ReviewStatus', 'V4')) { P04-Expect $review $field $approval }
+if ($accepted) { P04-AcceptanceFields $review }
 P04-Expect $review 'Status' $status
-if ($status -eq 'InReview') {
+if ($status -in @('InReview', 'Done')) {
     P04-Require ($number -eq 7 -and $execution -eq 'Verified') 'Final review requires all seven verified steps.'
     foreach ($name in @('LockedRestore', 'ReleaseBuild', 'Tests', 'Format', 'Roadmap', 'GitRules', 'DiffCheck', 'Docker', 'CI')) { P04-Require ($checks.ContainsKey($name) -and $checks[$name].status -eq 'Passed') "Missing final $name check" }
     P04-Require ($evidence.tests.failed -eq 0 -and $evidence.tests.skipped -eq 0 -and $evidence.tests.passed -gt 0 -and $evidence.tests.passed -eq ($evidence.tests.architecture + $evidence.tests.integration + $evidence.tests.unit)) 'Consistent full solution results required.'
@@ -71,4 +104,4 @@ if ($status -eq 'InReview') {
 }
 $future = Join-Path $Root 'planning/phase-05'
 P04-Require (-not (Test-Path $future) -or @(Get-ChildItem $future -Recurse -File).Count -eq 0) 'P05 is not authorized.'
-Write-Output "PASS: D021 with verified P03 merge; P04 $stepId $status; approval/V4 Pending; P05 prohibited."
+Write-Output "PASS: D021 with verified P03 merge; P04 $stepId $status; approval/V4 $approval; P05 prohibited pending verified closure gate."

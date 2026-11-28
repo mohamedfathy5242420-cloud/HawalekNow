@@ -1,5 +1,9 @@
 # Backend
 
+الحالة الحالية وفق D022: اعتمد المستخدم P04 تقنيًا وأذن بإغلاقها وReady/Squash لـPR #11 بعد نجاح الفحوص وCI على رأس الإغلاق وفحص الحماية. الإغلاق والتحقق بعد الدمج قيد التنفيذ؛ P05 لا تبدأ قبل نجاح البوابة وتسليم Ready. التجربة الشخصية والشرح Deferred وليسا Passed. [سجل الإغلاق](../planning/phase-04/CLOSURE.md) و[الأدلة](../planning/phase-04/closure-verification.json).
+
+الفقرة التالية سجل التسليم السابق قبل D022:
+
 الحالة الجارية: P04 كاملة InReview بخطواتها S01–S07، و597 اختبارًا ناجحًا محليًا وفي CI46145684103 على رأس التنفيذ0c88c6b، وبناء0/0 وlocked restore وFormat وDocker والتخزين المستمر والصلاحيات. تبقى Draft PR #11 واحدة وUserApproval/V4 Pending والتجربة والشرح Deferred. تثبت CI وDocker لرأس تحديث التسليم النهائي في وصف PR وChecks. [CURRENT_STATE](../docs/CURRENT_STATE.md) و[تقرير التسليم](../planning/phase-04/DELIVERY_REPORT.md) هما مرجعا الحالة والأدلة.
 
 للتشغيل والإعداد الآمن وHTTPS وCookie/CSRF استخدم [دليل Identity](IDENTITY_OPERATIONS.md). تشرح [عمليات البيانات المرجعية](REFERENCE_DATA_OPERATIONS.md) Catalog وLocations وSeed والمرادفات، ويشرح [دليل Merchants](MERCHANT_OPERATIONS.md) المتجر واللوجو والفروع والمواعيد وطلبات النشاط والإدارة وPostman وحدود المعاملات. لا تطبق Migrations على قاعدة تطبيق موجودة لمجرد تشغيل الاختبارات؛ فاحص الاختبارات ينشئ قواعدSQL جديدة مملوكة له ويزيلها تحت حراس الملكية.

@@ -1,6 +1,27 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-11-25
+آخر تحديث: 2026-11-28
+
+## D022 قبول P04 وإذن إغلاقها وبدء P05 بعد البوابة
+
+Status: Approved
+ApprovalDate: 2026-11-28
+ReviewedHead: 989ab77a4e6464eebef350e014fd460fb15c1508
+AcceptanceBasis: CodeTestsCI
+ClosureAuthorization: Approved
+MergeAuthorization: Approved
+P05Execution: ConditionalOnP04Closure
+P05MergeAuthorization: NotAuthorized
+P06Execution: NotAuthorized
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+
+اعتمد المستخدم مخرجات P04 تقنيًا بناءً على مراجعة الكود والاختبارات وCI، وأذن صراحة بـCommit وPush وإغلاقها وتحويل PR #11 إلى Ready ثم Squash Merge بعد نجاح فحوص الإغلاق وCI على رأس الإغلاق وفحص الحماية وقابلية الدمج دون تجاوزها، مع حفظ الفرع محليًا وبعيدًا. يحل هذا القرار محل منع إغلاق P04 في D021 فقط؛ تحفظ القرارات والسجلات والأدلة والإخفاقات السابقة كتاريخ. التجربة الشخصية والشرح التعليمي غير المكتملين Deferred وليسا Passed؛ V4 Approved قبول تقني صريح لا ادعاء تجربة شخصية.
+
+بدء P05-S01 إلى S09 بالتتابع مأذون فقط بعد الدمج وتحديث main بأمان ونجاح فحوص ما بعد الدمج وCI main وجعل تسليم P05 Ready. لا انتظار لاعتماد بشري لكل خطوة داخل المرحلة بعد التحقق التقني للسابقة. تملك Catalog المنتجات وصورها ودورة حياتها، وتتكامل أهلية Merchants وتغيير النشاط ضمن معاملة UoW الحالية. يسجل إذن التنفيذ عند نجاح البوابة بالمعرف التالي المتاح. تسلم P05 كاملة InReview في Draft PR واحدة واعتماد المستخدم وV4 Pending وتسليم P06 Draft؛ لا دمج P05 أوP06 أوFrontend أوGoogle Maps.
+
+تبقى حدود الطلب المرفق ملزمة: SQL وHTTP على موارد اختبار مملوكة فقط دون ترحيل قاعدة التطبيق، وحفظ Word وSeed وتراخيصها والفروع والبيانات والـvolumes، وعدم تعديل أوstaging للجدول TARGET_SCHEDULE.md، ودون force push أوprune أوتغيير موارد مشاريع أخرى. فشل أي تحقق مانع يوقف الانتقال ولا يحسب تعذر العزل نجاحًا. الشرح التفصيلي رسالة مستقلة بعد التسليم.
 
 ## D021 إذن تنفيذ P04 بعد نجاح بوابة P03
 

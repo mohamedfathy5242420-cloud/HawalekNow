@@ -35,9 +35,30 @@ Reject-P04 'P03 handoff not Ready' 'planning/phase-03/handoffs/S07-to-P04.md' { 
 Reject-P04 'P03 main CI wrong event' 'planning/phase-03/merge-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.ci.event='pull_request'; $e|ConvertTo-Json -Depth 35 }
 Reject-P04 'P03 main CI failed' 'planning/phase-03/merge-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.ci.conclusion='failure'; $e|ConvertTo-Json -Depth 35 }
 Reject-P04 'P04 different base' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- BaseMain: 63b189618a9c856151920da7669a4e2c9af86461', '- BaseMain: 0000000000000000000000000000000000000000') }
-Reject-P04 'P04 falsely Done' 'docs/CURRENT_STATE.md' { param($t) $t -replace '(?m)^- Status: [^\r\n]+', '- Status: Done' }
-Reject-P04 'P04 approval fabricated' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- UserApproval: Pending', '- UserApproval: Approved') }
-Reject-P04 'P04 manual V4 fabricated' 'planning/phase-04/steps/S01.md' { param($t) $t.Replace('V4: Pending', 'V4: Passed') }
+$closed = (Get-Content (Join-Path $fixture 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Status: Done\r?$'
+if ($closed) {
+    Reject-P04 'closed P04 acceptance missing' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- AcceptanceDecision: D022', '- AcceptanceDecision: D099') }
+    Reject-P04 'closed P04 incomplete closure evidence' 'planning/phase-04/closure-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.closureStatus='InProgress'; $e|ConvertTo-Json -Depth 35 }
+    Reject-P04 'closed P04 skipped tests' 'planning/phase-04/closure-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.tests.skipped=1; $e|ConvertTo-Json -Depth 35 }
+    Reject-P04 'closed P04 Docker wrong head' 'planning/phase-04/closure-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.docker.sourceHead=('0'*40); $e|ConvertTo-Json -Depth 35 }
+    Reject-P04 'closed P04 failed storage' 'planning/phase-04/closure-verification.json' { param($t) $e=$t|ConvertFrom-Json; $c=$e.checks|Where-Object name -eq 'DockerStorage'; $c.status='Failed'; $c.exitCode=1; $e|ConvertTo-Json -Depth 35 }
+    Reject-P04 'closed P04 wrong CI head' 'planning/phase-04/closure-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.reviewedHeadCi.headSha=('0'*40); $e|ConvertTo-Json -Depth 35 }
+} else {
+    Reject-P04 'P04 falsely Done' 'docs/CURRENT_STATE.md' { param($t) $t -replace '(?m)^- Status: [^\r\n]+', '- Status: Done' }
+}
+$accepted = (Get-Content (Join-Path $fixture 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D022\r?$'
+if ($accepted) {
+    Reject-P04 'D022 acceptance missing' 'docs/DECISIONS.md' { param($t) $t.Replace('## D022 ', '## D099 ') }
+    Reject-P04 'D022 closure authorization missing' 'docs/DECISIONS.md' { param($t) $t.Replace('ClosureAuthorization: Approved', 'ClosureAuthorization: Pending') }
+    Reject-P04 'accepted P04 approval lost' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- UserApproval: Approved', '- UserApproval: Pending') }
+    Reject-P04 'accepted P04 manual trial fabricated' 'planning/phase-04/steps/S01.md' { param($t) $t.Replace('UserPostmanReview: Deferred', 'UserPostmanReview: Passed') }
+    Reject-P04 'accepted P04 teaching fabricated' 'planning/phase-04/PHASE_REVIEW.md' { param($t) $t.Replace('EducationalWalkthrough: Deferred', 'EducationalWalkthrough: Passed') }
+    Reject-P04 'accepted P04 wrong head' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- ReviewedHead: 989ab77a4e6464eebef350e014fd460fb15c1508', '- ReviewedHead: 0000000000000000000000000000000000000000') }
+    Reject-P04 'P05 gate prematurely passed' 'planning/phase-04/handoffs/S07-to-P05.md' { param($t) $t.Replace('TransitionGate: Pending', 'TransitionGate: Passed') }
+} else {
+    Reject-P04 'P04 approval fabricated' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- UserApproval: Pending', '- UserApproval: Approved') }
+}
+Reject-P04 'P04 manual V4 fabricated' 'planning/phase-04/steps/S01.md' { param($t) $t -replace '(?m)^V4: (Pending|Approved)\r?$', 'V4: Passed' }
 Reject-P04 'duplicate step field' 'planning/phase-04/steps/S01.md' { param($t) $t+"`nStatus: InReview`n" }
 Reject-P04 'wrong active step' 'docs/CURRENT_STATE.md' { param($t) $t -replace '(?m)^- ActiveStepFile: [^\r\n]+', '- ActiveStepFile: planning/phase-04/steps/S00.md' }
 Reject-P04 'P05 started' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- P05Status: NotStarted', '- P05Status: InProgress') }

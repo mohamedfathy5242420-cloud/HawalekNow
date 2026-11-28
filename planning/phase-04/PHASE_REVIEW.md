@@ -1,14 +1,25 @@
 # مراجعة P04 التاجر والمتجر والفروع
 
 Updated: 2026-11-28
-Status: InReview
+Status: Done
 ExecutionAuthorization: D021
-UserApproval: Pending
-ReviewStatus: Pending
-V4: Pending
+UserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
+AcceptanceDecision: D022
+ApprovalDate: 2026-11-28
+ReviewedHead: 989ab77a4e6464eebef350e014fd460fb15c1508
+AcceptanceBasis: CodeTestsCI
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
 P05Status: NotStarted
 
-## الوضع الحالي
+## الوضع الحالي وفق D022
+
+أغلقت P04 تقنيًا محليًا وفق D022؛ CI على رأس الإغلاق والدمج وفحوص ما بعد الدمج قيد التنفيذ. لا يبدأ P05 حتى نجاح البوابة وتسليم Ready. التجربة الشخصية والشرح Deferred. [سجل الإغلاق](CLOSURE.md) و[دليله](closure-verification.json).
+
+## التسليم قبل القبول — تاريخي
 
 S01–S07 InReview/Verified تقنيًا. نجحت597حالة (47Architecture+352Integration+198Unit)، صفر فشل أوتخطٍّ، وبناء0/0 وlocked restore وFormat. نجحت CI46145684103 بكل الوظائف على رأس التنفيذ0c88c6bba8792bd8b3f9dd1eb52d0ada942eb98e؛ وDocker211allowed/82forbidden/116published/3Seed، وsmoke والتخزين المستمر عبر عمليتين وحاويتين ورفض UID آخر، مع حفظ الـvolume. [التقرير](DELIVERY_REPORT.md) و[الأدلة](verification.json) و[إيصال Docker](docker-review-verification.json).
 
@@ -43,3 +54,11 @@ S05 InReview/Verified محليًا:135 فحصًا ناجحًا، ثم Format ver
 S06 InReview/Verified:197 فحصًا ناجحًا (47Architecture+100Integration+50Unit)، صفرفشل/تخطٍّ وبناء0/0 وFormat verification. أثبتت SQL/HTTP القبول والرفض والتزامن وrollback الفعلي معAudit وبقاءالنشاطالقديموظهورالفروع حتىقبولالطلب. [تسليم S07](handoffs/S06-to-S07.md)InternalReady. لا P05 أوMerge P04، واعتمادالمستخدم وV4Pending والتجربةوالشرحDeferred.
 
 نجحت CI46038731521 على رأسS06e2d9877 بكل الوظائف و569 اختبارًا (47Architecture+335Integration+187Unit)، صفر فشل/تخطٍّ وبناء0/0 وDocker206allowed/82forbidden وSeed وrestart/UIDdenial. بدأت [S07](steps/S07.md)، ونجح بناء الإنتاج الأول0/0؛ اختبارات الإدارة ورحلة التسجيل الفعلية قيد التحقق. لا فحوص S07 أوفحوص التسليم النهائي مفترضة.
+
+
+قبول D022 بتاريخ 2026-11-28 هو الحالة الحالية للاعتماد التقني؛ عبارات Pending ومنع الدمج أعلاه تاريخية قبل القبول. الإغلاق والدمج والتحقق بعدهما قيد التنفيذ، ولا بدء P05 قبل نجاح البوابة. التجربة الشخصية والشرح Deferred وليسا Passed.
+
+
+## تحقق الإغلاق المحلي D022
+
+نجحت فحوص الإغلاق المحلية: locked restore وبناء Release بصفر تحذيرات وأخطاء، و597 اختبارًا (47 Architecture و352 Integration و198 Unit) دون فشل أوتخطٍّ، وFormat وفاحصا التوثيق وGit وdiff وDocker والتخزين وبوابات الرفض. الحالة Done/Approved قبول وإغلاق تقني؛ CI على Commit الإغلاق وReady/Squash وفحوص ما بعد الدمج ما زالت بوابات مستقلة قبل P05. لا تجربة شخصية أوشرح مكتمل: كلاهما Deferred.

@@ -1,5 +1,7 @@
 # Merchant workflows and operations
 
+Current acceptance: D022 (2026-11-28) approves P04 technically on 989ab77a4e6464eebef350e014fd460fb15c1508. Closure checks, Ready/Squash and post-merge verification are in progress; P05 remains gated. Personal review and teaching are Deferred. See the [closure record](../planning/phase-04/CLOSURE.md). The delivery paragraph below records the earlier D021 state.
+
 P04 S01–S07 are technically verified and delivered InReview in the single [Draft PR #11](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/11). Full local and S07 CI46145684103 results:597passed (47 Architecture+352 Integration+198 Unit),0failed/0skipped, locked restore, build0/0 and format. The CI receipt covers implementation head0c88c6bba8792bd8b3f9dd1eb52d0ada942eb98e; its Docker checks prove211allowed/82forbidden/116published/3Seed and real storage restarts/UID denial. The final documentation delivery head receives its own CI and Docker validation, recorded in PR checks/body and the final task receipt. UserApproval/V4 remain Pending under D021. See the [delivery report](../planning/phase-04/DELIVERY_REPORT.md) and [scoped Docker receipt](../planning/phase-04/docker-review-verification.json).
 
 ## Accounts and existing security

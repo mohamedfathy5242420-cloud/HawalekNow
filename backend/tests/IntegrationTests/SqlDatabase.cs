@@ -22,7 +22,7 @@ public sealed class SqlDatabase : IAsyncLifetime
     public HawalekDbContext CreateContext() => new(new DbContextOptionsBuilder<HawalekDbContext>()
         .UseSqlServer(ConnectionString, sql => sql.UseNetTopologySuite().MigrationsHistoryTable("__EFMigrationsHistory", "operations")).Options);
 
-    public Task InitializeAsync() => DuringLifecycleAsync(InitializeDatabaseAsync);
+    public Task InitializeAsync() => DuringLifecycleAsync("initialize", InitializeDatabaseAsync);
     private async Task InitializeDatabaseAsync()
     {
         var configured = Environment.GetEnvironmentVariable("HAWALEKNOW_TEST_SQL")
@@ -44,7 +44,7 @@ public sealed class SqlDatabase : IAsyncLifetime
         else await context.GetService<IMigrator>().MigrateAsync(InitialMigration);
     }
 
-    public Task DisposeAsync() => DuringLifecycleAsync(DisposeDatabaseAsync);
+    public Task DisposeAsync() => DuringLifecycleAsync("dispose", DisposeDatabaseAsync);
     private async Task DisposeDatabaseAsync()
     {
         if (!created) return;
@@ -60,10 +60,17 @@ public sealed class SqlDatabase : IAsyncLifetime
         created = false;
     }
 
-    private static async Task DuringLifecycleAsync(Func<Task> action)
+    private static async Task DuringLifecycleAsync(string operation, Func<Task> action)
     {
         await LifecycleGate.WaitAsync();
         try { await action(); }
+        catch (SqlException error)
+        {
+            // Fixture cleanup errors may otherwise be reported only as an exception type.
+            // Keep SQL diagnostics useful without logging connection strings or SQL payloads.
+            Console.Error.WriteLine($"SQL test fixture {operation} failed: number={error.Number}, state={error.State}, severity={error.Class}.");
+            throw;
+        }
         finally { LifecycleGate.Release(); }
     }
 }
