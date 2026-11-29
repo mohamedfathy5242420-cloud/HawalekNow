@@ -3,7 +3,7 @@
 آخر تحديث: 2026-11-29
 
 - Phase: P05
-- Step: P05-S04
+- Step: P05-S05
 - Status: InProgress
 - ExecutionMode: Phase
 - UserApproval: Pending
@@ -15,8 +15,8 @@
 - ExecutionAuthorization: D023
 - BaseMain: 01dc8f631add967852cc134cb0113967845a75e3
 - P06Status: NotStarted
-- ActiveStepFile: planning/phase-05/steps/S04.md
-- NextStep: تحقق S04 تقنيًا ثم S05 داخل إذن P05؛ لا دمج P05 أوP06.
+- ActiveStepFile: planning/phase-05/steps/S05.md
+- NextStep: تحقق S05 تقنيًا ثم S06 داخل إذن P05؛ لا دمج P05 أوP06.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
 
 أغلقت P04 تقنيًا ودمجت PR #11 مع حفظ فرعها؛ نجحت فحوص ما بعد الدمج وCI main46195718006 على SHA أعلاه. [الإيصال](../planning/phase-04/MERGE_RECEIPT.md)، [الأدلة](../planning/phase-04/merge-verification.json)، و[الحالة المغلقة التاريخية](P04_CLOSED_STATE.md).
@@ -34,3 +34,7 @@ P05-S01 محفوظة ومرفوعة عندdadfb85؛ S02 تحققت تقنيًا:
 بدأت S04 بعد تحقق S03 وتصحيح اختبارات التأسيس عندa3ac38a. CI46244218577 ما زالت قيد التشغيل (التوثيق Passed)؛ تتابع مستقلة دون نسبة نتائج رأس قديم لجديد. سياسة النشر وأهلية Merchants وتكامل النشاط في معاملة واحدة قيد التنفيذ.
 
 تحققت S04 تقنيًا: Build0/0 وFormat و62 حالة ناجحة وتكامل النشاط الذري؛ تسليم S05 InternalReady. CI S03 ناجحة علىa3ac38a:649 حالة و3 وظائف؛ [الإيصال](../planning/phase-05/ci-s03-verification.json). CI الرأس الأحدث تتابع منفصلة، ورفع الصور الفعلي في S05/S06. UserApproval/V4 Pending والتجربة الشخصية والشرح Deferred.
+
+بدأت S05 بعد حفظ ورفع S04 عند7569f1c ونجاح62حالة وFormat وبوابة16حالة. CI46246001742 لرأسS04 قيدالمتابعة. يجري توسيعDecoder وIFileStorageالقائمتين لضمانصورPNG/JPEGآمنة وحدودالمنتجواللوجو وأحجامdisplay/thumbnail؛ لاAPIرفعحقيقيةقبلS06.
+
+تحققت S05 تقنيًا بعد تصحيح Area وحدودfixtureJPEG، مع60حالةمطلوبةذاتنتائجنهائيةناجحة (آخرحالةأعيدتمنفردة) وBuild0/0 وFormat. المحاولاتالفاشلةمحفوظة؛ تسليمS06InternalReady. CI S04نجحت679على7569f1c، ورفعالمنتجالفعليوربطSQLوالتعويضوDockerللمتغيراتفيS06.

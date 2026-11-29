@@ -227,7 +227,7 @@ public sealed class LocalFileStorageTests
 public static class StorageTestImages
 {
     // Independent minimal PNG fixture, using the documented PNG chunk format and BCL compression.
-    public static byte[] Png(int width = 1, int height = 1, string? text = null, bool animated = false)
+    public static byte[] Png(int width = 1, int height = 1, string? text = null, bool animated = false, bool noise = false)
     {
         using var output = new MemoryStream(); output.Write(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 });
         var header = new byte[13]; BinaryPrimitives.WriteInt32BigEndian(header.AsSpan(0, 4), width); BinaryPrimitives.WriteInt32BigEndian(header.AsSpan(4, 4), height); header[8] = 8; header[9] = 2;
@@ -236,7 +236,12 @@ public static class StorageTestImages
         if (animated) Chunk(output, "acTL", new byte[] { 0, 0, 0, 1, 0, 0, 0, 0 });
         using var compressed = new MemoryStream();
         using (var zlib = new ZLibStream(compressed, CompressionLevel.Fastest, true))
-            for (var row = 0; row < height; row++) { zlib.WriteByte(0); zlib.Write(new byte[checked(width * 3)]); }
+            for (var row = 0; row < height; row++)
+            {
+                var pixels = new byte[checked(width * 3)];
+                if (noise) System.Security.Cryptography.RandomNumberGenerator.Fill(pixels);
+                zlib.WriteByte(0); zlib.Write(pixels);
+            }
         Chunk(output, "IDAT", compressed.ToArray()); Chunk(output, "IEND", []); return output.ToArray();
     }
     private static void Chunk(Stream target, string name, byte[] data)

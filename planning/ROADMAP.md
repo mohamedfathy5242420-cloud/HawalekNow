@@ -492,6 +492,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P05-S05 رفع الصور الآمن
 
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [سجل التنفيذ](phase-05/steps/S05.md).
+
 - الاعتمادات السابقة: [P05-S04](#p05-s04).
 - المخرج المطلوب: Magic bytes وحدود وحذف EXIF وإعادة ترميز وأحجام متعددة.
 - بوابة التحقق: V2 validation وV3 malicious files.

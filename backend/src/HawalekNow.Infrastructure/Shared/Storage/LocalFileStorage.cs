@@ -20,6 +20,22 @@ public sealed class LocalFileStorage(string root, TimeProvider clock) : IFileSto
     {
         Key(key); await EnsureRootAsync(cancellationToken);
         var decoded = await LogoImageDecoder.DecodeAsync(input, cancellationToken);
+        return await PersistAsync(key, decoded, cancellationToken);
+    }
+
+    public async Task<StoredProductImages> WriteProductImagesAsync(string displayKey, string thumbnailKey, Stream input, CancellationToken cancellationToken)
+    {
+        Key(displayKey); Key(thumbnailKey);
+        if (displayKey == thumbnailKey) throw new InvalidImageException();
+        await EnsureRootAsync(cancellationToken);
+        var decoded = await LogoImageDecoder.DecodeProductAsync(input, cancellationToken);
+        var display = await PersistAsync(displayKey, decoded.Display, cancellationToken);
+        var thumbnail = await PersistAsync(thumbnailKey, decoded.Thumbnail, cancellationToken);
+        return new(display, thumbnail);
+    }
+
+    private async Task<StoredImage> PersistAsync(string key, (byte[] Bytes, int Width, int Height) decoded, CancellationToken cancellationToken)
+    {
         var manifest = new Manifest(installation!.Value, key, Convert.ToHexString(SHA256.HashData(decoded.Bytes)),
             decoded.Width, decoded.Height, decoded.Bytes.LongLength, clock.GetUtcNow());
         var metadata = JsonSerializer.SerializeToUtf8Bytes(manifest);

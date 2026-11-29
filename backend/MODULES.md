@@ -142,3 +142,9 @@ Controllers في Api.Catalog وCommands/Handlers/Validators في Application.Cat
 ProductPublicationFacts وسياسة ContentReady فيDomain.Catalog، وProductService/عقد IProductService في طبقتيهما المالكتين بعد توسيع Draft إلىPublished. تقرأ Catalog أهلية Store/Branch عبر IStoreContentAccess المملوكة لـMerchants؛ لا Entity أوDTO تنفيذ عابر. عامة المنتج تعيد التحقق الحي وتستبعد مفاتيح الملفات ونسخ التعديل. تبقى صور S04 metadata اختبارية إلى S05/S06.
 
 IProductActivityChanges عقدCatalog ينفذه ProductActivityChanges داخل UoW المستدعي. ActivityChangeService فيMerchants يستدعيه قبل Save/Commit مراجعة النشاط، مع تحويل غير المتوافق إلىDraft وAudit لكل منتج. لا Event مؤجل أومعاملة متداخلة أونقطة no-op. اختبارات SQL تثبت rollback بعد Save للمتجر والطلب والمنتج والسجلين، وتعارض RowVersion وتزامن نشر/تعديل عبر أقفال الحالة القائمة. حفظ النية القديمة أثناءPending والرفض مثبت.
+
+## P05-S05 — متغيرات الصور الآمنة
+
+IFileStorage فيApplication.Shared.Storage توسعت إلىStoredProductImages بdisplay/thumbnail، وLocalFileStorage وLogoImageDecoder المشتركتان تعيدان استعمالdecoder/policyوالكتابةوالmanifestوالصلاحيات. لاEntityCatalogفيShared، ولا Magick.NETفيDomain/Application، ولا تخزينمنتجاتمكرر. حدLogo2MiB/2048 محفوظ، وProduct8MiB/4096 ثم1600/320. EXIFوالتعليقاتتحذفبعدتصحيحالاتجاه وقبلPNGمُعادترميزه. الكودراتتبقىJPEG/PNGفقط؛ fixtureJPEGاستُبدلتبPNGمستقلةلتجنبcoderXCالمحظوردونتوسيعالسياسة.
+
+المعالجةserializedبمافيهabuffering، وAreaNativeتأخذ4097² كهامشcacheحتىينجحالمدخل4096²معDisk0وMemory128MiB. سقفالأبعادالتطبيقي4096واللوجو2048يُفحصانقبلالبكسلاتوبعدها. كتابةزوجالملفاتقدتفشلجزئيًا؛ S06تستهلكالواجهةمعRegistryالمراجعونواياالحذفوالتعويضالآمنعندCommitمبهم. لا JobأوEventجديدةفيS05.

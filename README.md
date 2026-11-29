@@ -1,6 +1,6 @@
 # HawalekNow — حوالك ناو
 
-الحالة الحالية وفق D023: دُمجت P04 عند01dc8f631add967852cc134cb0113967845a75e3 ونجحت بوابة ما بعد الدمج وCI main. P05-S04 InProgress داخل Catalog بعد تحقق S01–S03 وCI649؛ تسليم P05 النهائي Draft PR واحدة InReview مع UserApproval/V4 Pending وتسليم P06 Draft. التجربة الشخصية والشرح Deferred.
+الحالة الحالية وفق D023: دُمجت P04 عند01dc8f631add967852cc134cb0113967845a75e3 ونجحت بوابة ما بعد الدمج وCI main. P05-S05 InProgress بعد تحقق S01–S04 وCI679 على رأس S04؛ تسليم P05 النهائي Draft PR واحدة InReview مع UserApproval/V4 Pending وتسليم P06 Draft. التجربة الشخصية والشرح Deferred.
 
 الفقرة التالية تحفظ سجل بدء P04 وتسليمها قبل قبول D022:
 
