@@ -1,4 +1,4 @@
-param([string]$Root = (Split-Path $PSScriptRoot -Parent))
+param([string]$Root = (Split-Path $PSScriptRoot -Parent), [string]$StatePath = 'docs/CURRENT_STATE.md', [switch]$AllowAuthorizedP05)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 function Read-P04($path) { Get-Content -LiteralPath (Join-Path $Root $path) -Raw }
@@ -9,7 +9,8 @@ function P04-Field($text, $name, $prefix = '') {
     $matches[0].Groups[1].Value
 }
 function P04-Expect($text, $name, $expected, $prefix = '') { P04-Require ((P04-Field $text $name $prefix) -eq $expected) "P04 invalid $name" }
-$state = Read-P04 'docs/CURRENT_STATE.md'
+$state = Read-P04 $StatePath
+$gate = 'Pending'
 $accepted = $state -match '(?m)^- AcceptanceDecision: D022\r?$'
 $approval = if ($accepted) { 'Approved' } else { 'Pending' }
 function P04-AcceptanceFields($text, $prefix = '') {
@@ -21,7 +22,30 @@ if ($accepted) {
     foreach ($pair in @(@('Status', 'Approved'), @('ApprovalDate', '2026-11-28'), @('ReviewedHead', '989ab77a4e6464eebef350e014fd460fb15c1508'), @('AcceptanceBasis', 'CodeTestsCI'), @('ClosureAuthorization', 'Approved'), @('MergeAuthorization', 'Approved'), @('P05Execution', 'ConditionalOnP04Closure'), @('P05MergeAuthorization', 'NotAuthorized'), @('P06Execution', 'NotAuthorized'), @('UserScalarReview', 'Deferred'), @('UserPostmanReview', 'Deferred'), @('EducationalWalkthrough', 'Deferred'))) { P04-Expect $decision $pair[0] $pair[1] }
     P04-AcceptanceFields (Read-P04 'planning/phase-04/CLOSURE.md')
     P04-Expect (Read-P04 'planning/phase-04/handoffs/S07-to-P05.md') 'AcceptanceDecision' 'D022'
-    P04-Expect (Read-P04 'planning/phase-04/handoffs/S07-to-P05.md') 'TransitionGate' 'Pending'
+    $gate = P04-Field (Read-P04 'planning/phase-04/handoffs/S07-to-P05.md') 'TransitionGate'
+    P04-Require ($gate -in @('Pending', 'Passed')) 'Invalid P04 transition gate.'
+    if ($gate -eq 'Passed') {
+        P04-Expect $state 'Status' 'Done' '- '
+        $receipt = Read-P04 'planning/phase-04/MERGE_RECEIPT.md'
+        P04-Expect $receipt 'AcceptanceDecision' 'D022'
+        P04-Expect $receipt 'ClosureHead' '9dae84a91263e378667431229506c7ac8667d565'
+        P04-Expect $receipt 'MergeSha' '01dc8f631add967852cc134cb0113967845a75e3'
+        P04-Expect $receipt 'PostMergeVerification' 'Passed'
+        P04-Expect $receipt 'P05Handoff' 'Ready'
+        foreach ($field in @('UserScalarReview', 'UserPostmanReview', 'EducationalWalkthrough')) { P04-Expect $receipt $field 'Deferred' }
+        $merged = Read-P04 'planning/phase-04/merge-verification.json' | ConvertFrom-Json
+        P04-Require ($merged.acceptance -eq 'D022' -and $merged.mergeSha -eq (P04-Field $receipt 'MergeSha') -and $merged.closureHead -eq (P04-Field $receipt 'ClosureHead') -and $merged.postMergeVerification -eq 'Passed') 'Verified actual P04 squash required.'
+        P04-Require ($merged.mainUpdate.treeMatch -eq $true -and $merged.featureBranchRetained -eq $true -and $merged.protectedArtifactsUnchanged -eq $true) 'Matching trees, retained branch and protected artifacts required.'
+        P04-Require ($merged.ci.headSha -eq $merged.mergeSha -and $merged.ci.event -eq 'push' -and $merged.ci.runId -eq 46195718006 -and $merged.ci.status -eq 'completed' -and $merged.ci.conclusion -eq 'success') 'Actual exact-main successful push CI required.'
+        P04-Require (@($merged.ci.jobs).Count -eq 3 -and @($merged.ci.jobs | Where-Object { $_.status -ne 'completed' -or $_.conclusion -ne 'success' }).Count -eq 0) 'Every main CI job must succeed.'
+        foreach ($name in @('LockedRestore', 'ReleaseBuild', 'Tests', 'Format', 'Roadmap', 'GitRules', 'DiffCheck', 'Docker', 'DockerRuntime', 'DockerStorage')) {
+            $actual = @($merged.checks | Where-Object name -eq $name)
+            P04-Require ($actual.Count -eq 1 -and $actual[0].status -eq 'Passed' -and $actual[0].exitCode -eq 0 -and -not [string]::IsNullOrWhiteSpace($actual[0].command)) "Missing actual post-merge $name"
+        }
+        P04-Require ($merged.tests.passed -eq 597 -and $merged.tests.failed -eq 0 -and $merged.tests.skipped -eq 0 -and $merged.tests.fixtureFailures -eq 0 -and $merged.tests.passed -eq ($merged.tests.architecture + $merged.tests.integration + $merged.tests.unit)) 'Full successful post-merge solution results required.'
+        P04-Require ($merged.docker.sourceHead -eq $merged.mergeSha -and $merged.docker.status -eq 'Passed' -and $merged.docker.artifacts -eq 'Passed' -and @($merged.docker.forbidden).Count -eq 0 -and @($merged.docker.missing).Count -eq 0 -and @($merged.docker.unexpected).Count -eq 0) 'Actual exact-main Docker artifacts required.'
+        P04-Require ($merged.storage.sourceHead -eq $merged.mergeSha -and $merged.storage.status -eq 'Passed' -and $merged.storage.hostRestart -eq 'Passed' -and $merged.storage.restart -eq 'Passed' -and $merged.storage.volumePreserved -eq $true) 'Actual post-merge persistence and retained volume required.'
+    }
 }
 foreach ($pair in @(@('Phase', 'P04'), @('ExecutionMode', 'Phase'), @('ExecutionAuthorization', 'D021'), @('UserApproval', $approval), @('ReviewStatus', $approval), @('V4', $approval), @('P05Status', 'NotStarted'), @('BaseMain', '63b189618a9c856151920da7669a4e2c9af86461'))) { P04-Expect $state $pair[0] $pair[1] '- ' }
 $authorization = [regex]::Match((Read-P04 'docs/DECISIONS.md'), '(?ms)^## D021 .*?(?=^## |\z)').Value
@@ -100,8 +124,12 @@ if ($status -in @('InReview', 'Done')) {
     foreach ($name in @('LockedRestore', 'ReleaseBuild', 'Tests', 'Format', 'Roadmap', 'GitRules', 'DiffCheck', 'Docker', 'CI')) { P04-Require ($checks.ContainsKey($name) -and $checks[$name].status -eq 'Passed') "Missing final $name check" }
     P04-Require ($evidence.tests.failed -eq 0 -and $evidence.tests.skipped -eq 0 -and $evidence.tests.passed -gt 0 -and $evidence.tests.passed -eq ($evidence.tests.architecture + $evidence.tests.integration + $evidence.tests.unit)) 'Consistent full solution results required.'
     P04-Require ($evidence.ci.event -eq 'pull_request' -and $evidence.ci.headSha -match '^[a-f0-9]{40}$' -and $evidence.ci.status -eq 'completed' -and $evidence.ci.conclusion -eq 'success' -and @($evidence.ci.jobs).Count -eq 3 -and @($evidence.ci.jobs | Where-Object conclusion -ne 'success').Count -eq 0) 'Actual successful PR CI required.'
-    P04-Expect (Read-P04 'planning/phase-04/handoffs/S07-to-P05.md') 'Status' 'Draft'
+    P04-Expect (Read-P04 'planning/phase-04/handoffs/S07-to-P05.md') 'Status' $(if ($gate -eq 'Passed') { 'Ready' } else { 'Draft' })
 }
 $future = Join-Path $Root 'planning/phase-05'
-P04-Require (-not (Test-Path $future) -or @(Get-ChildItem $future -Recurse -File).Count -eq 0) 'P05 is not authorized.'
-Write-Output "PASS: D021 with verified P03 merge; P04 $stepId $status; approval/V4 $approval; P05 prohibited pending verified closure gate."
+if ($AllowAuthorizedP05) {
+    P04-Require ($closed -and $gate -eq 'Passed') 'P05 requires the completed actual P04 merge gate.'
+    $next = [regex]::Match((Read-P04 'docs/DECISIONS.md'), '(?ms)^## D023 .*?(?=^## |\z)').Value
+    foreach ($pair in @(@('Status', 'Approved'), @('AuthorizedPhase', 'P05'), @('ExecutionMode', 'Phase'), @('PhaseUserApproval', 'Pending'), @('MergeAuthorization', 'NotAuthorized'), @('P06Execution', 'NotAuthorized'), @('BaseMain', '01dc8f631add967852cc134cb0113967845a75e3'), @('PredecessorAcceptance', 'D022'))) { P04-Expect $next $pair[0] $pair[1] }
+} else { P04-Require (-not (Test-Path $future) -or @(Get-ChildItem $future -Recurse -File).Count -eq 0) 'P05 requires its execution authorization and verified predecessor.' }
+Write-Output "PASS: D021/D022 with verified P03 merge; P04 $stepId $status; approval/V4 $approval; transition gate $gate; P05 execution additionally requires D023."

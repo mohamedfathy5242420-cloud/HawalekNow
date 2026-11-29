@@ -16,6 +16,10 @@ PR واحد للمرحلة إلى main يجمع مخرجات الخطوات وأ
 
 سجل المرحلة InProgress عند البدء، ثم InReview عند جاهزية مراجعتها. تميز الخطوة ExecutionStatus وVerificationStatus عن UserApproval وV4؛ InternalReady مسموح للتسليم داخل المرحلة بعد التحقق. لا تسجل Done أو تسليم المرحلة التالية Ready قبل اعتماد المستخدم المطلوب. سجل الفحوص الفعلية وسبب N/A والفشل والعائق؛ وجود PR أو نجاح Push أو CI لا يعني اعتماد المرحلة. لا دمج أو تغيير Branch Protection أو تكاملات في إذن تنفيذ P01 الحالي.
 
+## إذن تنفيذ P05 الحالي D023
+
+نجحت بوابة P04 عندmain01dc8f631add967852cc134cb0113967845a75e3 وفق D022؛ [الإيصال](../planning/phase-04/MERGE_RECEIPT.md). الفرع codex/p05-implement-products-listings-and-image-storage يبدأ منها لتنفيذ S01–S09 بالتتابع بعد التحقق التقني، ثم تسليم Draft/InReview مع UserApproval/V4 Pending وتسليم P06 Draft. لا دمج P05 أوP06 أوFrontend أوGoogle Maps. التجربة والشرح Deferred؛ الأذونات الأقدم تاريخية.
+
 ## إذن D022 الحالي لإغلاق P04 وتنفيذ P05 المشروط
 
 قبول تقني صريح بتاريخ 2026-11-28 يجيز Commit/Push وReady وSquash لـPR #11 بعد نجاح فحوص الإغلاق وCI على رأسه وفحص الحماية، مع حفظ الفرع. يبدأ تنفيذ P05-S01 إلى S09 بعد الدمج والتحقق بعده وCI main وتسليم Ready فقط. تسلم P05 Draft/InReview واعتماد المستخدم وV4 Pending وP06 Draft؛ لا دمجها أوبدء P06. التجربة الشخصية والشرح Deferred. الأذونات الأقدم أدناه محفوظة كتاريخ.

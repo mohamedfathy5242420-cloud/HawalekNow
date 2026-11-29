@@ -1,0 +1,223 @@
+{
+  "phase": "P04",
+  "acceptance": "D022",
+  "mergeSha": "01dc8f631add967852cc134cb0113967845a75e3",
+  "closureHead": "9dae84a91263e378667431229506c7ac8667d565",
+  "postMergeVerification": "Passed",
+  "mainUpdate": {
+    "mergeSha": "01dc8f631add967852cc134cb0113967845a75e3",
+    "closureHead": "9dae84a91263e378667431229506c7ac8667d565",
+    "treeMatch": true,
+    "localBranchRetained": true,
+    "remoteBranchRetained": true,
+    "mainUpdate": "ff-only",
+    "scheduleUnchanged": true
+  },
+  "userPersonalReview": "Deferred",
+  "educationalWalkthrough": "Deferred",
+  "mainCiRun": 46195718006,
+  "checks": [
+    {
+      "status": "Passed",
+      "exitCode": 0,
+      "name": "LockedRestore",
+      "command": "dotnet restore backend/HawalekNow.slnx --locked-mode"
+    },
+    {
+      "status": "Passed",
+      "exitCode": 0,
+      "name": "ReleaseBuild",
+      "command": "dotnet build backend/HawalekNow.slnx --configuration Release --no-restore --disable-build-servers -m:1"
+    },
+    {
+      "status": "Passed",
+      "exitCode": 0,
+      "name": "Format",
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore"
+    },
+    {
+      "status": "Passed",
+      "exitCode": 0,
+      "name": "Tests",
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Diagnostics"
+    },
+    {
+      "status": "Passed",
+      "exitCode": 0,
+      "name": "Roadmap",
+      "command": "./planning/verify-roadmap.ps1"
+    },
+    {
+      "status": "Passed",
+      "exitCode": 0,
+      "name": "GitRules",
+      "command": "./planning/verify-git-workflow.ps1"
+    },
+    {
+      "status": "Passed",
+      "exitCode": 0,
+      "name": "DiffCheck",
+      "command": "git show --format= --check HEAD"
+    },
+    {
+      "status": "Passed",
+      "exitCode": 0,
+      "name": "Docker",
+      "command": "./docker/test-api-build-context.ps1 -Image hawaleknow/api:p04-post-merge-01dc8f6 -KeepImage"
+    },
+    {
+      "name": "DockerRuntime",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./docker/smoke-api.ps1 -Image hawaleknow/api:p04-post-merge-01dc8f6"
+    },
+    {
+      "name": "DockerStorage",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./docker/test-store-files.ps1 -Image hawaleknow/api:p04-post-merge-01dc8f6"
+    }
+  ],
+  "tests": {
+    "passed": 597,
+    "failed": 0,
+    "skipped": 0,
+    "architecture": 47,
+    "integration": 352,
+    "unit": 198,
+    "fixtureFailures": 0
+  },
+  "attempts": [
+    {
+      "name": "PostMergeFullSuite",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Diagnostics"
+    }
+  ],
+  "docker": {
+    "run": "fc62b1403b574f8dbda70c771b2f4a58",
+    "sourceHead": "01dc8f631add967852cc134cb0113967845a75e3",
+    "rulesSha256": "4BB69D525E3F57E071AD0E2B9D667BAB5E4596131C27B8111D047135F4A52BAF",
+    "status": "Passed",
+    "context": "Passed",
+    "forbidden": [],
+    "missing": [],
+    "unexpected": [],
+    "allowedCount": 211,
+    "forbiddenCount": 82,
+    "image": "hawaleknow/api:p04-post-merge-01dc8f6",
+    "artifacts": "Passed",
+    "imageId": "sha256:0584fb85e616dc563b8cfc261be0f0be85b873ff457f6e49c8cdaaa6c1cfd082"
+  },
+  "storage": {
+    "status": "Passed",
+    "sourceHead": "01dc8f631add967852cc134cb0113967845a75e3",
+    "image": "hawaleknow/api:p04-post-merge-01dc8f6",
+    "volume": "hawaleknow_p04_store_files_7a278987ad04481c850e0544cee56dbd",
+    "owner": "7a278987ad04481c850e0544cee56dbd",
+    "restart": "Passed",
+    "permissions": "Passed: owner modes0700/0600 and an unrelated UID65534 cannot read the known existing image or write its directory.",
+    "hostRestart": "Passed",
+    "volumeCreated": true,
+    "volumePreserved": true
+  },
+  "ci": {
+    "runId": 46195718006,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "headSha": "01dc8f631add967852cc134cb0113967845a75e3",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46195718006",
+    "jobs": [
+      {
+        "id": 141136322279,
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46195718006/job/141136322279"
+      },
+      {
+        "id": 141136322461,
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46195718006/job/141136322461"
+      },
+      {
+        "id": 141136322502,
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46195718006/job/141136322502"
+      }
+    ]
+  },
+  "protectedArtifactsUnchanged": true,
+  "featureBranchRetained": true,
+  "closureCi": {
+    "runId": 46194647307,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "headSha": "9dae84a91263e378667431229506c7ac8667d565",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46194647307",
+    "jobs": [
+      {
+        "id": 141132987997,
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46194647307/job/141132987997"
+      },
+      {
+        "id": 141132988165,
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46194647307/job/141132988165"
+      },
+      {
+        "id": 141132988224,
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46194647307/job/141132988224"
+      }
+    ]
+  },
+  "closureDocker": {
+    "sourceHead": "9dae84a91263e378667431229506c7ac8667d565",
+    "status": "Passed",
+    "image": "hawaleknow/api:p04-closure-9dae84a",
+    "context": {
+      "run": "0ce5adefe1df4d4b834ebdc72b639550",
+      "sourceHead": "9dae84a91263e378667431229506c7ac8667d565",
+      "rulesSha256": "4BB69D525E3F57E071AD0E2B9D667BAB5E4596131C27B8111D047135F4A52BAF",
+      "status": "Passed",
+      "context": "Passed",
+      "forbidden": [],
+      "missing": [],
+      "unexpected": [],
+      "allowedCount": 211,
+      "forbiddenCount": 82,
+      "image": "hawaleknow/api:p04-closure-9dae84a",
+      "artifacts": "Passed",
+      "imageId": "sha256:6378947d7bcf0e941461a103c6bec689752303865f70a476bb9110dc7654e2e8"
+    },
+    "publishedFileCount": 116,
+    "smoke": "Passed",
+    "storage": {
+      "status": "Passed",
+      "sourceHead": "9dae84a91263e378667431229506c7ac8667d565",
+      "image": "hawaleknow/api:p04-closure-9dae84a",
+      "volume": "hawaleknow_p04_store_files_40589019f0c6449a89312eb79a6d79b1",
+      "owner": "40589019f0c6449a89312eb79a6d79b1",
+      "restart": "Passed",
+      "permissions": "Passed: owner modes0700/0600 and an unrelated UID65534 cannot read the known existing image or write its directory.",
+      "hostRestart": "Passed",
+      "volumeCreated": true,
+      "volumePreserved": true
+    }
+  }
+}

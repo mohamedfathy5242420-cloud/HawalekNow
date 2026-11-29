@@ -1,6 +1,24 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-11-28
+آخر تحديث: 2026-11-29
+
+## D023 إذن تنفيذ P05 بعد نجاح بوابة P04
+
+Status: Approved
+ApprovalDate: 2026-11-29
+ExecutionMode: Phase
+AuthorizedPhase: P05
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P06Execution: NotAuthorized
+BaseMain: 01dc8f631add967852cc134cb0113967845a75e3
+PredecessorAcceptance: D022
+
+تحققت شروط إذن المستخدم في D022: أغلقت PR #11 بـSquash مع حفظ فرع P04 محليًا وبعيدًا، وحدثت main بـff-only إلى SHA أعلاه وطابقت شجرتها رأس الإغلاق 9dae84a91263e378667431229506c7ac8667d565. نجحت CI الإغلاق46194647307 وCI main46195718006 بالوظائف الثلاث، و597 اختبارًا محليًا بعد الدمج دون فشل أوتخطٍّ أوإخفاق تنظيف، وlocked restore وبناء0/0 وFormat والتوثيق وGit وdiff وDocker والتخزين والصلاحيات. [الإيصال](../planning/phase-04/MERGE_RECEIPT.md) و[الأدلة](../planning/phase-04/merge-verification.json) يثبتان البوابة؛ تسليم P05 Ready.
+
+بدأ فرع codex/p05-implement-products-listings-and-image-storage من main المتحقق منها. هذا إذن تنفيذ S01–S09 بالتتابع بعد التحقق التقني لكل خطوة، وليس اعتمادًا لمخرجات P05. تملك Catalog المنتج وصوره ودورة حياته، مع ProductListing مستقل لكل مكان، ونشر يقرأ أهلية Merchants الحالية، وتكامل تحويل المنتجات غير المتوافقة إلى Draft في معاملة قبول النشاط نفسها، وتوسعة التخزين المؤسس دون تكراره. تستمر حدود الأمن والمعاملات وAudit وIdentity والحذف والاسترجاع والموارد المملوكة في الطلب الأصلي.
+
+تسلم P05 كاملة InReview في Draft PR واحدة، واعتماد المستخدم وV4 Pending وتسليم P06 Draft؛ لا دمج P05 أوP06 أوFrontend أوGoogle Maps. التجربة الشخصية والشرح التعليمي Deferred وليسا Passed؛ الشرح التفصيلي رسالة مستقلة بعد التسليم. تحفظ Word وSeed وتراخيصها وبصماتها والجدول خارج التعديل وstaging والفروع والبيانات والـvolumes؛ لا force push أوprune أوتغيير موارد مشاريع أخرى. الإخفاقات السابقة محفوظة في سجلاتها؛ لا يعتبر تعذر العزل أوعداد الحالات الأخضر مع فشل التشغيل نجاحًا.
 
 ## D022 قبول P04 وإذن إغلاقها وبدء P05 بعد البوابة
 

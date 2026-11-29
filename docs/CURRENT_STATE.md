@@ -1,6 +1,6 @@
 # حالة مشروع HawalekNow
 
-آخر تحديث: 2026-11-28
+آخر تحديث: 2026-11-29
 
 أغلقت P03 ودمجت وفق D020 عند63b189618a9c856151920da7669a4e2c9af86461، ونجحت فحوص ما بعد الدمج وCI main45600216946 وأصبح تسليم P04 Ready. [الإيصال](../planning/phase-03/MERGE_RECEIPT.md) و[الحالة المغلقة التاريخية](P03_CLOSED_STATE.md) و[الأدلة](../planning/phase-03/merge-verification.json) تحفظ النتيجة والتاريخ. التجربة الشخصية والشرح Deferred وليسا Passed.
 
@@ -23,7 +23,7 @@
 - P05Status: NotStarted
 - Scope: التاجر والمتجر والفروع والمواعيد ومراجعة الإدارة وAudit والتخزين الآمن للوجو وفق P04؛ لا منتجات أوبحث أوخرائط أوFrontend.
 - ActiveStepFile: planning/phase-04/steps/S07.md
-- NextStep: إكمال فحوص إغلاق D022 وCI لرأسه ثم Ready/Squash والتحقق بعد الدمج؛ لا P05 قبل نجاح البوابة.
+- NextStep: بدء P05-S01 وفق D023 من main المتحقق منها؛ تسليم P05 Ready، واعتماد مخرجات P05 يبقى Pending.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
 
 قبول D022 هو المرجع الحالي: UserApproval/ReviewStatus/V4 Approved تقنيًا، والإغلاق التقني المحلي مكتمل؛ الدمج والتحقق بعده Pending؛ تسليم P05 Draft حتى نجاح البوابة. التجربة الشخصية والشرح Deferred.
@@ -41,3 +41,8 @@ P04 S01–S07 InReview/Verified تقنيًا، في Draft PR #11 واحدة. ن�
 ## تحقق الإغلاق المحلي D022
 
 نجحت فحوص الإغلاق المحلية: locked restore وبناء Release بصفر تحذيرات وأخطاء، و597 اختبارًا (47 Architecture و352 Integration و198 Unit) دون فشل أوتخطٍّ، وFormat وفاحصا التوثيق وGit وdiff وDocker والتخزين وبوابات الرفض. الحالة Done/Approved قبول وإغلاق تقني؛ CI على Commit الإغلاق وReady/Squash وفحوص ما بعد الدمج ما زالت بوابات مستقلة قبل P05. لا تجربة شخصية أوشرح مكتمل: كلاهما Deferred.
+
+
+## نجاح إغلاق ودمج P04 — 2026-11-29
+
+الإيصال الفعلي هو01dc8f631add967852cc134cb0113967845a75e3، وCI الإغلاق46194647307 وCI main46195718006 ناجحتان، وكل فحوص ما بعد الدمج Passed. تسليم P05 Ready وإذن التنفيذ D023. [إيصال P04](../planning/phase-04/MERGE_RECEIPT.md) و[الأدلة](../planning/phase-04/merge-verification.json) يحسمان عبارات Pending السابقة باعتبارها تاريخًا. التجربة الشخصية والشرح Deferred.

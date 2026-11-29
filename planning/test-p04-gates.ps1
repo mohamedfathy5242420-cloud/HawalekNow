@@ -54,7 +54,19 @@ if ($accepted) {
     Reject-P04 'accepted P04 manual trial fabricated' 'planning/phase-04/steps/S01.md' { param($t) $t.Replace('UserPostmanReview: Deferred', 'UserPostmanReview: Passed') }
     Reject-P04 'accepted P04 teaching fabricated' 'planning/phase-04/PHASE_REVIEW.md' { param($t) $t.Replace('EducationalWalkthrough: Deferred', 'EducationalWalkthrough: Passed') }
     Reject-P04 'accepted P04 wrong head' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- ReviewedHead: 989ab77a4e6464eebef350e014fd460fb15c1508', '- ReviewedHead: 0000000000000000000000000000000000000000') }
-    Reject-P04 'P05 gate prematurely passed' 'planning/phase-04/handoffs/S07-to-P05.md' { param($t) $t.Replace('TransitionGate: Pending', 'TransitionGate: Passed') }
+    $passedGate = (Get-Content (Join-Path $fixture 'planning/phase-04/handoffs/S07-to-P05.md') -Raw).Contains('TransitionGate: Passed')
+    if ($passedGate) {
+        Reject-P04 'Ready without passed gate' 'planning/phase-04/handoffs/S07-to-P05.md' { param($t) $t.Replace('TransitionGate: Passed', 'TransitionGate: Pending') }
+        Reject-P04 'Ready before post-merge completion' 'planning/phase-04/merge-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.postMergeVerification='Pending'; $e|ConvertTo-Json -Depth 35 }
+        Reject-P04 'Ready with wrong main CI head' 'planning/phase-04/merge-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.ci.headSha=('0'*40); $e|ConvertTo-Json -Depth 35 }
+        Reject-P04 'Ready with PR event instead of main push' 'planning/phase-04/merge-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.ci.event='pull_request'; $e|ConvertTo-Json -Depth 35 }
+        Reject-P04 'Ready with failed post-merge tests' 'planning/phase-04/merge-verification.json' { param($t) $e=$t|ConvertFrom-Json; $c=$e.checks|Where-Object name -eq 'Tests'; $c.status='Failed'; $c.exitCode=1; $e|ConvertTo-Json -Depth 35 }
+        Reject-P04 'Ready with unrelated storage head' 'planning/phase-04/merge-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.storage.sourceHead=('0'*40); $e|ConvertTo-Json -Depth 35 }
+        Reject-P04 'Ready without retained P04 branch' 'planning/phase-04/merge-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.featureBranchRetained=$false; $e|ConvertTo-Json -Depth 35 }
+        Reject-P04 'Ready with falsified personal trial' 'planning/phase-04/MERGE_RECEIPT.md' { param($t) $t.Replace('UserPostmanReview: Deferred', 'UserPostmanReview: Passed') }
+    } else {
+        Reject-P04 'P05 gate prematurely passed' 'planning/phase-04/handoffs/S07-to-P05.md' { param($t) $t.Replace('TransitionGate: Pending', 'TransitionGate: Passed') }
+    }
 } else {
     Reject-P04 'P04 approval fabricated' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- UserApproval: Pending', '- UserApproval: Approved') }
 }
