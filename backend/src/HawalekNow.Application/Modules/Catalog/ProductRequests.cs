@@ -9,38 +9,61 @@ namespace HawalekNow.Application.Modules.Catalog;
 public sealed record ProductCreateWrite(string Name, string Details, string? Notes = null, Guid? CategoryId = null);
 public sealed record ProductUpdateWrite(string RowVersion, string Name, string Details, string? Notes = null, Guid? CategoryId = null);
 public sealed record ProductListingWrite(string ProductRowVersion, decimal? Price, string Availability, string? ListingRowVersion = null);
+public sealed record ProductVersionWrite(string RowVersion);
+public sealed record ProductListingRemoveWrite(string ProductRowVersion, string ListingRowVersion);
 public sealed record ProductListingDto(Guid Id, Guid BranchId, decimal Price, string Availability, DateTimeOffset LastUpdatedAt, string RowVersion);
 public sealed record ProductImageDto(Guid Id, int Position, bool IsPrimary, int Width, int Height);
 public sealed record ProductDto(Guid Id, Guid StoreId, Guid? CategoryId, string Name, string Details, string? Notes, string Status,
     DateTimeOffset CreatedAt, DateTimeOffset LastUpdatedAt, string RowVersion, ImmutableArray<ProductImageDto> Images, ImmutableArray<ProductListingDto> Listings);
+public sealed record PublicProductListingDto(Guid BranchId, decimal Price, string Availability, DateTimeOffset LastUpdatedAt);
+public sealed record PublicProductDto(Guid Id, Guid StoreId, Guid CategoryId, string Name, string Details, string? Notes, DateTimeOffset LastUpdatedAt,
+    ImmutableArray<ProductImageDto> Images, ImmutableArray<PublicProductListingDto> Listings);
 
-public interface IProductDraftService
+public interface IProductService
 {
     Task<Result<ProductDto>> CreateAsync(Guid actorId, Guid storeId, ProductCreateWrite value, CancellationToken cancellationToken);
     Task<Result<ProductDto>> UpdateAsync(Guid actorId, Guid id, ProductUpdateWrite value, CancellationToken cancellationToken);
     Task<Result<ProductDto>> OwnAsync(Guid actorId, Guid id, CancellationToken cancellationToken);
     Task<Result<ProductDto>> SaveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingWrite value, CancellationToken cancellationToken);
+    Task<Result<ProductDto>> PublishAsync(Guid actorId, Guid id, string rowVersion, CancellationToken cancellationToken);
+    Task<Result<ProductDto>> RemoveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingRemoveWrite value, CancellationToken cancellationToken);
+    Task<Result<PublicProductDto>> PublicAsync(Guid id, CancellationToken cancellationToken);
 }
 public sealed record CreateProductCommand(Guid ActorId, Guid StoreId, ProductCreateWrite Value) : IRequest<Result<ProductDto>>;
 public sealed record UpdateProductCommand(Guid ActorId, Guid Id, ProductUpdateWrite Value) : IRequest<Result<ProductDto>>;
 public sealed record GetOwnProductQuery(Guid ActorId, Guid Id) : IRequest<Result<ProductDto>>;
 public sealed record SaveProductListingCommand(Guid ActorId, Guid Id, Guid BranchId, ProductListingWrite Value) : IRequest<Result<ProductDto>>;
+public sealed record PublishProductCommand(Guid ActorId, Guid Id, string RowVersion) : IRequest<Result<ProductDto>>;
+public sealed record RemoveProductListingCommand(Guid ActorId, Guid Id, Guid BranchId, ProductListingRemoveWrite Value) : IRequest<Result<ProductDto>>;
+public sealed record GetPublicProductQuery(Guid Id) : IRequest<Result<PublicProductDto>>;
 
-public sealed class CreateProductHandler(IProductDraftService service) : IRequestHandler<CreateProductCommand, Result<ProductDto>>
+public sealed class CreateProductHandler(IProductService service) : IRequestHandler<CreateProductCommand, Result<ProductDto>>
 {
     public Task<Result<ProductDto>> Handle(CreateProductCommand request, CancellationToken cancellationToken) => service.CreateAsync(request.ActorId, request.StoreId, request.Value, cancellationToken);
 }
-public sealed class UpdateProductHandler(IProductDraftService service) : IRequestHandler<UpdateProductCommand, Result<ProductDto>>
+public sealed class UpdateProductHandler(IProductService service) : IRequestHandler<UpdateProductCommand, Result<ProductDto>>
 {
     public Task<Result<ProductDto>> Handle(UpdateProductCommand request, CancellationToken cancellationToken) => service.UpdateAsync(request.ActorId, request.Id, request.Value, cancellationToken);
 }
-public sealed class GetOwnProductHandler(IProductDraftService service) : IRequestHandler<GetOwnProductQuery, Result<ProductDto>>
+public sealed class GetOwnProductHandler(IProductService service) : IRequestHandler<GetOwnProductQuery, Result<ProductDto>>
 {
     public Task<Result<ProductDto>> Handle(GetOwnProductQuery request, CancellationToken cancellationToken) => service.OwnAsync(request.ActorId, request.Id, cancellationToken);
 }
-public sealed class SaveProductListingHandler(IProductDraftService service) : IRequestHandler<SaveProductListingCommand, Result<ProductDto>>
+public sealed class SaveProductListingHandler(IProductService service) : IRequestHandler<SaveProductListingCommand, Result<ProductDto>>
 {
     public Task<Result<ProductDto>> Handle(SaveProductListingCommand request, CancellationToken cancellationToken) => service.SaveListingAsync(request.ActorId, request.Id, request.BranchId, request.Value, cancellationToken);
+}
+public sealed class PublishProductHandler(IProductService service) : IRequestHandler<PublishProductCommand, Result<ProductDto>>
+{
+    public Task<Result<ProductDto>> Handle(PublishProductCommand request, CancellationToken cancellationToken) => service.PublishAsync(request.ActorId, request.Id, request.RowVersion, cancellationToken);
+}
+public sealed class RemoveProductListingHandler(IProductService service) : IRequestHandler<RemoveProductListingCommand, Result<ProductDto>>
+{
+    public Task<Result<ProductDto>> Handle(RemoveProductListingCommand request, CancellationToken cancellationToken) => service.RemoveListingAsync(request.ActorId, request.Id, request.BranchId, request.Value, cancellationToken);
+}
+public sealed class GetPublicProductHandler(IProductService service) : IRequestHandler<GetPublicProductQuery, Result<PublicProductDto>>
+{
+    public Task<Result<PublicProductDto>> Handle(GetPublicProductQuery request, CancellationToken cancellationToken) => service.PublicAsync(request.Id, cancellationToken);
 }
 
 public static class ProductInput
@@ -83,4 +106,20 @@ public sealed class SaveProductListingValidator : AbstractValidator<SaveProductL
         RuleFor(value => value.ActorId).NotEmpty(); RuleFor(value => value.Id).NotEmpty(); RuleFor(value => value.BranchId).NotEmpty();
         RuleFor(value => value.Value).Must(ProductInput.Listing);
     }
+}
+public sealed class PublishProductValidator : AbstractValidator<PublishProductCommand>
+{
+    public PublishProductValidator() { RuleFor(value => value.ActorId).NotEmpty(); RuleFor(value => value.Id).NotEmpty(); RuleFor(value => value.RowVersion).Must(ProductInput.Version); }
+}
+public sealed class RemoveProductListingValidator : AbstractValidator<RemoveProductListingCommand>
+{
+    public RemoveProductListingValidator()
+    {
+        RuleFor(value => value.ActorId).NotEmpty(); RuleFor(value => value.Id).NotEmpty(); RuleFor(value => value.BranchId).NotEmpty();
+        RuleFor(value => value.Value).Must(value => value is not null && ProductInput.Version(value.ProductRowVersion) && ProductInput.Version(value.ListingRowVersion));
+    }
+}
+public sealed class GetPublicProductValidator : AbstractValidator<GetPublicProductQuery>
+{
+    public GetPublicProductValidator() => RuleFor(value => value.Id).NotEmpty();
 }

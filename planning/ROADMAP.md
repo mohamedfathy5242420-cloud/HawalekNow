@@ -480,6 +480,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P05-S04 قواعد النشر
 
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [سجل التنفيذ](phase-05/steps/S04.md).
+
 - الاعتمادات السابقة: [P05-S03](#p05-s03).
 - المخرج المطلوب: منع النشر دون صورة وفرع وسعر وتوافر وتصنيف صالح.
 - بوابة التحقق: V2 policy matrix وV3 API.

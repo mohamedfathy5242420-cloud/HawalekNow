@@ -10,13 +10,16 @@ public static class FoundationCatalogPorts
 {
     public static IServiceCollection AddFoundationCatalogPorts(this IServiceCollection services) =>
         services.AddScoped<ICatalogAdministration, UnusedAdministration>().AddScoped<ICatalogQueries, UnusedQueries>()
-            .AddScoped<IProductDraftService, UnusedProductDrafts>();
-    private sealed class UnusedProductDrafts : IProductDraftService
+            .AddScoped<IProductService, UnusedProductDrafts>();
+    private sealed class UnusedProductDrafts : IProductService
     {
         public Task<Result<ProductDto>> CreateAsync(Guid actorId, Guid storeId, ProductCreateWrite value, CancellationToken cancellationToken) => throw Unused();
         public Task<Result<ProductDto>> UpdateAsync(Guid actorId, Guid id, ProductUpdateWrite value, CancellationToken cancellationToken) => throw Unused();
         public Task<Result<ProductDto>> OwnAsync(Guid actorId, Guid id, CancellationToken cancellationToken) => throw Unused();
         public Task<Result<ProductDto>> SaveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingWrite value, CancellationToken cancellationToken) => throw Unused();
+        public Task<Result<ProductDto>> PublishAsync(Guid actorId, Guid id, string rowVersion, CancellationToken cancellationToken) => throw Unused();
+        public Task<Result<ProductDto>> RemoveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingRemoveWrite value, CancellationToken cancellationToken) => throw Unused();
+        public Task<Result<PublicProductDto>> PublicAsync(Guid id, CancellationToken cancellationToken) => throw Unused();
     }
     private sealed class UnusedAdministration : ICatalogAdministration
     {

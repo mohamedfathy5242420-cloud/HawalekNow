@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using HawalekNow.Application.Modules.Merchants.Contracts;
 using HawalekNow.Application.Shared.Results;
 using HawalekNow.Domain.Modules.Merchants;
@@ -25,5 +26,14 @@ public sealed class StoreContentAccess(HawalekDbContext context, MerchantStoreAc
     private void RequireTransaction()
     {
         if (context.Database.CurrentTransaction is null) throw new InvalidOperationException("Store content mutation requires the caller's transaction.");
+    }
+
+    public async Task<PublicStoreContentInfo?> PublicAsync(Guid storeId, IReadOnlyCollection<Guid> branchIds, CancellationToken cancellationToken)
+    {
+        var store = await context.Set<Store>().AsNoTracking().SingleOrDefaultAsync(value => value.Id == storeId, cancellationToken);
+        if (store is null || !await access.PublicAsync(store, cancellationToken)) return null;
+        var rows = await context.Set<MerchantBranch>().AsNoTracking().Where(value => value.StoreId == storeId && branchIds.Contains(value.Id) && value.PublicFixedAddressConfirmed)
+            .Select(value => value.Id).ToArrayAsync(cancellationToken);
+        return new(store.Id, store.ActivityId, rows.ToImmutableArray());
     }
 }

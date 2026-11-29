@@ -136,3 +136,9 @@ Catalog تملك ProductListing؛ ProductId/StoreId يشيران إلى مفتا
 IStoreContentAccess في Application.Merchants.Contracts تعرض حقائق مملوكة لـMerchants عن الملكية والحالة الحية والمتجر والفرع، ومنفذها StoreContentAccess ينضم إلى UoW الخارجية عبر MerchantStoreAccess وIAccountAccess القائمة. Catalog لا ترى Entity منMerchants أوIdentity. ProductDraftService تملك المعاملة وتحفظ Product/Listing وAudit معًا، وتتحقق من Category وآبائها داخل وحدتها تحت CatalogTreeLock. بناء DTO بعد Save وقبل Commit يتجنب قراءة SQL جديدة بعد نجاح Commit. لا Event أوJob أوOutbox جديدة لهذه التغييرات.
 
 Controllers في Api.Catalog وCommands/Handlers/Validators في Application.Catalog. الهوية منCookie/Sub والسياسة VerifiedMerchantSetup، ويعيد التحقق داخل الخدمة منعًا لتجاوزController أوالصلاحية القديمة. RowVersion على المنتج وListing، وتفرض الخدمات UPDATE حتى عند ثباتTimeProvider؛ لا زيادة مصطنعة فيLastUpdatedAt. DTO الصور يستبعد مفاتيح التخزين. [دليل المنتجات](PRODUCT_OPERATIONS.md) يشرح العقود الحالية، وقد نجح تحقق S03 المركز23 حالة مع Build0/0 وFormat verification؛ اعتماد المستخدم وV4 Pending.
+
+## P05-S04 — سياسة النشر وتكامل النشاط
+
+ProductPublicationFacts وسياسة ContentReady فيDomain.Catalog، وProductService/عقد IProductService في طبقتيهما المالكتين بعد توسيع Draft إلىPublished. تقرأ Catalog أهلية Store/Branch عبر IStoreContentAccess المملوكة لـMerchants؛ لا Entity أوDTO تنفيذ عابر. عامة المنتج تعيد التحقق الحي وتستبعد مفاتيح الملفات ونسخ التعديل. تبقى صور S04 metadata اختبارية إلى S05/S06.
+
+IProductActivityChanges عقدCatalog ينفذه ProductActivityChanges داخل UoW المستدعي. ActivityChangeService فيMerchants يستدعيه قبل Save/Commit مراجعة النشاط، مع تحويل غير المتوافق إلىDraft وAudit لكل منتج. لا Event مؤجل أومعاملة متداخلة أونقطة no-op. اختبارات SQL تثبت rollback بعد Save للمتجر والطلب والمنتج والسجلين، وتعارض RowVersion وتزامن نشر/تعديل عبر أقفال الحالة القائمة. حفظ النية القديمة أثناءPending والرفض مثبت.

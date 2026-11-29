@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HawalekNow.Infrastructure.Modules.Catalog;
 
-public sealed class ProductDraftService(HawalekDbContext context, IStoreContentAccess stores, CatalogTreeLock treeLock, TimeProvider clock) : IProductDraftService
+public sealed class ProductService(HawalekDbContext context, IStoreContentAccess stores, CatalogTreeLock treeLock, TimeProvider clock) : IProductService
 {
     public async Task<Result<ProductDto>> CreateAsync(Guid actorId, Guid storeId, ProductCreateWrite value, CancellationToken cancellationToken)
     {
@@ -40,11 +40,13 @@ public sealed class ProductDraftService(HawalekDbContext context, IStoreContentA
             var owned = await FindOwnedAsync(actorId, id, true, cancellationToken);
             if (!owned.IsSuccess) return Result<ProductDto>.Failure(owned.Error!);
             var (product, access) = owned.Value;
-            if (!Matches(product.RowVersion, value.RowVersion) || product.Status != ProductStatus.Draft) return Fail<ProductDto>(ErrorKind.Conflict);
+            if (!Matches(product.RowVersion, value.RowVersion)) return Fail<ProductDto>(ErrorKind.Conflict);
+            if (product.Status == ProductStatus.Published && value.CategoryId is null) return Fail<ProductDto>(ErrorKind.Validation);
             if (!await CategoryAsync(value.CategoryId, access.ActivityId, cancellationToken)) return Fail<ProductDto>(ErrorKind.Validation);
+            if (product.Status == ProductStatus.Published && !product.ContentReady(await FactsAsync(product, true, cancellationToken))) return Fail<ProductDto>(ErrorKind.Validation);
             _ = ProductText.TryCreate(value.Name, value.Details, value.Notes, out var text);
             var now = clock.GetUtcNow(); product.Update(text!, value.CategoryId, now); Touch(product);
-            Audit(actorId, "Product.EditDraft", id, now);
+            Audit(actorId, product.Status == ProductStatus.Draft ? "Product.EditDraft" : "Product.Edit", id, now);
             await context.SaveChangesAsync(cancellationToken); var dto = await DtoAsync(product, cancellationToken);
             await transaction.CommitAsync(cancellationToken); return Result<ProductDto>.Success(dto);
         }
@@ -110,8 +112,13 @@ public sealed class ProductDraftService(HawalekDbContext context, IStoreContentA
     {
         if (categoryId is null) return true;
         await treeLock.AcquireAsync(cancellationToken);
+        return await CategoryValidAsync(categoryId.Value, activityId, cancellationToken);
+    }
+
+    private async Task<bool> CategoryValidAsync(Guid categoryId, Guid activityId, CancellationToken cancellationToken)
+    {
         if (!await context.Set<Activity>().AnyAsync(value => value.Id == activityId && value.IsActive, cancellationToken)) return false;
-        var seen = new HashSet<Guid>(); var current = categoryId;
+        var seen = new HashSet<Guid>(); Guid? current = categoryId;
         while (current is not null)
         {
             if (!seen.Add(current.Value)) return false;
@@ -119,6 +126,74 @@ public sealed class ProductDraftService(HawalekDbContext context, IStoreContentA
             if (category is null) return false; current = category.ParentId;
         }
         return true;
+    }
+
+    private async Task<ProductPublicationFacts> FactsAsync(Product product, bool categoryValid, CancellationToken cancellationToken)
+    {
+        var listings = await context.Set<ProductListing>().AsNoTracking().Where(value => value.ProductId == product.Id).ToListAsync(cancellationToken);
+        var valid = listings.All(value => value.StoreId == product.StoreId && value.Price >= 0 && Enum.IsDefined(value.Availability));
+        foreach (var listing in listings) valid &= await stores.BranchBelongsInsideTransactionAsync(product.StoreId, listing.BranchId, cancellationToken);
+        return new(categoryValid, listings.Count, valid);
+    }
+
+    public async Task<Result<ProductDto>> PublishAsync(Guid actorId, Guid id, string rowVersion, CancellationToken cancellationToken)
+    {
+        if (actorId == Guid.Empty || id == Guid.Empty || !ProductInput.Version(rowVersion)) return Fail<ProductDto>(ErrorKind.Validation);
+        try
+        {
+            await using var transaction = await context.BeginAsync(cancellationToken);
+            var owned = await FindOwnedAsync(actorId, id, true, cancellationToken);
+            if (!owned.IsSuccess) return Result<ProductDto>.Failure(owned.Error!);
+            var (product, access) = owned.Value;
+            if (!Matches(product.RowVersion, rowVersion)) return Fail<ProductDto>(ErrorKind.Conflict);
+            if (!access.CanPublish) return Fail<ProductDto>(ErrorKind.Forbidden);
+            var categoryValid = product.CategoryId is not null && await CategoryAsync(product.CategoryId, access.ActivityId, cancellationToken);
+            var now = clock.GetUtcNow();
+            if (!product.TryPublish(access.CanPublish, await FactsAsync(product, categoryValid, cancellationToken), now)) return Fail<ProductDto>(ErrorKind.Validation);
+            Touch(product); Audit(actorId, "Product.Publish", id, now);
+            await context.SaveChangesAsync(cancellationToken); var dto = await DtoAsync(product, cancellationToken);
+            await transaction.CommitAsync(cancellationToken); return Result<ProductDto>.Success(dto);
+        }
+        catch (DbUpdateException) { return Conflict(); }
+        catch (SqlException error) when (IsConflict(error)) { return Conflict(); }
+    }
+
+    public async Task<Result<ProductDto>> RemoveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingRemoveWrite value, CancellationToken cancellationToken)
+    {
+        if (actorId == Guid.Empty || id == Guid.Empty || branchId == Guid.Empty || value is null || !ProductInput.Version(value.ProductRowVersion) || !ProductInput.Version(value.ListingRowVersion)) return Fail<ProductDto>(ErrorKind.Validation);
+        try
+        {
+            await using var transaction = await context.BeginAsync(cancellationToken);
+            var owned = await FindOwnedAsync(actorId, id, true, cancellationToken);
+            if (!owned.IsSuccess) return Result<ProductDto>.Failure(owned.Error!);
+            var product = owned.Value.Product;
+            if (!Matches(product.RowVersion, value.ProductRowVersion)) return Fail<ProductDto>(ErrorKind.Conflict);
+            var listing = await context.Set<ProductListing>().SingleOrDefaultAsync(item => item.ProductId == id && item.BranchId == branchId, cancellationToken);
+            if (listing is null) return Fail<ProductDto>(ErrorKind.NotFound);
+            if (!Matches(listing.RowVersion, value.ListingRowVersion)) return Fail<ProductDto>(ErrorKind.Conflict);
+            if (product.Status == ProductStatus.Published && await context.Set<ProductListing>().CountAsync(item => item.ProductId == id, cancellationToken) <= 1) return Fail<ProductDto>(ErrorKind.Conflict);
+            var now = clock.GetUtcNow(); context.Remove(listing); product.MarkUpdated(now); Touch(product); Audit(actorId, "Product.Listing.Remove", id, now);
+            await context.SaveChangesAsync(cancellationToken); var dto = await DtoAsync(product, cancellationToken);
+            await transaction.CommitAsync(cancellationToken); return Result<ProductDto>.Success(dto);
+        }
+        catch (DbUpdateException) { return Conflict(); }
+        catch (SqlException error) when (IsConflict(error)) { return Conflict(); }
+    }
+
+    public async Task<Result<PublicProductDto>> PublicAsync(Guid id, CancellationToken cancellationToken)
+    {
+        if (id == Guid.Empty) return Fail<PublicProductDto>(ErrorKind.Validation);
+        var product = await context.Set<Product>().AsNoTracking().Include(value => value.Images).SingleOrDefaultAsync(value => value.Id == id && value.Status == ProductStatus.Published, cancellationToken);
+        if (product is null) return Fail<PublicProductDto>(ErrorKind.NotFound);
+        var listings = await context.Set<ProductListing>().AsNoTracking().Where(value => value.ProductId == id).OrderBy(value => value.BranchId).ToListAsync(cancellationToken);
+        var store = await stores.PublicAsync(product.StoreId, listings.Select(value => value.BranchId).ToArray(), cancellationToken);
+        if (store is null) return Fail<PublicProductDto>(ErrorKind.NotFound);
+        var categoryValid = product.CategoryId is not null && await CategoryValidAsync(product.CategoryId.Value, store.ActivityId, cancellationToken);
+        var validListings = listings.All(value => value.StoreId == product.StoreId && value.Price >= 0 && Enum.IsDefined(value.Availability) && store.BranchIds.Contains(value.BranchId));
+        if (!product.ContentReady(new(categoryValid, listings.Count, validListings))) return Fail<PublicProductDto>(ErrorKind.NotFound);
+        return Result<PublicProductDto>.Success(new(product.Id, product.StoreId, product.CategoryId!.Value, product.Name, product.Details, product.Notes, product.LastUpdatedAt,
+            product.Images.OrderBy(value => value.Position).Select(value => new ProductImageDto(value.Id, value.Position, value.IsPrimary, value.DisplayWidth, value.DisplayHeight)).ToImmutableArray(),
+            listings.Select(value => new PublicProductListingDto(value.BranchId, value.Price, value.Availability.ToString(), value.LastUpdatedAt)).ToImmutableArray()));
     }
 
     private async Task<ProductDto> DtoAsync(Product product, CancellationToken cancellationToken)

@@ -1,6 +1,7 @@
 namespace HawalekNow.Domain.Modules.Catalog;
 
 public enum ProductStatus { Draft = 1, Published = 2 }
+public sealed record ProductPublicationFacts(bool CategoryValid, int ListingCount, bool AllListingsValid);
 
 public sealed class Product
 {
@@ -35,8 +36,17 @@ public sealed class Product
         LastUpdatedAt = now.ToUniversalTime();
     }
 
-    // Publishing is added with the complete eligibility policy in S04. Creation never publishes.
+    public bool ContentReady(ProductPublicationFacts facts) => CategoryId is not null && images.Count is >= 1 and <= 5 &&
+        images.Count(value => value.IsPrimary) == 1 && facts.CategoryValid && facts.ListingCount > 0 && facts.AllListingsValid;
+
+    public bool TryPublish(bool storeEligible, ProductPublicationFacts facts, DateTimeOffset now)
+    {
+        if (!storeEligible || !ContentReady(facts)) return false;
+        Status = ProductStatus.Published; LastUpdatedAt = now.ToUniversalTime(); return true;
+    }
+
     public void MoveToDraft(DateTimeOffset now) { Status = ProductStatus.Draft; LastUpdatedAt = now.ToUniversalTime(); }
+    public void MarkUpdated(DateTimeOffset now) => LastUpdatedAt = now.ToUniversalTime();
 
     public ProductImage AddImage(ImageVariant display, ImageVariant thumbnail, DateTimeOffset now)
     {

@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HawalekNow.Infrastructure.Modules.Merchants;
 
-public sealed class ActivityChangeService(HawalekDbContext context, MerchantStoreAccess access, IAccountAccess identities, IActivityDirectory activities, TimeProvider clock) : IActivityChangeService
+public sealed class ActivityChangeService(HawalekDbContext context, MerchantStoreAccess access, IAccountAccess identities, IActivityDirectory activities, IProductActivityChanges products, TimeProvider clock) : IActivityChangeService
 {
     public async Task<Result<ActivityChangeDto>> RequestAsync(Guid actorId, Guid storeId, ActivityChangeWrite value, CancellationToken cancellationToken)
     {
@@ -55,14 +55,14 @@ public sealed class ActivityChangeService(HawalekDbContext context, MerchantStor
             await context.Entry(ownedStore).ReloadAsync(cancellationToken);
             if (!Matches(change.RowVersion, value.RowVersion) || !Matches(ownedStore.RowVersion, value.StoreRowVersion) || change.Status != ActivityChangeStatus.Pending) return Fail<ActivityChangeDto>(ErrorKind.Conflict);
             var before = ownedStore.ActivityId;
+            var now = clock.GetUtcNow();
             if (approve)
             {
                 if (before != change.PreviousActivityId) return Fail<ActivityChangeDto>(ErrorKind.Conflict);
                 if (!await activities.CanSelectInsideTransactionAsync(change.RequestedActivityId, cancellationToken)) return Fail<ActivityChangeDto>(ErrorKind.Conflict);
-                // P05 must include incompatible-product drafting in THIS outer transaction before enabling products.
                 if (!ownedStore.TryApplyApprovedActivity(change.PreviousActivityId, change.RequestedActivityId)) return Fail<ActivityChangeDto>(ErrorKind.Conflict);
+                await products.DraftIncompatibleInsideTransactionAsync(ownedStore.Id, change.RequestedActivityId, actorId, value.Reason, now, cancellationToken);
             }
-            var now = clock.GetUtcNow();
             if (!change.TryReview(approve, actorId, value.Reason, now)) return Fail<ActivityChangeDto>(ErrorKind.Conflict);
             Audit(actorId, approve ? "Store.ActivityChange.Approve" : "Store.ActivityChange.Reject", ownedStore.Id, value.Reason, now, before, ownedStore.ActivityId);
             await context.SaveChangesAsync(cancellationToken); await transaction.CommitAsync(cancellationToken); return Result<ActivityChangeDto>.Success(ToDto(change, ownedStore));

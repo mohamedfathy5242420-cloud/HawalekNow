@@ -348,6 +348,112 @@
       "exitCode": 0,
       "command": "git -c safe.directory=D:/HwalekNow diff --check",
       "scope": "EOF whitespace corrected; existing failure retained separately."
+    },
+    {
+      "name": "S03CI",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs -ExpectedHead a3ac38a32be16872d39c05a93ef22e0f2b628e3c -RunId 46244218577; ./tmp/p05-github.ps1 -Mode Logs -ExpectedHead a3ac38a32be16872d39c05a93ef22e0f2b628e3c -JobId 141287652025",
+      "sourceHead": "a3ac38a32be16872d39c05a93ef22e0f2b628e3c",
+      "runId": 46244218577,
+      "receipt": "planning/phase-05/ci-s03-verification.json",
+      "passed": 649,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All three CI jobs succeeded on S03 follow-up head only; not a claim about later S04/final phase head."
+    },
+    {
+      "name": "S04Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s04-final-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S04Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductPublication|FullyQualifiedName~ProductActivityIntegration|FullyQualifiedName~ProductDraft|FullyQualifiedName~ActivityChange|FullyQualifiedName~ApiFoundationTests.Development_document|FullyQualifiedName~PipelineTests.Valid_request|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s04-tests.log",
+      "architecture": 1,
+      "integration": 45,
+      "unit": 16,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "S04Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductPublication|FullyQualifiedName~ProductActivityIntegration|FullyQualifiedName~ProductDraft|FullyQualifiedName~ActivityChange|FullyQualifiedName~ApiFoundationTests.Development_document|FullyQualifiedName~PipelineTests.Valid_request|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s04-tests.log",
+      "integration": 45,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Real SQL/HTTP fixture-owned DBs, live eligibility, published content/removal, combined activity transaction rollback and rowversion race, real concurrent publish/edit+approval, S03 and P04 activity regressions; image metadata fixtures only."
+    },
+    {
+      "name": "S04PostmanStatic",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "node backend/postman/verify-p05.cjs",
+      "log": "tmp/p05-s04-postman-static.log",
+      "requests": 11,
+      "scope": "JSON/JS + mocked CSRF/HTTPS only; no personal trial."
+    },
+    {
+      "name": "S04FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Api/Modules/Catalog/ProductControllers.cs backend/src/HawalekNow.Application/Modules/Catalog/Contracts/IProductActivityChanges.cs backend/src/HawalekNow.Application/Modules/Catalog/ProductRequests.cs backend/src/HawalekNow.Application/Modules/Merchants/Contracts/IStoreContentAccess.cs backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/CatalogRegistration.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductActivityChanges.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductService.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/ActivityChangeService.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/StoreContentAccess.cs backend/tests/IntegrationTests/ActivityChangeTestData.cs backend/tests/IntegrationTests/ApiFoundationTests.cs backend/tests/IntegrationTests/FoundationCatalogPorts.cs backend/tests/IntegrationTests/ProductActivityIntegrationTests.cs backend/tests/IntegrationTests/ProductDraftPersistenceTests.cs backend/tests/IntegrationTests/ProductPublicationHttpTests.cs backend/tests/IntegrationTests/ProductPublicationTestData.cs backend/tests/UnitTests/ProductPublicationTests.cs",
+      "log": "tmp/p05-s04-format-verify.log",
+      "files": [
+        "backend/src/HawalekNow.Api/Modules/Catalog/ProductControllers.cs",
+        "backend/src/HawalekNow.Application/Modules/Catalog/Contracts/IProductActivityChanges.cs",
+        "backend/src/HawalekNow.Application/Modules/Catalog/ProductRequests.cs",
+        "backend/src/HawalekNow.Application/Modules/Merchants/Contracts/IStoreContentAccess.cs",
+        "backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs",
+        "backend/src/HawalekNow.Infrastructure/Modules/Catalog/CatalogRegistration.cs",
+        "backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductActivityChanges.cs",
+        "backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductService.cs",
+        "backend/src/HawalekNow.Infrastructure/Modules/Merchants/ActivityChangeService.cs",
+        "backend/src/HawalekNow.Infrastructure/Modules/Merchants/StoreContentAccess.cs",
+        "backend/tests/IntegrationTests/ActivityChangeTestData.cs",
+        "backend/tests/IntegrationTests/ApiFoundationTests.cs",
+        "backend/tests/IntegrationTests/FoundationCatalogPorts.cs",
+        "backend/tests/IntegrationTests/ProductActivityIntegrationTests.cs",
+        "backend/tests/IntegrationTests/ProductDraftPersistenceTests.cs",
+        "backend/tests/IntegrationTests/ProductPublicationHttpTests.cs",
+        "backend/tests/IntegrationTests/ProductPublicationTestData.cs",
+        "backend/tests/UnitTests/ProductPublicationTests.cs"
+      ]
+    },
+    {
+      "name": "S04GovernanceFixtureAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./planning/test-p05-gates.ps1",
+      "log": "tmp/p05-s04-gates.log",
+      "reason": "Fixture enumeration included deleted tracked ProductDraftService path before its rename was staged. Staged the reviewed rename; no gate assertions or isolation checks weakened."
+    },
+    {
+      "name": "S04Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/test-p05-gates.ps1",
+      "log": "tmp/p05-s04-gates-retry.log",
+      "rejections": 16,
+      "scope": "Reviewed rename staged before fixture copy; original failed preparation retained separately."
+    },
+    {
+      "name": "S04Roadmap",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1",
+      "log": "tmp/p05-s04-verified-roadmap.log"
     }
   ]
 }

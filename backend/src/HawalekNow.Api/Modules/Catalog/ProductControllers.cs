@@ -33,4 +33,20 @@ public sealed class MerchantProductController(ISender sender) : ControllerBase
     [HttpPut("products/{id:guid}/listings/{branchId:guid}"), EnableRateLimiting(MerchantRateLimits.Mutation), ProducesResponseType<ProductDto>(200)]
     public async Task<IActionResult> Listing(Guid id, Guid branchId, ProductListingWrite value, CancellationToken cancellationToken) =>
         (await sender.Send(new SaveProductListingCommand(Actor, id, branchId, value), cancellationToken)).ToActionResult(HttpContext);
+    [HttpPost("products/{id:guid}/publish"), EnableRateLimiting(MerchantRateLimits.Mutation), ProducesResponseType<ProductDto>(200)]
+    public async Task<IActionResult> Publish(Guid id, ProductVersionWrite value, CancellationToken cancellationToken) =>
+        (await sender.Send(new PublishProductCommand(Actor, id, value.RowVersion), cancellationToken)).ToActionResult(HttpContext);
+    [HttpDelete("products/{id:guid}/listings/{branchId:guid}"), EnableRateLimiting(MerchantRateLimits.Mutation), ProducesResponseType<ProductDto>(200)]
+    public async Task<IActionResult> RemoveListing(Guid id, Guid branchId, ProductListingRemoveWrite value, CancellationToken cancellationToken) =>
+        (await sender.Send(new RemoveProductListingCommand(Actor, id, branchId, value), cancellationToken)).ToActionResult(HttpContext);
+}
+
+[ApiController, Route("products"), Tags("Public Products"), AllowAnonymous, ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+[ProducesResponseType<ProblemDetails>(404, "application/problem+json")]
+[ProducesResponseType<ProblemDetails>(503, "application/problem+json")]
+public sealed class PublicProductController(ISender sender) : ControllerBase
+{
+    [HttpGet("{id:guid}"), ProducesResponseType<PublicProductDto>(200)]
+    public async Task<IActionResult> Read(Guid id, CancellationToken cancellationToken) =>
+        (await sender.Send(new GetPublicProductQuery(id), cancellationToken)).ToActionResult(HttpContext);
 }

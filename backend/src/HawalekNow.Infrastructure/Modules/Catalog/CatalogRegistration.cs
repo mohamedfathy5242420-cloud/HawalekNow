@@ -14,7 +14,8 @@ public static class CatalogRegistration
         services.AddScoped<CatalogQueries>(); services.AddScoped<ICatalogQueries, CachedCatalogQueries>(); services.AddReferenceOptionsCache();
         services.AddScoped<IInitialActivities, InitialActivities>();
         services.AddScoped<IActivityDirectory, ActivityDirectory>();
-        services.AddScoped<IProductDraftService, ProductDraftService>();
+        services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<IProductActivityChanges, ProductActivityChanges>();
         return services;
     }
 }

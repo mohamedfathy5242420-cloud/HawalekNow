@@ -19,7 +19,7 @@ public sealed class ProductDraftPersistenceTests(SqlDatabase database) : IClassF
     private readonly IdentityApiFactory factory = new(database);
     public Task InitializeAsync() { _ = factory.Services; return Task.CompletedTask; }
     public Task DisposeAsync() => factory.DisposeAsync().AsTask();
-    private static ProductDraftService Service(HawalekDbContext context) => new(context,
+    private static ProductService Service(HawalekDbContext context) => new(context,
         new StoreContentAccess(context, new MerchantStoreAccess(context, new AccountAccess(context, new IdentityStateLock(context)))), new CatalogTreeLock(context), TimeProvider.System);
     private async Task<(MerchantTestAccount Owner, Guid StoreId)> SeedAsync()
     {

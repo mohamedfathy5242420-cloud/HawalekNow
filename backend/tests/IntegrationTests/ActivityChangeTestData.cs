@@ -10,6 +10,7 @@ public static class ActivityChangeTestData
     public static ActivityChangeService Service(HawalekDbContext context, TimeProvider? clock = null)
     {
         var identity = new AccountAccess(context, new IdentityStateLock(context));
-        return new(context, new MerchantStoreAccess(context, identity), identity, new ActivityDirectory(context, new CatalogTreeLock(context)), clock ?? TimeProvider.System);
+        return new(context, new MerchantStoreAccess(context, identity), identity, new ActivityDirectory(context, new CatalogTreeLock(context)),
+            new ProductActivityChanges(context, new CatalogTreeLock(context)), clock ?? TimeProvider.System);
     }
 }

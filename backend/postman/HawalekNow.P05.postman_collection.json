@@ -2,7 +2,7 @@
   "info": {
     "name": "HawalekNow P05 Catalog products",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "P05 InProgress, currently S03 Draft operations. Personal execution and educational walkthrough remain Deferred; UserApproval/V4 Pending. Use an isolated local review database and trusted HTTPS with certificate validation. Configure confirmed Merchant credentials and prepare a store/branch using P04. Pick requests deliberately, refresh versions after each mutation, and never run unrelated decisions blindly. This file does not claim phase completion. Publishing, uploads, trash and Admin requests will be added with their implemented steps."
+    "description": "P05 InProgress, currently S03 Draft operations. Personal execution and educational walkthrough remain Deferred; UserApproval/V4 Pending. Use an isolated local review database and trusted HTTPS with certificate validation. Configure confirmed Merchant credentials and prepare a store/branch using P04. Pick requests deliberately, refresh versions after each mutation, and never run unrelated decisions blindly. This file does not claim phase completion. Publishing, uploads, trash and Admin requests will be added with their implemented steps. S04 adds category assignment, publishing, current-eligibility public read and listing removal. Published requires one to five images with a primary, at least one valid branch listing and a matching active category. S04 automated policy tests use image metadata fixtures; real upload requests arrive in S05/S06. Publishing an image-free Postman Draft currently returns400, and a Pending merchant returns403. Pick requests deliberately; personal trial remains Deferred."
   },
   "event": [
     {
@@ -261,6 +261,159 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"productRowVersion\": \"{{productRowVersion}}\",\n  \"listingRowVersion\": \"{{listingRowVersion}}\",\n  \"price\": {{listingPrice}},\n  \"availability\": \"{{availability}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "S04 - publish complete content after configuring category and images",
+      "item": [
+        {
+          "name": "Set the selected active category on Draft",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rowVersion\": \"{{productRowVersion}}\",\n  \"name\": \"{{productName}}\",\n  \"details\": \"{{productDetails}}\",\n  \"notes\": \"{{productNotes}}\",\n  \"categoryId\": \"{{categoryId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Publish eligible complete product",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/publish",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rowVersion\": \"{{productRowVersion}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Public product - no private edit versions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "pm.test('No storage keys or edit versions', () => { const text = pm.response.text(); pm.expect(text).not.to.include('displayKey'); pm.expect(text).not.to.include('thumbnailKey'); pm.expect(text).not.to.include('rowVersion'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove a listing while preserving at least one when Published",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/listings/{{branchId}}",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productRowVersion\": \"{{productRowVersion}}\",\n  \"listingRowVersion\": \"{{listingRowVersion}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

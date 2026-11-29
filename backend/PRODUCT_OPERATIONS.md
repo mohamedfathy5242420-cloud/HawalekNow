@@ -48,3 +48,15 @@ node backend/postman/verify-p05.cjs
 فحوص S03 ناجحة: Build0/0 وFormat verification و23 حالة مركزة. النتائج الفعلية والأخطاء وإعادتها تسجل في [أدلة المرحلة](../planning/phase-05/verification.json) و[الخطوة](../planning/phase-05/steps/S03.md). Postman ورحلات النشر والصور النهائية تضاف بعد اكتمال خطواتها؛ لا تعتبر التجربة الشخصية أوالشرح Passed.
 
 [مجموعة P05](postman/HawalekNow.P05.postman_collection.json) و[بيئة المراجعة المحلية](postman/HawalekNow.P05.Local.postman_environment.json) تشملان7 طلبات حتى S03. اضبط بيانات الدخول محليًا، وسجل دخول Merchant ثم Own store لالتقاط storeId، واختر branchId المملوك من P04 قبل طلب Listing. بعد كل نجاح تحدث المتغيرات والنسخ آليًا. تحقق JSON/JavaScript ومحاكاة CSRF/HTTPS ناجح؛ لم تنفذ تجربة Postman شخصية.
+
+## S04 — النشر والأهلية الحالية
+
+أضيف POST `/api/v1/merchants/products/{id}/publish` بمدخل rowVersion وCookie/CSRF. يقبل التاجر المعتمد مباشرة عند أهلية المتجر الحالية وصورة إلى5 صور مع رئيسية، وCategory فعالة مع كل الآباء ومتوافقة مع النشاط، وListing واحد على الأقل بمراجع وسعر وتوافر صحيحين. Pending يمنع نشره403، والمحتوى الناقص400، والنسخة القديمة409. لا موافقة Admin منفصلة لكل منتج.
+
+GET `/api/v1/products/{id}` عام وno-store، ويعيد الاسم والتفاصيل والملاحظات والتصنيف وStoreId والصور metadata وListings والسعر والتوافر وآخر تحديث. يستبعد مفاتيح التخزين وRowVersion وListingId الخاصة بالتعديل. كل قراءة تعيد فحص حالة Identity والبريد واعتماد MerchantAccount وحالتي إخفاء/تعليق Store والفرع الحالي والتصنيف؛ لا يكفي Status=Published. المتجر المخفي يمكن لمالكه إصلاح المحتوى المسموح به دون جعله عامًا. الفرع المغلق وUnavailable لا يسببان الإخفاء افتراضيًا.
+
+PUT بيانات المنتج يقبل Published مع الحفاظ على محتواه وتصنيفه الإلزامي. DELETE `/api/v1/merchants/products/{id}/listings/{branchId}` يحتاج productRowVersion وlistingRowVersion، ويرفض حذف آخر Listing من Published409. حماية آخر صورة فيDomain قائمة، وتختبر عبر HTTP مع الملفات الفعلية في S06. تعديل سعر/توافر Published المباشر يأتي في S07؛ مسار Listing في S03/S04 ما زال لتجهيز Draft.
+
+IProductService/ProductService أصبحا اسمي عقد/خدمة المنتج بعد توسع نطاق Draft. IStoreContentAccess في Merchants تعرض أهلية عامة ومعرّفات الفروع الحالية دون Entities عابرة. Catalog تملك IProductActivityChanges: قبول تغيير النشاط يستدعيها داخل معاملة ActivityChangeService الموجودة، وتحوّل غير المتوافق من Published إلىDraft وتضيف Product.ActivityChange.Draft Audit، ثم تحفظ Store والطلب والمنتجات وAudit معًا في Save/Commit واحدة. العقد لا يحفظ أويبدأ Transaction منفردة. Pending والرفض يبقيان المنتجات والنشاط القديم كما هما.
+
+نجح Build0/0 و62 حالة مركزة، تشمل مصفوفة سياسة النشر وHTTP وrollback بعد حفظ جميع التغييرات فعليًا، وسباق RowVersion يراجع المعاملة الخارجية، وتزامن نشر/تعديل حقيقي مع قبول النشاط. هذه اختبارات metadata للصور؛ الرحلة الفعلية بعد S05/S06. مجموعة Postman تشمل11 طلبًا حتى S04؛ تدقيق JSON/JS ومحاكاة CSRF/HTTPS فقط، والتجربة الشخصية Deferred. الصور غير المرفوعة في رحلة Postman ستمنع النشر400 حتى تجهز S06.
