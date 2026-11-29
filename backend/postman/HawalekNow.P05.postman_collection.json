@@ -1,0 +1,294 @@
+{
+  "info": {
+    "name": "HawalekNow P05 Catalog products",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "P05 InProgress, currently S03 Draft operations. Personal execution and educational walkthrough remain Deferred; UserApproval/V4 Pending. Use an isolated local review database and trusted HTTPS with certificate validation. Configure confirmed Merchant credentials and prepare a store/branch using P04. Pick requests deliberately, refresh versions after each mutation, and never run unrelated decisions blindly. This file does not claim phase completion. Publishing, uploads, trash and Admin requests will be added with their implemented steps."
+  },
+  "event": [
+    {
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const method = pm.request.method.toUpperCase();",
+          "if (!['GET','HEAD','OPTIONS','TRACE'].includes(method)) {",
+          "  const base = pm.environment.get('baseUrl');",
+          "  if (!/^https:\\/\\/(localhost|127\\.0\\.0\\.1)(:\\d+)?$/.test(base || '')) throw new Error('Configure a trusted local HTTPS baseUrl.');",
+          "  pm.sendRequest({ url: base + '/api/v1/identity/csrf', method: 'GET' }, (error, response) => {",
+          "    if (error || response.code !== 200) throw new Error('CSRF bootstrap failed.');",
+          "    const csrf = response.json();",
+          "    pm.request.headers.upsert({ key: csrf.headerName, value: csrf.requestToken });",
+          "  });",
+          "}"
+        ]
+      },
+      "listen": "prerequest"
+    }
+  ],
+  "item": [
+    {
+      "name": "Session and existing store",
+      "item": [
+        {
+          "name": "Test Merchant login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/identity/login",
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"password\": \"{{merchantPassword}}\",\r\n  \"accountType\": \"Merchant\",\r\n  \"identifier\": \"{{merchantEmail}}\"\r\n}",
+              "mode": "raw"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(204));",
+                  "pm.test('Correlation header', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.match(/^[A-Za-z0-9_-]{1,64}$/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Own store - capture route id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/merchants/store"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) pm.environment.set('storeId', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "S03 - prepare a private Draft",
+      "item": [
+        {
+          "name": "Create Draft without category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/merchants/stores/{{storeId}}/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{productName}}\",\n  \"details\": \"{{productDetails}}\",\n  \"notes\": \"{{productNotes}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read own product and refresh versions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit Draft text without category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rowVersion\": \"{{productRowVersion}}\",\n  \"name\": \"{{productName}}\",\n  \"details\": \"{{productDetails}}\",\n  \"notes\": \"{{productNotes}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Attach branch to Draft - omit listing version",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/listings/{{branchId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productRowVersion\": \"{{productRowVersion}}\",\n  \"price\": {{listingPrice}},\n  \"availability\": \"{{availability}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update existing Draft listing - both current versions",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/listings/{{branchId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productRowVersion\": \"{{productRowVersion}}\",\n  \"listingRowVersion\": \"{{listingRowVersion}}\",\n  \"price\": {{listingPrice}},\n  \"availability\": \"{{availability}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

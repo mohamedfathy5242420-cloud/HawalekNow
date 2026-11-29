@@ -49,6 +49,7 @@ public static class MerchantRegistration
 
     public static IServiceCollection AddMerchantStores(this IServiceCollection services) => services
         .AddLocalFileStorage().AddScoped<StoredFileLock>().AddScoped<MerchantStoreAccess>()
+        .AddScoped<HawalekNow.Application.Modules.Merchants.Contracts.IStoreContentAccess, StoreContentAccess>()
         .AddScoped<LogoCleanup>().AddScoped<LogoReconciliationJob>()
         .AddScoped<IOutboxHandler, LogoDeleteHandler>()
         .AddScoped<StoreService>().AddScoped<IStoreService>(provider => provider.GetRequiredService<StoreService>())

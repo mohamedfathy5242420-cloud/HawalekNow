@@ -1,0 +1,36 @@
+using System.Security.Claims;
+using HawalekNow.Api.Shared.Errors;
+using HawalekNow.Api.Shared.Security;
+using HawalekNow.Application.Modules.Catalog;
+using HawalekNow.Application.Modules.Identity.Contracts;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+
+namespace HawalekNow.Api.Modules.Catalog;
+
+[ApiController, Route("merchants"), Tags("Merchant Products"), Authorize(Policy = IdentityPolicies.VerifiedMerchantSetup), RequestSizeLimit(65536)]
+[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+[ProducesResponseType<ProblemDetails>(400, "application/problem+json")]
+[ProducesResponseType<ProblemDetails>(401, "application/problem+json")]
+[ProducesResponseType<ProblemDetails>(403, "application/problem+json")]
+[ProducesResponseType<ProblemDetails>(404, "application/problem+json")]
+[ProducesResponseType<ProblemDetails>(409, "application/problem+json")]
+[ProducesResponseType<ProblemDetails>(503, "application/problem+json")]
+public sealed class MerchantProductController(ISender sender) : ControllerBase
+{
+    private Guid Actor => Guid.ParseExact(User.FindFirstValue("sub")!, "N");
+    [HttpPost("stores/{storeId:guid}/products"), EnableRateLimiting(MerchantRateLimits.Mutation), ProducesResponseType<ProductDto>(200)]
+    public async Task<IActionResult> Create(Guid storeId, ProductCreateWrite value, CancellationToken cancellationToken) =>
+        (await sender.Send(new CreateProductCommand(Actor, storeId, value), cancellationToken)).ToActionResult(HttpContext);
+    [HttpGet("products/{id:guid}"), ProducesResponseType<ProductDto>(200)]
+    public async Task<IActionResult> Read(Guid id, CancellationToken cancellationToken) =>
+        (await sender.Send(new GetOwnProductQuery(Actor, id), cancellationToken)).ToActionResult(HttpContext);
+    [HttpPut("products/{id:guid}"), EnableRateLimiting(MerchantRateLimits.Mutation), ProducesResponseType<ProductDto>(200)]
+    public async Task<IActionResult> Update(Guid id, ProductUpdateWrite value, CancellationToken cancellationToken) =>
+        (await sender.Send(new UpdateProductCommand(Actor, id, value), cancellationToken)).ToActionResult(HttpContext);
+    [HttpPut("products/{id:guid}/listings/{branchId:guid}"), EnableRateLimiting(MerchantRateLimits.Mutation), ProducesResponseType<ProductDto>(200)]
+    public async Task<IActionResult> Listing(Guid id, Guid branchId, ProductListingWrite value, CancellationToken cancellationToken) =>
+        (await sender.Send(new SaveProductListingCommand(Actor, id, branchId, value), cancellationToken)).ToActionResult(HttpContext);
+}

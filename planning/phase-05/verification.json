@@ -200,6 +200,91 @@
       "exitCode": 0,
       "command": "./planning/verify-roadmap.ps1",
       "log": "tmp/p05-s02-verified-roadmap.log"
+    },
+    {
+      "name": "S03InitialBuild",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s03-build.log",
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Initial production service/contracts/controllers, before new tests and DTO read-before-commit refinement."
+    },
+    {
+      "name": "S03BuildWithTestsAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s03-final-build.log",
+      "reason": "CS0121: target-typed new in Unit ValidateAsync calls ambiguous between Command and ValidationContext overloads. Explicit command types added. Test stage not reached."
+    },
+    {
+      "name": "S03Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s03-build-retry.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S03Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductDraft|FullyQualifiedName~ProductRequestTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s03-tests.log",
+      "architecture": 1,
+      "integration": 9,
+      "unit": 13,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Real source semantic module boundaries, six HTTP journeys, three SQL/service transaction/authorization cases, thirteen command input validation cases."
+    },
+    {
+      "name": "S03Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductDraft|FullyQualifiedName~ProductRequestTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s03-tests.log",
+      "http": 6,
+      "sqlService": 3,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Fixture SQL + real HTTP and Cookie/CSRF; Pending Draft, ownership/role, frozen-clock rowversions, concurrent409, store suspension and after-save rollback of data+Audit."
+    },
+    {
+      "name": "S03PostmanStatic",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "node backend/postman/verify-p05.cjs",
+      "log": "tmp/p05-s03-postman-static.log",
+      "requests": 7,
+      "scope": "JSON/JavaScript syntax and mocked pre-request CSRF/HTTPS logic with empty secret defaults only. No network or personal Postman trial."
+    },
+    {
+      "name": "S03FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Application/Modules/Merchants/Contracts/IStoreContentAccess.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/StoreContentAccess.cs backend/src/HawalekNow.Application/Modules/Catalog/ProductRequests.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductDraftService.cs backend/src/HawalekNow.Api/Modules/Catalog/ProductControllers.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/CatalogRegistration.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/MerchantAccounts.cs backend/tests/UnitTests/ProductRequestTests.cs backend/tests/IntegrationTests/ProductDraftHttpTests.cs backend/tests/IntegrationTests/ProductDraftPersistenceTests.cs",
+      "log": "tmp/p05-s03-format-verify.log"
+    },
+    {
+      "name": "S03Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/test-p05-gates.ps1",
+      "log": "tmp/p05-s03-gates.log",
+      "rejections": 16
+    },
+    {
+      "name": "S03Roadmap",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1",
+      "log": "tmp/p05-s03-verified-roadmap.log"
     }
   ]
 }

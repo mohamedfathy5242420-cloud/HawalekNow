@@ -468,6 +468,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P05-S03 إنشاء وتعديل Draft
 
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [سجل التنفيذ](phase-05/steps/S03.md).
+
 - الاعتمادات السابقة: [P05-S02](#p05-s02).
 - المخرج المطلوب: Commands للتاجر مع RowVersion وUnit of Work.
 - بوابة التحقق: V2 handlers وV3 conflict 409.

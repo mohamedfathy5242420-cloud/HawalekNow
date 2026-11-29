@@ -130,3 +130,9 @@ ProductConfiguration وProductImageConfiguration داخل Catalog؛ HawalekDbCon
 ## P05-S02 — سعر وتوافر الفرع
 
 Catalog تملك ProductListing؛ ProductId/StoreId يشيران إلى مفتاح مركب للمنتج داخل الوحدة، وBranchId/StoreId يشيران إلى مفتاح مركب تملكه Merchants عبر FK primitive في Migration العامة. هذا يمنع عبور المتجر حتى عند تجاوز حالة الاستخدام. Unique(ProductId,BranchId) يمنع التكرار؛ RowVersion مستقل لكل Listing وdecimal(18,2) غير سالب وثلاث حالات توافر. لا عروض أوخصومات أوكمية مخزون. المنتج يحذف Listings التابعة له، والفرع المرتبط محمي بـNoAction حتى تعالج حالة الاستخدام قواعد النشر والمراجع. أضيف المفتاح البديل إلى تكوين Branch داخل وحدته المالكة، دون Entities أوnavigations عابرة أوDbContext جديدة.
+
+## P05-S03 — حالات استخدام Draft
+
+IStoreContentAccess في Application.Merchants.Contracts تعرض حقائق مملوكة لـMerchants عن الملكية والحالة الحية والمتجر والفرع، ومنفذها StoreContentAccess ينضم إلى UoW الخارجية عبر MerchantStoreAccess وIAccountAccess القائمة. Catalog لا ترى Entity منMerchants أوIdentity. ProductDraftService تملك المعاملة وتحفظ Product/Listing وAudit معًا، وتتحقق من Category وآبائها داخل وحدتها تحت CatalogTreeLock. بناء DTO بعد Save وقبل Commit يتجنب قراءة SQL جديدة بعد نجاح Commit. لا Event أوJob أوOutbox جديدة لهذه التغييرات.
+
+Controllers في Api.Catalog وCommands/Handlers/Validators في Application.Catalog. الهوية منCookie/Sub والسياسة VerifiedMerchantSetup، ويعيد التحقق داخل الخدمة منعًا لتجاوزController أوالصلاحية القديمة. RowVersion على المنتج وListing، وتفرض الخدمات UPDATE حتى عند ثباتTimeProvider؛ لا زيادة مصطنعة فيLastUpdatedAt. DTO الصور يستبعد مفاتيح التخزين. [دليل المنتجات](PRODUCT_OPERATIONS.md) يشرح العقود الحالية، وقد نجح تحقق S03 المركز23 حالة مع Build0/0 وFormat verification؛ اعتماد المستخدم وV4 Pending.
