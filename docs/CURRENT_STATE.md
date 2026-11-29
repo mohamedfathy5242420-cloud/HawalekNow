@@ -26,3 +26,7 @@
 P05-S01 محفوظة ومرفوعة عندdadfb85؛ S02 تحققت تقنيًا: Build0/0 وFormat verification و38 حالة ناجحة؛ تسليم S03 InternalReady. نجحت بوابات الرفض التاريخية46+27+43+37 وبوابة P05 الجديدة16 حالة، دون إسقاط فحوص المراحل السابقة.
 
 بدأت S03 بعد حفظ ورفع S02 عندfd91d32: Commands/Handlers وControllers وخدمة Draft بعقد ملكية Merchants حي، ومعاملة واحدة للتغيير وAudit. تحققت S03 تقنيًا: Build0/0 وFormat verification و23 حالة ناجحة، وتسليم S04 InternalReady؛ لا نشر قبل S04.
+
+فحص S03 الأوسع بعد الرفع كشف نقص تسجيل IProductDraftService في حاوية اختبارات Pipeline المعزولة؛ S03 InProgress/VerificationFailed وتسليم S04 Draft حتى نجاح إصلاح منفذ الاختبار.23 حالةالمنتج السابقة ناجحة، ولا ادعاء نجاح الفحص الأوسع. PR #12 Draft وCI46243620943 على5bf666a قيدالتشغيل؛ لم تبدأS04.
+
+اكتمل تصحيح S03:69 حالة تأسيس/أخطاء/Logging ناجحة وBuild0/0 وFormat verification مع بقاء23 حالة المنتج ناجحة. الحجز السابق تاريخي؛ S03 Verified وتسليم S04 InternalReady. PR #12 Draft وCI رأس التصحيح تتابع منفصلة؛ اعتماد المستخدم وV4 Pending. S04 لم تبدأ بعد.

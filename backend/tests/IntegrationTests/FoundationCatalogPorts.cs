@@ -9,7 +9,15 @@ namespace HawalekNow.IntegrationTests;
 public static class FoundationCatalogPorts
 {
     public static IServiceCollection AddFoundationCatalogPorts(this IServiceCollection services) =>
-        services.AddScoped<ICatalogAdministration, UnusedAdministration>().AddScoped<ICatalogQueries, UnusedQueries>();
+        services.AddScoped<ICatalogAdministration, UnusedAdministration>().AddScoped<ICatalogQueries, UnusedQueries>()
+            .AddScoped<IProductDraftService, UnusedProductDrafts>();
+    private sealed class UnusedProductDrafts : IProductDraftService
+    {
+        public Task<Result<ProductDto>> CreateAsync(Guid actorId, Guid storeId, ProductCreateWrite value, CancellationToken cancellationToken) => throw Unused();
+        public Task<Result<ProductDto>> UpdateAsync(Guid actorId, Guid id, ProductUpdateWrite value, CancellationToken cancellationToken) => throw Unused();
+        public Task<Result<ProductDto>> OwnAsync(Guid actorId, Guid id, CancellationToken cancellationToken) => throw Unused();
+        public Task<Result<ProductDto>> SaveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingWrite value, CancellationToken cancellationToken) => throw Unused();
+    }
     private sealed class UnusedAdministration : ICatalogAdministration
     {
         public Task<Result<ActivityAdminDto>> SaveActivityAsync(Guid? id, ActivityWrite value, CancellationToken cancellationToken) => throw Unused();

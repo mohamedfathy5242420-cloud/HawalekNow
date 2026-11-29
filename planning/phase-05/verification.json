@@ -285,6 +285,69 @@
       "exitCode": 0,
       "command": "./planning/verify-roadmap.ps1",
       "log": "tmp/p05-s03-verified-roadmap.log"
+    },
+    {
+      "name": "S03FoundationInitial",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~PipelineTests.Valid_request_returns_result_and_executes_registered_pipeline_in_order'",
+      "log": "tmp/p05-s03-foundation-initial.log",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "reason": "Isolated foundation DI container validates all MediatR handlers but lacked test-only IProductDraftService port. Real Program container and product HTTP paths passed. Added throwing unused port in existing test-only FoundationCatalogPorts; ValidateOnBuild retained."
+    },
+    {
+      "name": "S03FoundationFirstRetry",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~PipelineTests|FullyQualifiedName~Logging|FullyQualifiedName~ErrorContract|FullyQualifiedName~Foundation'",
+      "log": "tmp/p05-s03-foundation-retry.log",
+      "passed": 44,
+      "failed": 1,
+      "skipped": 0,
+      "reason": "DI ports fixed and44 tests passed; strict OpenAPI route inventory lacked exactly three new merchant product paths. Added explicit expected paths; kept exact equality and all existing media/CSRF/correlation assertions."
+    },
+    {
+      "name": "S03FoundationBuild",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s03-foundation-second-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S03FoundationTests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~PipelineTests|FullyQualifiedName~Logging|FullyQualifiedName~ApiErrorTests|FullyQualifiedName~Foundation'",
+      "log": "tmp/p05-s03-foundation-second-retry.log",
+      "passed": 69,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Existing isolated pipeline/logger/error hosts and actual Program foundation/OpenAPI coverage; strict route equality, JSON, CSRF, correlation and error contract checks retained."
+    },
+    {
+      "name": "S03FollowupDiffAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "git -c safe.directory=D:/HwalekNow diff --check",
+      "reason": "Extra blank EOF line in CURRENT_STATE and S03 step after appending failure history; trimmed to one final newline."
+    },
+    {
+      "name": "S03FoundationFormat",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/tests/IntegrationTests/FoundationCatalogPorts.cs backend/tests/IntegrationTests/ApiFoundationTests.cs",
+      "log": "tmp/p05-s03-foundation-format.log"
+    },
+    {
+      "name": "S03FollowupDiff",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "git -c safe.directory=D:/HwalekNow diff --check",
+      "scope": "EOF whitespace corrected; existing failure retained separately."
     }
   ]
 }
