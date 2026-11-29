@@ -126,3 +126,7 @@ StoreAdministration وعقدها فيApplication.Merchants يقدمان مسار
 Catalog تملك Product وProductImage ودورة المنتج؛ لا وحدة Products جديدة. ProductText يحفظ Name وDetails وNotes كلًا في عمود Unicode واحد يختار التاجر لغته. الاسم والتفاصيل مطلوبان والملاحظات اختيارية، مع حدود تخزين200/4000/2000؛ لا حد أدنى تجاري زائد. يبدأ المنتج Draft، ولا تضاف عملية نشر قبل سياسة S04.
 
 ProductConfiguration وProductImageConfiguration داخل Catalog؛ HawalekDbContext وUnitOfWork دون تغيير. علاقة Category داخل الوحدة مقيدة الحذف. FK Store primitive في Migration العامة دون Entity أوnavigation عابر. صور metadata تابعة للمنتج، مع خمسة مواضع فريدة وصورة رئيسية فريدة ومفتاحين داخليين مستقلين للعرض وthumbnail. لا ملفات فعلية أوHTTP في S01؛ S05/S06 توسع التخزين المؤسس بدل تكراره. يظل RowVersion على المنتج حد تعارض تعديل المجموعة، ويجب على خدمات الصور اللاحقة لمس صفه داخل المعاملة نفسها.
+
+## P05-S02 — سعر وتوافر الفرع
+
+Catalog تملك ProductListing؛ ProductId/StoreId يشيران إلى مفتاح مركب للمنتج داخل الوحدة، وBranchId/StoreId يشيران إلى مفتاح مركب تملكه Merchants عبر FK primitive في Migration العامة. هذا يمنع عبور المتجر حتى عند تجاوز حالة الاستخدام. Unique(ProductId,BranchId) يمنع التكرار؛ RowVersion مستقل لكل Listing وdecimal(18,2) غير سالب وثلاث حالات توافر. لا عروض أوخصومات أوكمية مخزون. المنتج يحذف Listings التابعة له، والفرع المرتبط محمي بـNoAction حتى تعالج حالة الاستخدام قواعد النشر والمراجع. أضيف المفتاح البديل إلى تكوين Branch داخل وحدته المالكة، دون Entities أوnavigations عابرة أوDbContext جديدة.

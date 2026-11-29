@@ -17,6 +17,7 @@ public sealed class MerchantBranchConfiguration : IEntityTypeConfiguration<Merch
             table.HasCheckConstraint("CK_Branches_Hours", "ISJSON([Hours]) = 1");
         });
         builder.HasKey(value => value.Id); builder.Property(value => value.RowVersion).IsRowVersion();
+        builder.HasAlternateKey(value => new { value.Id, value.StoreId });
         builder.HasOne<Store>().WithMany().HasForeignKey(value => value.StoreId).OnDelete(DeleteBehavior.Cascade); builder.HasIndex(value => new { value.StoreId, value.Id });
         builder.Property(value => value.Name).HasMaxLength(200).IsRequired(); builder.Property(value => value.Address).HasMaxLength(600).IsRequired();
         builder.Property(value => value.Phone).HasMaxLength(16).IsUnicode(false); builder.Property(value => value.WhatsApp).HasMaxLength(16).IsUnicode(false);

@@ -3,7 +3,7 @@
 آخر تحديث: 2026-11-29
 
 - Phase: P05
-- Step: P05-S01
+- Step: P05-S02
 - Status: InProgress
 - ExecutionMode: Phase
 - UserApproval: Pending
@@ -15,10 +15,12 @@
 - ExecutionAuthorization: D023
 - BaseMain: 01dc8f631add967852cc134cb0113967845a75e3
 - P06Status: NotStarted
-- ActiveStepFile: planning/phase-05/steps/S01.md
-- NextStep: تحقق S01 تقنيًا ثم S02 داخل إذن P05؛ لا دمج P05 أوبدء P06.
+- ActiveStepFile: planning/phase-05/steps/S02.md
+- NextStep: تحقق S02 تقنيًا ثم S03 داخل إذن P05؛ لا دمج P05 أوبدء P06.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
 
 أغلقت P04 تقنيًا ودمجت PR #11 مع حفظ فرعها؛ نجحت فحوص ما بعد الدمج وCI main46195718006 على SHA أعلاه. [الإيصال](../planning/phase-04/MERGE_RECEIPT.md)، [الأدلة](../planning/phase-04/merge-verification.json)، و[الحالة المغلقة التاريخية](P04_CLOSED_STATE.md).
 
 تحققت P05-S01 تقنيًا: نموذج المنتج وبيانات الصور في Catalog مع Migration، وبناء0/0 وFormat verification و66 حالة ناجحة تشمل4 SQL فعلية. فشل تجهيزfixture الأول محفوظ وصُحح؛ تسليم S02 InternalReady. لم تُضف واجهات نشر قبل سياسة S04، ولم تتغير الحزم أوSDK. تسليم المرحلة النهائي Draft PR واحدة InReview واعتماد المستخدم وV4 Pending وتسليم P06 Draft. التجربة الشخصية والشرح Deferred.
+
+P05-S01 محفوظة ومرفوعة عندdadfb85؛ S02 تحققت تقنيًا: Build0/0 وFormat verification و38 حالة ناجحة؛ تسليم S03 InternalReady. نجحت بوابات الرفض التاريخية46+27+43+37 وبوابة P05 الجديدة16 حالة، دون إسقاط فحوص المراحل السابقة.

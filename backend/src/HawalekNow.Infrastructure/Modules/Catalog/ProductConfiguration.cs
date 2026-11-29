@@ -14,6 +14,7 @@ public sealed class ProductConfiguration : IEntityTypeConfiguration<Product>
             table.HasCheckConstraint("CK_Products_Status", "[Status] IN (1,2) AND ([Status] <> 2 OR [CategoryId] IS NOT NULL)");
         });
         builder.HasKey(value => value.Id);
+        builder.HasAlternateKey(value => new { value.Id, value.StoreId });
         builder.Property(value => value.Name).HasMaxLength(200).IsRequired();
         builder.Property(value => value.Details).HasMaxLength(4000).IsRequired();
         builder.Property(value => value.Notes).HasMaxLength(2000);

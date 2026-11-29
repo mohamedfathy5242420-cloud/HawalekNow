@@ -18,7 +18,7 @@ public sealed class ProductPersistenceTests(SqlDatabase database) : IClassFixtur
         Assert.True(ProductText.TryCreate(name, "المقاس M\nColour blue", "خامة Cotton", out var text)); return text!;
     }
     private static ImageVariant Variant() => new(Guid.NewGuid().ToString("N"), 100, 80, 200);
-    private static async Task<(Store Store, Category Category)> SeedStoreAsync(HawalekDbContext context)
+    internal static async Task<(Store Store, Category Category)> SeedStoreAsync(HawalekDbContext context)
     {
         var name = "p05" + Guid.NewGuid().ToString("N");
         var user = ApplicationUser.Create(AccountType.Merchant, name, name + "@example.invalid");

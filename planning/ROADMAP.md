@@ -458,6 +458,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P05-S02 سعر وتوافر الفرع
 
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [سجل التنفيذ](phase-05/steps/S02.md).
+
 - الاعتمادات السابقة: [P05-S01](#p05-s01).
 - المخرج المطلوب: ProductListing لكل فرع بسعر وحالة مستقلة.
 - بوابة التحقق: V2 branch rules وV3 unique constraints.

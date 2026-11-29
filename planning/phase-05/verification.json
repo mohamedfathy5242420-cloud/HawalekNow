@@ -42,7 +42,7 @@
       "name": "S01InitialTests",
       "status": "Failed",
       "exitCode": 1,
-      "command": "./backend/test-p02.ps1 -NoBuild -Filter FullyQualifiedName~ProductModelTests|FullyQualifiedName~ProductPersistenceTests|FullyQualifiedName~ArchitectureTests -Diagnostics",
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductModelTests|FullyQualifiedName~ProductPersistenceTests|FullyQualifiedName~ArchitectureTests' -Diagnostics",
       "log": "tmp/p05-s01-tests.log",
       "passed": 62,
       "failed": 4,
@@ -71,7 +71,7 @@
       "name": "S01Tests",
       "status": "Passed",
       "exitCode": 0,
-      "command": "./backend/test-p02.ps1 -NoBuild -Filter FullyQualifiedName~ProductModelTests|FullyQualifiedName~ProductPersistenceTests|FullyQualifiedName~ArchitectureTests -Diagnostics; ./backend/test-p02.ps1 -NoBuild -Filter FullyQualifiedName~ProductPersistenceTests -Diagnostics",
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductModelTests|FullyQualifiedName~ProductPersistenceTests|FullyQualifiedName~ArchitectureTests' -Diagnostics; ./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductPersistenceTests' -Diagnostics",
       "logs": [
         "tmp/p05-s01-tests.log",
         "tmp/p05-s01-sql-retry.log"
@@ -88,7 +88,7 @@
       "name": "S01Sql",
       "status": "Passed",
       "exitCode": 0,
-      "command": "./backend/test-p02.ps1 -NoBuild -Filter FullyQualifiedName~ProductPersistenceTests -Diagnostics",
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductPersistenceTests' -Diagnostics",
       "log": "tmp/p05-s01-sql-retry.log",
       "passed": 4,
       "failed": 0,
@@ -101,6 +101,105 @@
       "exitCode": 0,
       "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs backend/src/HawalekNow.Domain/Modules/Catalog/ProductImage.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductConfiguration.cs backend/tests/UnitTests/ProductModelTests.cs backend/tests/IntegrationTests/ProductPersistenceTests.cs",
       "log": "tmp/p05-s01-format-verify.log"
+    },
+    {
+      "name": "S01Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/test-phase-gates.ps1",
+      "log": "tmp/p05-s01-all-gates.log",
+      "rejections": {
+        "p01": 46,
+        "p02": 27,
+        "p03": 43,
+        "p04": 37,
+        "p05": 16
+      },
+      "scope": "All historical fixture rejection cases retained; P05 authorization, predecessor, Pending approvals and truthful evidence checked."
+    },
+    {
+      "name": "S02InitialBuild",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s02-build.log",
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Initial listing model/configuration before generated migration and extra migration fixture coverage."
+    },
+    {
+      "name": "S02MigrationGeneration",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet tool run dotnet-ef migrations add P05ProductListings --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Infrastructure --configuration Release --no-build --output-dir Shared/Persistence/Migrations",
+      "log": "tmp/p05-s02-migration.log",
+      "scope": "Generation with nonconnecting design-time settings only."
+    },
+    {
+      "name": "S02BuildAfterMigrationAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s02-final-build.log",
+      "reason": "CS1061: typo Governnorate in newly added migration fixture; corrected to existing Governorate. Test stage not reached."
+    },
+    {
+      "name": "S02Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s02-build-retry.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S02Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~Product|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s02-tests.log",
+      "architecture": 1,
+      "integration": 17,
+      "unit": 20,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All real source module boundaries, S01/S02 model+SQL tests, plus seven existing production/foundation tests matched by case-insensitive Product substring."
+    },
+    {
+      "name": "S02Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~Product|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s02-tests.log",
+      "productPersistenceCases": 4,
+      "listingPersistenceCases": 6,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Real fixture-owned SQL migrations, composite ownership FK, duplicate insert race, rowversion, rollback, reference protection and store cascade. Other matched tests recorded separately in S02Tests."
+    },
+    {
+      "name": "S02FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Domain/Modules/Catalog/ProductListing.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductListingConfiguration.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductConfiguration.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/MerchantBranchConfiguration.cs backend/tests/UnitTests/ProductListingTests.cs backend/tests/IntegrationTests/ProductListingPersistenceTests.cs backend/tests/IntegrationTests/ProductPersistenceTests.cs",
+      "log": "tmp/p05-s02-format-verify.log"
+    },
+    {
+      "name": "S02Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/test-p05-gates.ps1",
+      "log": "tmp/p05-s02-gates.log",
+      "rejections": 16
+    },
+    {
+      "name": "S02Roadmap",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1",
+      "log": "tmp/p05-s02-verified-roadmap.log"
     }
   ]
 }

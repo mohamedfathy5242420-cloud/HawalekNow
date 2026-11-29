@@ -301,6 +301,54 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("HawalekNow.Domain.Modules.Catalog.ProductListing", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Availability")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("LastUpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<Guid>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BranchId", "StoreId");
+
+                    b.HasIndex("ProductId", "BranchId")
+                        .IsUnique();
+
+                    b.HasIndex("ProductId", "StoreId");
+
+                    b.ToTable("ProductListings", "catalog", t =>
+                        {
+                            t.HasCheckConstraint("CK_ProductListings_Availability", "[Availability] IN (1,2,3)");
+
+                            t.HasCheckConstraint("CK_ProductListings_Price", "[Price] >= 0");
+                        });
+                });
+
             modelBuilder.Entity("HawalekNow.Domain.Modules.Identity.AccountDeletion", b =>
                 {
                     b.Property<Guid>("Id")
@@ -713,6 +761,8 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                         .HasColumnType("varchar(16)");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "StoreId");
 
                     b.HasIndex("StoreId", "Id");
 
@@ -1317,6 +1367,16 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                     b.HasOne("HawalekNow.Domain.Modules.Catalog.Product", null)
                         .WithMany("Images")
                         .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("HawalekNow.Domain.Modules.Catalog.ProductListing", b =>
+                {
+                    b.HasOne("HawalekNow.Domain.Modules.Catalog.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductId", "StoreId")
+                        .HasPrincipalKey("Id", "StoreId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
