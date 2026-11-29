@@ -6,9 +6,20 @@ $paths = @(& git -c "safe.directory=$([IO.Path]::GetFullPath($Root).Replace('\',
 if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate P04 fixture.' }
 foreach ($path in $paths | Sort-Object -Unique) {
     if ($path -eq 'docs/TARGET_SCHEDULE.md') { continue }
+    if ($path.StartsWith('planning/phase-05/')) { continue }
     $destination = Join-Path $fixture $path
     [IO.Directory]::CreateDirectory((Split-Path $destination -Parent)) | Out-Null
     [IO.File]::Copy((Join-Path $Root $path), $destination)
+}
+if ((Get-Content (Join-Path $fixture 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P05\r?$') {
+    [IO.File]::Copy((Join-Path $fixture 'docs/P04_CLOSED_STATE.md'), (Join-Path $fixture 'docs/CURRENT_STATE.md'), $true)
+    $mapPath = Join-Path $fixture 'planning/ROADMAP.md'
+    $legacyMap = [regex]::Replace([IO.File]::ReadAllText($mapPath), '(?ms)^### P05-S0[1-9] .*?(?=^### |\z)', { param($m) [regex]::Replace($m.Value, '(?m)^- Status: [^\r\n]+\r?\n', '') })
+    [IO.File]::WriteAllText($mapPath, $legacyMap)
+    foreach ($doc in (Get-ChildItem -LiteralPath $fixture -Filter '*.md' -Recurse -File)) {
+        $text = [regex]::Replace([IO.File]::ReadAllText($doc.FullName), '\[([^\]\r\n]+)\]\([^)\r\n]*phase-05[^)\r\n]*\)', '$1')
+        [IO.File]::WriteAllText($doc.FullName, $text)
+    }
 }
 function Check-P04 { & (Join-Path $fixture 'planning/verify-roadmap.ps1') -Root $fixture | Out-Null }
 $script:p04Rejections = 0

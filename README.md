@@ -1,6 +1,6 @@
 # HawalekNow — حوالك ناو
 
-الحالة الحالية وفق D022: قُبلت P04 تقنيًا على الرأس 989ab77a4e6464eebef350e014fd460fb15c1508، وإغلاقها ودمج PR #11 والتحقق بعد الدمج قيد التنفيذ. يبدأ P05-S01 إلى S09 بعد نجاح بوابة ما بعد الدمج وCI main وتسليم Ready فقط، ثم تسلم P05 في Draft PR واحدة InReview واعتماد المستخدم وV4 Pending وتسليم P06 Draft. التجربة الشخصية والشرح Deferred. [سجل الإغلاق](planning/phase-04/CLOSURE.md) و[الأدلة](planning/phase-04/closure-verification.json).
+الحالة الحالية وفق D023: دُمجت P04 عند01dc8f631add967852cc134cb0113967845a75e3 ونجحت بوابة ما بعد الدمج وCI main. P05-S01 InProgress داخل Catalog؛ تسليم P05 النهائي Draft PR واحدة InReview مع UserApproval/V4 Pending وتسليم P06 Draft. التجربة الشخصية والشرح Deferred.
 
 الفقرة التالية تحفظ سجل بدء P04 وتسليمها قبل قبول D022:
 

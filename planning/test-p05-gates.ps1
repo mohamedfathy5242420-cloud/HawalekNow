@@ -1,0 +1,43 @@
+param([string]$Root = (Split-Path $PSScriptRoot -Parent))
+$ErrorActionPreference = 'Stop'
+$fixture = Join-Path $Root ('tmp/p05-gates-' + [guid]::NewGuid().ToString('N'))
+[IO.Directory]::CreateDirectory($fixture) | Out-Null
+$paths = @(& git -c "safe.directory=$([IO.Path]::GetFullPath($Root).Replace('\','/'))" -C $Root ls-files --cached --others --exclude-standard)
+if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate P05 fixture.' }
+foreach ($path in $paths | Sort-Object -Unique) {
+    if ($path -eq 'docs/TARGET_SCHEDULE.md') { continue }
+    $destination = Join-Path $fixture $path
+    [IO.Directory]::CreateDirectory((Split-Path $destination -Parent)) | Out-Null
+    [IO.File]::Copy((Join-Path $Root $path), $destination)
+}
+function Check-P05 { & (Join-Path $fixture 'planning/verify-roadmap.ps1') -Root $fixture | Out-Null }
+$script:p05Rejections = 0
+function Reject-P05($label, $path, [scriptblock]$mutation) {
+    $destination = Join-Path $fixture $path; $original = [IO.File]::ReadAllText($destination)
+    try {
+        $changed = & $mutation $original
+        if ($changed -eq $original) { throw "No mutation for $label" }
+        [IO.File]::WriteAllText($destination, $changed)
+        $rejected = $false; try { Check-P05 } catch { $rejected = $true }
+        if (-not $rejected) { throw "Invalid P05 state accepted: $label" }
+        $script:p05Rejections++
+    } finally { [IO.File]::WriteAllText($destination, $original) }
+}
+Check-P05
+Reject-P05 'authorization missing' 'docs/DECISIONS.md' { param($t) $t.Replace('## D023 ', '## D099 ') }
+Reject-P05 'P05 merge falsely authorized' 'docs/DECISIONS.md' { param($t) $t.Replace('MergeAuthorization: NotAuthorized', 'MergeAuthorization: Approved') }
+Reject-P05 'P04 gate not passed' 'planning/phase-04/handoffs/S07-to-P05.md' { param($t) $t.Replace('TransitionGate: Passed','TransitionGate: Pending') }
+Reject-P05 'P04 main CI failed' 'planning/phase-04/merge-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.ci.conclusion='failure'; $e|ConvertTo-Json -Depth 35 }
+Reject-P05 'P04 branch lost' 'planning/phase-04/merge-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.featureBranchRetained=$false; $e|ConvertTo-Json -Depth 35 }
+Reject-P05 'P05 different base' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- BaseMain: 01dc8f631add967852cc134cb0113967845a75e3','- BaseMain: 0000000000000000000000000000000000000000') }
+Reject-P05 'fake human approval' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- UserApproval: Pending','- UserApproval: Approved') }
+Reject-P05 'fake V4' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- V4: Pending','- V4: Approved') }
+Reject-P05 'fake personal trial' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- UserPostmanReview: Deferred','- UserPostmanReview: Passed') }
+Reject-P05 'fake educational review' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- EducationalWalkthrough: Deferred','- EducationalWalkthrough: Passed') }
+Reject-P05 'P06 started' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- P06Status: NotStarted','- P06Status: InProgress') }
+Reject-P05 'P05 falsely closed' 'docs/CURRENT_STATE.md' { param($t) $t -replace '(?m)^- Status: [^\r\n]+','- Status: Done' }
+Reject-P05 'evidence wrong base' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.baseMain='0'*40; $e|ConvertTo-Json -Depth 35 }
+Reject-P05 'P06 Ready' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.p06Handoff='Ready'; $e|ConvertTo-Json -Depth 35 }
+Reject-P05 'Passed with exit1' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.checks=@($e.checks)+@([pscustomobject]@{name='FalseCheck';status='Passed';exitCode=1;command='false'}); $e|ConvertTo-Json -Depth 35 }
+Reject-P05 'Passed without command' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.checks=@($e.checks)+@([pscustomobject]@{name='FalseCheck';status='Passed';exitCode=0;command=''}); $e|ConvertTo-Json -Depth 35 }
+Write-Output "PASS: actual P05 state accepted; $script:p05Rejections unauthorized approval/predecessor/evidence states rejected."

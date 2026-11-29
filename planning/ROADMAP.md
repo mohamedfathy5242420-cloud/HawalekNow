@@ -448,6 +448,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P05-S01 نموذج المنتج
 
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [سجل التنفيذ](phase-05/steps/S01.md).
+
 - الاعتمادات السابقة: [P04-S07](#p04-s07) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: اسم وتفاصيل إلزامية وملاحظات وصور وحالة Draft أوPublished.
 - بوابة التحقق: V2 invariants وV3 Migration.

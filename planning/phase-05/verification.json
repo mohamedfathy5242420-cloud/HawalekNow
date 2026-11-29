@@ -1,0 +1,106 @@
+{
+  "phase": "P05",
+  "authorization": "D023",
+  "baseMain": "01dc8f631add967852cc134cb0113967845a75e3",
+  "userApproval": "Pending",
+  "v4": "Pending",
+  "p06Handoff": "Draft",
+  "checks": [
+    {
+      "name": "S01MigrationApiStartupAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet tool run dotnet-ef migrations add P05ProductModel --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Api --configuration Release --no-build --output-dir Shared/Persistence/Migrations",
+      "log": "tmp/p05-s01-migration.log",
+      "reason": "Api does not reference EF Design; use the existing Infrastructure design-time project, without adding a package."
+    },
+    {
+      "name": "S01MigrationGeneration",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet tool run dotnet-ef migrations add P05ProductModel --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Infrastructure --configuration Release --no-build --output-dir Shared/Persistence/Migrations",
+      "log": "tmp/p05-s01-migration-infrastructure.log",
+      "scope": "Generation only; no database connection/migration."
+    },
+    {
+      "name": "S01FormatSandboxAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet format backend/HawalekNow.slnx --no-restore --include backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs backend/src/HawalekNow.Domain/Modules/Catalog/ProductImage.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductConfiguration.cs backend/tests/UnitTests/ProductModelTests.cs backend/tests/IntegrationTests/ProductPersistenceTests.cs",
+      "log": "tmp/p05-s01-format.log",
+      "reason": "MSBuild named-pipe UnauthorizedAccessException in sandbox."
+    },
+    {
+      "name": "S01FormatPermitted",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --no-restore --include backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs backend/src/HawalekNow.Domain/Modules/Catalog/ProductImage.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductConfiguration.cs backend/tests/UnitTests/ProductModelTests.cs backend/tests/IntegrationTests/ProductPersistenceTests.cs",
+      "log": "tmp/p05-s01-format-permitted.log",
+      "scope": "Successful formatting through approved escalation, not yet final format verification."
+    },
+    {
+      "name": "S01InitialTests",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter FullyQualifiedName~ProductModelTests|FullyQualifiedName~ProductPersistenceTests|FullyQualifiedName~ArchitectureTests -Diagnostics",
+      "log": "tmp/p05-s01-tests.log",
+      "passed": 62,
+      "failed": 4,
+      "skipped": 0,
+      "reason": "All four SQL bodies failed preparing fixture user: NormalizedEmail missing when bypassing UserManager. Production constraints retained; fixture normalized columns corrected."
+    },
+    {
+      "name": "S01Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s01-final-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S01FixtureFixBuild",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s01-sql-fix-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S01Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter FullyQualifiedName~ProductModelTests|FullyQualifiedName~ProductPersistenceTests|FullyQualifiedName~ArchitectureTests -Diagnostics; ./backend/test-p02.ps1 -NoBuild -Filter FullyQualifiedName~ProductPersistenceTests -Diagnostics",
+      "logs": [
+        "tmp/p05-s01-tests.log",
+        "tmp/p05-s01-sql-retry.log"
+      ],
+      "architecture": 47,
+      "unit": 15,
+      "sql": 4,
+      "passed": 66,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Architecture and unit passed in initial run; all four SQL bodies rerun after fixture-only normalization fix, passed with cleanup exit0. Initial failed run retained separately."
+    },
+    {
+      "name": "S01Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter FullyQualifiedName~ProductPersistenceTests -Diagnostics",
+      "log": "tmp/p05-s01-sql-retry.log",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Fixture-owned DBs only; migration up/down preserves P04 store, real rowversion/rollback/reference and image constraints."
+    },
+    {
+      "name": "S01FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs backend/src/HawalekNow.Domain/Modules/Catalog/ProductImage.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductConfiguration.cs backend/tests/UnitTests/ProductModelTests.cs backend/tests/IntegrationTests/ProductPersistenceTests.cs",
+      "log": "tmp/p05-s01-format-verify.log"
+    }
+  ]
+}

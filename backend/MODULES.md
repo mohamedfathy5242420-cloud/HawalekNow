@@ -120,3 +120,9 @@ Merchants تملكStoreActivityChange وطلبها ومراجعتها. يستخ�
 ## تأسيس S07
 
 StoreAdministration وعقدها فيApplication.Merchants يقدمان مساراتAdmin المحدودة وقراءةAudit وأفعالStore. تستخدم تفاصيلالمتجر واللوجو والفروع نواةالحالاتالموجودة فيStoreService/BranchService معبوابةAdmin داخل المعاملة نفسها، دون تكرار قواعدالتخزين أو معاملةمتداخلة. تبقىالهويةوالأقفال مملوكة لـIdentity، والبيانات والمراجعة لـMerchants. تفصل علامةتعليقStore عنتعليقMerchantAccount المؤثرعلىالدخول، وتوحدMerchantStoreAccess أثرالحالة علىكل القراءاتالعامة وتعديلاتالمالك. enum العقود فيApplication يحوَّل إلىenumDomain داخلInfrastructure؛لااعتمادمباشرمنControllers علىDomain. [العقود والحالات وحدودالمعاملة](MERCHANT_OPERATIONS.md#s07-store-administration).
+
+## P05-S01 — نموذج المنتج وبيانات الصور
+
+Catalog تملك Product وProductImage ودورة المنتج؛ لا وحدة Products جديدة. ProductText يحفظ Name وDetails وNotes كلًا في عمود Unicode واحد يختار التاجر لغته. الاسم والتفاصيل مطلوبان والملاحظات اختيارية، مع حدود تخزين200/4000/2000؛ لا حد أدنى تجاري زائد. يبدأ المنتج Draft، ولا تضاف عملية نشر قبل سياسة S04.
+
+ProductConfiguration وProductImageConfiguration داخل Catalog؛ HawalekDbContext وUnitOfWork دون تغيير. علاقة Category داخل الوحدة مقيدة الحذف. FK Store primitive في Migration العامة دون Entity أوnavigation عابر. صور metadata تابعة للمنتج، مع خمسة مواضع فريدة وصورة رئيسية فريدة ومفتاحين داخليين مستقلين للعرض وthumbnail. لا ملفات فعلية أوHTTP في S01؛ S05/S06 توسع التخزين المؤسس بدل تكراره. يظل RowVersion على المنتج حد تعارض تعديل المجموعة، ويجب على خدمات الصور اللاحقة لمس صفه داخل المعاملة نفسها.
