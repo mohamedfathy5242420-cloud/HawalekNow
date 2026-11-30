@@ -802,6 +802,76 @@
         "tmp/p05-s06-verified-gates.log"
       ],
       "scope": "Current S06 InReview/Verified accepted after actual Docker receipts and InternalReady handoff;16 unauthorized states rejected. Phase InProgress, all human approvals Pending and P06 not started."
+    },
+    {
+      "name": "S06CI",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs -ExpectedHead 072c81d778c50d8f6d05644869c265652c1018ce -RunId 46392369281; ./tmp/p05-github.ps1 -Mode Logs -ExpectedHead 072c81d778c50d8f6d05644869c265652c1018ce -JobId 141757738526",
+      "sourceHead": "072c81d778c50d8f6d05644869c265652c1018ce",
+      "runId": 46392369281,
+      "receipt": "planning/phase-05/ci-s06-verification.json",
+      "scope": "All three jobs completed/success on S06 source head; backend build/tests/format, documentation/Git/negative gates and Docker including actual restart/recreation and all3 image profiles. Does not cover uncommitted S07.",
+      "passed": 720,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "S07Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s07-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S07Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductAvailabilityTests|FullyQualifiedName~ProductListingTests|FullyQualifiedName~ProductRequestTests|FullyQualifiedName~ProductDraftHttpTests|FullyQualifiedName~ProductDraftPersistenceTests|FullyQualifiedName~ProductPublicationHttpTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s07-tests.log",
+      "passed": 52,
+      "architecture": 1,
+      "integration": 33,
+      "unit": 18,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "8 new real SQL/HTTP cases plus25 existing Draft/publication regressions,18 existing value/request rule cases and1 semantic architecture case. All passed in first runtime run. Three live availability states, independent branches, frozen clock and both versions, stale conflicts,180-day public metadata and real photos plus reference-protected reconciliation, post-SQL-save rollback, concurrent update and live owner/store permission."
+    },
+    {
+      "name": "S07Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductAvailabilityTests|FullyQualifiedName~ProductListingTests|FullyQualifiedName~ProductRequestTests|FullyQualifiedName~ProductDraftHttpTests|FullyQualifiedName~ProductDraftPersistenceTests|FullyQualifiedName~ProductPublicationHttpTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s07-tests.log",
+      "scope": "Fixture-owned random databases only; published price/listing/product timestamp/Audit changes saved atomically, actual post-save rollback and competing version conflict. No application migration, approval workflow, notification or search side effect.180-day age does not hide eligible product or either real image variant."
+    },
+    {
+      "name": "S07Postman",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "node backend/postman/verify-p05.cjs",
+      "log": "tmp/p05-s07-postman.log",
+      "scope": "18 request families; syntax/multipart/mock CSRF and local HTTPS checks only. New Published update uses numeric price and fresh versions; public read checks timestamp/availability. Personal execution Deferred."
+    },
+    {
+      "name": "S07FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductService.cs backend/tests/IntegrationTests/ProductAvailabilityTests.cs",
+      "log": "tmp/p05-s07-format-verify.log"
+    },
+    {
+      "name": "S07Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1; git -c safe.directory=D:/HwalekNow diff --cached --check",
+      "logs": [
+        "tmp/p05-s07-roadmap.log",
+        "tmp/p05-s07-gates.log"
+      ],
+      "scope": "Current S07 InReview/Verified and InternalReady S08 handoff accepted;16 invalid states rejected. Phase InProgress; all human approvals Pending, personal/teaching Deferred, P06 not started. Protected schedule remains untracked with original SHA256."
     }
   ]
 }

@@ -3,7 +3,7 @@
 آخر تحديث: 2026-11-30
 
 - Phase: P05
-- Step: P05-S06
+- Step: P05-S07
 - Status: InProgress
 - ExecutionMode: Phase
 - UserApproval: Pending
@@ -15,8 +15,8 @@
 - ExecutionAuthorization: D023
 - BaseMain: 01dc8f631add967852cc134cb0113967845a75e3
 - P06Status: NotStarted
-- ActiveStepFile: planning/phase-05/steps/S06.md
-- NextStep: بدء S07 بعد تثبيت تسليم S06 المتحقق منه؛ لا دمج P05 أوP06.
+- ActiveStepFile: planning/phase-05/steps/S07.md
+- NextStep: بدء S08 بعد تثبيت تسليم S07 المتحقق منه؛ لا دمج P05 أوP06.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
 
 أغلقت P04 تقنيًا ودمجت PR #11 مع حفظ فرعها؛ نجحت فحوص ما بعد الدمج وCI main46195718006 على SHA أعلاه. [الإيصال](../planning/phase-04/MERGE_RECEIPT.md)، [الأدلة](../planning/phase-04/merge-verification.json)، و[الحالة المغلقة التاريخية](P04_CLOSED_STATE.md).
@@ -44,3 +44,9 @@ P05-S01 محفوظة ومرفوعة عندdadfb85؛ S02 تحققت تقنيًا:
 نجحت CI46388393359 كاملة على إصلاح S05 عند3472829: Backend وFormat والتوثيق وDocker/التخزين؛ [الإيصال](../planning/phase-05/ci-s05-verification.json). لا تُنسب هذه النتيجة لملفات S06 غير المحفوظة؛ S06 ما زالت قيد التحقق.
 
 تحققت S06 تقنيًا:69 حالة وBuild0/0 وFormat، وDocker استبعاد/بدء/API وhost restart وdocker restart وrecreation وصلاحيات الصور الثلاث على072c81d. [إيصال التخزين](../planning/phase-05/storage-s06-verification.json) يحفظ volume؛ تسليم S07 InternalReady. CI46392369281 على الرأس نفسه تتابع منفصلة. لا دمج P05 أوP06؛ UserApproval/V4 Pending والتجربة والشرح Deferred.
+
+بدأت S07 بعد S06 المتحققة وإيصالاتها المحفوظة عندf5a43d1. تحديث السعر والتوافر المباشر قيد التنفيذ؛ S08 لم تبدأ. CI مصدر S06 على072c81d تتابع مستقلة.
+
+اكتملت CI46392369281 على مصدر S06 عند072c81d بنجاح الوظائف الثلاث؛ [الإيصال](../planning/phase-05/ci-s06-verification.json). لا تنسب إلى S07 غير المحفوظة. يتابع تحقق S07 محليًا في عمليته الفعلية.
+
+تحققت S07 تقنيًا من أول تشغيل:52 حالة وBuild0/0 وFormat، مع تحديث Published المباشر وزمن TimeProvider وغياب الإخفاء بعد180 يومًا وrollback وتزامن فعلي. تسليم S08 InternalReady، وPostman18 طلبًا دون تجربة شخصية. CI مصدر S06 ناجحة720 على072c81d فقط؛ CI الرأس التالي تتابع منفصلة.

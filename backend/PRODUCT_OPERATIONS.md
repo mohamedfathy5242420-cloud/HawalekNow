@@ -5,7 +5,7 @@ ExecutionAuthorization: D023
 UserApproval: Pending
 V4: Pending
 
-تحققت S01–S05 تقنيًا؛ S06 تحققت تقنيًا وP05 قيد التنفيذ. النشر ومسارات الصور الفعلية موجودة، وبقية دورة الحذف والإدارة تأتي في S08/S09. لا يمثل هذا إعلان تسليم المرحلة. الشرح التعليمي والتجربة الشخصية Deferred.
+تحققت S01–S05 تقنيًا؛ S06 تحققت تقنيًا وP05 قيد التنفيذ وS07 تحققت تقنيًا. النشر ومسارات الصور الفعلية موجودة، وبقية دورة الحذف والإدارة تأتي في S08/S09. لا يمثل هذا إعلان تسليم المرحلة. الشرح التعليمي والتجربة الشخصية Deferred.
 
 تملك Catalog المنتج وصوره وListing ودورة حياته. النصوص Name وDetails وNotes قيم مفردة Unicode يختار التاجر لغتها؛ لا نسخ عربية/إنجليزية منفصلة لنص التاجر. الاسم200 والتفاصيل4000 مطلوبان بعد trim، والملاحظات2000 اختيارية؛ التفاصيل لا تحتاج حدًا أدنى زائدًا عن نص غير فارغ. تفاصيل متعددة الأسطر مقبولة.
 
@@ -55,7 +55,7 @@ node backend/postman/verify-p05.cjs
 
 GET `/api/v1/products/{id}` عام وno-store، ويعيد الاسم والتفاصيل والملاحظات والتصنيف وStoreId والصور metadata وListings والسعر والتوافر وآخر تحديث. يستبعد مفاتيح التخزين وRowVersion وListingId الخاصة بالتعديل. كل قراءة تعيد فحص حالة Identity والبريد واعتماد MerchantAccount وحالتي إخفاء/تعليق Store والفرع الحالي والتصنيف؛ لا يكفي Status=Published. المتجر المخفي يمكن لمالكه إصلاح المحتوى المسموح به دون جعله عامًا. الفرع المغلق وUnavailable لا يسببان الإخفاء افتراضيًا.
 
-PUT بيانات المنتج يقبل Published مع الحفاظ على محتواه وتصنيفه الإلزامي. DELETE `/api/v1/merchants/products/{id}/listings/{branchId}` يحتاج productRowVersion وlistingRowVersion، ويرفض حذف آخر Listing من Published409. حماية آخر صورة فيDomain قائمة، وتختبر عبر HTTP مع الملفات الفعلية في S06. تعديل سعر/توافر Published المباشر يأتي في S07؛ مسار Listing في S03/S04 ما زال لتجهيز Draft.
+PUT بيانات المنتج يقبل Published مع الحفاظ على محتواه وتصنيفه الإلزامي. DELETE `/api/v1/merchants/products/{id}/listings/{branchId}` يحتاج productRowVersion وlistingRowVersion، ويرفض حذف آخر Listing من Published409. حماية آخر صورة فيDomain قائمة، وتختبر عبر HTTP مع الملفات الفعلية في S06. S07 توسّع مسار Listing نفسه إلى تحديث Published مباشرة؛ قيد Draft المذكور في سجل S03/S04 تاريخي. يبقى التحقق الحي والنسختان إلزاميين، ولا يغير تحديث السعر حالة النشر.
 
 IProductService/ProductService أصبحا اسمي عقد/خدمة المنتج بعد توسع نطاق Draft. IStoreContentAccess في Merchants تعرض أهلية عامة ومعرّفات الفروع الحالية دون Entities عابرة. Catalog تملك IProductActivityChanges: قبول تغيير النشاط يستدعيها داخل معاملة ActivityChangeService الموجودة، وتحوّل غير المتوافق من Published إلىDraft وتضيف Product.ActivityChange.Draft Audit، ثم تحفظ Store والطلب والمنتجات وAudit معًا في Save/Commit واحدة. العقد لا يحفظ أويبدأ Transaction منفردة. Pending والرفض يبقيان المنتجات والنشاط القديم كما هما.
 
@@ -95,3 +95,10 @@ IStoredImageReferences عقد Shared؛ Merchants تفحص LogoKey، وCatalog ت
 إزالة الصورة تحفظ نيّتي حذف وAudit مع إزالة metadata؛ الملفات تبقى إلى تنفيذ Outbox. اختيار الرئيسية يخفض القديمة في SQL قبل ترقية الجديدة داخل المعاملة نفسها، وإزالة الرئيسية تزيل صفها قبل الترقية، لحفظ filtered unique index دون افتراض ترتيب EF. rollback يعيد كليهما والسجل والنوايا.
 
 LocalFileStorage تنشر الملفات بإنشاء حصري CreateNew وflush؛ لا استبدال بمسار أو نقل متسابق. تفحص أي مسار قائم، بما فيه مجلد. لا تنشر SQL المفتاح قبل اكتمال الملف وmanifest. الكتابة المنقطعة أو البقايا مجهولة الملكية تبقى دون حذف تخميني. فشل CI46248713902 ونتائج إصلاحه موثقة في S05؛ نتائج S06:69 حالة محلية ناجحة وBuild0/0 وFormat، وDocker على072c81d نجح في استبعاد الملفات وبدء التطبيق واستمرار الصور الثلاث وUID denial مع حفظ volume. CI هذا الرأس تتابع مستقلة.
+## S07 — السعر والتوافر وآخر تحديث
+
+PUT `/api/v1/merchants/products/{id}/listings/{branchId}` يقبل Draft وPublished عبر Commands/Validation والخدمة نفسيهما. السعر والتوافر مستقلان لكل فرع، والنشر القائم يبقى Published دون موافقة جديدة. التحقق من الملكية والحساب والمتجر الحاليين داخل UoW؛ المتجر المعلق يمنع التعديل، ويمكن إصلاح محتوى متجر مخفي دون إظهاره للعامة. لا يتغير عقد نسختي Product وListing أو حالات400/403/404/409.
+
+LastUpdatedAt على المنتج والـListing المعدلة يأتي من TimeProvider، مع UTC وUPDATE إجباري حتى إذا أعاد الوقت نفسه، كي تتغير RowVersion دون زمن مصطنع. لا تغيير للفرع الآخر. Audit جديدة Product.Listing.Create أوProduct.Listing.Edit للمحتوى المنشور؛ أسماء CreateDraft/EditDraft محفوظة لتجهيز Draft. البيانات والتوقيت وAudit في Save/Commit واحدة؛ لا Outbox أوإشعار أوبحث جديد.
+
+لا صلاحية عمرية للسعر أوالتوافر؛ البيانات القديمة وUnavailable تظلان عامتين افتراضيًا إذا استوفتا أهلية العرض الحالية. تنظيف الصور يفحص المراجع ولا يحذف ملفًا لأنه قديم فحسب. تحقق S07 ناجح:52 حالة (1 Architecture و33 Integration و18 Unit) وBuild0/0 وFormat verification من أول تشغيل. Postman18 طلبًا مع تحديث Published وقراءة LastUpdatedAt، وتبقى التجربة الشخصية والشرح Deferred.

@@ -70,7 +70,7 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
             var owned = await FindOwnedAsync(actorId, id, true, cancellationToken);
             if (!owned.IsSuccess) return Result<ProductDto>.Failure(owned.Error!);
             var product = owned.Value.Product;
-            if (!Matches(product.RowVersion, value.ProductRowVersion) || product.Status != ProductStatus.Draft) return Fail<ProductDto>(ErrorKind.Conflict);
+            if (!Matches(product.RowVersion, value.ProductRowVersion)) return Fail<ProductDto>(ErrorKind.Conflict);
             if (!await stores.BranchBelongsInsideTransactionAsync(product.StoreId, branchId, cancellationToken)) return Fail<ProductDto>(ErrorKind.Validation);
             var listing = await context.Set<ProductListing>().SingleOrDefaultAsync(item => item.ProductId == id && item.BranchId == branchId, cancellationToken);
             var now = clock.GetUtcNow(); var availability = Enum.Parse<ProductAvailability>(value.Availability, true);
@@ -86,8 +86,9 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
                 listing.Update(value.Price!.Value, availability, now);
                 context.Entry(listing).Property(item => item.LastUpdatedAt).IsModified = true;
             }
-            product.MoveToDraft(now); Touch(product);
-            Audit(actorId, create ? "Product.Listing.CreateDraft" : "Product.Listing.EditDraft", id, now);
+            product.MarkUpdated(now); Touch(product);
+            var operation = create ? "Product.Listing.Create" : "Product.Listing.Edit";
+            Audit(actorId, product.Status == ProductStatus.Draft ? operation + "Draft" : operation, id, now);
             await context.SaveChangesAsync(cancellationToken); var dto = await DtoAsync(product, cancellationToken);
             await transaction.CommitAsync(cancellationToken); return Result<ProductDto>.Success(dto);
         }

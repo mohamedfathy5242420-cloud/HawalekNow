@@ -516,6 +516,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P05-S07 تحديث التوافر وآخر تحديث
 
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [سجل التنفيذ](phase-05/steps/S07.md).
+
 - الاعتمادات السابقة: [P05-S06](#p05-s06).
 - المخرج المطلوب: تغييرات مباشرة وLastUpdatedAt دون إخفاء تلقائي.
 - بوابة التحقق: V2 rules وV3 API.

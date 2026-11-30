@@ -2,7 +2,7 @@
   "info": {
     "name": "HawalekNow P05 Catalog products",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "P05 InProgress through S06 implementation; UserApproval/V4 Pending and personal execution/teaching Deferred. Use a fixture-owned local review database and trusted HTTPS with certificate validation. Configure confirmed Merchant credentials and prepare a store plus branches using P04. Choose requests deliberately: create Draft, add branch price/availability, select compatible active category, upload1–5 real files in S06, select primary, then publish in S04. Pending merchants can prepare privately but cannot publish. The upload uses a selected local file; no storage key/path is sent to the server. Public metadata and photos recheck live account/store/category eligibility. Repeat uploads only with fresh rowversion and choose display/thumbnail via imageVariant. Removal requests are optional actions, not a blind collection-run recipe. S07–S09/final delivery validation remain pending; no phase completion or personal Postman trial is claimed."
+    "description": "P05 InProgress through S07 implementation; UserApproval/V4 Pending and personal execution/teaching Deferred. Use a fixture-owned local review database and trusted HTTPS with certificate validation. Configure confirmed Merchant credentials and prepare a store plus branches using P04. Choose requests deliberately: create Draft, add branch price/availability, select compatible active category, upload1–5 real files in S06, select primary, then publish in S04. Pending merchants can prepare privately but cannot publish. The upload uses a selected local file; no storage key/path is sent to the server. Public metadata and photos recheck live account/store/category eligibility. Repeat uploads only with fresh rowversion and choose display/thumbnail via imageVariant. Removal requests are optional actions, not a blind collection-run recipe. S08–S09/final delivery validation remain pending; no phase completion or personal Postman trial is claimed. S07 allows direct per-branch price/availability updates while preserving Published and returns fresh product/listing versions plus LastUpdatedAt. Older last-update times alone do not hide content. S07 technical validation is recorded separately; no notifications/search implemented."
   },
   "event": [
     {
@@ -629,6 +629,78 @@
                   "  const image = (value.images || []).find(item => item.id === imageId) || (value.images || [])[0];",
                   "  pm.environment.set('imageId', image ? image.id : '');",
                   "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "S07 - direct price and availability on Published product",
+      "item": [
+        {
+          "name": "Update selected Published branch directly (keep fresh product and listing versions)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/listings/{{branchId}}",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"productRowVersion\": \"{{productRowVersion}}\",\n  \"price\": {{listingPrice}},\n  \"availability\": \"{{availability}}\",\n  \"listingRowVersion\": \"{{listingRowVersion}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "}",
+                  "if (pm.response.code === 200) pm.test(\"Product stays Published\", () => pm.expect(pm.response.json().status).to.eql(\"Published\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read current public branch values and last-update times",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { const value = pm.response.json(); pm.test('Public timestamps and current branch state', () => { pm.expect(value.lastUpdatedAt).to.be.a('string'); const listing = value.listings.find(item => item.branchId.toLowerCase() === (pm.environment.get('branchId') || '').toLowerCase()); pm.expect(listing).to.be.an('object'); pm.expect(listing.lastUpdatedAt).to.be.a('string'); pm.expect(listing.availability).to.eql(pm.environment.get('availability')); }); }"
                 ]
               }
             }

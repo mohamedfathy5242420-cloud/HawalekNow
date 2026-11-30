@@ -5,7 +5,7 @@ ExecutionAuthorization: D023
 UserApproval: Pending
 V4: Pending
 
-المرجع هو الطلب الصريح والمتطلبات المعتمدة وخطةBackend. [S06](steps/S06.md) هي الخطوة الجارية بعد تحقق S01–S05، ولا يبدأ تنفيذ التالية قبل نجاح تحقق السابقة. بوابة P04 مثبتة في [الإيصال](../phase-04/MERGE_RECEIPT.md) و[الأدلة](../phase-04/merge-verification.json). تسليم P05 النهائي Draft PR واحدة InReview؛ P06 Draft دون تنفيذ أوMerge. الشرح والتجربة الشخصية Deferred.
+المرجع هو الطلب الصريح والمتطلبات المعتمدة وخطةBackend. [S07](steps/S07.md) هي الخطوة الجارية بعد تحقق S01–S06، ولا يبدأ تنفيذ التالية قبل نجاح تحقق السابقة. بوابة P04 مثبتة في [الإيصال](../phase-04/MERGE_RECEIPT.md) و[الأدلة](../phase-04/merge-verification.json). تسليم P05 النهائي Draft PR واحدة InReview؛ P06 Draft دون تنفيذ أوMerge. الشرح والتجربة الشخصية Deferred.
 
 | الخطوة | السلوك المطلوب | الدليل الذي يجب جمعه قبل الانتقال |
 | --- | --- | --- |
