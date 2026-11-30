@@ -2,6 +2,7 @@ using HawalekNow.Infrastructure.Shared.Caching;
 using HawalekNow.Application.Modules.Catalog;
 using HawalekNow.Application.Modules.Catalog.Contracts;
 using Microsoft.Extensions.DependencyInjection;
+using HawalekNow.Application.Shared.Storage;
 
 namespace HawalekNow.Infrastructure.Modules.Catalog;
 
@@ -14,7 +15,9 @@ public static class CatalogRegistration
         services.AddScoped<CatalogQueries>(); services.AddScoped<ICatalogQueries, CachedCatalogQueries>(); services.AddReferenceOptionsCache();
         services.AddScoped<IInitialActivities, InitialActivities>();
         services.AddScoped<IActivityDirectory, ActivityDirectory>();
-        services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<ProductService>().AddScoped<IProductService>(provider => provider.GetRequiredService<ProductService>());
+        services.AddScoped<IStoredImageReferences, ProductImageReferences>();
+        services.AddScoped<IProductImageService, ProductImageService>();
         services.AddScoped<IProductActivityChanges, ProductActivityChanges>();
         return services;
     }

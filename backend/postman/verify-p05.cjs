@@ -29,4 +29,12 @@ function inspect(item) {
   for (const nested of item.item || []) inspect(nested);
 }
 inspect(collection);
+const images = collection.item.find(item => item.name.startsWith('S06'));
+assert.ok(images, 'Image requests must accompany the implemented upload API');
+assert.equal(images.item.length, 5);
+const upload = images.item.find(item => item.request.method === 'POST').request;
+assert.equal(upload.body.mode, 'formdata');
+assert.deepEqual(upload.body.formdata.map(item => [item.key, item.type]), [['rowVersion', 'text'], ['file', 'file']]);
+assert.equal(upload.header.some(header => header.key.toLowerCase() === 'content-type'), false, 'Postman must generate the multipart boundary');
+assert.equal(environment.values.find(item => item.key === 'imageVariant').value, 'display');
 console.log(`PASS: ${count} Postman requests; script syntax, fresh-CSRF callback wiring, trusted local HTTPS guards and empty secret defaults. Mocked script execution only; no network or personal Postman trial.`);

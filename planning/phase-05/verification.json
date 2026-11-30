@@ -639,6 +639,141 @@
       "warnings": 0,
       "errors": 0,
       "scope": "Full build0/0; all23 existing local storage+19 product storage cases passed in one process; focused format verification0. Linux100-race diagnostic separate. Corrected CI head still required; unrelated S06 files remain uncommitted."
+    },
+    {
+      "name": "S06FirstTests",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductImageHttpTests|FullyQualifiedName~ProductImagePersistenceTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StoreFileRecoveryTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s06-tests.log",
+      "architecture": 1,
+      "integrationPassed": 61,
+      "integrationFailed": 3,
+      "passed": 62,
+      "failed": 3,
+      "skipped": 0,
+      "scope": "Real full image journey, lost Commit ACK, after-save rollback, ordered primary changes and remaining eligibility cases passed. Failures: route inventory sort relied on culture; cross-column reference fixture accidentally reused ThumbnailKey in same unique column; missing CSRF expected403 while established filter returns400 (foreign Origin case not yet established). Correct only test ordering/fixtures/expectations; production permissions unchanged. Retry required."
+    },
+    {
+      "name": "S06RetryTests",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductImageHttpTests|FullyQualifiedName~ProductImagePersistenceTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StoreFileRecoveryTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s06-tests-retry.log",
+      "passed": 64,
+      "failed": 1,
+      "skipped": 0,
+      "scope": "Route inventory and true cross-column reference fixture now passed. Newly added Origin test incorrectly sent a valid authenticated CSRF token while assuming an Origin-only rejection policy. Existing security uses token validation; corrected cross-site fixture omits CSRF and expects established400. Production security unchanged; full retry required."
+    },
+    {
+      "name": "S06RoadmapWrapperAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./planning/verify-roadmap.ps1; exit $LASTEXITCODE",
+      "log": "tmp/p05-s06-roadmap-inprogress.log",
+      "scope": "Verifier output passed all documentation checks. Wrapper incorrectly inherited an earlier native exit1 because this is a pure PowerShell verifier. Retry uses ErrorAction Stop and explicit success only after normal verifier return."
+    },
+    {
+      "name": "S06VerificationApprovalReview",
+      "status": "Unavailable",
+      "command": "Proposed build and SQL verification wrapper",
+      "scope": "Automatic approval review rejected the proposed unconditional exit0 because it could mask a failing S06 runner. Command was not executed and no results claimed. Safer replacement must propagate the native runner exit code and rethrow PowerShell failures."
+    },
+    {
+      "name": "S05CorrectedCI",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs -ExpectedHead 3472829bd4cb57af0cd953f109d8e88ff681e653 -RunId 46388393359; ./tmp/p05-github.ps1 -Mode Logs -ExpectedHead 3472829bd4cb57af0cd953f109d8e88ff681e653 -JobId 141744399160",
+      "sourceHead": "3472829bd4cb57af0cd953f109d8e88ff681e653",
+      "runId": 46388393359,
+      "receipt": "planning/phase-05/ci-s05-verification.json",
+      "scope": "All three jobs completed/success on corrected S05 head: backend tests/build/format, documentation/Git/negative gates, Docker/storage. Does not cover uncommitted S06.",
+      "passed": 698,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "S06CoreVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1; ./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductImageHttpTests|FullyQualifiedName~ProductImagePersistenceTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StoreFileRecoveryTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "logs": [
+        "tmp/p05-s06-final-retry-build.log",
+        "tmp/p05-s06-tests-final.log"
+      ],
+      "passed": 65,
+      "architecture": 1,
+      "integration": 64,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Core image services and logo/foundation regressions passed in one full selected process. Later explicit IgnoreQueryFilters guard and4 additional multipart limit cases are under separate complete-scope revalidation; this receipt does not imply their pass or Docker completion."
+    },
+    {
+      "name": "S06Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s06-complete-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S06Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductImageHttpTests|FullyQualifiedName~ProductImagePersistenceTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StoreFileRecoveryTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s06-tests-complete.log",
+      "passed": 69,
+      "architecture": 1,
+      "integration": 68,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All selected cases passed in one process on current product/shared-reference source, including4 added HTTP size/version/empty/large-valid cases.22 new image SQL/HTTP cases plus46 old logo/store/foundation integration regressions and1 semantic architecture case. No Unit cases selected; actual files/native codec, SQL and HTTP exercise these infrastructure changes."
+    },
+    {
+      "name": "S06Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductImageHttpTests|FullyQualifiedName~ProductImagePersistenceTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StoreFileRecoveryTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s06-tests-complete.log",
+      "scope": "Fixture-owned random SQL databases only: metadata/Audit/intent rollback after actual save; Commit ACK lost after real commit retains referenced pair; concurrent same-version upload; primary ordering/removal rollback; cross-column/logo/Draft references and outbox integrity retry/idempotency; HTTP5-image2-branch journey and current visibility. No application migration."
+    },
+    {
+      "name": "S06FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Api/Modules/Catalog/ProductImageControllers.cs backend/src/HawalekNow.Application/Modules/Catalog/ProductImageRequests.cs backend/src/HawalekNow.Application/Shared/Storage/IStoredImageReferences.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/CatalogRegistration.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductImageReferences.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductImageService.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductService.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/LogoCleanup.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/MerchantAccounts.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/StoreImageReferences.cs backend/src/HawalekNow.Infrastructure/Shared/Storage/StoredImageCleanup.cs backend/tests/IntegrationTests/ApiFoundationTests.cs backend/tests/IntegrationTests/FoundationCatalogPorts.cs backend/tests/IntegrationTests/ProductImageHttpTests.cs backend/tests/IntegrationTests/ProductImagePersistenceTests.cs backend/tests/IntegrationTests/ProductImageTestData.cs backend/tests/IntegrationTests/StoreFileRecoveryTests.cs backend/tests/IntegrationTests/StorePersistenceTests.cs backend/tests/IntegrationTests/StoreTestData.cs",
+      "log": "tmp/p05-s06-format-verify.log",
+      "scope": "All modified/new backend C# source files passed. Standalone Docker verifier is compiled separately by storage verification."
+    },
+    {
+      "name": "S06PreDockerGovernance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1; ./planning/verify-git-workflow.ps1; git -c safe.directory=D:/HwalekNow diff --cached --check",
+      "logs": [
+        "tmp/p05-s06-roadmap-before-save.log",
+        "tmp/p05-s06-gates.log",
+        "tmp/p05-s06-git-rules.log"
+      ],
+      "scope": "Roadmap and current InProgress authorization state;16 rejection cases;27 ignored+36 allowed samples and573 tracked files; staged diff excludes protected schedule. Docker remains pending."
+    },
+    {
+      "name": "S06Postman",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "node backend/postman/verify-p05.cjs",
+      "log": "tmp/p05-s06-postman.log",
+      "scope": "16 request families, JavaScript syntax, multipart fields/boundary handling, empty secret defaults, mocked fresh-CSRF and trusted HTTPS. No network/personal Postman execution."
+    },
+    {
+      "name": "S06DockerSourceGuard",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "try { ./docker/test-store-files.ps1 -Image hawaleknow/api:p04-post-merge-01dc8f6; throw 'unexpected acceptance' } catch { if($_.Exception.Message -ne 'Commit the tested production source before verifying its image.'){throw} }",
+      "scope": "Expected rejection before Docker: guard compares HEAD, detecting staged and unstaged production source plus verifier/helper changes. Not a runtime persistence test."
     }
   ]
 }

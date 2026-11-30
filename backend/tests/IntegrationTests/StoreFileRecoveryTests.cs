@@ -29,7 +29,7 @@ public sealed class StoreFileRecoveryTests(SqlDatabase database) : IClassFixture
         await using (var context = database.CreateContext())
         {
             var restarted = new LocalFileStorage(root, clock);
-            var job = new LogoReconciliationJob(restarted, new LogoCleanup(context, restarted, new StoredFileLock(context)), clock);
+            var job = new LogoReconciliationJob(restarted, StoreTestData.LogoCleanup(context, restarted), clock);
             Assert.Equal(1, await job.RunAsync(default)); Assert.Equal(0, await job.RunAsync(default));
         }
         var after = new LocalFileStorage(root, clock); Assert.NotNull(await after.ReadImageAsync(linked, default)); Assert.Null(await after.ReadImageAsync(orphan, default));

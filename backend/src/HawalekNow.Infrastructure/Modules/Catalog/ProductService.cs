@@ -95,7 +95,7 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
         catch (SqlException error) when (IsConflict(error)) { return Conflict(); }
     }
 
-    private async Task<Result<(Product Product, StoreContentAccessInfo Access)>> FindOwnedAsync(Guid actorId, Guid id, bool mutation, CancellationToken cancellationToken)
+    internal async Task<Result<(Product Product, StoreContentAccessInfo Access)>> FindOwnedAsync(Guid actorId, Guid id, bool mutation, CancellationToken cancellationToken)
     {
         var storeId = await context.Set<Product>().AsNoTracking().Where(value => value.Id == id).Select(value => (Guid?)value.StoreId).SingleOrDefaultAsync(cancellationToken);
         if (storeId is null) return Fail<(Product, StoreContentAccessInfo)>(ErrorKind.NotFound);
@@ -196,7 +196,7 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
             listings.Select(value => new PublicProductListingDto(value.BranchId, value.Price, value.Availability.ToString(), value.LastUpdatedAt)).ToImmutableArray()));
     }
 
-    private async Task<ProductDto> DtoAsync(Product product, CancellationToken cancellationToken)
+    internal async Task<ProductDto> DtoAsync(Product product, CancellationToken cancellationToken)
     {
         var listings = await context.Set<ProductListing>().AsNoTracking().Where(value => value.ProductId == product.Id).OrderBy(value => value.BranchId).ToListAsync(cancellationToken);
         return new(product.Id, product.StoreId, product.CategoryId, product.Name, product.Details, product.Notes, product.Status.ToString(), product.CreatedAt, product.LastUpdatedAt,

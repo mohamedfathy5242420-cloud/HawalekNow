@@ -13,6 +13,9 @@ namespace HawalekNow.IntegrationTests;
 
 public static class StoreTestData
 {
+    public static StoredImageCleanup ImageCleanup(HawalekDbContext context, IFileStorage files) => new(context, files, new StoredFileLock(context),
+        [new StoreImageReferences(context), new ProductImageReferences(context)]);
+    public static LogoCleanup LogoCleanup(HawalekDbContext context, IFileStorage files) => new(ImageCleanup(context, files));
     public static string Root() => Path.Combine(Path.GetTempPath(), "HN_StoreTest_" + Guid.NewGuid().ToString("N"), "images");
     public static StoreWrite Details(string name = "متجر الاختبار") => new(name, "+201012345678", null, "https://facebook.com/test-store");
     public static async Task<Guid> ActivityAsync(SqlDatabase database, bool active = true)
@@ -26,7 +29,7 @@ public static class StoreTestData
         return new(context, new MerchantStoreAccess(context, new AccountAccess(context, new IdentityStateLock(context))),
             new ActivityDirectory(context, new CatalogTreeLock(context)), files, fileLock,
             new LogoDeletionIntents(new OutboxWriter(context, clock), new PayloadProtection(TestIdentityConfiguration.Create(database.ConnectionString, database.IdentifierKey))),
-            new LogoCleanup(context, files, fileLock), clock);
+            LogoCleanup(context, files), clock);
     }
     public static async Task<StoreDto> CreateAsync(SqlDatabase database, MerchantTestAccount owner, IFileStorage files, Guid? activity = null)
     {

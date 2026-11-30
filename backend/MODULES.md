@@ -148,3 +148,9 @@ IProductActivityChanges عقدCatalog ينفذه ProductActivityChanges داخل
 IFileStorage فيApplication.Shared.Storage توسعت إلىStoredProductImages بdisplay/thumbnail، وLocalFileStorage وLogoImageDecoder المشتركتان تعيدان استعمالdecoder/policyوالكتابةوالmanifestوالصلاحيات. لاEntityCatalogفيShared، ولا Magick.NETفيDomain/Application، ولا تخزينمنتجاتمكرر. حدLogo2MiB/2048 محفوظ، وProduct8MiB/4096 ثم1600/320. EXIFوالتعليقاتتحذفبعدتصحيحالاتجاه وقبلPNGمُعادترميزه. الكودراتتبقىJPEG/PNGفقط؛ fixtureJPEGاستُبدلتبPNGمستقلةلتجنبcoderXCالمحظوردونتوسيعالسياسة.
 
 المعالجةserializedبمافيهabuffering، وAreaNativeتأخذ4097² كهامشcacheحتىينجحالمدخل4096²معDisk0وMemory128MiB. سقفالأبعادالتطبيقي4096واللوجو2048يُفحصانقبلالبكسلاتوبعدها. كتابةزوجالملفاتقدتفشلجزئيًا؛ S06تستهلكالواجهةمعRegistryالمراجعونواياالحذفوالتعويضالآمنعندCommitمبهم. لا JobأوEventجديدةفيS05.
+
+## P05-S06 — مراجع الملفات وربط الصور
+
+IStoredImageReferences في Shared لا تعرف Entities. كل من ProductImageReferences وStoreImageReferences يقرأ بيانات وحدته المملوكة دون تصفية العرض العام؛ StoredImageCleanup تفحص الجميع داخل معاملة جديدة وقفل المفتاح. LogoCleanup adapter متوافق لأسماء Jobs وOutbox القديمة، وStorage.DeleteImage.v1 تخدم الإزالة الفعلية الجديدة دون مصالحة دورية مكررة. فشل SQL يحتفظ بالملف، وCommit المبهم يعيد قراءة المراجع الملتزمة قبل أي تعويض.
+
+IProductImageService/Commands/Handlers/Validators في Application.Catalog، وخدمة ProductImageService وmetadata في Infrastructure.Catalog، وControllers في Api.Catalog. تستخدم الخدمة ProductService داخل الوحدة نفسها للملكية وDTO؛ لا تُكشف Entities عبر العقود. تعديلات metadata وAudit ونوايا الحذف في UoW واحدة، والملفات خارج Atomic SQL مع تعويض محروس. مسارات الصور العامة تستعمل سياسة المنتج الحية قبل وبعد File IO. Docker verifier الحالي يقرأ اللوجو والمتغيرين بعد restart وإعادة إنشاء الحاوية، مع حفظ volume مملوكة واختبار UID آخر.

@@ -1,11 +1,8 @@
 using Hangfire;
 using HawalekNow.Application.Shared.Messaging;
 using HawalekNow.Application.Shared.Storage;
-using HawalekNow.Domain.Modules.Merchants;
 using HawalekNow.Infrastructure.Shared.Messaging;
-using HawalekNow.Infrastructure.Shared.Persistence;
 using HawalekNow.Infrastructure.Shared.Storage;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -22,23 +19,11 @@ public sealed class LogoDeletionIntents(OutboxWriter writer, PayloadProtection p
     }
 }
 
-public sealed class LogoCleanup(HawalekDbContext context, IFileStorage files, StoredFileLock fileLock)
+// Persisted job names and legacy outbox payloads remain compatible; all deletion now uses every module's references.
+public sealed class LogoCleanup(StoredImageCleanup cleanup)
 {
-    // Called only outside the store mutation transaction. Each deletion checks committed references anew.
-    public async Task<bool> DeleteUnreferencedAsync(string key, CancellationToken cancellationToken)
-    {
-        await using var transaction = await context.BeginAsync(cancellationToken);
-        await fileLock.AcquireAsync(key, cancellationToken);
-        if (await context.Set<Store>().AsNoTracking().AnyAsync(value => value.LogoKey == key, cancellationToken)) return false;
-        await files.DeleteOwnedAsync(key, cancellationToken);
-        await transaction.CommitAsync(cancellationToken); return true;
-    }
-    public async Task TryCompensateAsync(string? key)
-    {
-        if (key is null) return;
-        try { context.ChangeTracker.Clear(); await DeleteUnreferencedAsync(key, CancellationToken.None); }
-        catch (Exception) { /* Keep the private owned object when SQL/storage is unavailable; the reconciliation job retries later. */ }
-    }
+    public Task<bool> DeleteUnreferencedAsync(string key, CancellationToken cancellationToken) => cleanup.DeleteUnreferencedAsync(key, cancellationToken);
+    public Task TryCompensateAsync(string? key) => cleanup.TryCompensateAsync(key);
 }
 
 public sealed class LogoDeleteHandler(IServiceProvider services, PayloadProtection protection) : IOutboxHandler

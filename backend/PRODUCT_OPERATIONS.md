@@ -1,11 +1,11 @@
 # عمليات المنتجات — P05
 
-Updated: 2026-11-29
+Updated: 2026-11-30
 ExecutionAuthorization: D023
 UserApproval: Pending
 V4: Pending
 
-تحققت S01–S03 تقنيًا، مع23 حالة منتج و69 حالة تأسيس/أخطاء/Logging بعد إصلاح حاوية الاختبار وقائمة OpenAPI. P05 قيد التنفيذ. ما يلي عقد التنفيذ الموجود، وليس إعلان تسليم P05. النشر والصور الفعلية والحذف والإدارة تأتي في خطواتها قبل تسليم المرحلة. الشرح التعليمي والتجربة الشخصية Deferred.
+تحققت S01–S05 تقنيًا؛ S06 قيد التحقق وP05 قيد التنفيذ. النشر ومسارات الصور الفعلية موجودة، وبقية دورة الحذف والإدارة تأتي في S08/S09. لا يمثل هذا إعلان تسليم المرحلة. الشرح التعليمي والتجربة الشخصية Deferred.
 
 تملك Catalog المنتج وصوره وListing ودورة حياته. النصوص Name وDetails وNotes قيم مفردة Unicode يختار التاجر لغتها؛ لا نسخ عربية/إنجليزية منفصلة لنص التاجر. الاسم200 والتفاصيل4000 مطلوبان بعد trim، والملاحظات2000 اختيارية؛ التفاصيل لا تحتاج حدًا أدنى زائدًا عن نص غير فارغ. تفاصيل متعددة الأسطر مقبولة.
 
@@ -24,11 +24,11 @@ V4: Pending
 
 Category اختيارية في Draft؛ إن قدمت يجب أن تكون فعالة وتابعة لنشاط المتجر وكل آبائها فعالين. لا يستطيع المستخدم تغيير StoreId أوActorId أوStatus عبر حقول JSON إضافية؛ المسار وCookie وحالة الاستخدام هي مصدر الهوية والملكية، والإنشاء يبدأ Draft.
 
-أخطاء المدخلات400، والجلسة الغائبة401، والصلاحية403، والمورد غير المملوك/الغائب404، والنسخة القديمة أوتعارض الحفظ409. أجسام الأخطاء تتبع [العقد العام](API_ERRORS.md). لا يضاف endpoint عام للمنتج قبل سياسة S04. DTO الصور يعرض معرّف الصورة وترتيبها ورئيسيتها وأبعاد العرض؛ مفاتيح التخزين ومسارات الملفات خاصة.
+أخطاء المدخلات400، والجلسة الغائبة401، والصلاحية403، والمورد غير المملوك/الغائب404، والنسخة القديمة أوتعارض الحفظ409. أجسام الأخطاء تتبع [العقد العام](API_ERRORS.md). النشر والقراءة العامة محكومان بسياسة S04 أدناه. DTO الصور يعرض معرّف الصورة وترتيبها ورئيسيتها وأبعاد العرض؛ مفاتيح التخزين ومسارات الملفات خاصة.
 
 ## المعاملة والصلاحيات
 
-ProductDraftService تبدأ UoW الخارجية، وعقد IStoreContentAccess المملوك لـMerchants ينضم إليها. تستعمل Merchants قفل حالة Identity وقواعد تجهيز التاجر وملكية المتجر وحالته الحالية. لا Entity عابرة للوحدات. Category تتحقق تحت CatalogTreeLock. لا معاملة أخرى عبرMediatR أوEvent مؤجل لهذه التغييرات.
+ProductService تبدأ UoW الخارجية، وعقد IStoreContentAccess المملوك لـMerchants ينضم إليها. تستعمل Merchants قفل حالة Identity وقواعد تجهيز التاجر وملكية المتجر وحالته الحالية. لا Entity عابرة للوحدات. Category تتحقق تحت CatalogTreeLock. لا معاملة أخرى عبرMediatR أوEvent مؤجل لهذه التغييرات.
 
 تحفظ البيانات وAuditEntry في SaveChanges ومعاملة واحدة؛ DTO يبنى قبل Commit لتجنب إضافة قراءة SQL قد تفشل بعد نجاح الحفظ النهائي. عمليات Audit الحالية Product.CreateDraft وProduct.EditDraft وProduct.Listing.CreateDraft وProduct.Listing.EditDraft، بهدف Product ومعرّفه والفاعل والوقت دون نسخ نصوص المنتج. تعاد الأخطاء والتعارضات دون حفظ سجل نجاح مستقل عن البيانات.
 
@@ -47,7 +47,7 @@ node backend/postman/verify-p05.cjs
 
 فحوص S03 ناجحة: Build0/0 وFormat verification و23 حالة مركزة. النتائج الفعلية والأخطاء وإعادتها تسجل في [أدلة المرحلة](../planning/phase-05/verification.json) و[الخطوة](../planning/phase-05/steps/S03.md). Postman ورحلات النشر والصور النهائية تضاف بعد اكتمال خطواتها؛ لا تعتبر التجربة الشخصية أوالشرح Passed.
 
-[مجموعة P05](postman/HawalekNow.P05.postman_collection.json) و[بيئة المراجعة المحلية](postman/HawalekNow.P05.Local.postman_environment.json) تشملان7 طلبات حتى S03. اضبط بيانات الدخول محليًا، وسجل دخول Merchant ثم Own store لالتقاط storeId، واختر branchId المملوك من P04 قبل طلب Listing. بعد كل نجاح تحدث المتغيرات والنسخ آليًا. تحقق JSON/JavaScript ومحاكاة CSRF/HTTPS ناجح؛ لم تنفذ تجربة Postman شخصية.
+[مجموعة P05](postman/HawalekNow.P05.postman_collection.json) و[بيئة المراجعة المحلية](postman/HawalekNow.P05.Local.postman_environment.json) تضمنتا7 طلبات أصلية في S03؛ النسخة الحالية16 طلبًا حتى S06. اضبط بيانات الدخول محليًا، وسجل دخول Merchant ثم Own store لالتقاط storeId، واختر branchId المملوك من P04 قبل طلب Listing. بعد كل نجاح تحدث المتغيرات والنسخ آليًا. تحقق JSON/JavaScript ومحاكاة CSRF/HTTPS ناجح؛ لم تنفذ تجربة Postman شخصية.
 
 ## S04 — النشر والأهلية الحالية
 
@@ -59,7 +59,7 @@ PUT بيانات المنتج يقبل Published مع الحفاظ على محت
 
 IProductService/ProductService أصبحا اسمي عقد/خدمة المنتج بعد توسع نطاق Draft. IStoreContentAccess في Merchants تعرض أهلية عامة ومعرّفات الفروع الحالية دون Entities عابرة. Catalog تملك IProductActivityChanges: قبول تغيير النشاط يستدعيها داخل معاملة ActivityChangeService الموجودة، وتحوّل غير المتوافق من Published إلىDraft وتضيف Product.ActivityChange.Draft Audit، ثم تحفظ Store والطلب والمنتجات وAudit معًا في Save/Commit واحدة. العقد لا يحفظ أويبدأ Transaction منفردة. Pending والرفض يبقيان المنتجات والنشاط القديم كما هما.
 
-نجح Build0/0 و62 حالة مركزة، تشمل مصفوفة سياسة النشر وHTTP وrollback بعد حفظ جميع التغييرات فعليًا، وسباق RowVersion يراجع المعاملة الخارجية، وتزامن نشر/تعديل حقيقي مع قبول النشاط. هذه اختبارات metadata للصور؛ الرحلة الفعلية بعد S05/S06. مجموعة Postman تشمل11 طلبًا حتى S04؛ تدقيق JSON/JS ومحاكاة CSRF/HTTPS فقط، والتجربة الشخصية Deferred. الصور غير المرفوعة في رحلة Postman ستمنع النشر400 حتى تجهز S06.
+نجح Build0/0 و62 حالة مركزة، تشمل مصفوفة سياسة النشر وHTTP وrollback بعد حفظ جميع التغييرات فعليًا، وسباق RowVersion يراجع المعاملة الخارجية، وتزامن نشر/تعديل حقيقي مع قبول النشاط. هذه اختبارات metadata للصور؛ الرحلة الفعلية بعد S05/S06. أضيفت4 طلبات في S04؛ النسخة الحالية16 طلبًا حتى S06؛ تدقيق JSON/JS ومحاكاة CSRF/HTTPS فقط، والتجربة الشخصية Deferred. ارفع صورة فعلية عبر S06 قبل النشر؛ المنتج بلا صور يعيد400.
 
 ## S05 — معالجة صور المنتج فوق تخزين P04
 
@@ -75,3 +75,23 @@ IProductService/ProductService أصبحا اسمي عقد/خدمة المنتج 
 IFileStorage.WriteProductImagesAsync يعيد StoredProductImages عبر LocalFileStorage نفسها وmanifest الملكية/البصمة/الصلاحيات نفسها. لا جذر تخزين ثانٍ أوصيغة ملف ملكية جديدة. كتابة display ثمthumbnail ليست Atomic؛ عند فشل الثانية قد تبقى الأولى كمرشح مملوك للتعويض، ولا يُحذف الملف السابق لمجرد الاصطدام. S06 تضيف ربطSQL والتعويض تحت أقفال وفحص المراجع ونوايا الحذف قبل تمكينuploadHTTP.
 
 تشمل اختباراتS05 صورة4096مربعة فعلية، وعدم التكبير، ومدخلًا عشوائيًا بين2و8MiB يقبلهProduct ويرفضهLogo، وEXIF/GPS/اتجاهJPEG، والملفات المزيفة والتالفة وSVG/GIF/APNG والبيانات اللاحقة لـPNG والأبعاد/الحجم الزائدين، ومفاتيح path غير المسموحة، وفشل الزوج جزئيًا واستمرارقراءته عبرinstance جديدة. تبقى رحلةرفعHTTPوالـDockerومرجعSQLواستمرارالحاويات والتعويض لخطوةS06. التجربةالشخصيةوالشرحDeferred.
+
+## S06 — ربط الملفات ببيانات SQL
+
+| الطريقة والمسار بعد `/api/v1` | المدخل أو النتيجة |
+| --- | --- |
+| POST `/merchants/products/{id}/images` | multipart: rowVersion وfile؛ يعيد ProductDto ونسخة جديدة |
+| PUT `/merchants/products/{id}/images/{imageId}/primary` | JSON rowVersion؛ يختار الرئيسية |
+| DELETE `/merchants/products/{id}/images/{imageId}` | JSON rowVersion؛ يرفض آخر صورة في Published409 |
+| GET `/merchants/products/{id}/images/{imageId}/{variant}` | قراءة خاصة للمالك؛ variant إما display أوthumbnail |
+| GET `/products/{id}/images/{imageId}/{variant}` | قراءة عامة تعيد فحص أهلية المنتج والمتجر والحساب والتصنيف |
+
+لا يقبل مسار الملفات اسمًا أو مفتاحًا من المستخدم. اسم multipart وContent-Type غير موثوقين؛ المحتوى وحده يحدد PNG/JPEG الصالح. حد الملف8MiB مع8192 بايت إضافية لغلاف الطلب. المسارات الخاصة تحتاج Cookie وسياسة VerifiedMerchantSetup، والتغييرات CSRF وحد معدل Mutations. Pending يستطيع الرفع والقراءة الخاصة؛ لا نشر أو قراءة عامة قبل Approved. الاستجابات PNG ثابتة وno-store وnosniff؛ مفاتيح التخزين غير موجودة في DTO أوURL. تعاد أهلية الصورة بعد قراءة الملف أيضًا لحماية التغيير المتزامن في الإخفاء.
+
+ProductImageService تشترك مع ProductService في فحص الملكية وDTO، وتستعمل UoW الحالية. تولّد مفتاحين، وتقفلهما بترتيب ثابت، وتكتب المتغيرين، ثم تحفظ metadata وLastUpdatedAt وAudit في معاملة SQL واحدة. اللمس يفرض UPDATE حتى عند ساعة ثابتة. SQL والملفات ليستا Atomic؛ الفشل يعوّض المفتاحين بعد التخلص من المعاملة فقط. Commit المبهم لا يبرر حذف ملف: قفل المفتاح وإعادة قراءة كل المراجع الملتزمة يقرران الحذف، وأي فشل في القرار يحتفظ بالملف للمصالحة.
+
+IStoredImageReferences عقد Shared؛ Merchants تفحص LogoKey، وCatalog تفحص DisplayKey وThumbnailKey لكل الصور، بما فيها Draft والمحتوى غير العام. لا Entities عابرة بين الوحدات. StoredImageCleanup هي نواة الفحص المشتركة؛ LogoCleanup والرسالة Merchants.DeleteLogo.v1 والوظيفة الدورية merchant-logo-reconciliation-v1 محفوظة للتوافق. الرسالة الجديدة Storage.DeleteImage.v1 تشفّر المفتاح وتنفذ الفحص نفسه بعد Commit؛ لا orphan job ثانية. مستهلكا الحذف يحلان التخزين عند معالجة نوع رسالتهما فقط حتى لا يعطّل غياب volume رسائل OTP.
+
+إزالة الصورة تحفظ نيّتي حذف وAudit مع إزالة metadata؛ الملفات تبقى إلى تنفيذ Outbox. اختيار الرئيسية يخفض القديمة في SQL قبل ترقية الجديدة داخل المعاملة نفسها، وإزالة الرئيسية تزيل صفها قبل الترقية، لحفظ filtered unique index دون افتراض ترتيب EF. rollback يعيد كليهما والسجل والنوايا.
+
+LocalFileStorage تنشر الملفات بإنشاء حصري CreateNew وflush؛ لا استبدال بمسار أو نقل متسابق. تفحص أي مسار قائم، بما فيه مجلد. لا تنشر SQL المفتاح قبل اكتمال الملف وmanifest. الكتابة المنقطعة أو البقايا مجهولة الملكية تبقى دون حذف تخميني. فشل CI46248713902 ونتائج إصلاحه موثقة في S05؛ نتائج S06 الحالية لا تزال Pending حتى انتهاء SQL/HTTP وDocker.

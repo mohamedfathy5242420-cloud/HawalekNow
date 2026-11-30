@@ -125,12 +125,12 @@ public sealed class StorePersistenceTests(SqlDatabase database) : IClassFixture<
             var intent = Assert.Single(await read.Set<OutboxMessage>().Where(value => value.Kind == LogoDeleteHandler.KindName && value.SubjectId == owner.Id).ToArrayAsync());
             Assert.Equal(OutboxState.Pending, intent.State); Assert.DoesNotContain(oldKey, intent.ProtectedPayload);
             var payload = new PayloadProtection(TestIdentityConfiguration.Create(database.ConnectionString, database.IdentifierKey)).Unprotect<LogoDeletePayload>(intent.Kind, intent.ProtectedPayload);
-            var cleanup = new LogoCleanup(read, files, new StoredFileLock(read)); Assert.True(await cleanup.DeleteUnreferencedAsync(payload.Key, default));
+            var cleanup = StoreTestData.LogoCleanup(read, files); Assert.True(await cleanup.DeleteUnreferencedAsync(payload.Key, default));
             Assert.False(await cleanup.DeleteUnreferencedAsync(newKey, default));
         }
         Assert.Null(await files.ReadImageAsync(oldKey, default)); Assert.NotNull(await files.ReadImageAsync(newKey, default));
         await using (var context = database.CreateContext()) Assert.False((await StoreTestData.Service(database, context, files).ChangeLogoAsync(owner.Id, store.Id, store.RowVersion, null, default)).Value.HasLogo);
-        await using (var context = database.CreateContext()) Assert.True(await new LogoCleanup(context, files, new StoredFileLock(context)).DeleteUnreferencedAsync(newKey, default));
+        await using (var context = database.CreateContext()) Assert.True(await StoreTestData.LogoCleanup(context, files).DeleteUnreferencedAsync(newKey, default));
         Assert.Null(await files.ReadImageAsync(newKey, default));
     }
 

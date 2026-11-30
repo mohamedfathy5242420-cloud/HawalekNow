@@ -2,7 +2,7 @@
   "info": {
     "name": "HawalekNow P05 Catalog products",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "P05 InProgress, currently S03 Draft operations. Personal execution and educational walkthrough remain Deferred; UserApproval/V4 Pending. Use an isolated local review database and trusted HTTPS with certificate validation. Configure confirmed Merchant credentials and prepare a store/branch using P04. Pick requests deliberately, refresh versions after each mutation, and never run unrelated decisions blindly. This file does not claim phase completion. Publishing, uploads, trash and Admin requests will be added with their implemented steps. S04 adds category assignment, publishing, current-eligibility public read and listing removal. Published requires one to five images with a primary, at least one valid branch listing and a matching active category. S04 automated policy tests use image metadata fixtures; real upload requests arrive in S05/S06. Publishing an image-free Postman Draft currently returns400, and a Pending merchant returns403. Pick requests deliberately; personal trial remains Deferred."
+    "description": "P05 InProgress through S06 implementation; UserApproval/V4 Pending and personal execution/teaching Deferred. Use a fixture-owned local review database and trusted HTTPS with certificate validation. Configure confirmed Merchant credentials and prepare a store plus branches using P04. Choose requests deliberately: create Draft, add branch price/availability, select compatible active category, upload1–5 real files in S06, select primary, then publish in S04. Pending merchants can prepare privately but cannot publish. The upload uses a selected local file; no storage key/path is sent to the server. Public metadata and photos recheck live account/store/category eligibility. Repeat uploads only with fresh rowversion and choose display/thumbnail via imageVariant. Removal requests are optional actions, not a blind collection-run recipe. S07–S09/final delivery validation remain pending; no phase completion or personal Postman trial is claimed."
   },
   "event": [
     {
@@ -435,6 +435,199 @@
                   "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
                   "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
                   "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "S06 - image actions; upload before publishing, choose removals deliberately",
+      "item": [
+        {
+          "name": "Upload one real PNG or JPEG (select a local file)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/images",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "rowVersion",
+                  "type": "text",
+                  "value": "{{productRowVersion}}"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "  const imageId = pm.environment.get('imageId');",
+                  "  const image = (value.images || []).find(item => item.id === imageId) || (value.images || [])[0];",
+                  "  pm.environment.set('imageId', image ? image.id : '');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read own Draft or Published image variant",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/images/{{imageId}}/{{imageVariant}}",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "pm.test('Private normalized PNG response', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('image/png'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); pm.expect(pm.response.headers.get('X-Content-Type-Options')).to.eql('nosniff'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Select chosen image as primary",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/images/{{imageId}}/primary",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rowVersion\": \"{{productRowVersion}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "  const imageId = pm.environment.get('imageId');",
+                  "  const image = (value.images || []).find(item => item.id === imageId) || (value.images || [])[0];",
+                  "  pm.environment.set('imageId', image ? image.id : '');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Public image after eligible publication",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/images/{{imageId}}/{{imageVariant}}",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "pm.test('Private normalized PNG response', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('image/png'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); pm.expect(pm.response.headers.get('X-Content-Type-Options')).to.eql('nosniff'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove chosen image; last Published image returns409",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/images/{{imageId}}",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rowVersion\": \"{{productRowVersion}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const value = pm.response.json();",
+                  "  pm.environment.set('productId', value.id);",
+                  "  pm.environment.set('productRowVersion', value.rowVersion);",
+                  "  const branch = (pm.environment.get('branchId') || '').toLowerCase();",
+                  "  const listing = (value.listings || []).find(item => item.branchId.toLowerCase() === branch);",
+                  "  if (listing) pm.environment.set('listingRowVersion', listing.rowVersion);",
+                  "  const imageId = pm.environment.get('imageId');",
+                  "  const image = (value.images || []).find(item => item.id === imageId) || (value.images || [])[0];",
+                  "  pm.environment.set('imageId', image ? image.id : '');",
                   "}"
                 ]
               }

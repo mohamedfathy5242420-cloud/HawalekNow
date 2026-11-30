@@ -158,7 +158,7 @@ jobs:
       - name: Verify application startup and environment gates in Docker
         shell: pwsh
         run: ./docker/smoke-api.ps1 -Image hawaleknow/api:p01-ci
-      - name: Verify store-file persistence across real process/container restarts and unrelated-user denial
+      - name: Verify logo and product variants across real process/container restarts and unrelated-user denial
         shell: pwsh
         run: ./docker/test-store-files.ps1 -Image hawaleknow/api:p01-ci
       - name: Build the existing SQL Full Text image

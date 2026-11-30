@@ -5,6 +5,7 @@ using HawalekNow.Infrastructure.Shared.Persistence;
 using HawalekNow.Infrastructure.Shared.Storage;
 using HawalekNow.Infrastructure.Shared.Messaging;
 using HawalekNow.Application.Shared.Messaging;
+using HawalekNow.Application.Shared.Storage;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -49,6 +50,8 @@ public static class MerchantRegistration
 
     public static IServiceCollection AddMerchantStores(this IServiceCollection services) => services
         .AddLocalFileStorage().AddScoped<StoredFileLock>().AddScoped<MerchantStoreAccess>()
+        .AddScoped<StoredImageCleanup>().AddScoped<StoredImageDeletionIntents>()
+        .AddScoped<IStoredImageReferences, StoreImageReferences>().AddScoped<IOutboxHandler, StoredImageDeleteHandler>()
         .AddScoped<HawalekNow.Application.Modules.Merchants.Contracts.IStoreContentAccess, StoreContentAccess>()
         .AddScoped<LogoCleanup>().AddScoped<LogoReconciliationJob>()
         .AddScoped<IOutboxHandler, LogoDeleteHandler>()
