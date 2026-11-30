@@ -774,6 +774,34 @@
       "exitCode": 0,
       "command": "try { ./docker/test-store-files.ps1 -Image hawaleknow/api:p04-post-merge-01dc8f6; throw 'unexpected acceptance' } catch { if($_.Exception.Message -ne 'Commit the tested production source before verifying its image.'){throw} }",
       "scope": "Expected rejection before Docker: guard compares HEAD, detecting staged and unstaged production source plus verifier/helper changes. Not a runtime persistence test."
+    },
+    {
+      "name": "S06Docker",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./docker/test-api-build-context.ps1 -Image hawaleknow/api:p05-s06-072c81d -KeepImage -ReportPath tmp/p05-s06-docker/context.json; ./docker/smoke-api.ps1 -Image hawaleknow/api:p05-s06-072c81d -ReportPath tmp/p05-s06-docker/runtime.json; ./docker/test-store-files.ps1 -Image hawaleknow/api:p05-s06-072c81d -ReportPath tmp/p05-s06-docker/storage.json",
+      "sourceHead": "072c81d778c50d8f6d05644869c265652c1018ce",
+      "receipts": [
+        "planning/phase-05/docker-s06-verification.json",
+        "planning/phase-05/storage-s06-verification.json"
+      ],
+      "logs": [
+        "tmp/p05-s06-docker/context.log",
+        "tmp/p05-s06-docker/runtime.log",
+        "tmp/p05-s06-docker/storage.log"
+      ],
+      "scope": "234 allowed/82 forbidden context fixtures; canonical seed/storage license artifacts passed; isolated API liveness/correlation/safe404/Production documentation gate. Smoke accepts Image only and ignored the extra ReportPath argument; its proof is runtime.log, no runtime JSON claimed. Actual host process restart, Docker restart same container and recreation different ID preserve logo/display1600x800/thumbnail320x160 hashes/dimensions. UID65534 denied all3 known existing images;0700/0600; owned volume retained. No SQL/application migrations in Docker verifier."
+    },
+    {
+      "name": "S06VerifiedGovernance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1",
+      "logs": [
+        "tmp/p05-s06-verified-roadmap.log",
+        "tmp/p05-s06-verified-gates.log"
+      ],
+      "scope": "Current S06 InReview/Verified accepted after actual Docker receipts and InternalReady handoff;16 unauthorized states rejected. Phase InProgress, all human approvals Pending and P06 not started."
     }
   ]
 }

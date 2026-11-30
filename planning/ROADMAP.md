@@ -504,7 +504,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P05-S06 Storage abstraction
 
-- Status: InProgress؛ ExecutionStatus: InProgress؛ VerificationStatus: Pending؛ UserApproval: Pending؛ V4: Pending؛ [سجل التنفيذ](phase-05/steps/S06.md).
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [سجل التنفيذ](phase-05/steps/S06.md).
 
 - الاعتمادات السابقة: [P05-S05](#p05-s05).
 - المخرج المطلوب: Local storage داخل Docker وMetadata في SQL.
