@@ -40,25 +40,23 @@ public sealed class LocalFileStorage(string root, TimeProvider clock) : IFileSto
             decoded.Width, decoded.Height, decoded.Bytes.LongLength, clock.GetUtcNow());
         var metadata = JsonSerializer.SerializeToUtf8Bytes(manifest);
         var blob = Blob(key); var record = Record(key);
-        if (File.Exists(blob) || File.Exists(record)) throw new StorageIntegrityException();
-        var temporaryBlob = blob + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        var temporaryRecord = record + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        var moved = false; var blobReady = false; var recordReady = false;
+        if (Path.Exists(blob) || Path.Exists(record)) throw new StorageIntegrityException();
+        var blobReady = false;
         try
         {
-            await WritePrivateAsync(temporaryBlob, decoded.Bytes, cancellationToken); blobReady = true;
-            await WritePrivateAsync(temporaryRecord, metadata, cancellationToken); recordReady = true;
             PrivateStoragePermissions.Require(directory, true);
-            File.Move(temporaryBlob, blob, false); moved = true;
-            File.Move(temporaryRecord, record, false);
+            // CreateNew is an atomic exclusive create on both Windows and Linux. Moving two temporary
+            // files with overwrite:false can race on Unix: a competing rename can replace a blob
+            // before the manifest move fails. No attempt may overwrite or remove another winner.
+            // SQL never publishes this key until both private writes have completed and been flushed.
+            await WritePrivateAsync(blob, decoded.Bytes, cancellationToken); blobReady = true;
+            await WritePrivateAsync(record, metadata, cancellationToken);
             return Info(manifest);
         }
         catch
         {
-            // Only exact bytes produced by this attempt may be removed; partial/changed files are retained.
-            if (blobReady) TryDeleteExact(temporaryBlob, decoded.Bytes);
-            if (recordReady) TryDeleteExact(temporaryRecord, metadata);
-            if (moved) TryDeleteExact(blob, decoded.Bytes);
+            // An incomplete exclusive write is retained; only a fully written owned candidate is removed.
+            if (blobReady) TryDeleteExact(blob, decoded.Bytes);
             throw;
         }
     }

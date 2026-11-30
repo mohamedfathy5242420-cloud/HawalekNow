@@ -29,7 +29,7 @@ public static class LogoImageDecoder
         // Common hard ceiling; each profile is checked by a metadata-only ping BEFORE pixel decoding.
         ResourceLimits.Width = ImageStorageLimits.ProductMaxDimension; ResourceLimits.Height = ImageStorageLimits.ProductMaxDimension;
         // ImageMagick needs cache bookkeeping headroom at an exact-area boundary (Disk remains0).
-        // The ping and decoded dimensions still enforce the strict4096 business input ceiling.
+        // The ping and decoded dimensions still enforce the strict4096 input ceiling.
         ResourceLimits.Area = (ImageStorageLimits.ProductMaxDimension + 1) * (ImageStorageLimits.ProductMaxDimension + 1);
         ResourceLimits.Memory = 128 * 1024 * 1024; ResourceLimits.MaxMemoryRequest = 128 * 1024 * 1024;
         // Native pixel-cache checks require a limit above the one-image list length.

@@ -582,6 +582,63 @@
         "tmp/p05-s05-gates.log"
       ],
       "scope": "Roadmap links and authorization state verified; 16 invalid P05 states rejected. TARGET_SCHEDULE remains untracked and SHA256 unchanged."
+    },
+    {
+      "name": "S05FirstCI",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs -ExpectedHead 5a202d0f01b44438941e1d517c52c8dcee61ffd1 -RunId 46248713902",
+      "sourceHead": "5a202d0f01b44438941e1d517c52c8dcee61ffd1",
+      "runId": 46248713902,
+      "receipt": "planning/phase-05/ci-s05-first-verification.json",
+      "passed": 697,
+      "failed": 1,
+      "skipped": 0,
+      "scope": "47 Architecture+240 Unit+410 Integration passed; LocalFileStorage concurrent same-key write failed on Linux with missing blob after racing temporary-file moves. Documentation and Docker jobs passed; backend format skipped after test failure. Fix uses exclusive CreateNew publication, pending verification."
+    },
+    {
+      "name": "S05CIFixLocalTestAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~LocalFileStorageTests|FullyQualifiedName~ProductImageStorageTests'",
+      "log": "tmp/p05-s05-ci-fix-tests.log",
+      "scope": "Test run aborted before cases: vstest could not connect to testhost after90seconds. No passing cases claimed. Rerun through proper execution permissions, keeping original failure."
+    },
+    {
+      "name": "S05CIFixFirstAuthorizedRetry",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~LocalFileStorageTests|FullyQualifiedName~ProductImageStorageTests'",
+      "log": "tmp/p05-s05-ci-fix-tests-authorized.log",
+      "passed": 41,
+      "failed": 1,
+      "skipped": 0,
+      "scope": "Exclusive-create same-key race passed. Existing foreign-directory collision produced UnauthorizedAccessException on Windows rather than the storage integrity contract. Detect any existing path before exclusive creation; assertions unchanged."
+    },
+    {
+      "name": "S05CIFixLinuxRaceDiagnostic",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 256m --pids-limit 64 --mount 'type=bind,source=D:/HwalekNow/tmp/p05-exclusive-probe/publish,target=/probe,readonly' --tmpfs '/tmp:rw,nosuid,noexec,size=64m' --tmpfs '/work:rw,nosuid,noexec,size=32m,mode=1777' --entrypoint dotnet hawaleknow/api:p04-post-merge-01dc8f6 /probe/Probe.dll /work/images",
+      "log": "tmp/p05-exclusive-probe/linux.log",
+      "scope": "100 real Linux same-key write races using current local storage library in isolated no-network/no-SQL container, exactly1 writer and intact image after every race. Narrow diagnostic only; not CI or exact-head image receipt."
+    },
+    {
+      "name": "S05CIFixVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1; dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~LocalFileStorageTests|FullyQualifiedName~ProductImageStorageTests'; dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Infrastructure/Shared/Storage/LocalFileStorage.cs backend/src/HawalekNow.Infrastructure/Shared/Storage/LogoImageDecoder.cs backend/tests/IntegrationTests/LocalFileStorageTests.cs",
+      "logs": [
+        "tmp/p05-s06-tests-build.log",
+        "tmp/p05-s05-ci-fix-tests-final.log",
+        "tmp/p05-s05-ci-fix-format.log"
+      ],
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Full build0/0; all23 existing local storage+19 product storage cases passed in one process; focused format verification0. Linux100-race diagnostic separate. Corrected CI head still required; unrelated S06 files remain uncommitted."
     }
   ]
 }

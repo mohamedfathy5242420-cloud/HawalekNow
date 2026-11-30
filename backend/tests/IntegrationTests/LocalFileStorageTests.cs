@@ -106,14 +106,15 @@ public sealed class LocalFileStorageTests
     public async Task Concurrent_writes_never_overwrite_an_existing_key()
     {
         var root = Root(); var key = Key(); var first = new LocalFileStorage(root, TimeProvider.System); var second = new LocalFileStorage(root, TimeProvider.System);
-        async Task<bool> Write(LocalFileStorage storage)
+        async Task<bool> Write(LocalFileStorage storage, int width)
         {
-            try { await storage.WriteImageAsync(key, new MemoryStream(StorageTestImages.Png()), default); return true; }
+            try { await storage.WriteImageAsync(key, new MemoryStream(StorageTestImages.Png(width, 2)), default); return true; }
             catch (IOException) { return false; }
         }
-        var results = await Task.WhenAll(Write(first), Write(second));
+        var results = await Task.WhenAll(Write(first, 2), Write(second, 3));
         Assert.Single(results, value => value); Assert.Single(results, value => !value);
-        Assert.NotNull(await new LocalFileStorage(root, TimeProvider.System).ReadImageAsync(key, default));
+        var bytes = await new LocalFileStorage(root, TimeProvider.System).ReadImageAsync(key, default); Assert.NotNull(bytes);
+        using var image = new ImageMagick.MagickImage(bytes); Assert.Equal(results[0] ? 2u : 3u, image.Width);
         Assert.Single(Directory.EnumerateFiles(root, "*.png")); Assert.Single(Directory.EnumerateFiles(root, "*.json"));
     }
 
