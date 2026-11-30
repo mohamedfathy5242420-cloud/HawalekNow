@@ -526,6 +526,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P05-S08 الحذف والاسترجاع
 
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [سجل التنفيذ](phase-05/steps/S08.md).
+
 - الاعتمادات السابقة: [P05-S07](#p05-s07).
 - المخرج المطلوب: Trash لمدة 30 يومًا واستعادة وجدولة حذف الصور النهائي.
 - بوابة التحقق: V2 transitions وV3 Hangfire cleanup.

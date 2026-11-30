@@ -872,6 +872,158 @@
         "tmp/p05-s07-gates.log"
       ],
       "scope": "Current S07 InReview/Verified and InternalReady S08 handoff accepted;16 invalid states rejected. Phase InProgress; all human approvals Pending, personal/teaching Deferred, P06 not started. Protected schedule remains untracked with original SHA256."
+    },
+    {
+      "name": "S08MigrationScaffoldAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet ef migrations add P05ProductTrash --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Api --output-dir Shared/Persistence/Migrations --configuration Release --no-build",
+      "log": "tmp/p05-s08-migration-scaffold.log",
+      "scope": "Incorrect API startup project lacks EF.Design by design; correct recorded S01/S02 pattern uses Infrastructure startup, already containing pinned EF.Design10.0.14. No package added and no database migration/application connection performed."
+    },
+    {
+      "name": "S07CI",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs -ExpectedHead 737d24455ce24548a2fb4003616828ca226b702b -RunId 46397376563; ./tmp/p05-github.ps1 -Mode Logs -ExpectedHead 737d24455ce24548a2fb4003616828ca226b702b -JobId 141774727462",
+      "sourceHead": "737d24455ce24548a2fb4003616828ca226b702b",
+      "runId": 46397376563,
+      "receipt": "planning/phase-05/ci-s07-verification.json",
+      "passed": 728,
+      "architecture": 47,
+      "integration": 441,
+      "unit": 240,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All3 jobs successful, build0/0, full tests and format. S07 head only; uncommitted S08 is not covered."
+    },
+    {
+      "name": "S08MigrationScaffold",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet tool run dotnet-ef migrations add P05ProductTrash --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Infrastructure --output-dir Shared/Persistence/Migrations --configuration Release --no-build",
+      "log": "tmp/p05-s08-migration-infrastructure.log",
+      "scope": "Generated20261130102106_P05ProductTrash and snapshot using offline DesignOnly connection; no database update or application migration, no new package."
+    },
+    {
+      "name": "S08DomainCore",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1; dotnet test backend/tests/UnitTests/HawalekNow.UnitTests.csproj -c Release --no-build --no-restore --filter FullyQualifiedName~ProductTrashTests",
+      "logs": [
+        "tmp/p05-s08-core-build.log",
+        "tmp/p05-s08-domain-tests.log"
+      ],
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Core schema/lifecycle source build0/0 and7 new domain transitions passed. Does not prove HTTP/SQL/Hangfire/Identity integration or full S08 completion."
+    },
+    {
+      "name": "S08HttpBuildAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s08-http-build.log",
+      "scope": "New test referenced ApplicationUser without its Infrastructure.Identity namespace. Production core build/domain7 previously passed; SQL/HTTP tests did not start. Added missing test import, no production/security change."
+    },
+    {
+      "name": "S08FirstIntegration",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductTrash|FullyQualifiedName~ProductPurgeTests|FullyQualifiedName~ProductAccountLifecycleTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s08-integration-tests.log",
+      "passed": 57,
+      "architecture": 1,
+      "integration": 49,
+      "unit": 7,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "22 new real SQL/HTTP/Hangfire/Identity integration cases+27 foundation regressions,7 domain transitions and1 semantic architecture case passed. Actual scheduled SQL job survived host restart and duplicate workers; real lost Hangfire ACK, lost purge Commit ACK, after-save rollback, old-generation/restore/deadline races, cross-column live refs, real Identity OTP recovery/final purge/cascade rollback, Trash immutable/paging/security and reversible migration/SQL constraints. Broader existing Identity/store/availability/activity/publication regression and final format still pending."
+    },
+    {
+      "name": "S08RegressionInterrupted",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter existing Identity/store/product regressions -Diagnostics",
+      "log": "tmp/p05-s08-regression-tests.log",
+      "scope": "Runner explicitly interrupted by user stop before terminal results. Not a completed test run, no passing count claimed. Resumed separately after explicit user تابع; source unchanged."
+    },
+    {
+      "log": "tmp/p05-s08-integration-build.log",
+      "status": "Passed",
+      "warnings": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "errors": 0,
+      "name": "S08Build",
+      "exitCode": 0
+    },
+    {
+      "architecture": 1,
+      "exitCode": 0,
+      "log": "tmp/p05-s08-integration-tests.log",
+      "failed": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductTrash|FullyQualifiedName~ProductPurgeTests|FullyQualifiedName~ProductAccountLifecycleTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "passed": 57,
+      "unit": 7,
+      "skipped": 0,
+      "name": "S08Tests",
+      "scope": "Complete new lifecycle integration/domain/foundation selection; unchanged C# source since this terminal successful run.22 new real SQL/HTTP/Hangfire/Identity integration cases plus27 existing foundation,7 domain,1 architecture. Full phase regression and exact-head CI still required.",
+      "status": "Passed",
+      "integration": 49
+    },
+    {
+      "log": "tmp/p05-s08-integration-tests.log",
+      "status": "Passed",
+      "scope": "Actual fixture-owned SQL databases only. Reversible migration and constraints, scheduling/worker restart/retry/duplicate/lost ACK, purge and restore races, transactional rollback after actual SQL, live shared refs and Identity OTP/recovery/final cascade rollback. Application database untouched.",
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductTrash|FullyQualifiedName~ProductPurgeTests|FullyQualifiedName~ProductAccountLifecycleTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "name": "S08Sql",
+      "exitCode": 0
+    },
+    {
+      "observedFailed": 0,
+      "log": "tmp/p05-s08-regression-resume-tests.log",
+      "status": "Unavailable",
+      "scope": "Terminal Test Run Successful/68 integration cases observed after explicit user resume. Original runner session metadata was lost to output truncation; attached Process.ExitCode returned null, so monitor exit0 is NOT original runner exit proof. Not counted as a separate Passed exit0 gate. Full final suite/CI remain required.",
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter AccountLifecycleTests|StoreHttpTests|StorePersistenceTests|StoreFileRecoveryTests|ProductAvailabilityTests|ProductActivityIntegrationTests|ProductPublicationHttpTests -Diagnostics",
+      "name": "S08RegressionObservation",
+      "observedPassed": 68
+    },
+    {
+      "log": "tmp/p05-s08-format-resume.log",
+      "status": "Passed",
+      "scope": "Actual terminal runner45690 exit0 and persisted0. No C# source change since S08 integration57.",
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include changed and new S08 C# files",
+      "name": "S08FormatVerification",
+      "exitCode": 0
+    },
+    {
+      "log": "tmp/p05-s08-postman-resume.log",
+      "status": "Passed",
+      "scope": "21 requests; syntax, fresh-CSRF wiring, trusted-local-HTTPS and secret defaults; mocked execution only. Personal trials Deferred.",
+      "command": "node backend/postman/verify-p05.cjs",
+      "name": "S08Postman",
+      "exitCode": 0
+    },
+    {
+      "name": "S08GovernanceAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "git diff --cached --check",
+      "scope": "Roadmap and16 negative gates passed, but four edited Markdown files had blank lines at EOF. Whitespace corrected; no source/runtime change."
+    },
+    {
+      "name": "S08Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1; git diff --cached --check",
+      "logs": [
+        "tmp/p05-s08-roadmap.log",
+        "tmp/p05-s08-gates.log"
+      ],
+      "scope": "Roadmap/current state accepted and16 invalid states rejected; final diff check after EOF whitespace correction required before commit. S08 technically Verified; phase InProgress and UserApproval/V4 Pending, personal/teaching Deferred, P06 not started."
     }
   ]
 }

@@ -3,7 +3,7 @@
 آخر تحديث: 2026-11-30
 
 - Phase: P05
-- Step: P05-S07
+- Step: P05-S08
 - Status: InProgress
 - ExecutionMode: Phase
 - UserApproval: Pending
@@ -15,8 +15,8 @@
 - ExecutionAuthorization: D023
 - BaseMain: 01dc8f631add967852cc134cb0113967845a75e3
 - P06Status: NotStarted
-- ActiveStepFile: planning/phase-05/steps/S07.md
-- NextStep: بدء S08 بعد تثبيت تسليم S07 المتحقق منه؛ لا دمج P05 أوP06.
+- ActiveStepFile: planning/phase-05/steps/S08.md
+- NextStep: تحقق S08 تقنيًا ثم S09 داخل إذن P05؛ لا دمج P05 أوP06.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
 
 أغلقت P04 تقنيًا ودمجت PR #11 مع حفظ فرعها؛ نجحت فحوص ما بعد الدمج وCI main46195718006 على SHA أعلاه. [الإيصال](../planning/phase-04/MERGE_RECEIPT.md)، [الأدلة](../planning/phase-04/merge-verification.json)، و[الحالة المغلقة التاريخية](P04_CLOSED_STATE.md).
@@ -50,3 +50,7 @@ P05-S01 محفوظة ومرفوعة عندdadfb85؛ S02 تحققت تقنيًا:
 اكتملت CI46392369281 على مصدر S06 عند072c81d بنجاح الوظائف الثلاث؛ [الإيصال](../planning/phase-05/ci-s06-verification.json). لا تنسب إلى S07 غير المحفوظة. يتابع تحقق S07 محليًا في عمليته الفعلية.
 
 تحققت S07 تقنيًا من أول تشغيل:52 حالة وBuild0/0 وFormat، مع تحديث Published المباشر وزمن TimeProvider وغياب الإخفاء بعد180 يومًا وrollback وتزامن فعلي. تسليم S08 InternalReady، وPostman18 طلبًا دون تجربة شخصية. CI مصدر S06 ناجحة720 على072c81d فقط؛ CI الرأس التالي تتابع منفصلة.
+
+بدأت S08 بعد حفظ ورفع S07 عند737d244 ونجاح52 حالة وFormat والبوابات. يجري تنفيذ Trash30 يومًا والاسترجاع وHangfire generation fence وتكامل Identity وصور Catalog؛ S09 لم تبدأ.
+
+تحققت S08 تقنيًا:57 حالة أساسية بعملية exit0 وBuild0/0 وFormat، تشمل22 تكامل SQL/HTTP/Hangfire/Identity جديدة. ظهرت68 حالة ارتداد إضافية ناجحة دون رمز خروج مثبت، فلا تحسب كبوابة exit0 مستقلة. الإيقاف السابق محفوظ؛ تسليم S09 InternalReady. لا حزمة أوMigration تطبيق؛ UserApproval/V4 Pending والتجربة الشخصية والشرح Deferred. الفحص النهائي وCI الرأس الجديد باقيان.

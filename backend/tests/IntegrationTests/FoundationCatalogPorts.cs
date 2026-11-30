@@ -10,7 +10,13 @@ public static class FoundationCatalogPorts
 {
     public static IServiceCollection AddFoundationCatalogPorts(this IServiceCollection services) =>
         services.AddScoped<ICatalogAdministration, UnusedAdministration>().AddScoped<ICatalogQueries, UnusedQueries>()
-            .AddScoped<IProductService, UnusedProductDrafts>().AddScoped<IProductImageService, UnusedImages>();
+            .AddScoped<IProductService, UnusedProductDrafts>().AddScoped<IProductImageService, UnusedImages>().AddScoped<IProductLifecycleService, UnusedLifecycle>();
+    private sealed class UnusedLifecycle : IProductLifecycleService
+    {
+        public Task<Result<ProductDto>> DeleteAsync(Guid actorId, Guid id, string rowVersion, CancellationToken cancellationToken) => throw Unused();
+        public Task<Result<ProductDto>> RestoreAsync(Guid actorId, Guid id, string rowVersion, CancellationToken cancellationToken) => throw Unused();
+        public Task<Result<CatalogPage<ProductTrashDto>>> TrashAsync(Guid actorId, Guid storeId, int page, int pageSize, CancellationToken cancellationToken) => throw Unused();
+    }
     private sealed class UnusedImages : IProductImageService
     {
         public Task<Result<ProductDto>> UploadAsync(Guid actorId, Guid id, string rowVersion, Stream input, CancellationToken cancellationToken) => throw Unused();

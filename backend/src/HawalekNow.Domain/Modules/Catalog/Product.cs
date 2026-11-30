@@ -14,6 +14,11 @@ public sealed class Product
     public ProductStatus Status { get; private set; }
     public DateTimeOffset CreatedAt { get; private set; }
     public DateTimeOffset LastUpdatedAt { get; private set; }
+    public DateTimeOffset? DeletedAt { get; private set; }
+    public DateTimeOffset? PurgeAt { get; private set; }
+    public Guid? DeletionGeneration { get; private set; }
+    public Guid? DeletedBy { get; private set; }
+    public string? ScheduledPurgeJobId { get; private set; }
     public byte[] RowVersion { get; private set; } = [];
     private readonly List<ProductImage> images = [];
     public IReadOnlyCollection<ProductImage> Images => images.AsReadOnly();
@@ -30,6 +35,7 @@ public sealed class Product
     public void Update(ProductText text, Guid? categoryId, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(text);
+        if (DeletedAt is not null) throw new InvalidOperationException("Restore the product before editing it.");
         if (categoryId == Guid.Empty) throw new ArgumentException("An empty category is invalid.", nameof(categoryId));
         if (Status == ProductStatus.Published && categoryId is null) throw new InvalidOperationException("A published product requires a category.");
         Name = text.Name; Details = text.Details; Notes = text.Notes; CategoryId = categoryId;
@@ -41,16 +47,43 @@ public sealed class Product
 
     public bool TryPublish(bool storeEligible, ProductPublicationFacts facts, DateTimeOffset now)
     {
-        if (!storeEligible || !ContentReady(facts)) return false;
+        if (DeletedAt is not null || !storeEligible || !ContentReady(facts)) return false;
         Status = ProductStatus.Published; LastUpdatedAt = now.ToUniversalTime(); return true;
     }
 
     public void MoveToDraft(DateTimeOffset now) { Status = ProductStatus.Draft; LastUpdatedAt = now.ToUniversalTime(); }
     public void MarkUpdated(DateTimeOffset now) => LastUpdatedAt = now.ToUniversalTime();
 
+    public bool RequestDelete(Guid actorId, DateTimeOffset now)
+    {
+        if (actorId == Guid.Empty) throw new ArgumentException("A deletion actor is required.", nameof(actorId));
+        if (DeletedAt is not null) return false;
+        DeletedAt = now.ToUniversalTime(); PurgeAt = DeletedAt.Value.AddDays(30); DeletedBy = actorId;
+        DeletionGeneration = Guid.CreateVersion7(); ScheduledPurgeJobId = null; LastUpdatedAt = DeletedAt.Value;
+        return true;
+    }
+
+    public bool CanRestore(DateTimeOffset now) => DeletedAt is not null && PurgeAt is { } deadline && now < deadline;
+    public bool Restore(ProductPublicationFacts facts, DateTimeOffset now)
+    {
+        if (!CanRestore(now)) return false;
+        // Restore prior publication only while its content remains valid; public store/account eligibility
+        // is still checked independently on every read, including direct image URLs.
+        if (Status == ProductStatus.Published && !ContentReady(facts)) MoveToDraft(now);
+        DeletedAt = null; PurgeAt = null; DeletedBy = null; DeletionGeneration = null; ScheduledPurgeJobId = null;
+        LastUpdatedAt = now.ToUniversalTime(); return true;
+    }
+    public bool CanPurge(Guid generation, DateTimeOffset now) => DeletedAt is not null && DeletionGeneration == generation && PurgeAt is { } deadline && now >= deadline;
+    public void RecordPurgeSchedule(string jobId)
+    {
+        if (DeletedAt is null || string.IsNullOrWhiteSpace(jobId) || jobId.Length > 100) throw new InvalidOperationException("A current deletion and bounded job identifier are required.");
+        ScheduledPurgeJobId = jobId;
+    }
+
     public ProductImage AddImage(ImageVariant display, ImageVariant thumbnail, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(display); ArgumentNullException.ThrowIfNull(thumbnail);
+        if (DeletedAt is not null) throw new InvalidOperationException("Restore the product before adding images.");
         if (images.Count >= 5) throw new InvalidOperationException("A product has at most five images.");
         if (display.Key == thumbnail.Key || images.Any(image => image.DisplayKey == display.Key || image.ThumbnailKey == display.Key || image.DisplayKey == thumbnail.Key || image.ThumbnailKey == thumbnail.Key))
             throw new ArgumentException("Each image variant requires its own generated key.");
@@ -61,6 +94,7 @@ public sealed class Product
 
     public bool RemoveImage(Guid imageId, DateTimeOffset now)
     {
+        if (DeletedAt is not null) return false;
         var image = images.SingleOrDefault(value => value.Id == imageId);
         if (image is null) return false;
         if (Status == ProductStatus.Published && images.Count == 1) return false;
@@ -71,6 +105,7 @@ public sealed class Product
 
     public bool SelectPrimaryImage(Guid imageId, DateTimeOffset now)
     {
+        if (DeletedAt is not null) return false;
         if (images.All(value => value.Id != imageId)) return false;
         foreach (var image in images) image.SetPrimary(image.Id == imageId);
         LastUpdatedAt = now.ToUniversalTime(); return true;

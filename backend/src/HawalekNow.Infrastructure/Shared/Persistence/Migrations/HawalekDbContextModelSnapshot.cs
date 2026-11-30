@@ -185,6 +185,15 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("DeletionGeneration")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Details")
                         .IsRequired()
                         .HasMaxLength(4000)
@@ -202,11 +211,18 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
+                    b.Property<DateTimeOffset?>("PurgeAt")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
                         .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
+
+                    b.Property<string>("ScheduledPurgeJobId")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -218,6 +234,9 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
 
                     b.HasIndex("CategoryId");
 
+                    b.HasIndex("PurgeAt")
+                        .HasFilter("[DeletedAt] IS NOT NULL");
+
                     b.HasIndex("StoreId");
 
                     b.ToTable("Products", "catalog", t =>
@@ -225,6 +244,8 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                             t.HasCheckConstraint("CK_Products_Status", "[Status] IN (1,2) AND ([Status] <> 2 OR [CategoryId] IS NOT NULL)");
 
                             t.HasCheckConstraint("CK_Products_Text", "LEN(LTRIM(RTRIM([Name]))) > 0 AND LEN(LTRIM(RTRIM([Details]))) > 0");
+
+                            t.HasCheckConstraint("CK_Products_Trash", "([DeletedAt] IS NULL AND [PurgeAt] IS NULL AND [DeletionGeneration] IS NULL AND [DeletedBy] IS NULL AND [ScheduledPurgeJobId] IS NULL) OR ([DeletedAt] IS NOT NULL AND [PurgeAt] IS NOT NULL AND [PurgeAt] = DATEADD(day,30,[DeletedAt]) AND [DeletionGeneration] IS NOT NULL AND [DeletionGeneration] <> '00000000-0000-0000-0000-000000000000' AND [DeletedBy] IS NOT NULL AND [DeletedBy] <> '00000000-0000-0000-0000-000000000000' AND ([ScheduledPurgeJobId] IS NULL OR LEN(LTRIM(RTRIM([ScheduledPurgeJobId]))) > 0))");
                         });
                 });
 

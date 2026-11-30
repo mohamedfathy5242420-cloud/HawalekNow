@@ -96,7 +96,7 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
         catch (SqlException error) when (IsConflict(error)) { return Conflict(); }
     }
 
-    internal async Task<Result<(Product Product, StoreContentAccessInfo Access)>> FindOwnedAsync(Guid actorId, Guid id, bool mutation, CancellationToken cancellationToken)
+    internal async Task<Result<(Product Product, StoreContentAccessInfo Access)>> FindOwnedAsync(Guid actorId, Guid id, bool mutation, CancellationToken cancellationToken, bool allowTrashMutation = false)
     {
         var storeId = await context.Set<Product>().AsNoTracking().Where(value => value.Id == id).Select(value => (Guid?)value.StoreId).SingleOrDefaultAsync(cancellationToken);
         if (storeId is null) return Fail<(Product, StoreContentAccessInfo)>(ErrorKind.NotFound);
@@ -106,10 +106,11 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
         var product = await (mutation ? query : query.AsNoTracking()).SingleOrDefaultAsync(cancellationToken);
         if (product is null) return Fail<(Product, StoreContentAccessInfo)>(ErrorKind.NotFound);
         if (mutation) await context.Entry(product).ReloadAsync(cancellationToken);
+        if (mutation && !allowTrashMutation && product.DeletedAt is not null) return Fail<(Product, StoreContentAccessInfo)>(ErrorKind.NotFound);
         return Result<(Product, StoreContentAccessInfo)>.Success((product, access.Value));
     }
 
-    private async Task<bool> CategoryAsync(Guid? categoryId, Guid activityId, CancellationToken cancellationToken)
+    internal async Task<bool> CategoryAsync(Guid? categoryId, Guid activityId, CancellationToken cancellationToken)
     {
         if (categoryId is null) return true;
         await treeLock.AcquireAsync(cancellationToken);
@@ -129,7 +130,7 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
         return true;
     }
 
-    private async Task<ProductPublicationFacts> FactsAsync(Product product, bool categoryValid, CancellationToken cancellationToken)
+    internal async Task<ProductPublicationFacts> FactsAsync(Product product, bool categoryValid, CancellationToken cancellationToken)
     {
         var listings = await context.Set<ProductListing>().AsNoTracking().Where(value => value.ProductId == product.Id).ToListAsync(cancellationToken);
         var valid = listings.All(value => value.StoreId == product.StoreId && value.Price >= 0 && Enum.IsDefined(value.Availability));
@@ -184,7 +185,7 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
     public async Task<Result<PublicProductDto>> PublicAsync(Guid id, CancellationToken cancellationToken)
     {
         if (id == Guid.Empty) return Fail<PublicProductDto>(ErrorKind.Validation);
-        var product = await context.Set<Product>().AsNoTracking().Include(value => value.Images).SingleOrDefaultAsync(value => value.Id == id && value.Status == ProductStatus.Published, cancellationToken);
+        var product = await context.Set<Product>().AsNoTracking().Include(value => value.Images).SingleOrDefaultAsync(value => value.Id == id && value.Status == ProductStatus.Published && value.DeletedAt == null, cancellationToken);
         if (product is null) return Fail<PublicProductDto>(ErrorKind.NotFound);
         var listings = await context.Set<ProductListing>().AsNoTracking().Where(value => value.ProductId == id).OrderBy(value => value.BranchId).ToListAsync(cancellationToken);
         var store = await stores.PublicAsync(product.StoreId, listings.Select(value => value.BranchId).ToArray(), cancellationToken);
@@ -202,7 +203,7 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
         var listings = await context.Set<ProductListing>().AsNoTracking().Where(value => value.ProductId == product.Id).OrderBy(value => value.BranchId).ToListAsync(cancellationToken);
         return new(product.Id, product.StoreId, product.CategoryId, product.Name, product.Details, product.Notes, product.Status.ToString(), product.CreatedAt, product.LastUpdatedAt,
             Convert.ToBase64String(product.RowVersion), product.Images.OrderBy(value => value.Position).Select(value => new ProductImageDto(value.Id, value.Position, value.IsPrimary, value.DisplayWidth, value.DisplayHeight)).ToImmutableArray(),
-            listings.Select(value => new ProductListingDto(value.Id, value.BranchId, value.Price, value.Availability.ToString(), value.LastUpdatedAt, Convert.ToBase64String(value.RowVersion))).ToImmutableArray());
+            listings.Select(value => new ProductListingDto(value.Id, value.BranchId, value.Price, value.Availability.ToString(), value.LastUpdatedAt, Convert.ToBase64String(value.RowVersion))).ToImmutableArray(), product.DeletedAt, product.PurgeAt);
     }
     private void Touch(Product product) => context.Entry(product).Property(value => value.LastUpdatedAt).IsModified = true;
     private void Audit(Guid actorId, string operation, Guid id, DateTimeOffset now) => context.Add(AuditEntry.Record(actorId, operation, "Product", id, null, now));
