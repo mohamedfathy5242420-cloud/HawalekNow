@@ -113,7 +113,17 @@ public sealed class ProductListingPersistenceTests(SqlDatabase database) : IClas
         var product = Product.Create(seed.Store.Id, Text(), seed.Category.Id, DateTimeOffset.UtcNow); context.Add(product); await context.SaveChangesAsync();
         var version = product.RowVersion.ToArray(); var branchVersion = branch.RowVersion.ToArray();
         await context.GetService<IMigrator>().MigrateAsync("20261129074908_P05ProductModel"); context.ChangeTracker.Clear();
-        Assert.Equal(version, (await context.Set<Product>().SingleAsync(value => value.Id == product.Id)).RowVersion);
+        // The current Product model contains columns introduced after this historical schema.
+        // Project only the original column while downgraded; verify the complete entity after upgrading.
+        await context.Database.OpenConnectionAsync();
+        try
+        {
+            await using var command = context.Database.GetDbConnection().CreateCommand();
+            command.CommandText = "SELECT [RowVersion] FROM [catalog].[Products] WHERE [Id]=@id";
+            var parameter = command.CreateParameter(); parameter.ParameterName = "@id"; parameter.Value = product.Id; command.Parameters.Add(parameter);
+            Assert.Equal(version, Assert.IsType<byte[]>(await command.ExecuteScalarAsync()));
+        }
+        finally { await context.Database.CloseConnectionAsync(); }
         Assert.True(await context.Set<Store>().AnyAsync(value => value.Id == seed.Store.Id));
         Assert.Equal(branchVersion, (await context.Set<MerchantBranch>().SingleAsync(value => value.Id == branch.Id)).RowVersion);
         await context.Database.MigrateAsync(); Assert.False(context.Database.HasPendingModelChanges());

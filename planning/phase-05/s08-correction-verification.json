@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-01",
+  "baseHead": "f480db7e337b48f2755a1c876b70b4b1a2af6391",
+  "isolatedWorktree": "tmp/p05-s08-regression-fix",
+  "onlyChangedSource": "backend/tests/IntegrationTests/ProductListingPersistenceTests.cs",
+  "sourceSha256": "3E7647D9218ACFC5ACE12DFCE1E9C4B8BDCA413CC070FEB7B651082C9A38938E",
+  "build": {
+    "errors": 0,
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "focusedTest": {
+    "passed": 1,
+    "failed": 0,
+    "log": "tmp/p05-s08-fix-test.log",
+    "exitCode": 0,
+    "skipped": 0
+  },
+  "format": {
+    "exitCode": 0
+  },
+  "firstCi": "planning/phase-05/ci-s08-first-verification.json",
+  "firstCorrection": "tmp/p05-s08-fix-first-test.log",
+  "scope": "S08 isolated source only; S09 remains unstaged. No test weakening, production/schema/security/package change, or application migration. Full corrected CI pending after push."
+}

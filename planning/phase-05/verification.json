@@ -1024,6 +1024,52 @@
         "tmp/p05-s08-gates.log"
       ],
       "scope": "Roadmap/current state accepted and16 invalid states rejected; final diff check after EOF whitespace correction required before commit. S08 technically Verified; phase InProgress and UserApproval/V4 Pending, personal/teaching Deferred, P06 not started."
+    },
+    {
+      "name": "S08FirstCI",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs/Logs -ExpectedHead f480db7e337b48f2755a1c876b70b4b1a2af6391 -RunId 46406987728 -JobId 141807787667",
+      "sourceHead": "f480db7e337b48f2755a1c876b70b4b1a2af6391",
+      "runId": 46406987728,
+      "receipt": "planning/phase-05/ci-s08-first-verification.json",
+      "passed": 756,
+      "failed": 1,
+      "skipped": 0,
+      "scope": "Backend failed one pre-existing S02 reversible-migration fixture, which queried S08 columns while downgraded to S01. Other756 tests and Docker/doc jobs passed. Format skipped. Correct only the downgraded read to schema-compatible exact rowversion SQL, preserving all version assertions and full EF read after upgrade. S09 expansion paused pending isolated S08 correction verification."
+    },
+    {
+      "name": "S08FixFirstTest",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet test tmp/p05-s08-regression-fix/backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter Listing_migration_down_and_up_preserves_existing_product_and_branch_versions",
+      "log": "tmp/p05-s08-fix-first-test.log",
+      "scope": "Isolated S08 plus first test-only correction. SQL rowversion-to-text projection returned binary characters rather than expected hex. Exact assertion correctly failed. Replaced text conversion with parameterized ADO scalar byte[] and preserved original byte-for-byte version assertion; no production/schema/security change."
+    },
+    {
+      "name": "S08CorrectionTests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-s08-fix-run.ps1 (isolated f480db7 plus only ProductListingPersistenceTests correction)",
+      "log": "tmp/p05-s08-fix-test.log",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Exact historical migration fixture now passes byte-for-byte Product and Branch version assertions on downgraded S01 and after upgrade. Parameterized ADO reads only the old column; no entity mapping against newer columns while downgraded. Isolated checkout contains no S09 source."
+    },
+    {
+      "name": "S08CorrectionBuildFormat",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet restore --locked-mode; dotnet build -c Release --no-restore --disable-build-servers -m:1; dotnet format --verify-no-changes --no-restore --include ProductListingPersistenceTests.cs (isolated S08 checkout)",
+      "logs": [
+        "tmp/p05-s08-fix-restore.log",
+        "tmp/p05-s08-fix-build.log",
+        "tmp/p05-s08-fix-format.log"
+      ],
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Isolated f480db7 plus only test correction; restore/build/format terminal success, no package or production source change. Corrected CI remains pending on new head."
     }
   ]
 }
