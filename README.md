@@ -1,6 +1,6 @@
 # HawalekNow — حوالك ناو
 
-الحالة الحالية وفق D023: دُمجت P04 عند01dc8f631add967852cc134cb0113967845a75e3 ونجحت بوابة ما بعد الدمج وCI main. تحققت P05-S01–S07 تقنيًا؛ S07 اجتازت52 حالة وBuild/Format وتسليم S08 InternalReady. CI46392369281 ناجحة720 على مصدر S06 عند072c81d، وCI الرأس الأحدث تتابع مستقلة. تسليم P05 النهائي Draft PR واحدة InReview مع UserApproval/V4 Pending وتسليم P06 Draft؛ التجربة الشخصية والشرح Deferred.
+الحالة الحالية وفق D023: أغلقت ودمجت P04 عند01dc8f631add967852cc134cb0113967845a75e3 بعدنجاحالبوابة. تسلم P05-S01–S09 InReview فيDraft PR12 واحدة؛791 اختبارًا محليًا وفيCI المصدر، وBuild0/0 وlocked restore وFormat وDocker/storage ناجحة. [تقريرالتسليم](planning/phase-05/DELIVERY_REPORT.md) يفصلإيصالات المصدر وفحص رأس تحديث الوثائق المستقل. UserApproval/V4 Pending وتسليمP06 Draft؛ التجربة الشخصية والشرحDeferred، ولاReady/Merge أوP06.
 
 الفقرة التالية تحفظ سجل بدء P04 وتسليمها قبل قبول D022:
 

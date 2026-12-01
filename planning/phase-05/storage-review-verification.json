@@ -1,0 +1,20 @@
+{
+  "status": "Passed",
+  "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+  "image": "hawaleknow/api:p05-review-0c722c8",
+  "volume": "hawaleknow_p04_store_files_4113e24fa86e42fe8ef2de6dc8aa04c6",
+  "owner": "4113e24fa86e42fe8ef2de6dc8aa04c6",
+  "restart": "Passed",
+  "recreate": "Passed",
+  "initialContainerId": "6bbe772cf6a552d9467017f8974f6f2fd31a4e1d05979b67b6fe3daa9f379885",
+  "recreatedContainerId": "ce20a280ad2bf61b53d79226470607e16d46a1481906892bdb81af4b520851b7",
+  "permissions": "Passed: owner modes0700/0600; unrelated UID65534 denied each known logo/display/thumbnail and directory writes.",
+  "hostRestart": "Passed",
+  "volumeCreated": true,
+  "volumePreserved": true,
+  "imageProfiles": [
+    "Logo1x1",
+    "ProductDisplay1600x800",
+    "ProductThumbnail320x160"
+  ]
+}

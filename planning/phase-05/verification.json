@@ -1172,6 +1172,175 @@
       "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1; git diff --cached --check",
       "exitCode": 0,
       "scope": "S09 InReview/Verified and P06 Draft accepted;24 invalid states rejected, including premature phase review and unauthorized P06 readiness/approval. Full final phase requires all-suite restore/build/tests/format/docs/Git/negative gates/Docker/storage/CI/Postman/preservation and one open Draft PR. Human approvals Pending; no phase closure or P06."
+    },
+    {
+      "name": "FinalSourceManifestAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "git rev-parse sourceHead:backend/Directory.Build.props",
+      "scope": "Metadata fingerprint preparation assumed a props file that does not exist in this repository. Inspected actual tracked paths, removed nonexistent input. No build/test/runtime/source change or passing claim from failed command."
+    },
+    {
+      "name": "S09CI",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs/Logs -ExpectedHead 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a -RunId 46617999337 -JobId 142540020013",
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "runId": 46617999337,
+      "receipt": "planning/phase-05/ci-s09-verification.json",
+      "passed": 791,
+      "architecture": 47,
+      "integration": 492,
+      "unit": 252,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All3 jobs success; actual Backend log proves full791 and build0/0, with format successful in job steps. Documentation/Git/history gates46+27+43+37+24, Postman38 and Docker job also passed. Local full suite and exact-head local Docker receipts remain pending; final metadata head needs independent CI."
+    },
+    {
+      "name": "FinalGatePreparationInterrupted",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "wrapper calling test-phase-gates.ps1 then individual P02/P03/P04 gates",
+      "log": "tmp/p05-final-p01-gates.log",
+      "scope": "Stopped own pre-final fixture runner after inspection showed the generic gate script already dispatches all descendant gates. The planned outer loop would repeat them unnecessarily. Partial successful child summaries are not a completed final gate. Run the single aggregate script once after final report/evidence is assembled; no source/data/volume mutation."
+    },
+    {
+      "exitCode": 0,
+      "command": "dotnet restore backend/HawalekNow.slnx --locked-mode",
+      "log": "tmp/p05-final-restore.log",
+      "status": "Passed",
+      "name": "FinalLockedRestore"
+    },
+    {
+      "name": "FinalBuild",
+      "log": "tmp/p05-final-build.log",
+      "status": "Passed",
+      "warnings": 0,
+      "errors": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "exitCode": 0
+    },
+    {
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore",
+      "log": "tmp/p05-final-format.log",
+      "status": "Passed",
+      "name": "FinalFormat"
+    },
+    {
+      "failed": 0,
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "architecture": 47,
+      "integration": 492,
+      "scope": "Entire solution, no filter. All three terminal summaries and persisted original runner exit0. Locked restore/Release build0/0/full format0 preceded it. Fixture-owned SQL/HTTP/Hangfire/mail only; no application migration. Source/test trees unchanged from saved S09 head.",
+      "log": "tmp/p05-final-tests.log",
+      "unit": 252,
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Diagnostics",
+      "passed": 791,
+      "status": "Passed",
+      "skipped": 0,
+      "name": "FinalTests"
+    },
+    {
+      "scope": "Exact archived source;249 allowed/82 forbidden,3 seed resources and licenses,116 clean published files; non-root/read-only runtime health/correlation/404/Production docs. Smoke is not SQL/mail readiness.",
+      "exitCode": 0,
+      "receipt": "planning/phase-05/docker-review-verification.json",
+      "name": "FinalDocker",
+      "command": "./docker/test-api-build-context.ps1 -Image hawaleknow/api:p05-review-0c722c8 -KeepImage -ReportPath planning/phase-05/docker-review-verification.json; ./docker/smoke-api.ps1 -Image hawaleknow/api:p05-review-0c722c8",
+      "status": "Passed",
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "logs": [
+        "tmp/p05-final-docker-build.log",
+        "tmp/p05-final-docker-smoke.log"
+      ]
+    },
+    {
+      "scope": "Actual host restart, docker restart, different-container recreation; logo/display/thumbnail dimensions and byte hashes persist;0700/0600 and unrelated UID denied each existing profile. Owned volume retained.",
+      "exitCode": 0,
+      "receipt": "planning/phase-05/storage-review-verification.json",
+      "name": "FinalStorage",
+      "command": "./docker/test-store-files.ps1 -Image hawaleknow/api:p05-review-0c722c8 -ReportPath planning/phase-05/storage-review-verification.json",
+      "status": "Passed",
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "log": "tmp/p05-final-docker-storage.log"
+    },
+    {
+      "scope": "All3 completed success jobs on full implementation source. Final delivery metadata head requires independent CI before task completion, recorded in PR/Checks and ignored local final-head receipt to avoid self-reference.",
+      "skipped": 0,
+      "passed": 791,
+      "exitCode": 0,
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "name": "FinalCI",
+      "status": "Passed",
+      "command": "./tmp/p05-github.ps1 -Mode Jobs/Logs -ExpectedHead 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a -RunId 46617999337 -JobId 142540020013",
+      "receipt": "planning/phase-05/ci-s09-verification.json",
+      "failed": 0
+    },
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "requests": 38,
+      "log": "tmp/p05-s09-postman.log",
+      "name": "FinalPostman",
+      "scope": "Structural/JavaScript/multipart/trusted-local-HTTPS/fresh-CSRF mocked checks only. Empty secrets; personal execution Deferred.",
+      "command": "node backend/postman/verify-p05.cjs"
+    },
+    {
+      "protectedFiles": 8,
+      "exitCode": 0,
+      "receipt": "planning/phase-05/preservation-verification.json",
+      "name": "FinalPreservation",
+      "retainedNamedVolumes": 6,
+      "command": "./tmp/p05-prepare-review.ps1 (hashes, exact local/remote refs, named-volume inspection)",
+      "status": "Passed",
+      "scope": "Actual protected hashes, untracked/unstaged unchanged schedule, P04 local/remote9dae and main01dc, all recorded owned volumes still present. No application migration or broad deletion."
+    },
+    {
+      "state": "open",
+      "number": 12,
+      "merged": false,
+      "scope": "One open Draft PR12 at source head. Re-read independently at final metadata head before completion.",
+      "exitCode": 0,
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "name": "FinalPR",
+      "status": "Passed",
+      "command": "./tmp/p05-github.ps1 -Mode Inspect -ExpectedHead 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "draft": true
+    },
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "log": "tmp/p05-final-review-roadmap-corrected.log",
+      "name": "FinalRoadmap",
+      "scope": "Final InReview metadata accepted with1242 local links/anchors, correct approvals and all final recorded source/runtime receipts. No runtime or GitHub success inferred by documentation checker.",
+      "command": "./planning/verify-roadmap.ps1"
+    },
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "log": "tmp/p05-final-review-git.log",
+      "name": "FinalGit",
+      "scope": "Completed final staged metadata check:625 tracked paths not ignored;27 ignore and36 allow samples, no sample files created. Original process terminal exit0.",
+      "command": "./planning/verify-git-workflow.ps1"
+    },
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "log": "tmp/p05-final-all-gates.log",
+      "name": "FinalNegativeGates",
+      "scope": "Completed single aggregate runner with final InReview state:46+27+43+37+27=180 distinct rejection cases passed. Includes all historical baselines, Pending/Deferred/P06 restrictions, full-suite scope, exact source attribution and Draft PR requirements. Interrupted earlier redundant wrapper is not counted.",
+      "command": "./planning/test-phase-gates.ps1",
+      "rejectedCases": 180
+    },
+    {
+      "name": "FinalReviewRoadmapAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./planning/verify-roadmap.ps1",
+      "log": "tmp/p05-final-review-roadmap.log",
+      "scope": "New review metadata had one wrong relative report link in phase-root DESIGN.md (../ instead of same directory). Fixed link; no runtime/test/source change. Final-state gate not claimed from this failed attempt."
     }
-  ]
+  ],
+  "deliverySourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a"
 }
