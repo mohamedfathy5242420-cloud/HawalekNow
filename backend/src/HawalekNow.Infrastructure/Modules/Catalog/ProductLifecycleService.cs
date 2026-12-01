@@ -14,13 +14,16 @@ namespace HawalekNow.Infrastructure.Modules.Catalog;
 public sealed class ProductLifecycleService(HawalekDbContext context, ProductService products, IStoreContentAccess stores,
     OutboxWriter outbox, PayloadProtection protection, TimeProvider clock) : IProductLifecycleService
 {
-    public async Task<Result<ProductDto>> DeleteAsync(Guid actorId, Guid id, string rowVersion, CancellationToken cancellationToken)
+    public Task<Result<ProductDto>> DeleteAsync(Guid actorId, Guid id, string rowVersion, CancellationToken cancellationToken) => DeleteCoreAsync(actorId, id, rowVersion, null, cancellationToken);
+    internal Task<Result<ProductDto>> AdminDeleteAsync(Guid actorId, Guid id, string rowVersion, string reason, CancellationToken cancellationToken) =>
+        Product.AdminReason(reason) ? DeleteCoreAsync(actorId, id, rowVersion, reason, cancellationToken) : Task.FromResult(Fail<ProductDto>(ErrorKind.Validation));
+    private async Task<Result<ProductDto>> DeleteCoreAsync(Guid actorId, Guid id, string rowVersion, string? reason, CancellationToken cancellationToken)
     {
         if (!Valid(actorId, id, rowVersion)) return Fail<ProductDto>(ErrorKind.Validation);
         try
         {
             await using var transaction = await context.BeginAsync(cancellationToken);
-            var owned = await products.FindOwnedAsync(actorId, id, true, cancellationToken, allowTrashMutation: true);
+            var owned = await products.FindForActorAsync(actorId, id, true, cancellationToken, allowTrashMutation: true, administrator: reason is not null);
             if (!owned.IsSuccess) return Result<ProductDto>.Failure(owned.Error!);
             var product = owned.Value.Product;
             if (!Matches(product.RowVersion, rowVersion)) return Fail<ProductDto>(ErrorKind.Conflict);
@@ -28,20 +31,23 @@ public sealed class ProductLifecycleService(HawalekDbContext context, ProductSer
             if (!product.RequestDelete(actorId, now)) return Fail<ProductDto>(ErrorKind.Conflict);
             outbox.Add(ProductDeletionScheduleHandler.KindName, protection.Protect(ProductDeletionScheduleHandler.KindName,
                 new ProductDeletionSchedulePayload(id, product.DeletionGeneration!.Value)), owned.Value.Access.OwnerUserId);
-            Touch(product); context.Add(AuditEntry.Record(actorId, "Product.Delete", "Product", id, null, now, before, "Trash"));
+            Touch(product); context.Add(AuditEntry.Record(actorId, reason is null ? "Product.Delete" : "Product.Admin.Delete", "Product", id, reason, now, before, "Trash"));
             await context.SaveChangesAsync(cancellationToken); var dto = await products.DtoAsync(product, cancellationToken);
             await transaction.CommitAsync(cancellationToken); return Result<ProductDto>.Success(dto);
         }
         catch (DbUpdateException) { return Conflict(); }
         catch (SqlException error) when (IsConflict(error)) { return Conflict(); }
     }
-    public async Task<Result<ProductDto>> RestoreAsync(Guid actorId, Guid id, string rowVersion, CancellationToken cancellationToken)
+    public Task<Result<ProductDto>> RestoreAsync(Guid actorId, Guid id, string rowVersion, CancellationToken cancellationToken) => RestoreCoreAsync(actorId, id, rowVersion, null, cancellationToken);
+    internal Task<Result<ProductDto>> AdminRestoreAsync(Guid actorId, Guid id, string rowVersion, string reason, CancellationToken cancellationToken) =>
+        Product.AdminReason(reason) ? RestoreCoreAsync(actorId, id, rowVersion, reason, cancellationToken) : Task.FromResult(Fail<ProductDto>(ErrorKind.Validation));
+    private async Task<Result<ProductDto>> RestoreCoreAsync(Guid actorId, Guid id, string rowVersion, string? reason, CancellationToken cancellationToken)
     {
         if (!Valid(actorId, id, rowVersion)) return Fail<ProductDto>(ErrorKind.Validation);
         try
         {
             await using var transaction = await context.BeginAsync(cancellationToken);
-            var owned = await products.FindOwnedAsync(actorId, id, true, cancellationToken, allowTrashMutation: true);
+            var owned = await products.FindForActorAsync(actorId, id, true, cancellationToken, allowTrashMutation: true, administrator: reason is not null);
             if (!owned.IsSuccess) return Result<ProductDto>.Failure(owned.Error!);
             var (product, access) = owned.Value; var now = clock.GetUtcNow();
             if (!Matches(product.RowVersion, rowVersion) || !product.CanRestore(now)) return Fail<ProductDto>(ErrorKind.Conflict);
@@ -53,7 +59,7 @@ public sealed class ProductLifecycleService(HawalekDbContext context, ProductSer
             }
             now = clock.GetUtcNow(); // Category/tree waits must not extend the restoration deadline.
             if (!product.Restore(facts, now)) return Fail<ProductDto>(ErrorKind.Conflict);
-            Touch(product); context.Add(AuditEntry.Record(actorId, "Product.Restore", "Product", id, null, now, "Trash", product.Status.ToString()));
+            Touch(product); context.Add(AuditEntry.Record(actorId, reason is null ? "Product.Restore" : "Product.Admin.Restore", "Product", id, reason, now, "Trash", product.Status.ToString()));
             await context.SaveChangesAsync(cancellationToken); var dto = await products.DtoAsync(product, cancellationToken);
             await transaction.CommitAsync(cancellationToken); return Result<ProductDto>.Success(dto);
         }

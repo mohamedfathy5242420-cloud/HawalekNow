@@ -1,6 +1,6 @@
 # Backend
 
-الحالة الحالية وفق D023: دُمجت P04 عند01dc8f631add967852cc134cb0113967845a75e3 ونجحت بوابة ما بعد الدمج وCI main. تحققت P05-S01–S07 تقنيًا؛ S07 اجتازت52 حالة وBuild/Format وتسليم S08 InternalReady. CI46392369281 ناجحة720 على مصدر S06 عند072c81d، وCI الرأس الأحدث تتابع مستقلة. تسليم P05 النهائي Draft PR واحدة InReview مع UserApproval/V4 Pending وتسليم P06 Draft؛ التجربة الشخصية والشرح Deferred.
+الحالة الحالية وفق D023: أغلقت ودمجت P04 عند01dc8f631add967852cc134cb0113967845a75e3 بعد نجاح البوابة. تحققت P05-S01–S09 تقنيًا؛ الفحص الشامل وDocker وCI النهائية ومراجعة التسليم جارية. عقود المنتجات والصور وAdmin وTrash وPostman في [تشغيل المنتجات](PRODUCT_OPERATIONS.md). تسليم P05 Draft PR واحدة InReview وUserApproval/V4 Pending وتسليم P06 Draft؛ التجربة الشخصية والشرح Deferred.
 
 الفقرة التالية سجل التسليم السابق قبل D022:
 

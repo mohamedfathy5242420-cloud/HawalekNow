@@ -199,6 +199,13 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                         .HasMaxLength(4000)
                         .HasColumnType("nvarchar(4000)");
 
+                    b.Property<string>("HiddenReason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("bit");
+
                     b.Property<DateTimeOffset>("LastUpdatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -246,6 +253,8 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                             t.HasCheckConstraint("CK_Products_Text", "LEN(LTRIM(RTRIM([Name]))) > 0 AND LEN(LTRIM(RTRIM([Details]))) > 0");
 
                             t.HasCheckConstraint("CK_Products_Trash", "([DeletedAt] IS NULL AND [PurgeAt] IS NULL AND [DeletionGeneration] IS NULL AND [DeletedBy] IS NULL AND [ScheduledPurgeJobId] IS NULL) OR ([DeletedAt] IS NOT NULL AND [PurgeAt] IS NOT NULL AND [PurgeAt] = DATEADD(day,30,[DeletedAt]) AND [DeletionGeneration] IS NOT NULL AND [DeletionGeneration] <> '00000000-0000-0000-0000-000000000000' AND [DeletedBy] IS NOT NULL AND [DeletedBy] <> '00000000-0000-0000-0000-000000000000' AND ([ScheduledPurgeJobId] IS NULL OR LEN(LTRIM(RTRIM([ScheduledPurgeJobId]))) > 0))");
+
+                            t.HasCheckConstraint("CK_Products_Visibility", "([IsHidden] = 0 AND [HiddenReason] IS NULL) OR ([IsHidden] = 1 AND [HiddenReason] IS NOT NULL AND LEN(LTRIM(RTRIM([HiddenReason]))) > 0)");
                         });
                 });
 

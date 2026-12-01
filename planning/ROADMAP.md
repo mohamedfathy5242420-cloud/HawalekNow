@@ -538,6 +538,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P05-S09 تحكم Admin بالمحتوى
 
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [سجل التنفيذ](phase-05/steps/S09.md).
+
 - الاعتمادات السابقة: [P05-S08](#p05-s08).
 - المخرج المطلوب: تعديل وإخفاء ونشر وحذف واسترجاع مع Audit.
 - بوابة التحقق: V3 authorization وAudit وConcurrency.

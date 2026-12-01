@@ -10,6 +10,7 @@ public sealed record PublicStoreContentInfo(Guid StoreId, Guid ActivityId, Immut
 public interface IStoreContentAccess
 {
     Task<Result<StoreContentAccessInfo>> OwnerAsync(Guid actorId, Guid storeId, bool mutation, CancellationToken cancellationToken);
+    Task<Result<StoreContentAccessInfo>> AdminAsync(Guid actorId, Guid storeId, bool mutation, CancellationToken cancellationToken);
     Task<bool> BranchBelongsInsideTransactionAsync(Guid storeId, Guid branchId, CancellationToken cancellationToken);
     Task<PublicStoreContentInfo?> PublicAsync(Guid storeId, IReadOnlyCollection<Guid> branchIds, CancellationToken cancellationToken);
 }

@@ -7,4 +7,4 @@ Owner: Catalog
 Controllers ومدخل HTTP لحالات استخدام الوحدة عند تنفيذها؛ تركيب الخدمات في Program.
 
 قواعد الملكية والتواصل والمصادر في [حدود الوحدات](../../../../MODULES.md).
-ProductControllers وProductImageControllers وProductLifecycleController تعرض Commands/Queries الحالية للتجهيز والنشر والصور وTrash والاسترجاع. Cookie/CSRF والتحقق الحي في حالات الاستخدام؛ المسارات والأخطاء وحدود الملفات والمعاملات موثقة في [تشغيل المنتجات](../../../../PRODUCT_OPERATIONS.md). لا Business داخل Controller أوكشف لمفاتيح التخزين.
+ProductControllers وProductImageControllers وProductLifecycleController وProductAdministrationController تعرض Commands/Queries للتجهيز والنشر والصور وTrash والاسترجاع والتحكم الإداري. Cookie/CSRF والتحقق الحي في حالات الاستخدام؛ المسارات والأخطاء وحدود الملفات والمعاملات في [تشغيل المنتجات](../../../../PRODUCT_OPERATIONS.md). لا Business داخل Controller أوكشف لمفاتيح التخزين.

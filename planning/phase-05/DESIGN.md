@@ -1,11 +1,11 @@
 # تصميم تنفيذ P05 وفق D023
 
-Updated: 2026-11-30
+Updated: 2026-12-01
 ExecutionAuthorization: D023
 UserApproval: Pending
 V4: Pending
 
-المرجع هو الطلب الصريح والمتطلبات المعتمدة وخطةBackend. [S08](steps/S08.md) هي الخطوة الجارية بعد تحقق S01–S07، ولا يبدأ تنفيذ التالية قبل نجاح تحقق السابقة. بوابة P04 مثبتة في [الإيصال](../phase-04/MERGE_RECEIPT.md) و[الأدلة](../phase-04/merge-verification.json). تسليم P05 النهائي Draft PR واحدة InReview؛ P06 Draft دون تنفيذ أوMerge. الشرح والتجربة الشخصية Deferred.
+المرجع هو الطلب الصريح والمتطلبات المعتمدة وخطةBackend. S01–S09 تحققت تقنيًا؛ التحقق الشامل ومراجعة التسليم جاريان. لا يستنتج اعتماد بشري من تحقق التنفيذ. بوابة P04 مثبتة في [الإيصال](../phase-04/MERGE_RECEIPT.md) و[الأدلة](../phase-04/merge-verification.json). تسليم P05 النهائي Draft PR واحدة InReview؛ P06 Draft دون تنفيذ أوMerge. الشرح والتجربة الشخصية Deferred.
 
 | الخطوة | السلوك المطلوب | الدليل الذي يجب جمعه قبل الانتقال |
 | --- | --- | --- |

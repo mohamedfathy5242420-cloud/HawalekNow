@@ -15,7 +15,7 @@ public sealed record ProductListingDto(Guid Id, Guid BranchId, decimal Price, st
 public sealed record ProductImageDto(Guid Id, int Position, bool IsPrimary, int Width, int Height);
 public sealed record ProductDto(Guid Id, Guid StoreId, Guid? CategoryId, string Name, string Details, string? Notes, string Status,
     DateTimeOffset CreatedAt, DateTimeOffset LastUpdatedAt, string RowVersion, ImmutableArray<ProductImageDto> Images, ImmutableArray<ProductListingDto> Listings,
-    DateTimeOffset? DeletedAt = null, DateTimeOffset? PurgeAt = null);
+    DateTimeOffset? DeletedAt = null, DateTimeOffset? PurgeAt = null, bool IsHidden = false, string? HiddenReason = null);
 public sealed record PublicProductListingDto(Guid BranchId, decimal Price, string Availability, DateTimeOffset LastUpdatedAt);
 public sealed record PublicProductDto(Guid Id, Guid StoreId, Guid CategoryId, string Name, string Details, string? Notes, DateTimeOffset LastUpdatedAt,
     ImmutableArray<ProductImageDto> Images, ImmutableArray<PublicProductListingDto> Listings);

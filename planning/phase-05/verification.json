@@ -1070,6 +1070,108 @@
       "warnings": 0,
       "errors": 0,
       "scope": "Isolated f480db7 plus only test correction; restore/build/format terminal success, no package or production source change. Corrected CI remains pending on new head."
+    },
+    {
+      "name": "S09FirstIntegration",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter ProductAdministration|ProductModerationTests|ProductTrash|ProductPurgeTests|ProductAccountLifecycleTests|ApiFoundationTests|All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules -Diagnostics",
+      "log": "tmp/p05-s09-first-tests.log",
+      "passed": 90,
+      "architecture": 1,
+      "integration": 77,
+      "unit": 12,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Actual terminal summaries and persisted runner exit0.28 new Admin integration cases+5 new domain cases,22 S08 integration+7 S08 domain,27 foundation and1 architecture. Includes actual create/listing/multipart/primary/publication/hide/edit/Trash/restore journey; all direct admin ports with5 invalid identities, post-IO permission revocation;7 public eligibility states;8 writes rollback after actual SQL; concurrent owner/admin version and lock-wait revocation; lost actual Commit ACK; SQL visibility and reversible migration. Does not include corrected historical S02 migration fixture; S08 isolated correction gate/CI still pending."
+    },
+    {
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "errors": 0,
+      "warnings": 0,
+      "status": "Passed",
+      "log": "tmp/p05-s09-final-case-build.log",
+      "name": "S09Build"
+    },
+    {
+      "scope": "90 selected cases plus2 distinct extra integration cases;29 new Admin integration+5 domain,22 S08 integration+7 S08 domain,27 foundation+1 historical migration+1 architecture. Both original runner exit files0. Full final suite still running.",
+      "exitCode": 0,
+      "skipped": 0,
+      "status": "Passed",
+      "integration": 79,
+      "failed": 0,
+      "command": "S09FirstIntegration command plus ./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter Admin_delete_schedules_for_actual_owner_restoration_fences_old_job_and_final_purge_preserves_admin_actor|Listing_migration_down_and_up_preserves_existing_product_and_branch_versions -Diagnostics",
+      "architecture": 1,
+      "passed": 92,
+      "name": "S09Tests",
+      "unit": 12,
+      "logs": [
+        "tmp/p05-s09-first-tests.log",
+        "tmp/p05-s09-final-case-tests.log"
+      ]
+    },
+    {
+      "logs": [
+        "tmp/p05-s09-first-tests.log",
+        "tmp/p05-s09-final-case-tests.log"
+      ],
+      "exitCode": 0,
+      "command": "S09FirstIntegration and S09 final2 fixture-owned SQL selections",
+      "scope": "79 actual integration cases total across selections. Real uploads and HTTP, live authorization, all administrative ports,8 after-save rollback cases, concurrent owner/admin mutation, lost Commit ACK, generation/restore/purge/deletion subjects and actors, migrations and constraints. No application database migration.",
+      "status": "Passed",
+      "name": "S09Sql"
+    },
+    {
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore",
+      "scope": "Whole solution; all current S09 source and tests included.",
+      "status": "Passed",
+      "log": "tmp/p05-final-format.log",
+      "name": "S09FormatVerification"
+    },
+    {
+      "exitCode": 0,
+      "command": "dotnet tool run dotnet-ef migrations add P05ProductModeration --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Infrastructure --output-dir Shared/Persistence/Migrations --configuration Release --no-build",
+      "scope": "Offline DesignOnly scaffold20261130112122; no package/application migration.",
+      "status": "Passed",
+      "log": "tmp/p05-s09-migration.log",
+      "name": "S09Migration"
+    },
+    {
+      "exitCode": 0,
+      "command": "node backend/postman/verify-p05.cjs",
+      "scope": "38 requests including17 Admin requests, separate new/update listing bodies, reason-bearing multipart and empty Admin secrets; syntax/structure/CSRF/HTTPS mocked checks only. Personal execution Deferred.",
+      "status": "Passed",
+      "log": "tmp/p05-s09-postman.log",
+      "name": "S09Postman"
+    },
+    {
+      "unit": 247,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs/Logs -ExpectedHead c2377409db160cfaab348e003ad13f99ec7a40c4 -RunId 46614983423 -JobId 142529596987",
+      "integration": 463,
+      "architecture": 47,
+      "receipt": "planning/phase-05/ci-s08-verification.json",
+      "exitCode": 0,
+      "scope": "All3 jobs success, build0/0 and format. Corrected S08 source only, not S09.",
+      "failed": 0,
+      "passed": 757,
+      "skipped": 0,
+      "name": "S08CI",
+      "runId": 46614983423,
+      "sourceHead": "c2377409db160cfaab348e003ad13f99ec7a40c4",
+      "status": "Passed"
+    },
+    {
+      "logs": [
+        "tmp/p05-s09-roadmap-final.log",
+        "tmp/p05-s09-gates.log"
+      ],
+      "name": "S09Governance",
+      "status": "Passed",
+      "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1; git diff --cached --check",
+      "exitCode": 0,
+      "scope": "S09 InReview/Verified and P06 Draft accepted;24 invalid states rejected, including premature phase review and unauthorized P06 readiness/approval. Full final phase requires all-suite restore/build/tests/format/docs/Git/negative gates/Docker/storage/CI/Postman/preservation and one open Draft PR. Human approvals Pending; no phase closure or P06."
     }
   ]
 }

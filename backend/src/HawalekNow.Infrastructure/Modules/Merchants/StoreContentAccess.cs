@@ -18,6 +18,16 @@ public sealed class StoreContentAccess(HawalekDbContext context, MerchantStoreAc
         return Result<StoreContentAccessInfo>.Success(new(store.Id, actorId, store.ActivityId, store.CanOwnerEdit, await access.PublicAsync(store, cancellationToken)));
     }
 
+    public async Task<Result<StoreContentAccessInfo>> AdminAsync(Guid actorId, Guid storeId, bool mutation, CancellationToken cancellationToken)
+    {
+        if (mutation) RequireTransaction();
+        var result = await access.AdminStoreAsync(actorId, storeId, mutation, cancellationToken);
+        if (!result.IsSuccess) return Result<StoreContentAccessInfo>.Failure(result.Error!);
+        var store = result.Value;
+        var ownerId = await context.Set<MerchantAccount>().AsNoTracking().Where(value => value.Id == store.MerchantAccountId).Select(value => value.UserId).SingleAsync(cancellationToken);
+        return Result<StoreContentAccessInfo>.Success(new(store.Id, ownerId, store.ActivityId, true, await access.PublicAsync(store, cancellationToken)));
+    }
+
     public Task<bool> BranchBelongsInsideTransactionAsync(Guid storeId, Guid branchId, CancellationToken cancellationToken)
     {
         RequireTransaction();

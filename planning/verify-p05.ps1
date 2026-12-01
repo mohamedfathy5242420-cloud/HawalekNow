@@ -52,7 +52,35 @@ for ($index = 1; $index -le 9; $index++) {
         }
     }
 }
-if ($status -eq 'InReview') { P05-Require ($number -eq 9 -and $execution -eq 'Verified') 'Phase review requires nine verified steps.' }
+if ($number -eq 9 -and $execution -eq 'Verified') {
+    foreach ($kind in @('FormatVerification','Postman','Migration')) { P05-Require ($checks.ContainsKey("S09$kind") -and $checks["S09$kind"].status -eq 'Passed') "Missing S09$kind evidence" }
+    $handoff = Read-P05 'planning/phase-05/handoffs/S09-to-P06.md'
+    foreach ($pair in @(@('Status','Draft'), @('UserApproval','Pending'), @('ReviewStatus','Pending'), @('V4','Pending'), @('P06Authorization','NotAuthorized'), @('TransitionGate','Pending'))) { P05-Expect $handoff $pair[0] $pair[1] }
+}
+if ($status -eq 'InReview') {
+    P05-Require ($number -eq 9 -and $execution -eq 'Verified') 'Phase review requires nine verified steps.'
+    foreach ($kind in @('LockedRestore','Build','Tests','Format','Roadmap','Git','NegativeGates','Docker','Storage','CI','Postman','Preservation','PR')) {
+        P05-Require ($checks.ContainsKey("Final$kind") -and $checks["Final$kind"].status -eq 'Passed') "Missing final full-phase $kind evidence"
+    }
+    $full = $checks['FinalTests']
+    P05-Require ($full.failed -eq 0 -and $full.skipped -eq 0 -and $full.architecture -gt 0 -and $full.integration -gt 0 -and $full.unit -gt 0 -and $full.passed -eq ($full.architecture + $full.integration + $full.unit)) 'Final tests must cover all three suites without failures or skips.'
+    P05-Require ($full.command -notmatch '(?i)--filter|\s-Filter\s') 'A filtered run cannot prove full phase tests.'
+    P05-Require ($full.command -match '(?i)backend[/\\]test-p02\.ps1|dotnet test.*HawalekNow\.slnx') 'Final tests must use the whole solution runner.'
+    P05-Require ($evidence.deliverySourceHead -match '^[0-9a-f]{40}$') 'Final tested source head is required.'
+    foreach ($kind in @('Docker','Storage','CI','PR')) { P05-Require ($checks["Final$kind"].sourceHead -eq $evidence.deliverySourceHead) "Final $kind is attributed to a different source head." }
+    $docker = Read-P05 $checks['FinalDocker'].receipt | ConvertFrom-Json
+    P05-Require ($docker.status -eq 'Passed' -and $docker.context -eq 'Passed' -and $docker.artifacts -eq 'Passed' -and $docker.sourceHead -eq $evidence.deliverySourceHead) 'Final Docker context/artifacts/source receipt is incomplete.'
+    $storage = Read-P05 $checks['FinalStorage'].receipt | ConvertFrom-Json
+    P05-Require ($storage.status -eq 'Passed' -and $storage.sourceHead -eq $evidence.deliverySourceHead -and $storage.restart -eq 'Passed' -and $storage.recreate -eq 'Passed' -and $storage.hostRestart -eq 'Passed' -and $storage.volumePreserved -eq $true -and $storage.imageProfiles.Count -eq 3 -and $storage.permissions -like 'Passed:*' -and $storage.initialContainerId -match '^[0-9a-f]{64}$' -and $storage.recreatedContainerId -match '^[0-9a-f]{64}$' -and $storage.initialContainerId -ne $storage.recreatedContainerId) 'Final storage restart/recreation/permissions/three profiles/retained volume receipt is incomplete.'
+    $ci = Read-P05 $checks['FinalCI'].receipt | ConvertFrom-Json
+    P05-Require ($ci.status -eq 'completed' -and $ci.conclusion -eq 'success' -and $ci.headSha -eq $evidence.deliverySourceHead -and $ci.jobs.Count -eq 3 -and @($ci.jobs | Where-Object { $_.status -ne 'completed' -or $_.conclusion -ne 'success' }).Count -eq 0) 'Final source CI requires all three completed successful jobs.'
+    $pr = $checks['FinalPR']
+    P05-Require ($pr.number -eq 12 -and $pr.draft -eq $true -and $pr.merged -eq $false -and $pr.state -eq 'open') 'P05 delivery must remain the one open Draft PR12.'
+    foreach ($path in @('planning/phase-05/PHASE_REVIEW.md','planning/phase-05/DELIVERY_REPORT.md')) {
+        $document = Read-P05 $path
+        foreach ($pair in @(@('Status','InReview'), @('UserApproval','Pending'), @('ReviewStatus','Pending'), @('V4','Pending'), @('UserScalarReview','Deferred'), @('UserPostmanReview','Deferred'), @('EducationalWalkthrough','Deferred'))) { P05-Expect $document $pair[0] $pair[1] }
+    }
+}
 $future = Join-Path $Root 'planning/phase-06'
 P05-Require (-not (Test-Path $future) -or @(Get-ChildItem $future -File -Recurse).Count -eq 0) 'P06 execution is not authorized.'
 Write-Output "PASS: D023 and verified P04 merge; P05 $stepId $status; approval/V4 Pending; P06 not started. Recorded evidence only."

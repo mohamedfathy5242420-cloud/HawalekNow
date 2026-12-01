@@ -40,4 +40,20 @@ Reject-P05 'evidence wrong base' 'planning/phase-05/verification.json' { param($
 Reject-P05 'P06 Ready' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.p06Handoff='Ready'; $e|ConvertTo-Json -Depth 35 }
 Reject-P05 'Passed with exit1' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.checks=@($e.checks)+@([pscustomobject]@{name='FalseCheck';status='Passed';exitCode=1;command='false'}); $e|ConvertTo-Json -Depth 35 }
 Reject-P05 'Passed without command' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.checks=@($e.checks)+@([pscustomobject]@{name='FalseCheck';status='Passed';exitCode=0;command=''}); $e|ConvertTo-Json -Depth 35 }
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Step: P05-S09\r?$') {
+    foreach ($pair in @(@('Status: Draft','Status: Ready'), @('UserApproval: Pending','UserApproval: Approved'), @('ReviewStatus: Pending','ReviewStatus: Approved'), @('V4: Pending','V4: Approved'), @('P06Authorization: NotAuthorized','P06Authorization: Approved'), @('TransitionGate: Pending','TransitionGate: Passed'))) {
+        $old = $pair[0]; $new = $pair[1]
+        Reject-P05 "P06 handoff $old" 'planning/phase-05/handoffs/S09-to-P06.md' { param($t) $t.Replace($old,$new) }
+    }
+    Reject-P05 'S09 full format missing' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; ($e.checks | Where-Object name -eq 'S09FormatVerification').status='Pending'; $e|ConvertTo-Json -Depth 40 }
+    $currentState = Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw
+    if ($currentState -match '(?m)^- Status: InProgress\r?$') {
+        Reject-P05 'review before final full-phase evidence' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- Status: InProgress','- Status: InReview') }
+    } else {
+        Reject-P05 'final tests not passed' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; ($e.checks|Where-Object name -eq 'FinalTests').status='Pending'; $e|ConvertTo-Json -Depth 40 }
+        Reject-P05 'filtered final suite' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; ($e.checks|Where-Object name -eq 'FinalTests').command+=' --filter easy'; $e|ConvertTo-Json -Depth 40 }
+        Reject-P05 'final CI different source head' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; ($e.checks|Where-Object name -eq 'FinalCI').sourceHead='0'*40; $e|ConvertTo-Json -Depth 40 }
+        Reject-P05 'PR falsely Ready' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; ($e.checks|Where-Object name -eq 'FinalPR').draft=$false; $e|ConvertTo-Json -Depth 40 }
+    }
+}
 Write-Output "PASS: actual P05 state accepted; $script:p05Rejections unauthorized approval/predecessor/evidence states rejected."

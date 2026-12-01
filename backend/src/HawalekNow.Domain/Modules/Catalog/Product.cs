@@ -12,6 +12,8 @@ public sealed class Product
     public string Details { get; private set; } = "";
     public string? Notes { get; private set; }
     public ProductStatus Status { get; private set; }
+    public bool IsHidden { get; private set; }
+    public string? HiddenReason { get; private set; }
     public DateTimeOffset CreatedAt { get; private set; }
     public DateTimeOffset LastUpdatedAt { get; private set; }
     public DateTimeOffset? DeletedAt { get; private set; }
@@ -49,6 +51,13 @@ public sealed class Product
     {
         if (DeletedAt is not null || !storeEligible || !ContentReady(facts)) return false;
         Status = ProductStatus.Published; LastUpdatedAt = now.ToUniversalTime(); return true;
+    }
+
+    public static bool AdminReason(string? reason) => !string.IsNullOrWhiteSpace(reason) && reason.Length <= 1000 && !reason.Contains('\0');
+    public bool SetHidden(bool hidden, string reason, DateTimeOffset now)
+    {
+        if (DeletedAt is not null || !AdminReason(reason)) return false;
+        IsHidden = hidden; HiddenReason = hidden ? reason.Trim() : null; LastUpdatedAt = now.ToUniversalTime(); return true;
     }
 
     public void MoveToDraft(DateTimeOffset now) { Status = ProductStatus.Draft; LastUpdatedAt = now.ToUniversalTime(); }

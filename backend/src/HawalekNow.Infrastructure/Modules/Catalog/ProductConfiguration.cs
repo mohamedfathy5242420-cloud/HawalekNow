@@ -11,6 +11,7 @@ public sealed class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.ToTable("Products", "catalog", table =>
         {
             table.HasCheckConstraint("CK_Products_Text", "LEN(LTRIM(RTRIM([Name]))) > 0 AND LEN(LTRIM(RTRIM([Details]))) > 0");
+            table.HasCheckConstraint("CK_Products_Visibility", "([IsHidden] = 0 AND [HiddenReason] IS NULL) OR ([IsHidden] = 1 AND [HiddenReason] IS NOT NULL AND LEN(LTRIM(RTRIM([HiddenReason]))) > 0)");
             table.HasCheckConstraint("CK_Products_Status", "[Status] IN (1,2) AND ([Status] <> 2 OR [CategoryId] IS NOT NULL)");
             table.HasCheckConstraint("CK_Products_Trash", "([DeletedAt] IS NULL AND [PurgeAt] IS NULL AND [DeletionGeneration] IS NULL AND [DeletedBy] IS NULL AND [ScheduledPurgeJobId] IS NULL) OR ([DeletedAt] IS NOT NULL AND [PurgeAt] IS NOT NULL AND [PurgeAt] = DATEADD(day,30,[DeletedAt]) AND [DeletionGeneration] IS NOT NULL AND [DeletionGeneration] <> '00000000-0000-0000-0000-000000000000' AND [DeletedBy] IS NOT NULL AND [DeletedBy] <> '00000000-0000-0000-0000-000000000000' AND ([ScheduledPurgeJobId] IS NULL OR LEN(LTRIM(RTRIM([ScheduledPurgeJobId]))) > 0))");
         });
@@ -19,6 +20,7 @@ public sealed class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(value => value.Name).HasMaxLength(200).IsRequired();
         builder.Property(value => value.Details).HasMaxLength(4000).IsRequired();
         builder.Property(value => value.Notes).HasMaxLength(2000);
+        builder.Property(value => value.HiddenReason).HasMaxLength(1000);
         builder.Property(value => value.RowVersion).IsRowVersion();
         builder.Property(value => value.ScheduledPurgeJobId).HasMaxLength(100);
         builder.HasIndex(value => value.PurgeAt).HasFilter("[DeletedAt] IS NOT NULL");

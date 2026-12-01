@@ -12,18 +12,21 @@ namespace HawalekNow.Infrastructure.Modules.Catalog;
 
 public sealed class ProductService(HawalekDbContext context, IStoreContentAccess stores, CatalogTreeLock treeLock, TimeProvider clock) : IProductService
 {
-    public async Task<Result<ProductDto>> CreateAsync(Guid actorId, Guid storeId, ProductCreateWrite value, CancellationToken cancellationToken)
+    public Task<Result<ProductDto>> CreateAsync(Guid actorId, Guid storeId, ProductCreateWrite value, CancellationToken cancellationToken) => CreateCoreAsync(actorId, storeId, value, null, cancellationToken);
+    internal Task<Result<ProductDto>> AdminCreateAsync(Guid actorId, Guid storeId, ProductCreateWrite value, string reason, CancellationToken cancellationToken) =>
+        Product.AdminReason(reason) ? CreateCoreAsync(actorId, storeId, value, reason, cancellationToken) : Task.FromResult(Fail<ProductDto>(ErrorKind.Validation));
+    private async Task<Result<ProductDto>> CreateCoreAsync(Guid actorId, Guid storeId, ProductCreateWrite value, string? reason, CancellationToken cancellationToken)
     {
         if (actorId == Guid.Empty || storeId == Guid.Empty || value is null || !ProductInput.Text(value.Name, value.Details, value.Notes, value.CategoryId)) return Fail<ProductDto>(ErrorKind.Validation);
         try
         {
             await using var transaction = await context.BeginAsync(cancellationToken);
-            var access = await stores.OwnerAsync(actorId, storeId, true, cancellationToken);
+            var access = reason is null ? await stores.OwnerAsync(actorId, storeId, true, cancellationToken) : await stores.AdminAsync(actorId, storeId, true, cancellationToken);
             if (!access.IsSuccess) return Result<ProductDto>.Failure(access.Error!);
             if (!await CategoryAsync(value.CategoryId, access.Value.ActivityId, cancellationToken)) return Fail<ProductDto>(ErrorKind.Validation);
             _ = ProductText.TryCreate(value.Name, value.Details, value.Notes, out var text);
             var now = clock.GetUtcNow(); var product = Product.Create(storeId, text!, value.CategoryId, now); context.Add(product);
-            Audit(actorId, "Product.CreateDraft", product.Id, now);
+            Audit(actorId, "Product.CreateDraft", product.Id, now, reason);
             await context.SaveChangesAsync(cancellationToken); var dto = await DtoAsync(product, cancellationToken);
             await transaction.CommitAsync(cancellationToken); return Result<ProductDto>.Success(dto);
         }
@@ -31,13 +34,16 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
         catch (SqlException error) when (IsConflict(error)) { return Conflict(); }
     }
 
-    public async Task<Result<ProductDto>> UpdateAsync(Guid actorId, Guid id, ProductUpdateWrite value, CancellationToken cancellationToken)
+    public Task<Result<ProductDto>> UpdateAsync(Guid actorId, Guid id, ProductUpdateWrite value, CancellationToken cancellationToken) => UpdateCoreAsync(actorId, id, value, null, cancellationToken);
+    internal Task<Result<ProductDto>> AdminUpdateAsync(Guid actorId, Guid id, ProductUpdateWrite value, string reason, CancellationToken cancellationToken) =>
+        Product.AdminReason(reason) ? UpdateCoreAsync(actorId, id, value, reason, cancellationToken) : Task.FromResult(Fail<ProductDto>(ErrorKind.Validation));
+    private async Task<Result<ProductDto>> UpdateCoreAsync(Guid actorId, Guid id, ProductUpdateWrite value, string? reason, CancellationToken cancellationToken)
     {
         if (actorId == Guid.Empty || id == Guid.Empty || value is null || !ProductInput.Version(value.RowVersion) || !ProductInput.Text(value.Name, value.Details, value.Notes, value.CategoryId)) return Fail<ProductDto>(ErrorKind.Validation);
         try
         {
             await using var transaction = await context.BeginAsync(cancellationToken);
-            var owned = await FindOwnedAsync(actorId, id, true, cancellationToken);
+            var owned = await FindForActorAsync(actorId, id, true, cancellationToken, administrator: reason is not null);
             if (!owned.IsSuccess) return Result<ProductDto>.Failure(owned.Error!);
             var (product, access) = owned.Value;
             if (!Matches(product.RowVersion, value.RowVersion)) return Fail<ProductDto>(ErrorKind.Conflict);
@@ -46,7 +52,7 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
             if (product.Status == ProductStatus.Published && !product.ContentReady(await FactsAsync(product, true, cancellationToken))) return Fail<ProductDto>(ErrorKind.Validation);
             _ = ProductText.TryCreate(value.Name, value.Details, value.Notes, out var text);
             var now = clock.GetUtcNow(); product.Update(text!, value.CategoryId, now); Touch(product);
-            Audit(actorId, product.Status == ProductStatus.Draft ? "Product.EditDraft" : "Product.Edit", id, now);
+            Audit(actorId, product.Status == ProductStatus.Draft ? "Product.EditDraft" : "Product.Edit", id, now, reason);
             await context.SaveChangesAsync(cancellationToken); var dto = await DtoAsync(product, cancellationToken);
             await transaction.CommitAsync(cancellationToken); return Result<ProductDto>.Success(dto);
         }
@@ -57,17 +63,20 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
     public async Task<Result<ProductDto>> OwnAsync(Guid actorId, Guid id, CancellationToken cancellationToken)
     {
         if (actorId == Guid.Empty || id == Guid.Empty) return Fail<ProductDto>(ErrorKind.Validation);
-        var owned = await FindOwnedAsync(actorId, id, false, cancellationToken);
+        var owned = await FindForActorAsync(actorId, id, false, cancellationToken);
         return owned.IsSuccess ? Result<ProductDto>.Success(await DtoAsync(owned.Value.Product, cancellationToken)) : Result<ProductDto>.Failure(owned.Error!);
     }
 
-    public async Task<Result<ProductDto>> SaveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingWrite value, CancellationToken cancellationToken)
+    public Task<Result<ProductDto>> SaveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingWrite value, CancellationToken cancellationToken) => SaveListingCoreAsync(actorId, id, branchId, value, null, cancellationToken);
+    internal Task<Result<ProductDto>> AdminSaveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingWrite value, string reason, CancellationToken cancellationToken) =>
+        Product.AdminReason(reason) ? SaveListingCoreAsync(actorId, id, branchId, value, reason, cancellationToken) : Task.FromResult(Fail<ProductDto>(ErrorKind.Validation));
+    private async Task<Result<ProductDto>> SaveListingCoreAsync(Guid actorId, Guid id, Guid branchId, ProductListingWrite value, string? reason, CancellationToken cancellationToken)
     {
         if (actorId == Guid.Empty || id == Guid.Empty || branchId == Guid.Empty || !ProductInput.Listing(value)) return Fail<ProductDto>(ErrorKind.Validation);
         try
         {
             await using var transaction = await context.BeginAsync(cancellationToken);
-            var owned = await FindOwnedAsync(actorId, id, true, cancellationToken);
+            var owned = await FindForActorAsync(actorId, id, true, cancellationToken, administrator: reason is not null);
             if (!owned.IsSuccess) return Result<ProductDto>.Failure(owned.Error!);
             var product = owned.Value.Product;
             if (!Matches(product.RowVersion, value.ProductRowVersion)) return Fail<ProductDto>(ErrorKind.Conflict);
@@ -88,7 +97,7 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
             }
             product.MarkUpdated(now); Touch(product);
             var operation = create ? "Product.Listing.Create" : "Product.Listing.Edit";
-            Audit(actorId, product.Status == ProductStatus.Draft ? operation + "Draft" : operation, id, now);
+            Audit(actorId, product.Status == ProductStatus.Draft ? operation + "Draft" : operation, id, now, reason);
             await context.SaveChangesAsync(cancellationToken); var dto = await DtoAsync(product, cancellationToken);
             await transaction.CommitAsync(cancellationToken); return Result<ProductDto>.Success(dto);
         }
@@ -96,11 +105,11 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
         catch (SqlException error) when (IsConflict(error)) { return Conflict(); }
     }
 
-    internal async Task<Result<(Product Product, StoreContentAccessInfo Access)>> FindOwnedAsync(Guid actorId, Guid id, bool mutation, CancellationToken cancellationToken, bool allowTrashMutation = false)
+    internal async Task<Result<(Product Product, StoreContentAccessInfo Access)>> FindForActorAsync(Guid actorId, Guid id, bool mutation, CancellationToken cancellationToken, bool allowTrashMutation = false, bool administrator = false)
     {
         var storeId = await context.Set<Product>().AsNoTracking().Where(value => value.Id == id).Select(value => (Guid?)value.StoreId).SingleOrDefaultAsync(cancellationToken);
         if (storeId is null) return Fail<(Product, StoreContentAccessInfo)>(ErrorKind.NotFound);
-        var access = await stores.OwnerAsync(actorId, storeId.Value, mutation, cancellationToken);
+        var access = administrator ? await stores.AdminAsync(actorId, storeId.Value, mutation, cancellationToken) : await stores.OwnerAsync(actorId, storeId.Value, mutation, cancellationToken);
         if (!access.IsSuccess) return Result<(Product, StoreContentAccessInfo)>.Failure(access.Error!);
         var query = context.Set<Product>().Include(value => value.Images).Where(value => value.Id == id && value.StoreId == storeId.Value);
         var product = await (mutation ? query : query.AsNoTracking()).SingleOrDefaultAsync(cancellationToken);
@@ -138,21 +147,25 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
         return new(categoryValid, listings.Count, valid);
     }
 
-    public async Task<Result<ProductDto>> PublishAsync(Guid actorId, Guid id, string rowVersion, CancellationToken cancellationToken)
+    public Task<Result<ProductDto>> PublishAsync(Guid actorId, Guid id, string rowVersion, CancellationToken cancellationToken) => PublishCoreAsync(actorId, id, rowVersion, null, cancellationToken);
+    internal Task<Result<ProductDto>> AdminPublishAsync(Guid actorId, Guid id, string rowVersion, string reason, CancellationToken cancellationToken) =>
+        Product.AdminReason(reason) ? PublishCoreAsync(actorId, id, rowVersion, reason, cancellationToken) : Task.FromResult(Fail<ProductDto>(ErrorKind.Validation));
+    private async Task<Result<ProductDto>> PublishCoreAsync(Guid actorId, Guid id, string rowVersion, string? reason, CancellationToken cancellationToken)
     {
         if (actorId == Guid.Empty || id == Guid.Empty || !ProductInput.Version(rowVersion)) return Fail<ProductDto>(ErrorKind.Validation);
         try
         {
             await using var transaction = await context.BeginAsync(cancellationToken);
-            var owned = await FindOwnedAsync(actorId, id, true, cancellationToken);
+            var owned = await FindForActorAsync(actorId, id, true, cancellationToken, administrator: reason is not null);
             if (!owned.IsSuccess) return Result<ProductDto>.Failure(owned.Error!);
             var (product, access) = owned.Value;
             if (!Matches(product.RowVersion, rowVersion)) return Fail<ProductDto>(ErrorKind.Conflict);
-            if (!access.CanPublish) return Fail<ProductDto>(ErrorKind.Forbidden);
+            if (!access.CanPublish || (reason is null && product.IsHidden)) return Fail<ProductDto>(ErrorKind.Forbidden);
             var categoryValid = product.CategoryId is not null && await CategoryAsync(product.CategoryId, access.ActivityId, cancellationToken);
             var now = clock.GetUtcNow();
             if (!product.TryPublish(access.CanPublish, await FactsAsync(product, categoryValid, cancellationToken), now)) return Fail<ProductDto>(ErrorKind.Validation);
-            Touch(product); Audit(actorId, "Product.Publish", id, now);
+            if (reason is not null) product.SetHidden(false, reason, now);
+            Touch(product); Audit(actorId, "Product.Publish", id, now, reason);
             await context.SaveChangesAsync(cancellationToken); var dto = await DtoAsync(product, cancellationToken);
             await transaction.CommitAsync(cancellationToken); return Result<ProductDto>.Success(dto);
         }
@@ -160,13 +173,16 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
         catch (SqlException error) when (IsConflict(error)) { return Conflict(); }
     }
 
-    public async Task<Result<ProductDto>> RemoveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingRemoveWrite value, CancellationToken cancellationToken)
+    public Task<Result<ProductDto>> RemoveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingRemoveWrite value, CancellationToken cancellationToken) => RemoveListingCoreAsync(actorId, id, branchId, value, null, cancellationToken);
+    internal Task<Result<ProductDto>> AdminRemoveListingAsync(Guid actorId, Guid id, Guid branchId, ProductListingRemoveWrite value, string reason, CancellationToken cancellationToken) =>
+        Product.AdminReason(reason) ? RemoveListingCoreAsync(actorId, id, branchId, value, reason, cancellationToken) : Task.FromResult(Fail<ProductDto>(ErrorKind.Validation));
+    private async Task<Result<ProductDto>> RemoveListingCoreAsync(Guid actorId, Guid id, Guid branchId, ProductListingRemoveWrite value, string? reason, CancellationToken cancellationToken)
     {
         if (actorId == Guid.Empty || id == Guid.Empty || branchId == Guid.Empty || value is null || !ProductInput.Version(value.ProductRowVersion) || !ProductInput.Version(value.ListingRowVersion)) return Fail<ProductDto>(ErrorKind.Validation);
         try
         {
             await using var transaction = await context.BeginAsync(cancellationToken);
-            var owned = await FindOwnedAsync(actorId, id, true, cancellationToken);
+            var owned = await FindForActorAsync(actorId, id, true, cancellationToken, administrator: reason is not null);
             if (!owned.IsSuccess) return Result<ProductDto>.Failure(owned.Error!);
             var product = owned.Value.Product;
             if (!Matches(product.RowVersion, value.ProductRowVersion)) return Fail<ProductDto>(ErrorKind.Conflict);
@@ -174,7 +190,7 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
             if (listing is null) return Fail<ProductDto>(ErrorKind.NotFound);
             if (!Matches(listing.RowVersion, value.ListingRowVersion)) return Fail<ProductDto>(ErrorKind.Conflict);
             if (product.Status == ProductStatus.Published && await context.Set<ProductListing>().CountAsync(item => item.ProductId == id, cancellationToken) <= 1) return Fail<ProductDto>(ErrorKind.Conflict);
-            var now = clock.GetUtcNow(); context.Remove(listing); product.MarkUpdated(now); Touch(product); Audit(actorId, "Product.Listing.Remove", id, now);
+            var now = clock.GetUtcNow(); context.Remove(listing); product.MarkUpdated(now); Touch(product); Audit(actorId, "Product.Listing.Remove", id, now, reason);
             await context.SaveChangesAsync(cancellationToken); var dto = await DtoAsync(product, cancellationToken);
             await transaction.CommitAsync(cancellationToken); return Result<ProductDto>.Success(dto);
         }
@@ -185,7 +201,7 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
     public async Task<Result<PublicProductDto>> PublicAsync(Guid id, CancellationToken cancellationToken)
     {
         if (id == Guid.Empty) return Fail<PublicProductDto>(ErrorKind.Validation);
-        var product = await context.Set<Product>().AsNoTracking().Include(value => value.Images).SingleOrDefaultAsync(value => value.Id == id && value.Status == ProductStatus.Published && value.DeletedAt == null, cancellationToken);
+        var product = await context.Set<Product>().AsNoTracking().Include(value => value.Images).SingleOrDefaultAsync(value => value.Id == id && value.Status == ProductStatus.Published && value.DeletedAt == null && !value.IsHidden, cancellationToken);
         if (product is null) return Fail<PublicProductDto>(ErrorKind.NotFound);
         var listings = await context.Set<ProductListing>().AsNoTracking().Where(value => value.ProductId == id).OrderBy(value => value.BranchId).ToListAsync(cancellationToken);
         var store = await stores.PublicAsync(product.StoreId, listings.Select(value => value.BranchId).ToArray(), cancellationToken);
@@ -203,10 +219,10 @@ public sealed class ProductService(HawalekDbContext context, IStoreContentAccess
         var listings = await context.Set<ProductListing>().AsNoTracking().Where(value => value.ProductId == product.Id).OrderBy(value => value.BranchId).ToListAsync(cancellationToken);
         return new(product.Id, product.StoreId, product.CategoryId, product.Name, product.Details, product.Notes, product.Status.ToString(), product.CreatedAt, product.LastUpdatedAt,
             Convert.ToBase64String(product.RowVersion), product.Images.OrderBy(value => value.Position).Select(value => new ProductImageDto(value.Id, value.Position, value.IsPrimary, value.DisplayWidth, value.DisplayHeight)).ToImmutableArray(),
-            listings.Select(value => new ProductListingDto(value.Id, value.BranchId, value.Price, value.Availability.ToString(), value.LastUpdatedAt, Convert.ToBase64String(value.RowVersion))).ToImmutableArray(), product.DeletedAt, product.PurgeAt);
+            listings.Select(value => new ProductListingDto(value.Id, value.BranchId, value.Price, value.Availability.ToString(), value.LastUpdatedAt, Convert.ToBase64String(value.RowVersion))).ToImmutableArray(), product.DeletedAt, product.PurgeAt, product.IsHidden, product.HiddenReason);
     }
     private void Touch(Product product) => context.Entry(product).Property(value => value.LastUpdatedAt).IsModified = true;
-    private void Audit(Guid actorId, string operation, Guid id, DateTimeOffset now) => context.Add(AuditEntry.Record(actorId, operation, "Product", id, null, now));
+    private void Audit(Guid actorId, string operation, Guid id, DateTimeOffset now, string? reason) => context.Add(AuditEntry.Record(actorId, reason is null ? operation : "Product.Admin." + operation[8..], "Product", id, reason, now));
     private Result<ProductDto> Conflict() { context.ChangeTracker.Clear(); return Fail<ProductDto>(ErrorKind.Conflict); }
     private static bool Matches(byte[] actual, string expected) => actual.AsSpan().SequenceEqual(Convert.FromBase64String(expected));
     private static bool IsConflict(SqlException error) => error.Number is 1205 or 1222 or 51003 or 51010;

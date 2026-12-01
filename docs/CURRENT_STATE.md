@@ -1,9 +1,9 @@
 # حالة مشروع HawalekNow
 
-آخر تحديث: 2026-11-30
+آخر تحديث: 2026-12-01
 
 - Phase: P05
-- Step: P05-S08
+- Step: P05-S09
 - Status: InProgress
 - ExecutionMode: Phase
 - UserApproval: Pending
@@ -15,8 +15,8 @@
 - ExecutionAuthorization: D023
 - BaseMain: 01dc8f631add967852cc134cb0113967845a75e3
 - P06Status: NotStarted
-- ActiveStepFile: planning/phase-05/steps/S08.md
-- NextStep: تحقق S08 تقنيًا ثم S09 داخل إذن P05؛ لا دمج P05 أوP06.
+- ActiveStepFile: planning/phase-05/steps/S09.md
+- NextStep: إكمال التحقق الشامل وDocker/CI ومراجعة وتسليم P05 InReview في Draft PR؛ لا دمج P05 أوP06.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
 
 أغلقت P04 تقنيًا ودمجت PR #11 مع حفظ فرعها؛ نجحت فحوص ما بعد الدمج وCI main46195718006 على SHA أعلاه. [الإيصال](../planning/phase-04/MERGE_RECEIPT.md)، [الأدلة](../planning/phase-04/merge-verification.json)، و[الحالة المغلقة التاريخية](P04_CLOSED_STATE.md).
@@ -54,3 +54,9 @@ P05-S01 محفوظة ومرفوعة عندdadfb85؛ S02 تحققت تقنيًا:
 بدأت S08 بعد حفظ ورفع S07 عند737d244 ونجاح52 حالة وFormat والبوابات. يجري تنفيذ Trash30 يومًا والاسترجاع وHangfire generation fence وتكامل Identity وصور Catalog؛ S09 لم تبدأ.
 
 تحققت S08 تقنيًا:57 حالة أساسية بعملية exit0 وBuild0/0 وFormat، تشمل22 تكامل SQL/HTTP/Hangfire/Identity جديدة. ظهرت68 حالة ارتداد إضافية ناجحة دون رمز خروج مثبت، فلا تحسب كبوابة exit0 مستقلة. الإيقاف السابق محفوظ؛ تسليم S09 InternalReady. لا حزمة أوMigration تطبيق؛ UserApproval/V4 Pending والتجربة الشخصية والشرح Deferred. الفحص النهائي وCI الرأس الجديد باقيان.
+
+بدأت S09 بعد تحقق S08 وحفظها ورفعها عندf480db7. تحكم Admin وإخفاء المنتج المستقل والأسباب وAudit قيد التنفيذ؛ التسليم النهائي والتحقق الشامل باقيان.
+
+تحققت S09 تقنيًا بـ92 حالة مختلفة بعمليتي exit0 وBuild0/0 وFormat للحل كاملًا، منها29 Admin Integration و5Domain جديدة. Postman38 طلبًا بنيويًا ومحاكاة؛ تسليم مراجعة المرحلة InternalReady وتسليم P06 Draft. نجح إصلاح Migration S08 المعزول وحُفظ ورفع عندc237740؛ CI46614983423 تتابع لهذا الرأس فقط. التحقق الكامل للحل جارٍ، وDocker/CI على المصدر المحفوظ ورأس التسليم ما زالا مطلوبين. جميع الاعتمادات البشرية Pending والتجربة والشرح Deferred.
+
+اكتملت CI46614983423 علىc237740 بنجاح757 حالة والوظائف الثلاث وBuild/Format؛ إيصالها محفوظ. تحققت S09 بـ92 حالة وFormat وبوابة24 حالة رفض؛ التحقق الشامل وDocker/CI مصدرS09 ورأس التسليم ما زالت قيد الإكمال. لا اعتماد أوReady/Merge أوP06.

@@ -7,4 +7,4 @@ Owner: Catalog
 حالات الاستخدام وعقود الوحدة عند الحاجة؛ عقود التواصل العامة في Contracts فقط.
 
 قواعد الملكية والتواصل والمصادر في [حدود الوحدات](../../../../MODULES.md).
-هذا مجلد تأسيس؛ لا كود Business أو أنواع compiled أو عقود افتراضية في S03.
+Commands/Queries وHandlers وValidators وDTOs للتجهيز والنشر والصور ودورة الحذف وإدارة Admin. Contracts تشمل IProductActivityChanges للانضمام إلى معاملة تغيير النشاط وIProductAccountFiles لنوايا الصور قبل cascade الحساب؛ لا Entities عابرة أو Save/Commit داخل العقد.

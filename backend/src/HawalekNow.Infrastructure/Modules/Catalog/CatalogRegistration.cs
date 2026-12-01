@@ -18,8 +18,9 @@ public static class CatalogRegistration
         services.AddScoped<IActivityDirectory, ActivityDirectory>();
         services.AddScoped<ProductService>().AddScoped<IProductService>(provider => provider.GetRequiredService<ProductService>());
         services.AddScoped<IStoredImageReferences, ProductImageReferences>();
-        services.AddScoped<IProductImageService, ProductImageService>();
-        services.AddScoped<IProductLifecycleService, ProductLifecycleService>();
+        services.AddScoped<ProductImageService>().AddScoped<IProductImageService>(provider => provider.GetRequiredService<ProductImageService>());
+        services.AddScoped<ProductLifecycleService>().AddScoped<IProductLifecycleService>(provider => provider.GetRequiredService<ProductLifecycleService>());
+        services.AddScoped<IProductAdministration, ProductAdministration>();
         services.AddScoped<ProductPurgeJob>().AddScoped<IOutboxHandler, ProductDeletionScheduleHandler>();
         services.AddScoped<IProductAccountFiles, ProductAccountFiles>();
         services.AddScoped<IProductActivityChanges, ProductActivityChanges>();
