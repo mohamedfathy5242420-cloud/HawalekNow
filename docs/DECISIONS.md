@@ -2,6 +2,17 @@
 
 آخر تحديث: 2026-12-02
 
+## D025 استكمال قائمة منتجات المالك وتسليم تنظيم P05 للمراجعة
+
+Status: Approved
+ApprovalDate: 2026-12-02
+Scope: P05MerchantProductListAndOrganizationDelivery
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P06Execution: NotAuthorized
+
+أذن المستخدم بإضافة قائمة منتجات متجر التاجر الحالي فقط بعد التحقق من غيابها، مع حفظ تنظيم D024 وفصله في commit قابل للبناء عن الإضافة الوظيفية، وCommit/Push وتحديث Draft PR12 وانتظار CI على الرأس النهائي. القائمة تتبع صلاحيات المالك الحالية بما فيها تجهيز Pending، وتتحقق من الملكية داخل الوصول للبيانات، وتعرض Draft وPublished دون Trash، بصفحات محدودة وترتيب ثابت وDTO إدارة بلا مفاتيح تخزين. لا تغيير للقراءة العامة أوالنشر أوالموافقة، ولا بحث عام أووظائف P06. تبقى P05 InReview وUserApproval/V4 Pending وتسليم P06 Draft. يجب تمييز الفحوص الجديدة عن أدلة التسليم التاريخية، وحفظ Word وSeed والحزم وSDK والجدول دون تعديل أوstaging. لا يسمح هذا الإذن بدمج P05 أوتسجيل اعتماد المستخدم أوبدء P06.
+
 ## D024 تنظيم ملفات الطلبات والمعالجات والتحقق قاعدة إلزامية للمشروع
 
 Status: Approved

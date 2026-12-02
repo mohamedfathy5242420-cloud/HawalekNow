@@ -16,6 +16,10 @@ PR واحد للمرحلة إلى main يجمع مخرجات الخطوات وأ
 
 سجل المرحلة InProgress عند البدء، ثم InReview عند جاهزية مراجعتها. تميز الخطوة ExecutionStatus وVerificationStatus عن UserApproval وV4؛ InternalReady مسموح للتسليم داخل المرحلة بعد التحقق. لا تسجل Done أو تسليم المرحلة التالية Ready قبل اعتماد المستخدم المطلوب. سجل الفحوص الفعلية وسبب N/A والفشل والعائق؛ وجود PR أو نجاح Push أو CI لا يعني اعتماد المرحلة. لا دمج أو تغيير Branch Protection أو تكاملات في إذن تنفيذ P01 الحالي.
 
+## استكمال قائمة المالك وتسليم التنظيم D025
+
+أذن المستخدم بتاريخ2026-12-02 بإضافة قائمة منتجات متجر المالك فيP05 مع حفظ تنظيمD024، وفصل التنظيم والإضافة فيcommits قابلة للبناء قدر الإمكان، ثمCommit/Push وتحديث نفسDraft PR12 وانتظارCI على الرأس النهائي. القائمة لا تغير القراءة العامة أوالنشر أوالموافقة؛ لا بحث عام أوP06. تظلP05 InReview وUserApproval/V4 Pending وتسليمP06 Draft؛ لاReady أوMerge أوتسجيل اعتماد. [دليل المتابعة](../planning/phase-05/merchant-product-list-verification.json) مستقل عنCI التسليم السابقة. يبقىTARGET_SCHEDULE دون تعديل أوstaging.
+
 ## إذن تنفيذ P05 الحالي D023
 
 نجحت بوابة P04 عندmain01dc8f631add967852cc134cb0113967845a75e3 وفق D022؛ [الإيصال](../planning/phase-04/MERGE_RECEIPT.md). الفرع codex/p05-implement-products-listings-and-image-storage يبدأ منها لتنفيذ S01–S09 بالتتابع بعد التحقق التقني، ثم تسليم Draft/InReview مع UserApproval/V4 Pending وتسليم P06 Draft. لا دمج P05 أوP06 أوFrontend أوGoogle Maps. التجربة والشرح Deferred؛ الأذونات الأقدم تاريخية.

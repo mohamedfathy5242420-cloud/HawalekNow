@@ -3,6 +3,7 @@ using HawalekNow.Api.Shared.Errors;
 using HawalekNow.Api.Shared.Security;
 using HawalekNow.Application.Modules.Catalog.Features.Products.CreateProduct;
 using HawalekNow.Application.Modules.Catalog.Features.Products.GetOwnProduct;
+using HawalekNow.Application.Modules.Catalog.Features.Products.GetOwnProducts;
 using HawalekNow.Application.Modules.Catalog.Features.Products.GetPublicProduct;
 using HawalekNow.Application.Modules.Catalog.Features.Products.PublishProduct;
 using HawalekNow.Application.Modules.Catalog.Features.Products.RemoveProductListing;
@@ -28,6 +29,9 @@ namespace HawalekNow.Api.Modules.Catalog;
 public sealed class MerchantProductController(ISender sender) : ControllerBase
 {
     private Guid Actor => Guid.ParseExact(User.FindFirstValue("sub")!, "N");
+    [HttpGet("stores/{storeId:guid}/products"), ProducesResponseType<CatalogPage<ProductListItemDto>>(200)]
+    public async Task<IActionResult> List(Guid storeId, CancellationToken cancellationToken, [FromQuery] int page = 1, [FromQuery] int pageSize = 20) =>
+        (await sender.Send(new GetOwnProductsQuery(Actor, storeId, page, pageSize), cancellationToken)).ToActionResult(HttpContext);
     [HttpPost("stores/{storeId:guid}/products"), EnableRateLimiting(MerchantRateLimits.Mutation), ProducesResponseType<ProductDto>(200)]
     public async Task<IActionResult> Create(Guid storeId, ProductCreateWrite value, CancellationToken cancellationToken) =>
         (await sender.Send(new CreateProductCommand(Actor, storeId, value), cancellationToken)).ToActionResult(HttpContext);

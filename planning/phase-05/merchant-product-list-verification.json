@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-02",
+  "authorization": "D025",
+  "scope": "P05 merchant-owned product list plus delivery of existing D024 code organization",
+  "status": "InProgress",
+  "phaseStatus": "InReview",
+  "pr": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/12",
+  "prState": "Draft",
+  "userApproval": "Pending",
+  "v4": "Pending",
+  "p06Status": "NotStarted",
+  "p06Handoff": "Draft",
+  "organizationCommit": "9dad975e27414284b6057f8d2a60a6578732f50a",
+  "organizationReview": {
+    "productionMembersUnchanged": 3185,
+    "backendFingerprintMatchesExisting799TestRun": true,
+    "preCommitLockedRestoreBuildFormatAnd8LayoutTests": "Passed",
+    "historicalEvidence": "organization-verification.json"
+  },
+  "observation": "Confirmed missing before implementation: merchant routes had product-by-id and Trash only; no normal owned-store list.",
+  "contract": {
+    "method": "GET",
+    "path": "/api/v1/merchants/stores/{storeId}/products",
+    "identity": "sub from authenticated principal; current confirmed active Merchant and CanPrepareAccount checked again by Merchants inside data access",
+    "ownership": "StoreId and MerchantAccountId constrained in SQL through IStoreContentAccess.OwnerAsync; product query constrained to that authorized StoreId",
+    "states": [
+      "Draft",
+      "Published"
+    ],
+    "trashExcluded": true,
+    "pendingAndChangesRequestedAllowed": true,
+    "storeHiddenOrSuspendedOwnerReadPreserved": true,
+    "page": "1..100000, default 1",
+    "pageSize": "1..50, default 20; fetch one extra row for hasMore",
+    "ordering": "CreatedAt ascending then Id ascending; stable for unchanged data, no cross-request snapshot guarantee",
+    "projection": "ProductListItemDto plus primary-image metadata only; no details/listings/storage keys or purge internals; AsNoTracking, bounded projection, no per-item queries",
+    "publicReadPublicationAndApprovalChanged": false,
+    "p06FeaturesAdded": false
+  },
+  "checks": {
+    "releaseBuild": {
+      "warnings": 0,
+      "log": "tmp/p05-merchant-list/feature-build-03.log",
+      "errors": 0,
+      "status": "Passed"
+    },
+    "focusedTests": {
+      "integration": 56,
+      "failed": 0,
+      "unit": 7,
+      "newIntegrationCases": 29,
+      "status": "Passed",
+      "total": 71,
+      "layout": 8,
+      "newUnitCases": 7,
+      "skipped": 0
+    },
+    "postman": {
+      "requests": 39,
+      "status": "Passed",
+      "scope": "Structure/script syntax and mocked collection CSRF; real HTTP covered by integration tests, personal trial Deferred"
+    },
+    "powerShellExample": {
+      "status": "Passed",
+      "scope": "Parser only; no personal login executed"
+    },
+    "solution": {
+      "inputFingerprint": {
+        "files": 799,
+        "sha256": "7891E77F9434C6F75713B2A176A867A7945C1E2F43D37BB6FCE875D5F0FB5A5B"
+      },
+      "status": "Running"
+    },
+    "lockedRestore": {
+      "lockedMode": true,
+      "status": "Passed"
+    },
+    "format": {
+      "scope": "Whole solution --verify-no-changes --no-restore",
+      "status": "Passed"
+    },
+    "gitWorkflow": {
+      "allowedSamples": 36,
+      "status": "Passed",
+      "ignoredSamples": 27,
+      "trackedFiles": 1073
+    },
+    "documentation": {
+      "scope": "Roadmap links and phase-state validation; explicit operation anchor repaired before success",
+      "status": "Passed"
+    },
+    "smokeContractTests": {
+      "status": "Passed",
+      "containersOrDataChanged": false,
+      "invalidContractsRejected": 8
+    },
+    "diff": {
+      "scope": "Reviewed 22 explicitly selected feature files; schedule excluded",
+      "status": "Passed"
+    }
+  },
+  "history": [
+    "First feature build exposed four test compile errors: target-typed new selected abstract IFileStorage and ambiguous FluentValidation overloads. Explicit LocalFileStorage/GetOwnProductsQuery types corrected; not counted as a successful check.",
+    "First focused run: 9 new-test failures exposed incorrect test assumptions about existing contracts, not product-list behavior. ApiProblems uses correlationId; AccountAvailability/AccountSessions revoke suspended/deleted sessions (HTTP 401), while direct service access remains Forbidden. New assertions aligned with those existing contracts; no production policy or existing test weakened."
+  ],
+  "ci": {
+    "status": "NotRunForNewChangesYet",
+    "historicalCIIsNotEvidenceForThisFollowup": true
+  },
+  "docker": {
+    "status": "PendingNewSourceCommit"
+  },
+  "preservation": {
+    "scheduleSha256": "26DC5102E591FA55D245C9294C3B2222B72DD6A57EA2E32AC29F999FDB5C2403",
+    "scheduleStaged": false,
+    "sdkPackagesMigrationsSeedAndWordChanged": false,
+    "productionDatabaseMigratedOrModified": false,
+    "servicesResetOrVolumesDeleted": false,
+    "phaseMergedApprovedOrP06Started": false
+  }
+}

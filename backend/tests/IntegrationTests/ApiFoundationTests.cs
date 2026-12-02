@@ -138,6 +138,13 @@ public sealed class ApiFoundationTests
         )
             Assert.True(signup.GetProperty("responses").TryGetProperty(code, out _));
         var createProduct = paths.GetProperty("/api/v1/merchants/stores/{storeId}/products").GetProperty("post");
+        var listProducts = paths.GetProperty("/api/v1/merchants/stores/{storeId}/products").GetProperty("get");
+        Assert.False(listProducts.TryGetProperty("requestBody", out _));
+        Assert.Contains(listProducts.GetProperty("parameters").EnumerateArray(), value => value.GetProperty("name").GetString() == "page");
+        Assert.Contains(listProducts.GetProperty("parameters").EnumerateArray(), value => value.GetProperty("name").GetString() == "pageSize");
+        Assert.DoesNotContain(listProducts.GetProperty("parameters").EnumerateArray(), value => value.GetProperty("name").GetString() == BrowserSecurity.CsrfHeader);
+        foreach (var code in new[] { "200", "400", "401", "403", "404", "503" })
+            Assert.True(listProducts.GetProperty("responses").TryGetProperty(code, out _));
         Assert.True(createProduct.GetProperty("requestBody").GetProperty("content").TryGetProperty("application/json", out _));
         Assert.Contains(createProduct.GetProperty("parameters").EnumerateArray(), value => value.GetProperty("name").GetString() == BrowserSecurity.CsrfHeader && value.GetProperty("required").GetBoolean());
         foreach (var code in new[]

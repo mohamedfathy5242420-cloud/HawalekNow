@@ -1,6 +1,6 @@
 # تشغيل منتجات Catalog وصورها
 
-Updated: 2026-12-01
+Updated: 2026-12-02
 
 عقود P05 التشغيلية؛ حالة التحقق في [الأدلة](../planning/phase-05/verification.json) و[التصميم](../planning/phase-05/DESIGN.md). UserApproval/V4 Pending ، والتجربة الشخصية والشرح التعليمي Deferred. الرحلات على بيانات اختبار مملوكة فقط؛ لا تطبيق Migrations على قاعدة التطبيق.
 
@@ -32,8 +32,54 @@ RowVersion هي Base64 canonical لثمانية بايتات SQL. أرسل أح�
 | DELETE | `/merchants/products/{id}` | rowVersion ؛ Trash |
 | POST | `/merchants/products/{id}/restore` | rowVersion ؛ قبل الموعد |
 | GET | `/merchants/stores/{storeId}/products/trash` | page/pageSize ؛ النسخة والموعد |
+| GET | `/merchants/stores/{storeId}/products` | قائمة إدارة المالك؛ Draft وPublished دون Trash، page/pageSize |
 | GET | `/products/{id}` | بيانات عامة و Listings وأوقات؛ دون نسخ أو ListingId أومفاتيح ملفات |
 | GET | `/products/{id}/images/{imageId}/{variant}` | PNG بعد فحص الأهلية قبل I/O وبعده |
+
+<a id="merchant-product-list"></a>
+
+## تجربة قائمة منتجات المالك
+
+بحساب Merchant مؤكد ونشط وله متجر، سجّل الدخول ثم خذ `storeId` من `GET /api/v1/merchants/store`. استخدم جلسة Cookie نفسها؛ GET لا يحتاج CSRF أوbody. مثال PowerShell مع HTTPS المحلي الموثوق، ودون حفظ كلمة المرور في الملف أوعرضها:
+
+```powershell
+$baseUrl = 'https://localhost:7443'
+$credentials = Get-Credential -Message 'بيانات حساب Merchant التجريبي المؤكد'
+$csrf = Invoke-RestMethod "$baseUrl/api/v1/identity/csrf" -SessionVariable merchantSession
+$login = @{ accountType = 'Merchant'; identifier = $credentials.UserName; password = $credentials.GetNetworkCredential().Password } | ConvertTo-Json
+Invoke-RestMethod "$baseUrl/api/v1/identity/login" -Method Post -WebSession $merchantSession -ContentType 'application/json' -Headers @{ ($csrf.headerName) = $csrf.requestToken } -Body $login
+$store = Invoke-RestMethod "$baseUrl/api/v1/merchants/store" -WebSession $merchantSession
+Invoke-RestMethod "$baseUrl/api/v1/merchants/stores/$($store.id)/products?page=1&pageSize=20" -WebSession $merchantSession
+# الصفحة التالية بنفس الحدود، إذا كانت hasMore=true:
+Invoke-RestMethod "$baseUrl/api/v1/merchants/stores/$($store.id)/products?page=2&pageSize=20" -WebSession $merchantSession
+```
+
+وفي Postman: `Test Merchant login` ثم `Own store - capture route id` ثم `List own store products`. مثال طلب: `GET /api/v1/merchants/stores/01900000-0000-7000-8000-000000000001/products?page=1&pageSize=20`. مثال استجابة 200 عند وجود Draft دون صورة (المعرّفات والوقت والنسخة أمثلة):
+
+```json
+{
+  "items": [{
+    "id": "01900000-0000-7000-8000-000000000002",
+    "storeId": "01900000-0000-7000-8000-000000000001",
+    "categoryId": null,
+    "name": "قميص",
+    "status": "Draft",
+    "createdAt": "2026-12-02T10:00:00+00:00",
+    "lastUpdatedAt": "2026-12-02T10:00:00+00:00",
+    "rowVersion": "AAAAAAAAB9E=",
+    "primaryImage": null,
+    "isHidden": false,
+    "hiddenReason": null
+  }],
+  "page": 1,
+  "pageSize": 20,
+  "hasMore": false
+}
+```
+
+`page` من1 إلى100000 و`pageSize` من1 إلى50، والقيم الافتراضية1/20. الترتيب تصاعدي بـCreatedAt ثمId لكسر تعادل الوقت؛ الصفحات ثابتة للشجرة غير المتغيرة، ولا تمثل snapshot عبر تعديلات متزامنة. المتجر الفارغ أوالصفحة بعد النهاية يرجعان200 وitems فارغة وhasMore=false. الصورة الأساسية metadata فقط؛ استخدم مسار الصور الخاص الحالي بمعرّفي المنتج والصورة. تفاصيل النص وListings والأسعار تقرأ من GET المنتج الحالي عند فتحه، ولا ترسل مفاتيح تخزين أوبيانات purge في القائمة.
+
+المسار: API versioning يضيف `/api/v1`، وVerifiedMerchantSetup يقرأ الهوية من الجلسة؛ Controller يأخذ `sub` الموثوق ثم يرسل GetOwnProductsQuery عبر MediatR. Validator يحمي الحدود، وHandler يستدعي IProductService. Infrastructure تعيد فحص Identity وحالة Merchant عبر عقد Merchants، وتختار Store بواسطة StoreId وMerchantAccountId في SQL، ثم تقرأ منتجات نفس المتجر دون DeletedAt بإسقاط محدود وAsNoTracking. لا معاملات كتابة أوAudit أوتغيير للنشر. Pending وChangesRequested وApproved يقرأون؛ Rejected/Suspended وحساب Identity غير المؤكد أوالمحذوف ممنوعون. إخفاء أوتعليق Store لا يلغي قراءة المالك الحالية، ولا يفتح الظهور العام. متجر آخر أوغير موجود404، زائر401، عميل403، وحدود غير صالحة400 بصيغةProblemDetails مع correlationId المطابق للـheader. إبطال الجلسة الحالي عند تعليق حساب Merchant أوحذفه يعيد401؛ رفض الصلاحية مع جلسة فعالة يعيد403، والخدمة المباشرة تعيد Forbidden. ملخصات Draft وPublished المخفية تبقى مرئية للمالك؛ Trash لها قائمتها المستقلة.
 
 ## Admin
 
@@ -93,4 +139,4 @@ node backend/postman/verify-p05.cjs
 
 [تشغيل المتاجر](MERCHANT_OPERATIONS.md) و[Docker](../docker/README.md) لإعداد HTTPS والخدمات والتخزين. المشغل ينشئ قواعد SQL عشوائية مملوكة فقط ويحظر bootstrap بغير master. نتائج المحاولات وحدودها محفوظة؛ CI تنسب إلى SHA فعلية، ولا تعتبر المخرجات الناقصة أوالإيقاف أوفشل العزل نجاحًا.
 
-[مجموعة Postman](postman/HawalekNow.P05.postman_collection.json) و[البيئة المحلية](postman/HawalekNow.P05.Local.postman_environment.json) تعرضان 38 طلبًا مع CSRF جديدة لكل mutation ، وبيانات دخول فارغة، و HTTPS محلي موثوق، وملف يختاره المستخدم. جهز Store و Branch و Category ، ثم Draft و Listing وصورًا وانشر. للإدارة بدّل الجلسة واختر إنشاءً نيابيًا أوإصلاحًا أوإخفاء/نشر أو Trash/restore ، واقرأ النسخ بعد الجدولة والتعديل. طلبا إضافة Listing جديدة وتحديث الموجودة منفصلان. لا تشغل كل قرارات الحذف عميانيًا. التحقق بنيوي ومحاكاة فقط؛ التجربة الشخصية والشرح Deferred.
+[مجموعة Postman](postman/HawalekNow.P05.postman_collection.json) و[البيئة المحلية](postman/HawalekNow.P05.Local.postman_environment.json) تعرضان 39 طلبًا مع CSRF جديدة لكل mutation ، وبيانات دخول فارغة، و HTTPS محلي موثوق، وملف يختاره المستخدم. جهز Store و Branch و Category ، ثم Draft و Listing وصورًا وانشر. للإدارة بدّل الجلسة واختر إنشاءً نيابيًا أوإصلاحًا أوإخفاء/نشر أو Trash/restore ، واقرأ النسخ بعد الجدولة والتعديل. طلبا إضافة Listing جديدة وتحديث الموجودة منفصلان. لا تشغل كل قرارات الحذف عميانيًا. التحقق بنيوي ومحاكاة فقط؛ التجربة الشخصية والشرح Deferred.

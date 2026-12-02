@@ -16,6 +16,12 @@ public interface IProductService
         ProductUpdateWrite value,
         CancellationToken cancellationToken);
     Task<Result<ProductDto>> OwnAsync(Guid actorId, Guid id, CancellationToken cancellationToken);
+    Task<Result<CatalogPage<ProductListItemDto>>> ListAsync(
+        Guid actorId,
+        Guid storeId,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken);
     Task<Result<ProductDto>> SaveListingAsync(
         Guid actorId,
         Guid id,

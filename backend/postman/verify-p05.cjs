@@ -29,6 +29,11 @@ function inspect(item) {
   for (const nested of item.item || []) inspect(nested);
 }
 inspect(collection);
+const ownList = collection.item.find(item => item.name.startsWith('S03')).item.find(item => item.request.method === 'GET' && item.request.url.includes('/stores/{{storeId}}/products?'));
+assert.ok(ownList, 'Owner product list must accompany the management API');
+assert.equal(ownList.request.url, '{{baseUrl}}/api/v1/merchants/stores/{{storeId}}/products?page=1&pageSize=20');
+assert.equal(ownList.request.body, undefined);
+assert.equal(ownList.request.header.some(header => header.key.toLowerCase() === 'x-csrf-token'), false);
 const images = collection.item.find(item => item.name.startsWith('S06'));
 assert.ok(images, 'Image requests must accompany the implemented upload API');
 assert.equal(images.item.length, 5);

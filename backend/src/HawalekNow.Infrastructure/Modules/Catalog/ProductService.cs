@@ -14,6 +14,46 @@ namespace HawalekNow.Infrastructure.Modules.Catalog;
 
 public sealed class ProductService(HawalekDbContext context, IStoreContentAccess stores, CatalogTreeLock treeLock, TimeProvider clock) : IProductService
 {
+    public async Task<Result<CatalogPage<ProductListItemDto>>> ListAsync(
+        Guid actorId,
+        Guid storeId,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken)
+    {
+        if (actorId == Guid.Empty || storeId == Guid.Empty || page is < 1 or > 100000 || pageSize is < 1 or > 50)
+            return Fail<CatalogPage<ProductListItemDto>>(ErrorKind.Validation);
+        var access = await stores.OwnerAsync(actorId, storeId, false, cancellationToken);
+        if (!access.IsSuccess)
+            return Result<CatalogPage<ProductListItemDto>>.Failure(access.Error!);
+        var products = await context.Set<Product>().AsNoTracking()
+            .Where(value => value.StoreId == access.Value.StoreId && value.DeletedAt == null &&
+                (value.Status == ProductStatus.Draft || value.Status == ProductStatus.Published))
+            .OrderBy(value => value.CreatedAt).ThenBy(value => value.Id)
+            .Skip((page - 1) * pageSize).Take(pageSize + 1)
+            .Select(value => new
+            {
+                value.Id,
+                value.StoreId,
+                value.CategoryId,
+                value.Name,
+                value.Status,
+                value.CreatedAt,
+                value.LastUpdatedAt,
+                value.RowVersion,
+                value.IsHidden,
+                value.HiddenReason,
+                PrimaryImage = value.Images.Where(image => image.IsPrimary)
+                    .Select(image => new ProductImageDto(image.Id, image.Position, image.IsPrimary, image.DisplayWidth, image.DisplayHeight))
+                    .FirstOrDefault()
+            }).ToListAsync(cancellationToken);
+        var items = products.Take(pageSize).Select(value => new ProductListItemDto(
+            value.Id, value.StoreId, value.CategoryId, value.Name, value.Status.ToString(),
+            value.CreatedAt, value.LastUpdatedAt, Convert.ToBase64String(value.RowVersion),
+            value.PrimaryImage, value.IsHidden, value.HiddenReason)).ToImmutableArray();
+        return Result<CatalogPage<ProductListItemDto>>.Success(new(items, page, pageSize, products.Count > pageSize));
+    }
+
     public Task<Result<ProductDto>> CreateAsync(Guid actorId, Guid storeId, ProductCreateWrite value, CancellationToken cancellationToken) => CreateCoreAsync(actorId, storeId, value, null, cancellationToken);
     internal Task<Result<ProductDto>> AdminCreateAsync(Guid actorId, Guid storeId, ProductCreateWrite value, string reason, CancellationToken cancellationToken) => Product.AdminReason(reason) ? CreateCoreAsync(actorId, storeId, value, reason, cancellationToken) : Task.FromResult(Fail<ProductDto>(ErrorKind.Validation));
     private async Task<Result<ProductDto>> CreateCoreAsync(Guid actorId, Guid storeId, ProductCreateWrite value, string? reason, CancellationToken cancellationToken)

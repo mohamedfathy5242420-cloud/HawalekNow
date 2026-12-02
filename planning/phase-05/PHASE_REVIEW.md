@@ -1,6 +1,6 @@
 # مراجعة P05: المنتجات والأسعار والصور
 
-Updated: 2026-12-01
+Updated: 2026-12-02
 Status: InReview
 ExecutionAuthorization: D023
 UserApproval: Pending
@@ -14,6 +14,8 @@ DeliverySourceHead: 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a
 PRState: Draft
 
 ## الوضع الحالي
+
+متابعة D025: تأكد غياب قائمة المالك قبل التنفيذ؛ أضيف `GET /api/v1/merchants/stores/{storeId}/products` بصفحات1..100000 وحجم1..50، وصلاحيات المالك الحالية وDraft/Published دونTrash. التنظيم محفوظ منفصلًا في9dad975، ودليل799 السابق يخصه قبل الإضافة. [دليل متابعة القائمة](merchant-product-list-verification.json) و[التجربة ومسار الطلب](../../backend/PRODUCT_OPERATIONS.md#merchant-product-list) يفصلان الفحوص الجديدة عن الأدلة التاريخية التالية؛ لا ينسبCI قديم إلىالتغييرات الجديدة. الحالةInReview وPR Draft وUserApproval/V4 Pending لم تتغير.
 
 S01–S09 متحققة تقنيًا ومرفوعة في [Draft PR12](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/12). نجح التحقق الشامل 791/0/0 و Build0/0 و locked restore و Format و Docker/storage و CI مصدر التنفيذ. رأس تحديث وثائق التسليم يتحقق مستقلًا قبل إنهاء المهمة؛ لا يمثل هذا الملف اعتمادًا بشريًا. [تقرير التنفيذ](DELIVERY_REPORT.md) و[الأدلة](verification.json) يسجلان النتائج الفعلية والمحاولات والقيود. لا Ready أو Merge أو P06.
 

@@ -1,6 +1,6 @@
 # تقرير تسليم P05
 
-Updated: 2026-12-01
+Updated: 2026-12-02
 Status: InReview
 ExecutionAuthorization: D023
 UserApproval: Pending
@@ -12,6 +12,8 @@ EducationalWalkthrough: Deferred
 P06Status: NotStarted
 DeliverySourceHead: 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a
 PRState: Draft
+
+متابعة D025 بتاريخ 2026-12-02: أضيفت قائمة منتجات متجر المالك ضمن P05 فقط، بعد حفظ التنظيم في commit مستقل9dad975. [أدلة المتابعة](merchant-product-list-verification.json) مستقلة عن نتائج791 وCI وDocker التاريخية في التقرير التالي، وعن799 الخاصة بالتنظيم قبل الإضافة. [تشغيل القائمة](../../backend/PRODUCT_OPERATIONS.md#merchant-product-list) يتضمن الطلب والنتيجة المتوقعة ومسارAPI→Query/Validator/Handler→عقدMerchants→SQL. لا تغيير لاعتماد المستخدم أوV4 أوDraft PR أوحظرP06.
 
 تحديث تنظيم 2026-12-02 وفق D024: التقرير التالي وأعداد الاختبارات وCI فيه تخص التسليم السابق قبل إعادة التنظيم. [سجل التنظيم](organization-verification.json) يثبت نطاق الفحوص المحلية الجديدة منفصلًا، و[الدليل الحالي](../../backend/CODE_ORGANIZATION.md) يحدد مسارات Features وModels وAbstractions وValidation وFixtures. روابط الملفات المجمعة المحذوفة محفوظة كروابط إلى نسخة Git التاريخية، دون نسب CI القديمة إلى الشجرة الجديدة أوإغلاق P05.
 

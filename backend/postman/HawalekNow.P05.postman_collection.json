@@ -93,6 +93,28 @@
       "name": "S03 - prepare a private Draft",
       "item": [
         {
+          "name": "List own store products - Draft and Published, excluding Trash",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "X-Correlation-ID", "value": "{{correlationId}}" }],
+            "url": "{{baseUrl}}/api/v1/merchants/stores/{{storeId}}/products?page=1&pageSize=20",
+            "description": "Login as the current confirmed Merchant and capture own storeId first. Pending/ChangesRequested/Approved may read. No CSRF token or request body. Page 1..100000, pageSize 1..50; defaults 1/20. Ordered by createdAt then id. Returns management summaries with primaryImage metadata; no storage keys. Trash has its own request. Foreign/missing store:404, unauthenticated or revoked session:401, active but forbidden principal:403, invalid pagination:400."
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                "if (pm.response.code === 200) {",
+                "  const page = pm.response.json();",
+                "  pm.test('Bounded own-store page', () => { pm.expect(page.page).to.eql(1); pm.expect(page.pageSize).to.eql(20); pm.expect(page.items.length).to.be.at.most(20); pm.expect(page.hasMore).to.be.a('boolean'); page.items.forEach(item => { pm.expect(item.storeId).to.eql(pm.environment.get('storeId')); pm.expect(['Draft','Published']).to.include(item.status); pm.expect(item).not.to.have.property('displayKey'); pm.expect(item).not.to.have.property('deletionGeneration'); }); });",
+                "}"
+              ]
+            }
+          }]
+        },
+        {
           "name": "Create Draft without category",
           "request": {
             "method": "POST",
