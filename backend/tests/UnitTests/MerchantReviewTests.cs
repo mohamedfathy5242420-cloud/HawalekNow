@@ -1,4 +1,5 @@
-using HawalekNow.Application.Modules.Merchants;
+using HawalekNow.Application.Modules.Merchants.Models;
+using HawalekNow.Application.Modules.Merchants.Validation;
 using HawalekNow.Domain.Modules.Merchants;
 using HawalekNow.Domain.Shared.Auditing;
 
@@ -16,9 +17,7 @@ public sealed class MerchantReviewTests
     [InlineData(MerchantReviewAction.Reject, "Duplicate account.", true)]
     [InlineData(MerchantReviewAction.Suspend, "Manual moderation.", true)]
     [InlineData(MerchantReviewAction.Reinstate, "Issue resolved.", true)]
-    public void Consequential_decisions_require_an_appropriate_reason(MerchantReviewAction action, string? reason, bool accepted) =>
-        Assert.Equal(accepted, MerchantReviewInput.Write(new("AAAAAAAAAAA=", reason), action));
-
+    public void Consequential_decisions_require_an_appropriate_reason(MerchantReviewAction action, string? reason, bool accepted) => Assert.Equal(accepted, MerchantReviewInput.Write(new("AAAAAAAAAAA=", reason), action));
     [Fact]
     public void Input_is_bounded_and_versions_must_be_SQL_rowversions()
     {
@@ -35,7 +34,8 @@ public sealed class MerchantReviewTests
     public void Review_metadata_keeps_the_reason_and_absolute_time_without_changing_Identity()
     {
         var account = MerchantAccount.CreatePending(Guid.CreateVersion7());
-        var actor = Guid.CreateVersion7(); var instant = new DateTimeOffset(2026, 11, 25, 12, 0, 0, TimeSpan.FromHours(2));
+        var actor = Guid.CreateVersion7();
+        var instant = new DateTimeOffset(2026, 11, 25, 12, 0, 0, TimeSpan.FromHours(2));
         Assert.True(account.TryReview(MerchantApprovalStatus.ChangesRequested));
         Assert.Throws<ArgumentException>(() => account.RecordReview(actor, " ", instant));
         account.RecordReview(actor, "  Correct the contact number.  ", instant);
@@ -50,11 +50,15 @@ public sealed class MerchantReviewTests
     [Fact]
     public void Audit_has_explicit_bounded_metadata_and_UTC_time()
     {
-        var actor = Guid.CreateVersion7(); var target = Guid.CreateVersion7();
+        var actor = Guid.CreateVersion7();
+        var target = Guid.CreateVersion7();
         var time = new DateTimeOffset(2026, 11, 25, 12, 0, 0, TimeSpan.FromHours(2));
         var entry = AuditEntry.Record(actor, "Merchant.Approve", "MerchantAccount", target, null, time, "Pending", "Approved");
-        Assert.Equal(7, entry.Id.Version); Assert.Equal(actor, entry.ActorId); Assert.Equal(target, entry.TargetId);
-        Assert.Equal(TimeSpan.Zero, entry.OccurredAt.Offset); Assert.Equal(time.ToUniversalTime(), entry.OccurredAt);
+        Assert.Equal(7, entry.Id.Version);
+        Assert.Equal(actor, entry.ActorId);
+        Assert.Equal(target, entry.TargetId);
+        Assert.Equal(TimeSpan.Zero, entry.OccurredAt.Offset);
+        Assert.Equal(time.ToUniversalTime(), entry.OccurredAt);
         Assert.Null(entry.Reason);
         Assert.Throws<ArgumentException>(() => AuditEntry.Record(Guid.Empty, "Merchant.Approve", "MerchantAccount", target, null, time));
         Assert.Throws<ArgumentException>(() => AuditEntry.Record(actor, "Invalid operation payload", "MerchantAccount", target, null, time));

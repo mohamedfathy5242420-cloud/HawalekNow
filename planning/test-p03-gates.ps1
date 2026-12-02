@@ -5,6 +5,9 @@ $fixture = Join-Path $Root ('tmp/p03-gates-' + [guid]::NewGuid().ToString('N'))
 $paths = @(& git -c "safe.directory=$([IO.Path]::GetFullPath($Root).Replace('\','/'))" -C $Root ls-files --cached --others --exclude-standard)
 if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate P03 fixture.' }
 foreach ($path in $paths | Sort-Object -Unique) {
+    # A rename may leave a deleted cached path alongside its new untracked file.
+    # Copy the actual worktree; required documentation is still checked below.
+    if (-not [IO.File]::Exists((Join-Path $Root $path))) { continue }
     if ($path -eq 'docs/TARGET_SCHEDULE.md') { continue }
     if ($path.StartsWith('planning/phase-04/') -or $path.StartsWith('planning/phase-05/')) { continue }
     $destination = Join-Path $fixture $path

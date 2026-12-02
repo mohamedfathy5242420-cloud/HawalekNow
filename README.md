@@ -14,6 +14,8 @@
 
 ## هيكل المستودع
 
+قاعدة تنظيم الكود لكل الخطوات القادمة: ملف مستقل لكل Request/Command/Query وHandler وValidator، واسم الملف مطابق لاسم النوع، في جميع الطبقات والوحدات وطلبات HTTP والاختبارات. تجمع ملفات كل use case تحت Feature واضحة، وتوضع أدوات الاختبارات في Fixtures. راجع [دليل تنظيم الكود](backend/CODE_ORGANIZATION.md) و[تعليمات المستودع](AGENTS.md).
+
 | المسار | الغرض |
 | --- | --- |
 | [backend/](backend/README.md) | Solution ومشاريع Clean Architecture والاختبارات؛ تفاصيل التشغيل في backend/README |

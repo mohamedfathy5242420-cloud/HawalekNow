@@ -13,12 +13,12 @@ public sealed class ProductListingConfiguration : IEntityTypeConfiguration<Produ
             table.HasCheckConstraint("CK_ProductListings_Price", "[Price] >= 0");
             table.HasCheckConstraint("CK_ProductListings_Availability", "[Availability] IN (1,2,3)");
         });
-        builder.HasKey(value => value.Id); builder.Property(value => value.RowVersion).IsRowVersion();
+        builder.HasKey(value => value.Id);
+        builder.Property(value => value.RowVersion).IsRowVersion();
         builder.Property(value => value.Price).HasPrecision(18, 2).IsRequired();
         builder.HasIndex(value => new { value.ProductId, value.BranchId }).IsUnique();
         builder.HasIndex(value => new { value.BranchId, value.StoreId });
-        builder.HasOne<Product>().WithMany().HasForeignKey(value => new { value.ProductId, value.StoreId })
-            .HasPrincipalKey(value => new { value.Id, value.StoreId }).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<Product>().WithMany().HasForeignKey(value => new { value.ProductId, value.StoreId }).HasPrincipalKey(value => new { value.Id, value.StoreId }).OnDelete(DeleteBehavior.Cascade);
         // Branch(Id,StoreId) is a primitive cross-schema FK added by the global migration.
     }
 }

@@ -6,7 +6,6 @@ public sealed class Result
     public Error? Error { get; }
 
     private Result(Error? error) => Error = error;
-
     public static Result Success() => new(null);
     public static Result Failure(Error error) => new(error ?? throw new ArgumentNullException(nameof(error)));
 }
@@ -18,7 +17,11 @@ public sealed class Result<T>
     public Error? Error { get; }
     public T Value => IsSuccess ? value! : throw new InvalidOperationException("A failed result has no value.");
 
-    private Result(T? value, Error? error) { this.value = value; Error = error; }
+    private Result(T? value, Error? error)
+    {
+        this.value = value;
+        Error = error;
+    }
 
     // Null is allowed when T permits it; success means the operation completed, not that a value exists.
     public static Result<T> Success(T value) => new(value, null);

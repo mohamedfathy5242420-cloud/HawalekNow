@@ -1,4 +1,7 @@
-using HawalekNow.Application.Modules.Catalog;
+using HawalekNow.Application.Modules.Catalog.Features.Products.CreateProduct;
+using HawalekNow.Application.Modules.Catalog.Features.Products.SaveProductListing;
+using HawalekNow.Application.Modules.Catalog.Models;
+using HawalekNow.Application.Modules.Catalog.Validation;
 
 namespace HawalekNow.UnitTests;
 
@@ -12,7 +15,6 @@ public sealed class ProductRequestTests
     [InlineData("AAAAAAAAAAA= ")]
     [InlineData("AAAA")]
     public void Mutation_rejects_missing_noncanonical_or_wrong_length_versions(string? version) => Assert.False(ProductInput.Version(version));
-
     [Theory]
     [InlineData(null, "Available", false)]
     [InlineData("0", "Available", true)]
@@ -31,7 +33,9 @@ public sealed class ProductRequestTests
     [Fact]
     public async Task Draft_commands_accept_single_character_details_and_reject_empty_references_or_required_text()
     {
-        var validator = new CreateProductValidator(); var actor = Guid.NewGuid(); var store = Guid.NewGuid();
+        var validator = new CreateProductValidator();
+        var actor = Guid.NewGuid();
+        var store = Guid.NewGuid();
         Assert.True((await validator.ValidateAsync(new CreateProductCommand(actor, store, new("منتج", "س")))).IsValid);
         Assert.False((await validator.ValidateAsync(new CreateProductCommand(Guid.Empty, store, new("منتج", "س")))).IsValid);
         Assert.False((await validator.ValidateAsync(new CreateProductCommand(actor, store, new("منتج", " ")))).IsValid);

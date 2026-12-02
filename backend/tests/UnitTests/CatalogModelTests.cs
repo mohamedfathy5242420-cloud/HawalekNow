@@ -11,13 +11,12 @@ public sealed class CatalogModelTests
         Assert.Throws<ArgumentException>(() => Activity.Create(new string('ع', 101), "Name"));
         Assert.Throws<ArgumentException>(() => Activity.Create("اسم", new string('A', 101)));
     }
+
     [Theory]
     [InlineData("", "Clothes")]
     [InlineData("ملابس", " ")]
     [InlineData("bad\0name", "Name")]
-    public void Both_administrative_names_are_required(string ar, string en) =>
-        Assert.Throws<ArgumentException>(() => Activity.Create(ar, en));
-
+    public void Both_administrative_names_are_required(string ar, string en) => Assert.Throws<ArgumentException>(() => Activity.Create(ar, en));
     [Fact]
     public void Comparison_is_compatibility_normalized_and_case_insensitive_but_display_is_preserved()
     {
@@ -32,7 +31,8 @@ public sealed class CatalogModelTests
     {
         var activity = Activity.Create("ملابس", "Clothes");
         Assert.Throws<ArgumentException>(() => activity.Rename("تغيير", ""));
-        Assert.Equal("ملابس", activity.NameAr); Assert.Equal("CLOTHES", activity.NameEnKey);
+        Assert.Equal("ملابس", activity.NameAr);
+        Assert.Equal("CLOTHES", activity.NameEnKey);
     }
 
     [Fact]
@@ -51,9 +51,11 @@ public sealed class CatalogModelTests
         var activity = Activity.Create("ملابس", "Clothes");
         var root = Category.Create(activity.Id, null, "جذر", "Root");
         var previous = root;
-        for (var i = 0; i < 1000; i++) previous = Category.Create(activity.Id, previous.Id, "فرع", "Child");
+        for (var i = 0; i < 1000; i++)
+            previous = Category.Create(activity.Id, previous.Id, "فرع", "Child");
         root.SetActive(false);
-        Assert.True(previous.IsActive); Assert.False(root.IsActive);
+        Assert.True(previous.IsActive);
+        Assert.False(root.IsActive);
         Assert.NotNull(previous.ParentId);
     }
 }

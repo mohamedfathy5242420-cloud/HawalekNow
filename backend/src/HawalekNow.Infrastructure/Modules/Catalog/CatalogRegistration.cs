@@ -1,9 +1,9 @@
-using HawalekNow.Infrastructure.Shared.Caching;
-using HawalekNow.Application.Modules.Catalog;
+using HawalekNow.Application.Modules.Catalog.Abstractions;
 using HawalekNow.Application.Modules.Catalog.Contracts;
-using Microsoft.Extensions.DependencyInjection;
-using HawalekNow.Application.Shared.Storage;
 using HawalekNow.Application.Shared.Messaging;
+using HawalekNow.Application.Shared.Storage;
+using HawalekNow.Infrastructure.Shared.Caching;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace HawalekNow.Infrastructure.Modules.Catalog;
 
@@ -13,7 +13,9 @@ public static class CatalogRegistration
     {
         services.AddScoped<CatalogTreeLock>();
         services.AddScoped<ICatalogAdministration, CatalogAdministration>();
-        services.AddScoped<CatalogQueries>(); services.AddScoped<ICatalogQueries, CachedCatalogQueries>(); services.AddReferenceOptionsCache();
+        services.AddScoped<CatalogQueries>();
+        services.AddScoped<ICatalogQueries, CachedCatalogQueries>();
+        services.AddReferenceOptionsCache();
         services.AddScoped<IInitialActivities, InitialActivities>();
         services.AddScoped<IActivityDirectory, ActivityDirectory>();
         services.AddScoped<ProductService>().AddScoped<IProductService>(provider => provider.GetRequiredService<ProductService>());

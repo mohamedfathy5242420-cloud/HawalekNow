@@ -1,0 +1,75 @@
+using HawalekNow.Application.Modules.Catalog.Models;
+using HawalekNow.Application.Shared.Results;
+
+namespace HawalekNow.Application.Modules.Catalog.Abstractions;
+
+public interface IProductAdministration
+{
+    Task<Result<ProductDto>> CreateAsync(
+        Guid actorId,
+        Guid storeId,
+        AdminProductCreateWrite value,
+        CancellationToken cancellationToken);
+    Task<Result<ProductDto>> UpdateAsync(
+        Guid actorId,
+        Guid id,
+        AdminProductUpdateWrite value,
+        CancellationToken cancellationToken);
+    Task<Result<ProductDto>> SaveListingAsync(
+        Guid actorId,
+        Guid id,
+        Guid branchId,
+        AdminProductListingWrite value,
+        CancellationToken cancellationToken);
+    Task<Result<ProductDto>> RemoveListingAsync(
+        Guid actorId,
+        Guid id,
+        Guid branchId,
+        AdminProductListingRemoveWrite value,
+        CancellationToken cancellationToken);
+    Task<Result<ProductDto>> ModerateAsync(
+        Guid actorId,
+        Guid id,
+        ProductAdminAction action,
+        AdminProductVersionWrite value,
+        CancellationToken cancellationToken);
+    Task<Result<ProductDto>> UploadImageAsync(
+        Guid actorId,
+        Guid id,
+        string rowVersion,
+        Stream input,
+        string reason,
+        CancellationToken cancellationToken);
+    Task<Result<ProductDto>> RemoveImageAsync(
+        Guid actorId,
+        Guid id,
+        Guid imageId,
+        AdminProductVersionWrite value,
+        CancellationToken cancellationToken);
+    Task<Result<ProductDto>> SelectPrimaryImageAsync(
+        Guid actorId,
+        Guid id,
+        Guid imageId,
+        AdminProductVersionWrite value,
+        CancellationToken cancellationToken);
+    Task<Result<ProductDto>> ReadAsync(Guid actorId, Guid id, CancellationToken cancellationToken);
+    Task<Result<CatalogPage<ProductDto>>> ListAsync(
+        Guid actorId,
+        Guid storeId,
+        bool? trash,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken);
+    Task<Result<CatalogPage<ProductAuditDto>>> AuditAsync(
+        Guid actorId,
+        Guid id,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken);
+    Task<Result<byte[]>> ReadImageAsync(
+        Guid actorId,
+        Guid id,
+        Guid imageId,
+        string variant,
+        CancellationToken cancellationToken);
+}

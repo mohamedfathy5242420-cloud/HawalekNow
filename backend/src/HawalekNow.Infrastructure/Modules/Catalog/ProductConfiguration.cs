@@ -45,7 +45,8 @@ public sealed class ProductImageConfiguration : IEntityTypeConfiguration<Product
         builder.HasKey(value => value.Id);
         builder.Property(value => value.DisplayKey).HasMaxLength(32).IsUnicode(false);
         builder.Property(value => value.ThumbnailKey).HasMaxLength(32).IsUnicode(false);
-        builder.HasIndex(value => value.DisplayKey).IsUnique(); builder.HasIndex(value => value.ThumbnailKey).IsUnique();
+        builder.HasIndex(value => value.DisplayKey).IsUnique();
+        builder.HasIndex(value => value.ThumbnailKey).IsUnique();
         builder.HasIndex(value => new { value.ProductId, value.Position }).IsUnique();
         builder.HasIndex(value => value.ProductId).IsUnique().HasFilter("[IsPrimary] = 1");
     }

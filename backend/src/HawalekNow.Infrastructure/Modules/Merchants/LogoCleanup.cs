@@ -1,5 +1,4 @@
 using Hangfire;
-using HawalekNow.Application.Shared.Messaging;
 using HawalekNow.Application.Shared.Storage;
 using HawalekNow.Infrastructure.Shared.Messaging;
 using HawalekNow.Infrastructure.Shared.Storage;
@@ -24,19 +23,6 @@ public sealed class LogoCleanup(StoredImageCleanup cleanup)
 {
     public Task<bool> DeleteUnreferencedAsync(string key, CancellationToken cancellationToken) => cleanup.DeleteUnreferencedAsync(key, cancellationToken);
     public Task TryCompensateAsync(string? key) => cleanup.TryCompensateAsync(key);
-}
-
-public sealed class LogoDeleteHandler(IServiceProvider services, PayloadProtection protection) : IOutboxHandler
-{
-    public const string KindName = "Merchants.DeleteLogo.v1";
-    public string Kind => KindName;
-    public async Task<OutboxHandlingResult> HandleAsync(Guid messageId, string protectedPayload, CancellationToken cancellationToken)
-    {
-        var payload = protection.Unprotect<LogoDeletePayload>(Kind, protectedPayload);
-        // Resolve storage only for this message kind; a storage failure must not prevent OTP dispatch.
-        var deleted = await services.GetRequiredService<LogoCleanup>().DeleteUnreferencedAsync(payload.Key, cancellationToken);
-        return deleted ? OutboxHandlingResult.Completed : OutboxHandlingResult.Suppressed;
-    }
 }
 
 public sealed class LogoReconciliationJob(IFileStorage files, LogoCleanup cleanup, TimeProvider clock)

@@ -22,18 +22,22 @@ if (args.Contains("--seed-reference-data", StringComparer.Ordinal))
 {
     try
     {
-        if (args.Contains("--seed-admin", StringComparer.Ordinal)) throw new InvalidOperationException("Choose one explicit bootstrap command.");
+        if (args.Contains("--seed-admin", StringComparer.Ordinal))
+            throw new InvalidOperationException("Choose one explicit bootstrap command.");
         var bootstrap = Host.CreateApplicationBuilder(args.Where(argument => argument != "--seed-reference-data").ToArray());
         bootstrap.Logging.ClearProviders();
         bootstrap.Services.AddPersistence(bootstrap.Configuration).AddCatalogReferenceData().AddLocationsReferenceData();
-        using var bootstrapHost = bootstrap.Build(); await using var scope = bootstrapHost.Services.CreateAsyncScope();
+        using var bootstrapHost = bootstrap.Build();
+        await using var scope = bootstrapHost.Services.CreateAsyncScope();
         var result = await scope.ServiceProvider.GetRequiredService<IReferenceDataSeeder>().SeedAsync();
         Console.WriteLine($"Reference seed completed. Added activities={result.ActivitiesAdded}; governorates={result.GovernoratesAdded}; cities={result.CitiesAdded}; areas={result.AreasAdded}. Existing Admin data preserved; nationwide completeness not claimed.");
     }
     catch (Exception)
     {
-        Console.Error.WriteLine("Reference seed failed. Check the reviewed database configuration and pinned dataset."); Environment.ExitCode = 1;
+        Console.Error.WriteLine("Reference seed failed. Check the reviewed database configuration and pinned dataset.");
+        Environment.ExitCode = 1;
     }
+
     return;
 }
 
@@ -43,8 +47,7 @@ if (args.Contains("--seed-admin", StringComparer.Ordinal))
     {
         var bootstrap = Host.CreateApplicationBuilder(args.Where(argument => argument != "--seed-admin").ToArray());
         bootstrap.Logging.ClearProviders();
-        var connection = bootstrap.Configuration.GetConnectionString("Application")
-            ?? throw new InvalidOperationException("Configure the application database before explicit bootstrap.");
+        var connection = bootstrap.Configuration.GetConnectionString("Application") ?? throw new InvalidOperationException("Configure the application database before explicit bootstrap.");
         bootstrap.Services.AddPersistence(connection).AddIdentityPersistence().AddMerchantAccounts().AddBackgroundProcessing();
         using var bootstrapHost = bootstrap.Build();
         await using var scope = bootstrapHost.Services.CreateAsyncScope();
@@ -57,22 +60,20 @@ if (args.Contains("--seed-admin", StringComparer.Ordinal))
         Console.Error.WriteLine("Admin bootstrap failed. Check local configuration and database availability.");
         Environment.ExitCode = 1;
     }
+
     return;
 }
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.ClearProviders();
-builder.Services.AddSerilog(configuration => configuration.ConfigureSafePipelineLogging()
-    .WriteTo.Console(outputTemplate: "{Timestamp:O} [{Level:u3}] [{CorrelationId}] {Message:lj}{NewLine}"),
-    preserveStaticLogger: true);
+builder.Services.AddSerilog(configuration => configuration.ConfigureSafePipelineLogging().WriteTo.Console(outputTemplate: "{Timestamp:O} [{Level:u3}] [{CorrelationId}] {Message:lj}{NewLine}"), preserveStaticLogger: true);
 builder.Services.AddApplication();
 builder.Services.AddIdentityAuthentication();
 builder.Services.AddAccountPolicies();
 builder.Services.AddBrowserSecurity().AddIdentityRateLimits();
 builder.Services.AddReferenceDataRateLimits();
 builder.Services.AddMerchantRateLimits();
-builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme).Configure<SessionTokens, TimeProvider>(
-    (options, tokens, clock) => options.TokenValidationParameters = tokens.Validation(clock));
+builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme).Configure<SessionTokens, TimeProvider>((options, tokens, clock) => options.TokenValidationParameters = tokens.Validation(clock));
 builder.Services.AddPersistence(builder.Configuration).AddIdentityPersistence().AddMerchantAccounts().AddMerchantStores().AddBackgroundProcessing();
 builder.Services.AddCatalogReferenceData();
 builder.Services.AddLocationsReferenceData();
@@ -81,7 +82,6 @@ builder.Services.AddApiErrorHandling().AddMvcOptions(options => options.Conventi
 builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi("v1", options => options.AddDocumentTransformer<ApiDocumentTransformer>());
 var app = builder.Build();
-
 app.UseApiErrorHandling();
 app.UseRouting();
 app.UseRateLimiter();
@@ -89,7 +89,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.Use(async (context, next) =>
 {
-    if (context.Request.Path.StartsWithSegments("/api/v1/identity") || context.User.Identity?.IsAuthenticated == true) context.Response.Headers.CacheControl = "no-store";
+    if (context.Request.Path.StartsWithSegments("/api/v1/identity") || context.User.Identity?.IsAuthenticated == true)
+        context.Response.Headers.CacheControl = "no-store";
     await next(context);
 });
 if (app.Environment.IsDevelopment())
@@ -98,9 +99,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi("/openapi/{documentName:regex(^v1$)}.json");
     app.MapScalarApiReference(options => options.WithTitle("HawalekNow API").DisableDefaultFonts());
 }
+
 app.MapControllers();
-
 app.Run();
-
 // WebApplicationFactory boots this production entry point, including its registrations and environment gates.
 public partial class Program;

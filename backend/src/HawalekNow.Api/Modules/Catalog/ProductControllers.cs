@@ -1,7 +1,14 @@
 using System.Security.Claims;
 using HawalekNow.Api.Shared.Errors;
 using HawalekNow.Api.Shared.Security;
-using HawalekNow.Application.Modules.Catalog;
+using HawalekNow.Application.Modules.Catalog.Features.Products.CreateProduct;
+using HawalekNow.Application.Modules.Catalog.Features.Products.GetOwnProduct;
+using HawalekNow.Application.Modules.Catalog.Features.Products.GetPublicProduct;
+using HawalekNow.Application.Modules.Catalog.Features.Products.PublishProduct;
+using HawalekNow.Application.Modules.Catalog.Features.Products.RemoveProductListing;
+using HawalekNow.Application.Modules.Catalog.Features.Products.SaveProductListing;
+using HawalekNow.Application.Modules.Catalog.Features.Products.UpdateProduct;
+using HawalekNow.Application.Modules.Catalog.Models;
 using HawalekNow.Application.Modules.Identity.Contracts;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;

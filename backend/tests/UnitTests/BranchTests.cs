@@ -1,4 +1,7 @@
 using HawalekNow.Application.Modules.Merchants;
+using HawalekNow.Application.Modules.Merchants.Validation;
+using HawalekNow.Application.Modules.Merchants.Features.Branches.CreateBranch;
+using HawalekNow.Application.Modules.Merchants.Models;
 using HawalekNow.Domain.Modules.Merchants;
 using HawalekNow.Infrastructure.Modules.Merchants;
 
@@ -9,9 +12,7 @@ public sealed class BranchTests
     private static readonly Guid Governorate = Guid.NewGuid();
     private static readonly Guid City = Guid.NewGuid();
     private static readonly Guid Area = Guid.NewGuid();
-    private static bool Details(string? kind, double? latitude, double? longitude, bool confirmed, string? phone, string? whatsApp, out BranchDetails? details) =>
-        BranchDetails.TryCreate(kind, "نقطة عامة", "عنوان تجاري ثابت", Governorate, City, Area, latitude, longitude, phone, whatsApp, confirmed, out details);
-
+    private static bool Details(string? kind, double? latitude, double? longitude, bool confirmed, string? phone, string? whatsApp, out BranchDetails? details) => BranchDetails.TryCreate(kind, "نقطة عامة", "عنوان تجاري ثابت", Governorate, City, Area, latitude, longitude, phone, whatsApp, confirmed, out details);
     [Theory]
     [InlineData("Branch")]
     [InlineData("PickupPoint")]
@@ -19,9 +20,15 @@ public sealed class BranchTests
     public void Named_place_kinds_have_a_single_name_and_opaque_administrative_ids(string kind)
     {
         Assert.True(Details(kind, 30.0444, 31.2357, true, null, null, out var details));
-        var storeId = Guid.NewGuid(); var branch = MerchantBranch.Create(storeId, details!, WeeklyHours.AllClosed);
-        Assert.Equal(storeId, branch.StoreId); Assert.Equal(30.0444, branch.Position.Latitude); Assert.Equal(31.2357, branch.Position.Longitude);
-        Assert.Equal(Governorate, branch.GovernorateId); Assert.Equal(City, branch.CityId); Assert.Equal(Area, branch.AreaId); Assert.True(branch.PublicFixedAddressConfirmed);
+        var storeId = Guid.NewGuid();
+        var branch = MerchantBranch.Create(storeId, details!, WeeklyHours.AllClosed);
+        Assert.Equal(storeId, branch.StoreId);
+        Assert.Equal(30.0444, branch.Position.Latitude);
+        Assert.Equal(31.2357, branch.Position.Longitude);
+        Assert.Equal(Governorate, branch.GovernorateId);
+        Assert.Equal(City, branch.CityId);
+        Assert.Equal(Area, branch.AreaId);
+        Assert.True(branch.PublicFixedAddressConfirmed);
     }
 
     [Theory]
@@ -30,7 +37,6 @@ public sealed class BranchTests
     [InlineData("")]
     [InlineData(null)]
     public void Unknown_or_numeric_kind_names_are_rejected(string? kind) => Assert.False(Details(kind, 30, 31, true, null, null, out _));
-
     [Theory]
     [InlineData(null, 31d)]
     [InlineData(30d, null)]
@@ -41,7 +47,6 @@ public sealed class BranchTests
     [InlineData(double.NaN, 31d)]
     [InlineData(30d, double.PositiveInfinity)]
     public void Coordinates_must_be_explicit_finite_and_within_geographic_bounds(double? latitude, double? longitude) => Assert.False(Details("Branch", latitude, longitude, true, null, null, out _));
-
     [Fact]
     public void The_public_fixed_address_confirmation_and_contact_validity_are_required()
     {
@@ -63,8 +68,12 @@ public sealed class BranchTests
         Assert.True(StoreDetails.TryCreate("store", "+201012345678", "+201112345678", null, null, null, out var storeDetails));
         var store = Store.Create(Guid.NewGuid(), Guid.NewGuid(), storeDetails!);
         Assert.True(Details("PickupPoint", 30, 31, true, phone, whatsApp, out var details));
-        var branch = MerchantBranch.Create(store.Id, details!, WeeklyHours.AllClosed); var now = DateTimeOffset.Parse("2026-11-26T10:00:00Z"); var dto = BranchService.ToPublicDto(branch, store, now);
-        Assert.Equal(expectedPhone, dto.Phone); Assert.Equal(expectedWhatsApp, dto.WhatsApp);
-        Assert.Equal(phone, BranchService.ToDto(branch, store, now).Phone); Assert.Equal(whatsApp, BranchService.ToDto(branch, store, now).WhatsApp);
+        var branch = MerchantBranch.Create(store.Id, details!, WeeklyHours.AllClosed);
+        var now = DateTimeOffset.Parse("2026-11-26T10:00:00Z");
+        var dto = BranchService.ToPublicDto(branch, store, now);
+        Assert.Equal(expectedPhone, dto.Phone);
+        Assert.Equal(expectedWhatsApp, dto.WhatsApp);
+        Assert.Equal(phone, BranchService.ToDto(branch, store, now).Phone);
+        Assert.Equal(whatsApp, BranchService.ToDto(branch, store, now).WhatsApp);
     }
 }

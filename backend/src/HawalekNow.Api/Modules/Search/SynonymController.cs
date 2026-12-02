@@ -1,7 +1,10 @@
 using HawalekNow.Api.Shared.Errors;
 using HawalekNow.Api.Shared.Security;
 using HawalekNow.Application.Modules.Identity.Contracts;
-using HawalekNow.Application.Modules.Search;
+using HawalekNow.Application.Modules.Search.Features.Synonyms.DeleteSynonym;
+using HawalekNow.Application.Modules.Search.Features.Synonyms.SaveSynonym;
+using HawalekNow.Application.Modules.Search.Features.Synonyms.Synonyms;
+using HawalekNow.Application.Modules.Search.Models;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

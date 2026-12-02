@@ -1,3 +1,4 @@
+using HawalekNow.IntegrationTests.Fixtures.Pipeline;
 using FluentValidation;
 using HawalekNow.Api.Shared.Diagnostics;
 using HawalekNow.Application.Shared;
@@ -8,7 +9,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Serilog;
-using Serilog.Core;
 using Serilog.Events;
 
 namespace HawalekNow.IntegrationTests;
@@ -274,86 +274,5 @@ public sealed class PipelineTests
         foreach (var secret in new[] { "password-secret", "otp-secret", "token-secret", "cookie-secret", "authorization-secret", "result-secret", "exception-secret", "validation-secret", "header-secret" })
             Assert.DoesNotContain(secret, rendered);
         Assert.All(sink.Events, value => Assert.Null(value.Exception));
-    }
-
-    public sealed class EventSink : ILogEventSink, IDisposable
-    {
-        private readonly System.Collections.Concurrent.ConcurrentQueue<LogEvent> events = new();
-        private int disposeCount;
-        public LogEvent[] Events => events.ToArray();
-        public int DisposeCount => Volatile.Read(ref disposeCount);
-        public void Emit(LogEvent logEvent) => events.Enqueue(logEvent);
-        public void Dispose() => Interlocked.Increment(ref disposeCount);
-    }
-
-    public sealed class Probe
-    {
-        public int HandlerCalls;
-        public List<string> Trace { get; } = [];
-        public List<CancellationToken> Tokens { get; } = [];
-        public EventSink? Sink;
-        public Exception? Error;
-        public CancellationTokenSource? Cancel;
-        public bool CancelInValidation;
-    }
-
-    public sealed record SampleCommand(int Number, string Password = "password-secret", string OTP = "otp-secret",
-        string Tokens = "token-secret", string Cookies = "cookie-secret") : IRequest<string>;
-    public sealed record SampleQuery : IRequest<int>;
-
-    public sealed class SampleCommandValidator : AbstractValidator<SampleCommand>
-    {
-        public SampleCommandValidator(Probe probe)
-        {
-            RuleFor(request => request.Number).MustAsync((_, token) =>
-            {
-                probe.Trace.Add("first-validator");
-                probe.Tokens.Add(token);
-                if (probe.Error is not null) throw probe.Error;
-                if (probe.Sink is not null) Assert.Equal(PipelineLog.Started, probe.Sink.Events.Single().MessageTemplate.Text);
-                if (probe.CancelInValidation) probe.Cancel?.Cancel();
-                token.ThrowIfCancellationRequested();
-                return Task.FromResult(true);
-            });
-            RuleFor(request => request.Number).GreaterThan(0).WithMessage("validation-secret");
-        }
-    }
-
-    public sealed class SecondValidator : AbstractValidator<SampleCommand>
-    {
-        public SecondValidator(Probe probe)
-        {
-            RuleFor(request => request.Number).MustAsync((value, token) =>
-            {
-                probe.Trace.Add("second-validator");
-                probe.Tokens.Add(token);
-                return Task.FromResult(value >= 0);
-            }).WithMessage("validation-secret");
-        }
-    }
-
-    public sealed class SampleCommandHandler(Probe probe) : IRequestHandler<SampleCommand, string>
-    {
-        public Task<string> Handle(SampleCommand request, CancellationToken cancellationToken)
-        {
-            probe.HandlerCalls++;
-            probe.Trace.Add("handler");
-            probe.Tokens.Add(cancellationToken);
-            if (probe.Sink is not null) Assert.Single(probe.Sink.Events);
-            if (!probe.CancelInValidation) probe.Cancel?.Cancel();
-            cancellationToken.ThrowIfCancellationRequested();
-            return Task.FromResult("result-secret");
-        }
-    }
-
-    public sealed class SampleQueryHandler(Probe probe) : IRequestHandler<SampleQuery, int>
-    {
-        public Task<int> Handle(SampleQuery request, CancellationToken cancellationToken)
-        {
-            probe.HandlerCalls++;
-            probe.Tokens.Add(cancellationToken);
-            if (probe.Error is not null) throw probe.Error;
-            return Task.FromResult(42);
-        }
     }
 }

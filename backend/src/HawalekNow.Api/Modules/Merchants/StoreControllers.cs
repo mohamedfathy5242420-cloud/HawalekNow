@@ -3,7 +3,13 @@ using System.Security.Claims;
 using HawalekNow.Api.Shared.Errors;
 using HawalekNow.Api.Shared.Security;
 using HawalekNow.Application.Modules.Identity.Contracts;
-using HawalekNow.Application.Modules.Merchants;
+using HawalekNow.Application.Modules.Merchants.Features.Stores.ChangeStoreLogo;
+using HawalekNow.Application.Modules.Merchants.Features.Stores.CreateStore;
+using HawalekNow.Application.Modules.Merchants.Features.Stores.GetOwnStore;
+using HawalekNow.Application.Modules.Merchants.Features.Stores.GetPublicStore;
+using HawalekNow.Application.Modules.Merchants.Features.Stores.GetStoreLogo;
+using HawalekNow.Application.Modules.Merchants.Features.Stores.UpdateStore;
+using HawalekNow.Application.Modules.Merchants.Models;
 using HawalekNow.Application.Shared.Storage;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -11,13 +17,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
 namespace HawalekNow.Api.Modules.Merchants;
-
-public sealed class StoreLogoForm
-{
-    [Required] public string RowVersion { get; set; } = "";
-    [Required] public IFormFile? File { get; set; }
-}
-public sealed record StoreLogoRemoveWrite(string RowVersion);
 
 [ApiController, Route("merchants"), Tags("Merchant Store"), Authorize(Policy = IdentityPolicies.VerifiedMerchantSetup), RequestSizeLimit(8192)]
 [ProducesResponseType<ProblemDetails>(400, "application/problem+json")]
@@ -29,6 +28,7 @@ public sealed record StoreLogoRemoveWrite(string RowVersion);
 public sealed class MerchantStoreController(ISender sender) : ControllerBase
 {
     private Guid Actor => Guid.ParseExact(User.FindFirstValue("sub")!, "N");
+
     [HttpGet("store"), ProducesResponseType<StoreDto>(200)]
     public async Task<IActionResult> Own(CancellationToken cancellationToken) => (await sender.Send(new GetOwnStoreQuery(Actor), cancellationToken)).ToActionResult(HttpContext);
     [HttpPost("store"), EnableRateLimiting(MerchantRateLimits.Mutation), ProducesResponseType<StoreDto>(200)]
@@ -40,19 +40,23 @@ public sealed class MerchantStoreController(ISender sender) : ControllerBase
     [ProducesResponseType<StoreDto>(200), ProducesResponseType<ProblemDetails>(413, "application/problem+json")]
     public async Task<IActionResult> Upload(Guid id, [FromForm] StoreLogoForm value, CancellationToken cancellationToken)
     {
-        if (value.File is null || value.File.Length is <= 0 or > ImageStorageLimits.MaxInputBytes) return ApiProblems.AsObjectResult(ApiProblems.Create(HttpContext, 400));
+        if (value.File is null || value.File.Length is <= 0 or > ImageStorageLimits.MaxInputBytes)
+            return ApiProblems.AsObjectResult(ApiProblems.Create(HttpContext, 400));
         await using var stream = value.File.OpenReadStream();
         return (await sender.Send(new ChangeStoreLogoCommand(Actor, id, value.RowVersion, stream), cancellationToken)).ToActionResult(HttpContext);
     }
+
     [HttpDelete("stores/{id:guid}/logo"), EnableRateLimiting(MerchantRateLimits.Mutation), ProducesResponseType<StoreDto>(200)]
-    public async Task<IActionResult> RemoveLogo(Guid id, StoreLogoRemoveWrite value, CancellationToken cancellationToken) =>
-        (await sender.Send(new ChangeStoreLogoCommand(Actor, id, value.RowVersion, null), cancellationToken)).ToActionResult(HttpContext);
+    public async Task<IActionResult> RemoveLogo(Guid id, StoreLogoRemoveWrite value, CancellationToken cancellationToken) => (await sender.Send(new ChangeStoreLogoCommand(Actor, id, value.RowVersion, null), cancellationToken)).ToActionResult(HttpContext);
     [HttpGet("stores/{id:guid}/logo"), ProducesResponseType<FileContentResult>(200, "image/png")]
     public async Task<IActionResult> Logo(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetStoreLogoQuery(Actor, id), cancellationToken);
-        if (!result.IsSuccess) return result.ToActionResult(HttpContext);
-        Response.Headers.CacheControl = "no-store"; Response.Headers.XContentTypeOptions = "nosniff"; return File(result.Value, "image/png");
+        if (!result.IsSuccess)
+            return result.ToActionResult(HttpContext);
+        Response.Headers.CacheControl = "no-store";
+        Response.Headers.XContentTypeOptions = "nosniff";
+        return File(result.Value, "image/png");
     }
 }
 
@@ -67,7 +71,9 @@ public sealed class PublicStoreController(ISender sender) : ControllerBase
     public async Task<IActionResult> Logo(Guid id, CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetStoreLogoQuery(null, id), cancellationToken);
-        if (!result.IsSuccess) return result.ToActionResult(HttpContext);
-        Response.Headers.XContentTypeOptions = "nosniff"; return File(result.Value, "image/png");
+        if (!result.IsSuccess)
+            return result.ToActionResult(HttpContext);
+        Response.Headers.XContentTypeOptions = "nosniff";
+        return File(result.Value, "image/png");
     }
 }

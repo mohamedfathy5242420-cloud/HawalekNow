@@ -1,12 +1,12 @@
+using HawalekNow.Application.Modules.Catalog.Contracts;
+using HawalekNow.Application.Modules.Merchants.Abstractions;
 using HawalekNow.Application.Modules.Merchants.Contracts;
-using HawalekNow.Application.Modules.Merchants;
-using HawalekNow.Domain.Modules.Merchants;
-using HawalekNow.Infrastructure.Shared.Persistence;
-using HawalekNow.Infrastructure.Shared.Storage;
-using HawalekNow.Infrastructure.Shared.Messaging;
 using HawalekNow.Application.Shared.Messaging;
 using HawalekNow.Application.Shared.Storage;
-using HawalekNow.Application.Modules.Catalog.Contracts;
+using HawalekNow.Domain.Modules.Merchants;
+using HawalekNow.Infrastructure.Shared.Messaging;
+using HawalekNow.Infrastructure.Shared.Persistence;
+using HawalekNow.Infrastructure.Shared.Storage;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 

@@ -1,7 +1,10 @@
 using System.Security.Claims;
 using HawalekNow.Api.Shared.Errors;
 using HawalekNow.Api.Shared.Security;
-using HawalekNow.Application.Modules.Catalog;
+using HawalekNow.Application.Modules.Catalog.Features.ProductLifecycle.DeleteProduct;
+using HawalekNow.Application.Modules.Catalog.Features.ProductLifecycle.GetProductTrash;
+using HawalekNow.Application.Modules.Catalog.Features.ProductLifecycle.RestoreProduct;
+using HawalekNow.Application.Modules.Catalog.Models;
 using HawalekNow.Application.Modules.Identity.Contracts;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;

@@ -23,19 +23,25 @@ public static class BrowserSecurity
             var path = configuration["Security:KeyRingPath"];
             if (!string.IsNullOrWhiteSpace(path))
             {
-                if (!Path.IsPathFullyQualified(path)) throw new InvalidOperationException("Security:KeyRingPath must be absolute and outside source control.");
+                if (!Path.IsPathFullyQualified(path))
+                    throw new InvalidOperationException("Security:KeyRingPath must be absolute and outside source control.");
                 options.XmlRepository = new FileSystemXmlRepository(new DirectoryInfo(path), logs);
-                if (OperatingSystem.IsWindows()) options.XmlEncryptor = new DpapiXmlEncryptor(protectToLocalMachine: false, logs);
+                if (OperatingSystem.IsWindows())
+                    options.XmlEncryptor = new DpapiXmlEncryptor(protectToLocalMachine: false, logs);
             }
-            else if (!environment.IsDevelopment()) throw new InvalidOperationException("Configure a protected persistent Security:KeyRingPath outside source control.");
+            else if (!environment.IsDevelopment())
+                throw new InvalidOperationException("Configure a protected persistent Security:KeyRingPath outside source control.");
         });
         services.AddHostedService<BrowserKeyConfigurationValidation>();
         services.AddAntiforgery(options =>
         {
             options.HeaderName = CsrfHeader;
-            options.Cookie.Name = CsrfCookie; options.Cookie.Path = "/";
-            options.Cookie.HttpOnly = true; options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-            options.Cookie.SameSite = SameSiteMode.Strict; options.Cookie.IsEssential = true;
+            options.Cookie.Name = CsrfCookie;
+            options.Cookie.Path = "/";
+            options.Cookie.HttpOnly = true;
+            options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+            options.Cookie.SameSite = SameSiteMode.Strict;
+            options.Cookie.IsEssential = true;
         });
         services.AddScoped<BrowserAntiforgeryFilter>();
         services.Configure<MvcOptions>(options => options.Filters.AddService<BrowserAntiforgeryFilter>());
@@ -45,7 +51,12 @@ public static class BrowserSecurity
 
 public sealed class BrowserKeyConfigurationValidation(IOptions<KeyManagementOptions> options) : IHostedService
 {
-    public Task StartAsync(CancellationToken cancellationToken) { _ = options.Value; return Task.CompletedTask; }
+    public Task StartAsync(CancellationToken cancellationToken)
+    {
+        _ = options.Value;
+        return Task.CompletedTask;
+    }
+
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 }
 
@@ -54,15 +65,22 @@ public sealed class BrowserKeyConfigurationValidation(IOptions<KeyManagementOpti
 public sealed class BrowserAntiforgeryFilter(IAntiforgery antiforgery) : IAsyncAuthorizationFilter, IOrderedFilter
 {
     public int Order => 1000;
+
     public async Task OnAuthorizationAsync(AuthorizationFilterContext context)
     {
         var method = context.HttpContext.Request.Method;
-        if (HttpMethods.IsGet(method) || HttpMethods.IsHead(method) || HttpMethods.IsOptions(method) || HttpMethods.IsTrace(method)) return;
+        if (HttpMethods.IsGet(method) || HttpMethods.IsHead(method) || HttpMethods.IsOptions(method) || HttpMethods.IsTrace(method))
+            return;
         if (!context.HttpContext.Request.IsHttps)
         {
-            context.Result = ApiProblems.AsObjectResult(ApiProblems.Create(context.HttpContext, 403)); return;
+            context.Result = ApiProblems.AsObjectResult(ApiProblems.Create(context.HttpContext, 403));
+            return;
         }
-        try { await antiforgery.ValidateRequestAsync(context.HttpContext); }
+
+        try
+        {
+            await antiforgery.ValidateRequestAsync(context.HttpContext);
+        }
         catch (AntiforgeryValidationException)
         {
             context.Result = ApiProblems.AsObjectResult(ApiProblems.Create(context.HttpContext, 400));

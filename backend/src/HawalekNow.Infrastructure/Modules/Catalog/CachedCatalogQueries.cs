@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
-using HawalekNow.Application.Modules.Catalog;
+using HawalekNow.Application.Modules.Catalog.Abstractions;
+using HawalekNow.Application.Modules.Catalog.Models;
 using HawalekNow.Application.Shared.Caching;
 using HawalekNow.Application.Shared.Results;
 

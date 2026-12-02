@@ -13,6 +13,8 @@ P06Status: NotStarted
 DeliverySourceHead: 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a
 PRState: Draft
 
+تحديث تنظيم 2026-12-02 وفق D024: التقرير التالي وأعداد الاختبارات وCI فيه تخص التسليم السابق قبل إعادة التنظيم. [سجل التنظيم](organization-verification.json) يثبت نطاق الفحوص المحلية الجديدة منفصلًا، و[الدليل الحالي](../../backend/CODE_ORGANIZATION.md) يحدد مسارات Features وModels وAbstractions وValidation وFixtures. روابط الملفات المجمعة المحذوفة محفوظة كروابط إلى نسخة Git التاريخية، دون نسب CI القديمة إلى الشجرة الجديدة أوإغلاق P05.
+
 نُفذت P05-S01 إلى P05-S09 ، وتُسلّم للمراجعة في [Draft PR12 واحدة](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/12). نجحت **791 حالة** محليًا وفي CI على مصدر التنفيذ أعلاه، دون فشل أو تخطٍّ، مع locked restore و Release build بلا تحذيرات و Format للحل كاملًا. نجحت صورة Docker وفحوص التشغيل واستمرار اللوجو وصورتي المنتج عبر restart وإعادة إنشاء الحاوية وصلاحيات الملفات، مع الاحتفاظ بالـ volume.
 
 اعتماد المستخدم و V4 **Pending**، والتجربة الشخصية في Scalar/Postman والشرح التعليمي **Deferred**. [تسليم P06](handoffs/S09-to-P06.md) **Draft** ولا يأذن ببدئها. لا Ready أو Merge لـ P05 أوتنفيذ Frontend/Google Maps. [الأدلة المنظمة](verification.json) و[مراجعة المرحلة](PHASE_REVIEW.md) يحددان نطاق كل نتيجة؛ هذا تقرير تنفيذ، وليس الشرح التعليمي المؤجل.
@@ -45,7 +47,7 @@ PRState: Draft
 
 ## الملفات والحزم و Migrations
 
-الملفات الأساسية في Domain.Catalog هي [Product.cs](../../backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs) و ProductImage و ProductListing. في Application: [ProductRequests.cs](../../backend/src/HawalekNow.Application/Modules/Catalog/ProductRequests.cs) و ProductImageRequests و ProductLifecycleRequests و ProductAdministrationRequests ، مع عقدي IProductActivityChanges و IProductAccountFiles. في Infrastructure: ProductService و ProductImageService و ProductLifecycleService و ProductAdministration و ProductPurgeJob والتكوينات. تعرض أربعة Controllers المسارات، وتغطي Product*Tests و ProductAdministration*Tests التنفيذ.
+الملفات الأساسية في Domain.Catalog هي [Product.cs](../../backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs) و ProductImage و ProductListing. في Application: [ProductRequests.cs](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/9d9315aa453dd7d6c6578ae9e03c08d5ef850640/backend/src/HawalekNow.Application/Modules/Catalog/ProductRequests.cs) و ProductImageRequests و ProductLifecycleRequests و ProductAdministrationRequests ، مع عقدي IProductActivityChanges و IProductAccountFiles. في Infrastructure: ProductService و ProductImageService و ProductLifecycleService و ProductAdministration و ProductPurgeJob والتكوينات. تعرض أربعة Controllers المسارات، وتغطي Product*Tests و ProductAdministration*Tests التنفيذ.
 
 Merchants تملك IStoreContentAccess لوصول المالك و Admin وأهلية Store/Branch ، و IStoreContentMaintenance لقفل المالك أثناء الصيانة. MerchantAccounts تستدعي عقد Catalog قبل cascade الحساب. Shared.Storage وسعت IFileStorage و LogoImageDecoder و LocalFileStorage وأضافت guard المراجع و compensation ونوايا حذف الصور، دون تخزين منفصل أو orphan job مكررة. توثق [خريطة الوحدات](../../backend/MODULES.md) الملكية والحدود.
 

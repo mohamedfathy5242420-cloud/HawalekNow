@@ -1,6 +1,20 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-11-29
+آخر تحديث: 2026-12-02
+
+## D024 تنظيم ملفات الطلبات والمعالجات والتحقق قاعدة إلزامية للمشروع
+
+Status: Approved
+ApprovalDate: 2026-12-02
+Scope: ProjectWideCodeOrganization
+CurrentExecutionScope: P05OrganizationOnly
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P06Execution: NotAuthorized
+
+اعتمد المستخدم التنظيم الحالي قاعدة إلزامية لكل الموديولات والطبقات وطلبات HTTP والاختبارات: كل Request وCommand وQuery وHandler وValidator في ملف مستقل مطابق تمامًا لاسم النوع، مع جمع use case داخل Feature والموديول المالك. تبقى Contracts حدود التواصل بين الوحدات، وتوضع واجهات الخدمات في Abstractions والنماذج في Models والقواعد المشتركة في Validation. تشمل القاعدة نماذج HTTP مهما كانت لاحقتها وValidators الهوية وأدوات الاختبارات؛ لا توضع الطلبات أوالمعالجات أوValidators داخل كلاس اختبار.
+
+أذن المستخدم بمراجعة التعديلات الحالية واستكمالها مع حفظ منطق التنفيذ وأسماء الأنواع وعقود HTTP وتحديث المراجع وDI عند الحاجة. [AGENTS](../AGENTS.md) و[دليل التنظيم](../backend/CODE_ORGANIZATION.md) يثبتان القاعدة، وRequestHandlerLayoutTests وفحوص البناء والتنسيق والاختبارات المناسبة تتحقق منها. هذا القرار لا يعتمد مخرجات P05 ولا يجيز دمج PR12 أوبدء P06 أوإضافة وظائف Business جديدة. النتائج التاريخية قبل إعادة التنظيم تظل منسوبة لرؤوسها، ويجب تمييز فحوص الشجرة الحالية عنها.
 
 ## D023 إذن تنفيذ P05 بعد نجاح بوابة P04
 

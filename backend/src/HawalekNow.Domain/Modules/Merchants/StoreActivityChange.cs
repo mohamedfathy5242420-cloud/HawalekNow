@@ -1,6 +1,11 @@
 namespace HawalekNow.Domain.Modules.Merchants;
 
-public enum ActivityChangeStatus { Pending = 1, Approved = 2, Rejected = 3 }
+public enum ActivityChangeStatus
+{
+    Pending = 1,
+    Approved = 2,
+    Rejected = 3
+}
 
 public sealed class StoreActivityChange
 {
@@ -16,7 +21,11 @@ public sealed class StoreActivityChange
     public DateTimeOffset? ReviewedAt { get; private set; }
     public string? ReviewReason { get; private set; }
     public byte[] RowVersion { get; private set; } = [];
-    private StoreActivityChange() { }
+
+    private StoreActivityChange()
+    {
+    }
+
     public static StoreActivityChange Create(Guid storeId, Guid previousActivityId, Guid requestedActivityId, Guid actorId, string? reason, DateTimeOffset now)
     {
         if (storeId == Guid.Empty || previousActivityId == Guid.Empty || requestedActivityId == Guid.Empty || previousActivityId == requestedActivityId || actorId == Guid.Empty || now == default || !ValidReason(reason))
@@ -33,11 +42,18 @@ public sealed class StoreActivityChange
             Status = ActivityChangeStatus.Pending
         };
     }
+
     public bool TryReview(bool approve, Guid actorId, string? reason, DateTimeOffset now)
     {
-        if (Status != ActivityChangeStatus.Pending || actorId == Guid.Empty || now == default || !ValidReason(reason) || !approve && string.IsNullOrWhiteSpace(reason)) return false;
-        Status = approve ? ActivityChangeStatus.Approved : ActivityChangeStatus.Rejected; ReviewedBy = actorId; ReviewedAt = now.ToUniversalTime(); ReviewReason = Clean(reason); return true;
+        if (Status != ActivityChangeStatus.Pending || actorId == Guid.Empty || now == default || !ValidReason(reason) || !approve && string.IsNullOrWhiteSpace(reason))
+            return false;
+        Status = approve ? ActivityChangeStatus.Approved : ActivityChangeStatus.Rejected;
+        ReviewedBy = actorId;
+        ReviewedAt = now.ToUniversalTime();
+        ReviewReason = Clean(reason);
+        return true;
     }
+
     public static bool ValidReason(string? value) => value is null || value.Length <= 1000 && !value.Contains('\0');
     private static string? Clean(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }
