@@ -96,5 +96,12 @@
     "documentationGitAndDiff": "Passed",
     "historicalRecordPreserved": true,
     "ciForOrganizationCommit": "Not yet run at this snapshot; follow-up delivery records new final-head CI separately."
+  },
+  "followup": {
+    "authorization": "D025",
+    "organizationCommit": "9dad975e27414284b6057f8d2a60a6578732f50a",
+    "observationResolvedBySource": "8cf432a2993994916ddbd268283476068dd30173",
+    "evidence": "merchant-product-list-verification.json",
+    "historicalSnapshotAbovePreserved": true
   }
 }

@@ -19,8 +19,11 @@
 - DeliverySourceHead: 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a
 - CodeOrganizationAuthorization: D024
 - MerchantProductListAuthorization: D025
+- MerchantProductListSourceHead: 8cf432a2993994916ddbd268283476068dd30173
 - NextStep: مراجعة المستخدم لمخرجات P05 ؛ لا Ready أو Merge أو P06 دون إذن جديد.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
+
+متابعة قائمة المالك (D025): نجح التحقق الجديد محليًا وفي CI المصدر 8cf432a بـ835 اختبارًا (55 Architecture +521 Integration +259 Unit)، منها 8 للتنظيم، دون فشل أوتخطٍّ، مع locked restore وRelease Build بلا تحذيرات أوأخطاء وFormat. نجحت البوابات برفض180 حالة غير صحيحة، وPostman39، وDocker مع592 مدخلًا مسموحًا و82 عينة ممنوعة، وSeed والتشغيل والتخزين واستمرار الصور وصلاحياتها مع حفظ volumes. المحاولات المحلية السابقة موثقة: timeout إنشاء fixture، ثم144 خطأ اتصال بعد توقف SQL المحلية بخروج137. أعيد الحل كاملًا على SQL وMailpit جديدتين معزولتين بصورهما المثبتة في CI وبتوازي2؛ assertions وtimeouts والسباقات الصريحة كما هي، والخدمات القديمة دون إعادة ضبط. رأس وثائق الأدلة يُفحص مستقلًا في CI قبل التسليم؛ CI835 المذكورة هنا تخص مصدر8cf432a فقط. التفاصيل والحدود في دليل المتابعة، ونتائج791 و799 التالية تاريخية منفصلة.
 
 اعتمد المستخدم قاعدة تنظيم الملفات على مستوى المشروع وفق D024؛ [دليل التنظيم](../backend/CODE_ORGANIZATION.md) و[الفاحص](../backend/tests/ArchitectureTests/RequestHandlerLayoutTests.cs) يحددان القاعدة، و[سجل تحقق التنظيم](../planning/phase-05/organization-verification.json) يحفظ دليلها المحلي التاريخي. حُفظ التنظيم في commit مستقل قابل للبناء 9dad975e27414284b6057f8d2a60a6578732f50a. ثم أذن D025 بإضافة قائمة منتجات المالك وتسليم التغييرين إلى نفس Draft PR12. [دليل القائمة الجديد](../planning/phase-05/merchant-product-list-verification.json) يفصل نتائجها عن أعداد الاختبارات وCI وDocker التاريخية أدناه. يظل اعتماد P05 وV4 Pending وتسليم P06 Draft؛ لا Ready أوMerge أوP06.
 

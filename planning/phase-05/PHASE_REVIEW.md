@@ -12,8 +12,11 @@ EducationalWalkthrough: Deferred
 P06Status: NotStarted
 DeliverySourceHead: 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a
 PRState: Draft
+MerchantProductListSourceHead: 8cf432a2993994916ddbd268283476068dd30173
 
 ## الوضع الحالي
+
+متابعة قائمة المالك (D025): نجح التحقق الجديد محليًا وفي CI المصدر 8cf432a بـ835 اختبارًا (55 Architecture +521 Integration +259 Unit)، منها 8 للتنظيم، دون فشل أوتخطٍّ، مع locked restore وRelease Build بلا تحذيرات أوأخطاء وFormat. نجحت البوابات برفض180 حالة غير صحيحة، وPostman39، وDocker مع592 مدخلًا مسموحًا و82 عينة ممنوعة، وSeed والتشغيل والتخزين واستمرار الصور وصلاحياتها مع حفظ volumes. المحاولات المحلية السابقة موثقة: timeout إنشاء fixture، ثم144 خطأ اتصال بعد توقف SQL المحلية بخروج137. أعيد الحل كاملًا على SQL وMailpit جديدتين معزولتين بصورهما المثبتة في CI وبتوازي2؛ assertions وtimeouts والسباقات الصريحة كما هي، والخدمات القديمة دون إعادة ضبط. رأس وثائق الأدلة يُفحص مستقلًا في CI قبل التسليم؛ CI835 المذكورة هنا تخص مصدر8cf432a فقط. التفاصيل والحدود في دليل المتابعة، ونتائج791 و799 التالية تاريخية منفصلة.
 
 متابعة D025: تأكد غياب قائمة المالك قبل التنفيذ؛ أضيف `GET /api/v1/merchants/stores/{storeId}/products` بصفحات1..100000 وحجم1..50، وصلاحيات المالك الحالية وDraft/Published دونTrash. التنظيم محفوظ منفصلًا في9dad975، ودليل799 السابق يخصه قبل الإضافة. [دليل متابعة القائمة](merchant-product-list-verification.json) و[التجربة ومسار الطلب](../../backend/PRODUCT_OPERATIONS.md#merchant-product-list) يفصلان الفحوص الجديدة عن الأدلة التاريخية التالية؛ لا ينسبCI قديم إلىالتغييرات الجديدة. الحالةInReview وPR Draft وUserApproval/V4 Pending لم تتغير.
 
