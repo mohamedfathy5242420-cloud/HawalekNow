@@ -13,6 +13,22 @@ foreach ($path in $paths | Sort-Object -Unique) {
     [IO.Directory]::CreateDirectory((Split-Path $destination -Parent)) | Out-Null
     [IO.File]::Copy((Join-Path $Root $path), $destination)
 }
+if ((Get-Content (Join-Path $fixture 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D026\r?$') {
+    [IO.File]::Copy((Join-Path $fixture 'docs/P05_REVIEWED_STATE.md'), (Join-Path $fixture 'docs/CURRENT_STATE.md'), $true)
+    [IO.File]::Copy((Join-Path $fixture 'planning/phase-05/REVIEW_BEFORE_D026.md'), (Join-Path $fixture 'planning/phase-05/PHASE_REVIEW.md'), $true)
+    foreach ($file in @('planning/phase-05/DELIVERY_REPORT.md') + @(1..9 | ForEach-Object { 'planning/phase-05/steps/S{0:d2}.md' -f $_ }) + @(Get-ChildItem (Join-Path $fixture 'planning/phase-05/handoffs') -Filter *.md | ForEach-Object { [IO.Path]::GetRelativePath($fixture, $_.FullName) })) {
+        $target = Join-Path $fixture $file
+        $content = [IO.File]::ReadAllText($target)
+        foreach ($field in @('UserApproval','ReviewStatus','V4')) { $content = [regex]::Replace($content, '(?m)^' + $field + ': Approved\r?$', $field + ': Pending') }
+        $content = [regex]::Replace($content, '(?m)^Status: Done\r?$', 'Status: InReview')
+        if ($file.EndsWith('S09-to-P06.md')) { $content = [regex]::Replace($content, '(?m)^Status: Ready\r?$', 'Status: Draft'); $content = [regex]::Replace($content, '(?m)^TransitionGate: Passed\r?$', 'TransitionGate: Pending') }
+        [IO.File]::WriteAllText($target, $content)
+    }
+    $target = Join-Path $fixture 'planning/ROADMAP.md'
+    $content = [IO.File]::ReadAllText($target)
+    for ($index=1; $index -le 9; $index++) { $content = [regex]::Replace($content, ('(?ms)^### P05-S{0:d2} .*?(?=^### |\z)' -f $index), {param($match) $match.Value.Replace('Status: Done؛','Status: InReview؛')}) }
+    [IO.File]::WriteAllText($target, $content)
+}
 function Check-P05 { & (Join-Path $fixture 'planning/verify-roadmap.ps1') -Root $fixture | Out-Null }
 $script:p05Rejections = 0
 function Reject-P05($label, $path, [scriptblock]$mutation) {
@@ -60,3 +76,5 @@ if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- 
     }
 }
 Write-Output "PASS: actual P05 state accepted; $script:p05Rejections unauthorized approval/predecessor/evidence states rejected."
+
+& (Join-Path $PSScriptRoot 'test-p05-closure-gates.ps1') -Root $Root

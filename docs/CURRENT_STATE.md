@@ -4,11 +4,15 @@
 
 - Phase: P05
 - Step: P05-S09
-- Status: InReview
+- Status: Done
 - ExecutionMode: Phase
-- UserApproval: Pending
-- ReviewStatus: Pending
-- V4: Pending
+- UserApproval: Approved
+- ReviewStatus: Approved
+- V4: Approved
+- AcceptanceDecision: D026
+- ApprovalDate: 2026-12-02
+- ReviewedHead: 817830dccc60f0c00f675304309da0bddc773680
+- AcceptanceBasis: ExplicitTechnicalEvidence
 - UserScalarReview: Deferred
 - UserPostmanReview: Deferred
 - EducationalWalkthrough: Deferred
@@ -20,7 +24,7 @@
 - CodeOrganizationAuthorization: D024
 - MerchantProductListAuthorization: D025
 - MerchantProductListSourceHead: 8cf432a2993994916ddbd268283476068dd30173
-- NextStep: مراجعة المستخدم لمخرجات P05 ؛ لا Ready أو Merge أو P06 دون إذن جديد.
+- NextStep: إغلاق D026 وCI رأس الإغلاق ثم Ready/Squash وفحوص ما بعد الدمج وCI main؛ P06 NotStarted وغير مأذونة.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
 
 متابعة قائمة المالك (D025): نجح التحقق الجديد محليًا وفي CI المصدر 8cf432a بـ835 اختبارًا (55 Architecture +521 Integration +259 Unit)، منها 8 للتنظيم، دون فشل أوتخطٍّ، مع locked restore وRelease Build بلا تحذيرات أوأخطاء وFormat. نجحت البوابات برفض180 حالة غير صحيحة، وPostman39، وDocker مع592 مدخلًا مسموحًا و82 عينة ممنوعة، وSeed والتشغيل والتخزين واستمرار الصور وصلاحياتها مع حفظ volumes. المحاولات المحلية السابقة موثقة: timeout إنشاء fixture، ثم144 خطأ اتصال بعد توقف SQL المحلية بخروج137. أعيد الحل كاملًا على SQL وMailpit جديدتين معزولتين بصورهما المثبتة في CI وبتوازي2؛ assertions وtimeouts والسباقات الصريحة كما هي، والخدمات القديمة دون إعادة ضبط. رأس وثائق الأدلة يُفحص مستقلًا في CI قبل التسليم؛ CI835 المذكورة هنا تخص مصدر8cf432a فقط. التفاصيل والحدود في دليل المتابعة، ونتائج791 و799 التالية تاريخية منفصلة.
@@ -36,3 +40,9 @@
 P04 مغلقة ومُدمجة وفق D022 عند 01dc8f631add967852cc134cb0113967845a75e3 بعد نجاح بوابةالإغلاق وما بعدالدمج و CI main46195718006. [الإيصال](../planning/phase-04/MERGE_RECEIPT.md) و[دليله](../planning/phase-04/merge-verification.json) و[الحالة التاريخية](P04_CLOSED_STATE.md) محفوظة، وفرع P04 باقٍ محليًا وبعيدًا.
 
 الحالات السابقة والمحاولات الفاشلة والتصحيحات محفوظة دون إعادة كتابة في [أرشيف تنفيذ P05](P05_EXECUTION_HISTORY.md) وسجلات الخطوات و verification.json. لا تعتبر جولة موقوفة أوذات رمز خروج غير مثبت Passed. Word و Seed والتراخيص و SDK والجدول والفروع والـ volumes المسجلة محفوظة؛ لا Migration لقاعدة التطبيق.
+
+
+قبول D026 التقني الصريح هو حالة الاعتماد الحالية؛ عبارات Pending ومنع الدمج السابقة تاريخية قبل هذا القبول. الإغلاق والدمج وفحوص ما بعدهما قيد التحقق، وتسليم P06 Draft حتى نجاح بوابتها، دون إذن تنفيذها. التجربة الشخصية والشرح Deferred وليسا Passed. [سجل الإغلاق](../planning/phase-05/CLOSURE.md) يفصل النتائج الجديدة عن الأدلة التاريخية.
+
+
+إغلاق D026 التقني المحلي: نجحت835/0/0، وBuild0/0 وlocked restore وFormat وDocker والتخزين والبوابات. Done/Approved هنا إغلاق تقني بعد القبول الصريح؛ Ready/Squash وCI رأس الإغلاق وفحوص ما بعد الدمج بوابات مستقلة لم تحدث بعد. التجربة الشخصية والشرح Deferred، وتسليمP06 Draft حتى البوابة، دون إذن تنفيذها.

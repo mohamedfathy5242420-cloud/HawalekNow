@@ -2,6 +2,28 @@
 
 آخر تحديث: 2026-12-02
 
+## D026 قبول P05 تقنيًا وإغلاقها ودمج PR12 فقط
+
+Status: Approved
+ApprovalDate: 2026-12-02
+ReviewedHead: 817830dccc60f0c00f675304309da0bddc773680
+AcceptanceBasis: ExplicitTechnicalEvidence
+PhaseUserApproval: Approved
+ClosureAuthorization: Approved
+MergeAuthorization: Approved
+MergeMethod: Squash
+P06Execution: NotAuthorized
+P06Handoff: ConditionalOnPostMergeGate
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+
+اعتمد المستخدم P05 قبولًا تقنيًا صريحًا بناءً على التنفيذ وأدلة التحقق، بما فيها تنظيم الكود وقائمة منتجات التاجر. أذن بإغلاق المرحلة وCommit/Push على نفس فرع PR12 ثم Ready وSquash Merge بعد فحوص الإغلاق وCI رأس الإغلاق وفحص الحماية والمراجعات والتعارضات دون تجاوز. لا يسجل الدمج قبل حدوثه. تبقى تجربة Scalar/Postman الشخصية والشرح Deferred وليست Passed؛ V4 Approved هنا قبول بشري تقني بناءً على الأدلة، وليس تنفيذًا لتجربة شخصية.
+
+تحدث main بـfast-forward فقط بعد الدمج، مع فحوص جديدة وCI على SHA الدمج. يصبح تسليم P06 Ready فقط بعد نجاح بوابة ما بعد الدمج؛ P06 NotStarted وغير مأذونة ولا تنشأ ملفات تنفيذها. يحفظ فرع P05 محليًا وبعيدًا وكل Word وSeed والحزم وSDK والبيانات والـvolumes، والجدول دون تعديل أوstaging. لا force push أوadmin bypass أوprune أوإعادة ضبط للبيانات أوتعديل لكود الإنتاج/الاختبارات لمجرد تمرير الإغلاق.
+
+يُسجّل إيصال الواقعة بعد تحققها على فرع P05 المحفوظ، كما تحفظ إيصالات المراحل السابقة خارج شجرة Squash التاريخية؛ تبقى main عند SHA الدمج المتحققة، ولا Commit مباشر عليها ولا إنشاء فرع تنفيذ P06. يحمل الإيصال الحالة الفعلية وتسليم Ready وروابط main CI، ويظل رأس الإغلاق السابق سجل ما قبل الدمج.
+
 ## D025 استكمال قائمة منتجات المالك وتسليم تنظيم P05 للمراجعة
 
 Status: Approved
