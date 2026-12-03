@@ -6,13 +6,17 @@ ApprovalDate: 2026-12-02
 ReviewedHead: 817830dccc60f0c00f675304309da0bddc773680
 AcceptanceBasis: ExplicitTechnicalEvidence
 ClosureStatus: Verified
-MergeStatus: Pending
-PostMergeVerification: Pending
-P06Handoff: Draft
+MergeStatus: Merged
+PostMergeVerification: Passed
+P06Handoff: Ready
 P06Execution: NotAuthorized
 UserScalarReview: Deferred
 UserPostmanReview: Deferred
 EducationalWalkthrough: Deferred
+
+الحالة الحالية: P05 Done/Approved وفق القبول التقني الصريح D026، وPR12 Merged/Closed. [إيصال الدمج والتحقق](MERGE_RECEIPT.md) يثبت نجاح بوابة main وتسليم P06 Ready؛ تظل P06 NotStarted، والتجربة الشخصية والشرح Deferred.
+
+## سجل الأدلة قبل الإغلاق والدمج
 
 تحقق رأس PR12 مباشرة على GitHub: مفتوحة Draft وغير مدمجة عند817830d، وCI46902495892 ناجحة بالوظائف الثلاث. هذا دليل الرأس المعتمد السابق، ولا يغني عن فحوص الإغلاق الجديدة وCI commit الإغلاق. قبول المستخدم بشري تقني صريح استنادًا إلى التنفيذ والأدلة، وليس تجربة Scalar/Postman أوجلسة شرح.
 
@@ -26,3 +30,6 @@ EducationalWalkthrough: Deferred
 
 
 نجحت أيضًا31 حالة رفض لحالة Done والبوابة اللاحقة، مع قبول baselines السليمة داخل fixtures فقط. مجموع الحالات المختلفة مع180 التاريخية211؛ الجولة الأولى لحالة القبول قبل الإغلاق نفذت192، ثم أعيدت31 الخاصة بالإغلاق Done. لا synthetic receipt خارج الاختبارات ولا دمج مفترض.
+
+
+واقعة الدمج والتحقق الفعليان في [MERGE_RECEIPT](MERGE_RECEIPT.md)؛ closure-verification.json لقطة ما قبل الدمج تبقى دون إعادة كتابة. P06 Ready للتسليم فقط، وNotStarted وغير مأذونة.

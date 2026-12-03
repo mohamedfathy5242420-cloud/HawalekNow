@@ -1,6 +1,6 @@
 # حالة مشروع HawalekNow
 
-آخر تحديث: 2026-12-02
+آخر تحديث: 2026-12-03
 
 - Phase: P05
 - Step: P05-S09
@@ -19,13 +19,22 @@
 - ExecutionAuthorization: D023
 - BaseMain: 01dc8f631add967852cc134cb0113967845a75e3
 - P06Status: NotStarted
+- P06Handoff: Ready
+- MergeSha: 86fba9366d14586dac956b280168929559603d30
+- ClosureHead: 6e0d53ac8b5c75041f6d4eb9d0b420b0165bfbe3
+- PostMergeVerification: Passed
+- PRState: Merged
 - ActiveStepFile: planning/phase-05/steps/S09.md
 - DeliverySourceHead: 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a
 - CodeOrganizationAuthorization: D024
 - MerchantProductListAuthorization: D025
 - MerchantProductListSourceHead: 8cf432a2993994916ddbd268283476068dd30173
-- NextStep: إغلاق D026 وCI رأس الإغلاق ثم Ready/Squash وفحوص ما بعد الدمج وCI main؛ P06 NotStarted وغير مأذونة.
+- NextStep: P05 مغلقة ومُدمجة، وتسليم P06 Ready بعد البوابة؛ P06 NotStarted وتتطلب إذن تنفيذ مستقل.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
+
+الحالة الحالية: P05 Done/Approved وفق القبول التقني الصريح D026، وPR12 Merged/Closed. [إيصال الدمج والتحقق](../planning/phase-05/MERGE_RECEIPT.md) يثبت نجاح بوابة main وتسليم P06 Ready؛ تظل P06 NotStarted، والتجربة الشخصية والشرح Deferred.
+
+## سجل الأدلة قبل الإغلاق والدمج
 
 متابعة قائمة المالك (D025): نجح التحقق الجديد محليًا وفي CI المصدر 8cf432a بـ835 اختبارًا (55 Architecture +521 Integration +259 Unit)، منها 8 للتنظيم، دون فشل أوتخطٍّ، مع locked restore وRelease Build بلا تحذيرات أوأخطاء وFormat. نجحت البوابات برفض180 حالة غير صحيحة، وPostman39، وDocker مع592 مدخلًا مسموحًا و82 عينة ممنوعة، وSeed والتشغيل والتخزين واستمرار الصور وصلاحياتها مع حفظ volumes. المحاولات المحلية السابقة موثقة: timeout إنشاء fixture، ثم144 خطأ اتصال بعد توقف SQL المحلية بخروج137. أعيد الحل كاملًا على SQL وMailpit جديدتين معزولتين بصورهما المثبتة في CI وبتوازي2؛ assertions وtimeouts والسباقات الصريحة كما هي، والخدمات القديمة دون إعادة ضبط. رأس وثائق الأدلة يُفحص مستقلًا في CI قبل التسليم؛ CI835 المذكورة هنا تخص مصدر8cf432a فقط. التفاصيل والحدود في دليل المتابعة، ونتائج791 و799 التالية تاريخية منفصلة.
 
@@ -46,3 +55,8 @@ P04 مغلقة ومُدمجة وفق D022 عند 01dc8f631add967852cc134cb011396
 
 
 إغلاق D026 التقني المحلي: نجحت835/0/0، وBuild0/0 وlocked restore وFormat وDocker والتخزين والبوابات. Done/Approved هنا إغلاق تقني بعد القبول الصريح؛ Ready/Squash وCI رأس الإغلاق وفحوص ما بعد الدمج بوابات مستقلة لم تحدث بعد. التجربة الشخصية والشرح Deferred، وتسليمP06 Draft حتى البوابة، دون إذن تنفيذها.
+
+
+## نتيجة الدمج الحالية
+
+الحالة الفعلية بعد الدمج وفق D026: PR12 Merged/Closed بـSquash عند 86fba9366d14586dac956b280168929559603d30، وmain المحلية والبعيدة متطابقتان عنده بعدff-only. نجحت فحوص ما بعد الدمج وCI main و835/0/0 وBuild0/0 وFormat وDocker والتخزين والحفظ. [الإيصال](../planning/phase-05/MERGE_RECEIPT.md) هو المرجع الحالي؛ عبارات Pending/Draft ومنع الدمج السابقة تخص لقطات ما قبل القبول/الدمج. تسليم P06 Ready، وP06 NotStarted وغير مأذونة، والتجربة الشخصية والشرح Deferred. الإيصال محفوظ على فرع P05؛ لا Commit مباشر علىmain أوملفات تنفيذP06.
