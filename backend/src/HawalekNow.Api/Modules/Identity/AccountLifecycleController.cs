@@ -1,6 +1,8 @@
 using System.Security.Claims;
 using HawalekNow.Api.Shared.Errors;
-using HawalekNow.Application.Modules.Identity;
+using HawalekNow.Application.Modules.Identity.Features.AccountLifecycle.DeleteAccount;
+using HawalekNow.Application.Modules.Identity.Features.AccountLifecycle.RecoverAccount;
+using HawalekNow.Application.Modules.Identity.Features.AccountLifecycle.RequestAccountRecovery;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +10,6 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace HawalekNow.Api.Modules.Identity;
 
-public sealed record DeleteAccountRequest(string Password);
 [ApiController, Route("identity"), Tags("Identity"), RequestSizeLimit(8192)]
 public sealed class AccountLifecycleController(ISender sender) : ControllerBase
 {

@@ -1,4 +1,4 @@
-name: Backend baseline and P04 merchant workflows
+name: Backend baseline, merchants and Catalog products
 
 on:
   pull_request:
@@ -31,6 +31,8 @@ jobs:
         run: ./planning/verify-git-workflow.ps1
       - name: Exercise phase gate rejection cases
         run: ./planning/test-phase-gates.ps1
+      - name: Verify P05 Postman artifacts and mocked CSRF script
+        run: node backend/postman/verify-p05.cjs
       - name: Verify Docker smoke response parsing and rejection
         run: ./docker/test-smoke-contracts.ps1
       - name: Check whitespace in the commit
@@ -156,7 +158,7 @@ jobs:
       - name: Verify application startup and environment gates in Docker
         shell: pwsh
         run: ./docker/smoke-api.ps1 -Image hawaleknow/api:p01-ci
-      - name: Verify store-file persistence across real process/container restarts and unrelated-user denial
+      - name: Verify logo and product variants across real process/container restarts and unrelated-user denial
         shell: pwsh
         run: ./docker/test-store-files.ps1 -Image hawaleknow/api:p01-ci
       - name: Build the existing SQL Full Text image

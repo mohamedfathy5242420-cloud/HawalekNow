@@ -357,7 +357,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 ### P04-S01 استكمال MerchantAccount
 
 - Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-04/steps/S01.md).
-- AcceptanceDecision: D022؛ إغلاق ودمج P04 قيد التحقق؛ بدء P05 بعد البوابة فقط؛ التجربة والشرح Deferred.
+- AcceptanceDecision: D022؛ أغلقت P04 ودمجت عند01dc8f631add967852cc134cb0113967845a75e3 بعدنجاحبوابة ما بعدالدمج، معحفظالفرع؛ التجربة والشرح Deferred. [الإيصال](phase-04/MERGE_RECEIPT.md).
 
 - الاعتمادات السابقة: [P03-S07](#p03-s07) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: حالات Pending وChangesRequested وApproved وRejected وSuspended.
@@ -369,7 +369,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 ### P04-S02 مراجعة واعتماد التاجر
 
 - Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-04/steps/S02.md).
-- AcceptanceDecision: D022؛ إغلاق ودمج P04 قيد التحقق؛ بدء P05 بعد البوابة فقط؛ التجربة والشرح Deferred.
+- AcceptanceDecision: D022؛ أغلقت P04 ودمجت عند01dc8f631add967852cc134cb0113967845a75e3 بعدنجاحبوابة ما بعدالدمج، معحفظالفرع؛ التجربة والشرح Deferred. [الإيصال](phase-04/MERGE_RECEIPT.md).
 
 - الاعتمادات السابقة: [P04-S01](#p04-s01).
 - المخرج المطلوب: Admin approve وrequest changes وreject مع السبب.
@@ -383,7 +383,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 ### P04-S03 إنشاء المتجر
 
 - Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-04/steps/S03.md).
-- AcceptanceDecision: D022؛ إغلاق ودمج P04 قيد التحقق؛ بدء P05 بعد البوابة فقط؛ التجربة والشرح Deferred.
+- AcceptanceDecision: D022؛ أغلقت P04 ودمجت عند01dc8f631add967852cc134cb0113967845a75e3 بعدنجاحبوابة ما بعدالدمج، معحفظالفرع؛ التجربة والشرح Deferred. [الإيصال](phase-04/MERGE_RECEIPT.md).
 
 - الاعتمادات السابقة: [P04-S02](#p04-s02).
 - المخرج المطلوب: متجر واحد للحساب ونشاط رئيسي واتصال ولوجو اختياري.
@@ -397,7 +397,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 ### P04-S04 الفروع ونقاط الاستلام
 
 - Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-04/steps/S04.md).
-- AcceptanceDecision: D022؛ إغلاق ودمج P04 قيد التحقق؛ بدء P05 بعد البوابة فقط؛ التجربة والشرح Deferred.
+- AcceptanceDecision: D022؛ أغلقت P04 ودمجت عند01dc8f631add967852cc134cb0113967845a75e3 بعدنجاحبوابة ما بعدالدمج، معحفظالفرع؛ التجربة والشرح Deferred. [الإيصال](phase-04/MERGE_RECEIPT.md).
 
 - الاعتمادات السابقة: [P04-S03](#p04-s03).
 - المخرج المطلوب: أماكن متعددة وبيانات اتصال fallback وموقع geography.
@@ -409,7 +409,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 ### P04-S05 مواعيد العمل
 
 - Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-04/steps/S05.md).
-- AcceptanceDecision: D022؛ إغلاق ودمج P04 قيد التحقق؛ بدء P05 بعد البوابة فقط؛ التجربة والشرح Deferred.
+- AcceptanceDecision: D022؛ أغلقت P04 ودمجت عند01dc8f631add967852cc134cb0113967845a75e3 بعدنجاحبوابة ما بعدالدمج، معحفظالفرع؛ التجربة والشرح Deferred. [الإيصال](phase-04/MERGE_RECEIPT.md).
 
 - الاعتمادات السابقة: [P04-S04](#p04-s04).
 - المخرج المطلوب: جدول أسبوعي وحساب مفتوح الآن والفتح القادم.
@@ -421,7 +421,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 ### P04-S06 تغيير النشاط الرئيسي
 
 - Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-04/steps/S06.md).
-- AcceptanceDecision: D022؛ إغلاق ودمج P04 قيد التحقق؛ بدء P05 بعد البوابة فقط؛ التجربة والشرح Deferred.
+- AcceptanceDecision: D022؛ أغلقت P04 ودمجت عند01dc8f631add967852cc134cb0113967845a75e3 بعدنجاحبوابة ما بعدالدمج، معحفظالفرع؛ التجربة والشرح Deferred. [الإيصال](phase-04/MERGE_RECEIPT.md).
 
 - الاعتمادات السابقة: [P04-S05](#p04-s05).
 - المخرج المطلوب: طلب موافقة وبقاء النشاط القديم ومعالجة المنتجات لاحقًا.
@@ -433,7 +433,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 ### P04-S07 إدارة المتجر بواسطة Admin
 
 - Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-04/steps/S07.md).
-- AcceptanceDecision: D022؛ إغلاق ودمج P04 قيد التحقق؛ بدء P05 بعد البوابة فقط؛ التجربة والشرح Deferred.
+- AcceptanceDecision: D022؛ أغلقت P04 ودمجت عند01dc8f631add967852cc134cb0113967845a75e3 بعدنجاحبوابة ما بعدالدمج، معحفظالفرع؛ التجربة والشرح Deferred. [الإيصال](phase-04/MERGE_RECEIPT.md).
 
 - الاعتمادات السابقة: [P04-S06](#p04-s06).
 - المخرج المطلوب: تعديل وتعليق وإخفاء مع سبب وAudit.
@@ -441,6 +441,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 
 ## P05 المنتجات والصور
+
+تسليم المرحلة: InReview في Draft PR12 واحدة؛ S01–S09 Verified، واعتماد المستخدم وV4 Pending وتسليم P06 Draft. [تقرير التنفيذ](phase-05/DELIVERY_REPORT.md) و[المراجعة](phase-05/PHASE_REVIEW.md).
 - شرط خدمة أو قرار: Q003-03 Approved: استخدام Audit المؤسس في P04-S02 وحفظ السجل ذريًا مع التغيير وحجب الأسرار.
 
 <a id="p05-s01"></a>
@@ -448,13 +450,19 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P05-S01 نموذج المنتج
 
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-05/steps/S01.md).
+
 - الاعتمادات السابقة: [P04-S07](#p04-s07) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: اسم وتفاصيل إلزامية وملاحظات وصور وحالة Draft أوPublished.
 - بوابة التحقق: V2 invariants وV3 Migration.
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p05-s02"></a>
 
+
+- AcceptanceDecision: D026؛ قبول تقني صريح، والتجربة الشخصية والشرح Deferred؛ الإغلاق والدمج قيد التحقق، وP06 غير مأذونة.
 ### P05-S02 سعر وتوافر الفرع
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-05/steps/S02.md).
 
 - الاعتمادات السابقة: [P05-S01](#p05-s01).
 - المخرج المطلوب: ProductListing لكل فرع بسعر وحالة مستقلة.
@@ -462,7 +470,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p05-s03"></a>
 
+
+- AcceptanceDecision: D026؛ قبول تقني صريح، والتجربة الشخصية والشرح Deferred؛ الإغلاق والدمج قيد التحقق، وP06 غير مأذونة.
 ### P05-S03 إنشاء وتعديل Draft
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-05/steps/S03.md).
 
 - الاعتمادات السابقة: [P05-S02](#p05-s02).
 - المخرج المطلوب: Commands للتاجر مع RowVersion وUnit of Work.
@@ -472,7 +484,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 <a id="p05-s04"></a>
 
+
+- AcceptanceDecision: D026؛ قبول تقني صريح، والتجربة الشخصية والشرح Deferred؛ الإغلاق والدمج قيد التحقق، وP06 غير مأذونة.
 ### P05-S04 قواعد النشر
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-05/steps/S04.md).
 
 - الاعتمادات السابقة: [P05-S03](#p05-s03).
 - المخرج المطلوب: منع النشر دون صورة وفرع وسعر وتوافر وتصنيف صالح.
@@ -482,7 +498,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 <a id="p05-s05"></a>
 
+
+- AcceptanceDecision: D026؛ قبول تقني صريح، والتجربة الشخصية والشرح Deferred؛ الإغلاق والدمج قيد التحقق، وP06 غير مأذونة.
 ### P05-S05 رفع الصور الآمن
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-05/steps/S05.md).
 
 - الاعتمادات السابقة: [P05-S04](#p05-s04).
 - المخرج المطلوب: Magic bytes وحدود وحذف EXIF وإعادة ترميز وأحجام متعددة.
@@ -492,7 +512,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 <a id="p05-s06"></a>
 
+
+- AcceptanceDecision: D026؛ قبول تقني صريح، والتجربة الشخصية والشرح Deferred؛ الإغلاق والدمج قيد التحقق، وP06 غير مأذونة.
 ### P05-S06 Storage abstraction
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-05/steps/S06.md).
 
 - الاعتمادات السابقة: [P05-S05](#p05-s05).
 - المخرج المطلوب: Local storage داخل Docker وMetadata في SQL.
@@ -502,7 +526,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 <a id="p05-s07"></a>
 
+
+- AcceptanceDecision: D026؛ قبول تقني صريح، والتجربة الشخصية والشرح Deferred؛ الإغلاق والدمج قيد التحقق، وP06 غير مأذونة.
 ### P05-S07 تحديث التوافر وآخر تحديث
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-05/steps/S07.md).
 
 - الاعتمادات السابقة: [P05-S06](#p05-s06).
 - المخرج المطلوب: تغييرات مباشرة وLastUpdatedAt دون إخفاء تلقائي.
@@ -510,7 +538,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p05-s08"></a>
 
+
+- AcceptanceDecision: D026؛ قبول تقني صريح، والتجربة الشخصية والشرح Deferred؛ الإغلاق والدمج قيد التحقق، وP06 غير مأذونة.
 ### P05-S08 الحذف والاسترجاع
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-05/steps/S08.md).
 
 - الاعتمادات السابقة: [P05-S07](#p05-s07).
 - المخرج المطلوب: Trash لمدة 30 يومًا واستعادة وجدولة حذف الصور النهائي.
@@ -520,7 +552,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 <a id="p05-s09"></a>
 
+
+- AcceptanceDecision: D026؛ قبول تقني صريح، والتجربة الشخصية والشرح Deferred؛ الإغلاق والدمج قيد التحقق، وP06 غير مأذونة.
 ### P05-S09 تحكم Admin بالمحتوى
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-05/steps/S09.md).
 
 - الاعتمادات السابقة: [P05-S08](#p05-s08).
 - المخرج المطلوب: تعديل وإخفاء ونشر وحذف واسترجاع مع Audit.
@@ -532,6 +568,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 <a id="p06-s01"></a>
 
+
+- AcceptanceDecision: D026؛ قبول تقني صريح، والتجربة الشخصية والشرح Deferred؛ الإغلاق والدمج قيد التحقق، وP06 غير مأذونة.
 ### P06-S01 تجهيز SearchText
 
 - الاعتمادات السابقة: [P05-S09](#p05-s09) + Phase Review وHandoff للمرحلة السابقة.

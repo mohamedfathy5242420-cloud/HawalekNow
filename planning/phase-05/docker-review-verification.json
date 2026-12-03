@@ -1,0 +1,15 @@
+{
+  "run": "2460675edb45461cae9db8641a6f2cc8",
+  "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+  "rulesSha256": "4BB69D525E3F57E071AD0E2B9D667BAB5E4596131C27B8111D047135F4A52BAF",
+  "status": "Passed",
+  "context": "Passed",
+  "forbidden": [],
+  "missing": [],
+  "unexpected": [],
+  "allowedCount": 249,
+  "forbiddenCount": 82,
+  "image": "hawaleknow/api:p05-review-0c722c8",
+  "artifacts": "Passed",
+  "imageId": "sha256:75314fd449c67cc4cd685679133ef78247399c4c6d66c10e6f61675bda565e4f"
+}

@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-02",
+  "authorization": "D025",
+  "scope": "P05 merchant-owned product list plus delivery of existing D024 code organization",
+  "status": "VerifiedSource",
+  "phaseStatus": "InReview",
+  "pr": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/12",
+  "prState": "Draft",
+  "userApproval": "Pending",
+  "v4": "Pending",
+  "p06Status": "NotStarted",
+  "p06Handoff": "Draft",
+  "organizationCommit": "9dad975e27414284b6057f8d2a60a6578732f50a",
+  "organizationReview": {
+    "productionMembersUnchanged": 3185,
+    "backendFingerprintMatchesExisting799TestRun": true,
+    "preCommitLockedRestoreBuildFormatAnd8LayoutTests": "Passed",
+    "historicalEvidence": "organization-verification.json"
+  },
+  "observation": "Confirmed missing before implementation: merchant routes had product-by-id and Trash only; no normal owned-store list.",
+  "contract": {
+    "method": "GET",
+    "path": "/api/v1/merchants/stores/{storeId}/products",
+    "identity": "sub from authenticated principal; current confirmed active Merchant and CanPrepareAccount checked again by Merchants inside data access",
+    "ownership": "StoreId and MerchantAccountId constrained in SQL through IStoreContentAccess.OwnerAsync; product query constrained to that authorized StoreId",
+    "states": [
+      "Draft",
+      "Published"
+    ],
+    "trashExcluded": true,
+    "pendingAndChangesRequestedAllowed": true,
+    "storeHiddenOrSuspendedOwnerReadPreserved": true,
+    "page": "1..100000, default 1",
+    "pageSize": "1..50, default 20; fetch one extra row for hasMore",
+    "ordering": "CreatedAt ascending then Id ascending; stable for unchanged data, no cross-request snapshot guarantee",
+    "projection": "ProductListItemDto plus primary-image metadata only; no details/listings/storage keys or purge internals; AsNoTracking, bounded projection, no per-item queries",
+    "publicReadPublicationAndApprovalChanged": false,
+    "p06FeaturesAdded": false
+  },
+  "checks": {
+    "releaseBuild": {
+      "status": "Passed",
+      "warnings": 0,
+      "errors": 0,
+      "log": "tmp/p05-merchant-list/release-build-final.log"
+    },
+    "focusedTests": {
+      "integration": 56,
+      "failed": 0,
+      "unit": 7,
+      "newIntegrationCases": 29,
+      "status": "Passed",
+      "total": 71,
+      "layout": 8,
+      "newUnitCases": 7,
+      "skipped": 0
+    },
+    "postman": {
+      "requests": 39,
+      "status": "Passed",
+      "scope": "Structure/script syntax and mocked collection CSRF; real HTTP covered by integration tests, personal trial Deferred"
+    },
+    "powerShellExample": {
+      "status": "Passed",
+      "scope": "Parser only; no personal login executed"
+    },
+    "solution": {
+      "status": "Passed",
+      "total": 835,
+      "architecture": 55,
+      "integration": 521,
+      "unit": 259,
+      "failed": 0,
+      "skipped": 0,
+      "xunitCollectionThreads": 2,
+      "isolatedSql": {
+        "run": "0f8ce03fae1a41ef881e96051bb3a8b2",
+        "container": "hawaleknow-p05-list-sql-0f8ce03fae1a41ef881e96051bb3a8b2",
+        "volume": "hawaleknow_p05_list_sql_0f8ce03fae1a41ef881e96051bb3a8b2",
+        "image": "mcr.microsoft.com/mssql/server:2025-CU9-GDR1-ubuntu-22.04@sha256:9f07099847fb885aba664fc1f1c52f7a2eea317a1ae8fd4519f7a716823f7c0e",
+        "status": "Passed",
+        "existingServiceRestartedOrReset": false,
+        "volumePreserved": true,
+        "stoppedOwnedContainer": true,
+        "xunitCollectionThreads": 2,
+        "explicitRaceConcurrencyUnchanged": true,
+        "containerId": "b1e4392d0ba76294c1dba5de9113fb1ffad05d7c3d098a38eb16cf545ed6c3e6",
+        "port": 11203,
+        "mailpitContainer": "hawaleknow-p05-list-mailpit-0f8ce03fae1a41ef881e96051bb3a8b2",
+        "mailpitId": "285a1a00f672a4d6ff2eab1b094576c7dbec616ff40c17f929da01d45dc95828",
+        "mailpitImage": "axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387"
+      },
+      "explicitRaceConcurrencyUnchanged": true,
+      "trx": [
+        {
+          "path": "tmp/p05-merchant-list/results/merchant-list-isolated_net10.0_20261202160304.trx",
+          "total": 55,
+          "passed": 55,
+          "failed": 0,
+          "skipped": 0,
+          "sha256": "4ABA5E878E89164A87875DAC1F7B22585C7E119D855150B76FE4F22E5F5FFEDE"
+        },
+        {
+          "path": "tmp/p05-merchant-list/results/merchant-list-isolated_net10.0_20261202162200.trx",
+          "total": 521,
+          "passed": 521,
+          "failed": 0,
+          "skipped": 0,
+          "sha256": "039D1581BA17D1DCF43F3EE8E02548F126E1D1A6BD6FF2BEDA57126C1678F78A"
+        },
+        {
+          "path": "tmp/p05-merchant-list/results/merchant-list-isolated_net10.0_20261202162203.trx",
+          "total": 259,
+          "passed": 259,
+          "failed": 0,
+          "skipped": 0,
+          "sha256": "6F7B480EB82EEB666B09B4404E6670DAEDD07883E43787C701E49D21639DDD03"
+        }
+      ],
+      "inputFingerprint": {
+        "files": 799,
+        "sha256": "7891E77F9434C6F75713B2A176A867A7945C1E2F43D37BB6FCE875D5F0FB5A5B"
+      },
+      "afterFingerprint": {
+        "files": 799,
+        "sha256": "7891E77F9434C6F75713B2A176A867A7945C1E2F43D37BB6FCE875D5F0FB5A5B"
+      },
+      "sourceUnchanged": true,
+      "method": "Local worktree SHA256 of UTF-8 newline-joined sorted relative-path:uppercase-file-SHA256 entries; forward slashes, no trailing newline; C#/projects/solution/locks/props/targets, bin/obj excluded."
+    },
+    "lockedRestore": {
+      "lockedMode": true,
+      "status": "Passed"
+    },
+    "format": {
+      "scope": "Whole solution --verify-no-changes --no-restore",
+      "status": "Passed"
+    },
+    "gitWorkflow": {
+      "allowedSamples": 36,
+      "status": "Passed",
+      "ignoredSamples": 27,
+      "trackedFiles": 1073
+    },
+    "documentation": {
+      "scope": "Roadmap links and phase-state validation; explicit operation anchor repaired before success",
+      "status": "Passed"
+    },
+    "smokeContractTests": {
+      "status": "Passed",
+      "containersOrDataChanged": false,
+      "invalidContractsRejected": 8
+    },
+    "diff": {
+      "scope": "Reviewed 22 explicitly selected feature files; schedule excluded",
+      "status": "Passed"
+    },
+    "isolatedSetupWithoutMailpit": {
+      "receipt": {
+        "run": "bea1ebc2721f4fa9bed2f46cd176337e",
+        "container": "hawaleknow-p05-list-sql-bea1ebc2721f4fa9bed2f46cd176337e",
+        "volume": "hawaleknow_p05_list_sql_bea1ebc2721f4fa9bed2f46cd176337e",
+        "image": "mcr.microsoft.com/mssql/server:2025-CU9-GDR1-ubuntu-22.04@sha256:9f07099847fb885aba664fc1f1c52f7a2eea317a1ae8fd4519f7a716823f7c0e",
+        "status": "Failed",
+        "existingServiceRestartedOrReset": false,
+        "volumePreserved": true,
+        "stoppedOwnedContainer": true,
+        "xunitCollectionThreads": 2,
+        "explicitRaceConcurrencyUnchanged": true,
+        "containerId": "94bf235c4ff5145a0226832f46d330193ab37afb4e1b313445cffcbdab560e0e",
+        "port": 1618
+      },
+      "reason": "Existing Mailpit not running; old service not reset",
+      "status": "AbortedBeforeTests"
+    },
+    "phaseGateRejections": {
+      "p05": 27,
+      "p04": 37,
+      "positiveBaselinesAccepted": true,
+      "p01": 46,
+      "p02": 27,
+      "p03": 43,
+      "total": 180,
+      "status": "Passed"
+    }
+  },
+  "history": [
+    "First feature build exposed four test compile errors: target-typed new selected abstract IFileStorage and ambiguous FluentValidation overloads. Explicit LocalFileStorage/GetOwnProductsQuery types corrected; not counted as a successful check.",
+    "First focused run: 9 new-test failures exposed incorrect test assumptions about existing contracts, not product-list behavior. ApiProblems uses correlationId; AccountAvailability/AccountSessions revoke suspended/deleted sessions (HTTP 401), while direct service access remains Forbidden. New assertions aligned with those existing contracts; no production policy or existing test weakened.",
+    "First full local run (4 xUnit collections) hit SqlException execution timeout during SqlDatabase.InitializeDatabaseAsync:36, creating the SessionTests fixture database before the affected assertion ran. Interrupted only the verified task-owned runner/testhost/console process tree; no test assertion, timeout, service, database or volume was changed. Architecture 55 passed; partial/terminated integration output is not a passing whole-solution result. Retry will run after Docker compilation with one xUnit collection; explicit race tests retain their Task.WhenAll concurrency.",
+    "Second local full run (one collection) completed with Architecture55/55 and Unit259/259; Integration377 passed and144 failed, no skips. All144 errors were SQL connectivity (57 pre-login closed,86 refused connection,1 transport closed). Existing hawaleknow-local-sql-1 exited137 at2026-12-02T13:49:42.551699499Z; Docker OOMKilled=false, root cause not asserted. It was not restarted/reset or its data/volumes modified. Full re-run uses a new independently owned SQL instance on a random localhost port with the exact pinned CI image, a new retained labeled volume and a secret generated only in memory; no assertions/timeouts changed.",
+    "First isolated SQL setup reached readiness but the existing Mailpit was also stopped, so no tests ran in that setup. Only the newly labeled SQL container was stopped; its volume was retained. Next attempt isolates BOTH SQL and Mailpit with their existing pinned CI images and random localhost ports, while the original services remain untouched. Subsequent monitoring captures stdout and stderr together."
+  ],
+  "ci": {
+    "status": "Passed",
+    "head": "8cf432a2993994916ddbd268283476068dd30173",
+    "runId": 46886497700,
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/46886497700",
+    "event": "pull_request",
+    "jobs": [
+      {
+        "id": 143478958733,
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143478959062,
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143478959065,
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "tests": {
+      "integration": 521,
+      "failed": 0,
+      "skipped": 0,
+      "total": 835,
+      "architecture": 55,
+      "unit": 259
+    },
+    "build": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "format": "Passed",
+    "historicalCIIsNotEvidenceForThisFollowup": true,
+    "finalDeliveryHead": "Final metadata commit must receive its own successful CI; final PR body and response record that exact head/run separately."
+  },
+  "docker": {
+    "status": "Passed",
+    "head": "8cf432a2993994916ddbd268283476068dd30173",
+    "image": "hawaleknow/api:p05-list-8cf432a",
+    "imageId": "sha256:63fe792e9d5918888ecbe110a0a89d1754aaf33fa8ebb7663aa45e2cb5727b4a",
+    "context": "Passed",
+    "allowedCount": 592,
+    "forbiddenCount": 82,
+    "artifacts": "Passed",
+    "smoke": "Passed: non-root, read-only, liveness/correlation/safe errors/Production docs gate",
+    "storage": {
+      "status": "Passed",
+      "sourceHead": "8cf432a2993994916ddbd268283476068dd30173",
+      "image": "hawaleknow/api:p05-list-8cf432a",
+      "volume": "hawaleknow_p04_store_files_371b776c620d4138bae26a333a0b9aee",
+      "owner": "371b776c620d4138bae26a333a0b9aee",
+      "restart": "Passed",
+      "recreate": "Passed",
+      "initialContainerId": "d532225786490dfbdc6e180792c1113c83e972f9663d94c7037713531666acd8",
+      "recreatedContainerId": "833528b24c4c9095f07956e566189476fbecd601fd521f87b72e8ba1ea925646",
+      "permissions": "Passed: owner modes0700/0600; unrelated UID65534 denied each known logo/display/thumbnail and directory writes.",
+      "hostRestart": "Passed",
+      "volumeCreated": true,
+      "volumePreserved": true,
+      "imageProfiles": [
+        "Logo1x1",
+        "ProductDisplay1600x800",
+        "ProductThumbnail320x160"
+      ]
+    },
+    "historicalDockerIsNotEvidenceForThisFollowup": true
+  },
+  "preservation": {
+    "scheduleSha256": "26DC5102E591FA55D245C9294C3B2222B72DD6A57EA2E32AC29F999FDB5C2403",
+    "scheduleStaged": false,
+    "sdkPackagesMigrationsSeedAndWordChanged": false,
+    "productionDatabaseMigratedOrModified": false,
+    "servicesResetOrVolumesDeleted": false,
+    "phaseMergedApprovedOrP06Started": false,
+    "retainedVerificationVolumes": [
+      "hawaleknow_p04_store_files_371b776c620d4138bae26a333a0b9aee",
+      "hawaleknow_p04_store_files_40589019f0c6449a89312eb79a6d79b1",
+      "hawaleknow_p04_store_files_4113e24fa86e42fe8ef2de6dc8aa04c6",
+      "hawaleknow_p04_store_files_59181de3f2b34d74a84112bebadc1801",
+      "hawaleknow_p04_store_files_5c371ffb8ba24c8287774a738a63375b",
+      "hawaleknow_p04_store_files_7a278987ad04481c850e0544cee56dbd",
+      "hawaleknow_p04_store_files_a41e5a833b8a44ed8697869386ab67f2",
+      "hawaleknow_p04_store_files_ddd4aad78a564742aabea88c4da711ae"
+    ],
+    "originalOrganizationJsonValuesPreserved": true,
+    "protectedFilesVerified": 8,
+    "scheduleUntrackedAndUnstaged": true,
+    "originalServicesObserved": [
+      {
+        "name": "/hawaleknow-local-sql-1",
+        "status": "exited",
+        "exitCode": 137,
+        "oomKilled": false,
+        "finishedAt": "2026-12-02T13:49:42.551699499Z"
+      },
+      {
+        "name": "/hawaleknow-p02-mailpit-955e33ba46ac475eaa1848652863e531",
+        "status": "exited",
+        "exitCode": 0,
+        "oomKilled": false,
+        "finishedAt": "2026-12-02T13:48:31.762600534Z"
+      }
+    ]
+  },
+  "sourceHead": "8cf432a2993994916ddbd268283476068dd30173"
+}

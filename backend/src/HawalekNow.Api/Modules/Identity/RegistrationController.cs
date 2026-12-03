@@ -1,5 +1,6 @@
 using HawalekNow.Api.Shared.Errors;
-using HawalekNow.Application.Modules.Identity;
+using HawalekNow.Application.Modules.Identity.Features.Registration.RegisterCustomer;
+using HawalekNow.Application.Modules.Identity.Features.Registration.RegisterMerchant;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

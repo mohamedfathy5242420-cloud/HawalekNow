@@ -13,28 +13,24 @@ public static class BackgroundRegistration
 {
     public static IServiceCollection AddOutboxPersistence(this IServiceCollection services)
     {
-        services.TryAddSingleton<PayloadProtection>(); services.TryAddScoped<OutboxWriter>(); return services;
+        services.TryAddSingleton<PayloadProtection>();
+        services.TryAddScoped<OutboxWriter>();
+        return services;
     }
+
     public static IServiceCollection AddBackgroundProcessing(this IServiceCollection services)
     {
         // Deliberately closed: no global Serilog logger or general Hangfire/SQL diagnostics can expose metadata.
         LogProvider.SetCurrentLogProvider(new ClosedHangfireLogs());
-        services.AddOutboxPersistence(); services.AddScoped<OutboxPump>();
-        services.AddSingleton<JobStorage>(provider => new SqlServerStorage(
-            provider.GetRequiredService<IConfiguration>().GetConnectionString("Application") ?? throw new InvalidOperationException("Configure the application database."),
-            new SqlServerStorageOptions
-            {
-                SchemaName = "hangfire",
-                PrepareSchemaIfNecessary = true,
-                QueuePollInterval = TimeSpan.FromSeconds(1),
-                SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5),
-                UseRecommendedIsolationLevel = true
-            }));
+        services.AddOutboxPersistence();
+        services.AddScoped<OutboxPump>();
+        services.AddSingleton<JobStorage>(provider => new SqlServerStorage(provider.GetRequiredService<IConfiguration>().GetConnectionString("Application") ?? throw new InvalidOperationException("Configure the application database."), new SqlServerStorageOptions { SchemaName = "hangfire", PrepareSchemaIfNecessary = true, QueuePollInterval = TimeSpan.FromSeconds(1), SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5), UseRecommendedIsolationLevel = true }));
         services.AddSingleton<IBackgroundJobClient>(provider => new BackgroundJobClient(provider.GetRequiredService<JobStorage>()));
         services.AddSingleton<IRecurringJobManager>(provider => new RecurringJobManager(provider.GetRequiredService<JobStorage>()));
         services.AddHostedService<HangfireWorker>();
         return services;
     }
+
     private sealed class ClosedHangfireLogs : ILogProvider, ILog
     {
         public ILog GetLogger(string name) => this;
@@ -47,25 +43,22 @@ public sealed class HangfireWorker(IServiceProvider provider, IConfiguration con
     private BackgroundJobServer? server;
     public Task StartAsync(CancellationToken cancellationToken)
     {
-        if (!configuration.GetValue("Background:Enabled", true)) return Task.CompletedTask;
+        if (!configuration.GetValue("Background:Enabled", true))
+            return Task.CompletedTask;
         var storage = provider.GetRequiredService<JobStorage>();
-        server = new BackgroundJobServer(new BackgroundJobServerOptions
-        {
-            WorkerCount = 1,
-            Queues = ["identity", "storage"],
-            SchedulePollingInterval = TimeSpan.FromSeconds(1),
-            StopTimeout = TimeSpan.FromSeconds(5),
-            ShutdownTimeout = TimeSpan.FromSeconds(10),
-            Activator = new AspNetCoreJobActivator(provider.GetRequiredService<IServiceScopeFactory>())
-        }, storage);
+        server = new BackgroundJobServer(new BackgroundJobServerOptions { WorkerCount = 1, Queues = ["identity", "storage"], SchedulePollingInterval = TimeSpan.FromSeconds(1), StopTimeout = TimeSpan.FromSeconds(5), ShutdownTimeout = TimeSpan.FromSeconds(10), Activator = new AspNetCoreJobActivator(provider.GetRequiredService<IServiceScopeFactory>()) }, storage);
         provider.GetRequiredService<IRecurringJobManager>().AddOrUpdate<OutboxPump>("outbox-v1", job => job.RunAsync(CancellationToken.None), Cron.Minutely(), new RecurringJobOptions { TimeZone = TimeZoneInfo.Utc });
         provider.GetRequiredService<IBackgroundJobClient>().Enqueue<OutboxPump>(job => job.RunAsync(CancellationToken.None));
         return Task.CompletedTask;
     }
+
     public Task StopAsync(CancellationToken cancellationToken)
     {
         var owned = Interlocked.Exchange(ref server, null);
-        owned?.SendStop(); owned?.Dispose(); return Task.CompletedTask;
+        owned?.SendStop();
+        owned?.Dispose();
+        return Task.CompletedTask;
     }
+
     public void Dispose() => Interlocked.Exchange(ref server, null)?.Dispose();
 }

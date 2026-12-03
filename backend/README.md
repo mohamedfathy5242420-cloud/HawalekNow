@@ -1,6 +1,6 @@
 # Backend
 
-الحالة الحالية وفق D022: اعتمد المستخدم P04 تقنيًا وأذن بإغلاقها وReady/Squash لـPR #11 بعد نجاح الفحوص وCI على رأس الإغلاق وفحص الحماية. الإغلاق والتحقق بعد الدمج قيد التنفيذ؛ P05 لا تبدأ قبل نجاح البوابة وتسليم Ready. التجربة الشخصية والشرح Deferred وليسا Passed. [سجل الإغلاق](../planning/phase-04/CLOSURE.md) و[الأدلة](../planning/phase-04/closure-verification.json).
+الحالة الحالية وفق D023: أغلقت ودمجت P04 عند01dc8f631add967852cc134cb0113967845a75e3 بعدنجاحالبوابة. تسلم P05-S01–S09 InReview فيDraft PR12 واحدة؛791 اختبارًا محليًا وفيCI المصدر، وBuild0/0 وlocked restore وFormat وDocker/storage ناجحة. [تقريرالتسليم](../planning/phase-05/DELIVERY_REPORT.md) يفصلإيصالات المصدر وفحص رأس تحديث الوثائق المستقل. UserApproval/V4 Pending وتسليمP06 Draft؛ التجربة الشخصية والشرحDeferred، ولاReady/Merge أوP06.
 
 الفقرة التالية سجل التسليم السابق قبل D022:
 

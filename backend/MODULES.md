@@ -1,7 +1,9 @@
 # ملكية الوحدات وحدود التواصل
 
 OwnerStep: P01-S03
-Updated: 2026-11-28
+Updated: 2026-12-01
+
+تحديث P05-S09: Catalog تملك المنتجات والصور وListings والنشر والإخفاء الإداري وTrash والاسترجاع وpurge. Merchants تملك وصول المالك وAdmin وأهلية Store/Branch وصيانة قفل المالك؛ Identity تملك الحساب والجلسات وOTP. العقود بدائية داخل UoW القائمة، والتغيير وAudit والنوايا تحفظ معًا. خدمات الصور والتخزين الحالية تعاد الاستفادة منها مع تعويض محافظ عند Commit المبهمة. سجلات التأسيس وP04 التالية تاريخية؛ [تشغيل المنتجات](PRODUCT_OPERATIONS.md) يصف العقود الحالية.
 
 تحديث P04-S07: Merchants تملك المتجر والفروع والمواعيد وطلبات النشاط والإدارة المدققة؛ Identity تملك الجلسات والبريد، وCatalog تملك الأنشطة والتصنيفات ودورة المنتجات المستقبلية، وLocations تملك الدليل الإداري. لا وحدة Products جديدة. تحققت S01–S07 محليًا مع597 اختبارًا، وتثبت [مراجعة P04](../planning/phase-04/PHASE_REVIEW.md) و[تقرير التسليم](../planning/phase-04/DELIVERY_REPORT.md) الأدلة وحالة CI. تعليقات غياب الأنواع أدناه تخص سجل التأسيس التاريخي.
 
@@ -65,7 +67,7 @@ Result/ProblemDetails في P01-S05، Persistence في P02-S01، Audit في P04-S
 
 ## ما يحميه الفاحص وحدوده
 
-[ModuleBoundaryTests](tests/ArchitectureTests/ModuleBoundaryTests.cs) تستخدم [ModuleBoundaryInspector](tests/ArchitectureTests/ModuleBoundaryInspector.cs) لفحص قائمة المجلدات وNamespaces الموثقة، وكل مصدر C# فعلي خارج bin/obj، وتطابق Namespace مع ملكية مساره. تستخدم Roslyn compiler من الـSDK المثبت لتحليل الرموز والأنواع ومراجعها بما فيها الأسماء الكاملة وaliases وglobal usings والوراثة وAttributes وGenerics وتواقيع الأعضاء. لا PackageReference جديد؛ اعتماد compiler محصور في مشروع الاختبارات ومساراته مشتقة من MSBuildSDKsPath.
+[ModuleBoundaryTests](tests/ArchitectureTests/ModuleBoundaryTests.cs) تستخدم [ModuleBoundaryInspector](tests/ArchitectureTests/Fixtures/ModuleBoundaryInspector/ModuleBoundaryInspector.cs) لفحص قائمة المجلدات وNamespaces الموثقة، وكل مصدر C# فعلي خارج bin/obj، وتطابق Namespace مع ملكية مساره. تستخدم Roslyn compiler من الـSDK المثبت لتحليل الرموز والأنواع ومراجعها بما فيها الأسماء الكاملة وaliases وglobal usings والوراثة وAttributes وGenerics وتواقيع الأعضاء. لا PackageReference جديد؛ اعتماد compiler محصور في مشروع الاختبارات ومساراته مشتقة من MSBuildSDKsPath.
 فحص الطبقات يحمي source dependencies أيضًا، بما فيها وصول Api المباشر إلى Domain عبر مرجع transitive. العقود العابرة للوحدات محصورة في Application Contracts؛ لا تكشف Entities حتى في نفس الوحدة. مصادر مخالفة سليمة compilation في نسخ ذاكرة معزولة تثبت الرفض، والمصدر الحقيقي لا يعدل. baseline سليم قبل كل تجربة، وتجارب سماح تثبت أن العقد الصحيح واتجاهات الطبقات الطبيعية مقبولان.
 هذا فحص static مع compilation تحليلي داخل الاختبارات، وليس MSBuild بديلًا؛ Restore وBuild وفحوص ProjectReference/Assembly المستقلة تظل مطلوبة. لا يثبت SQL أو runtime workflows أو صحة الأعمال أو reflection/dynamic/string-based access أو queries على جداول وحدة أخرى؛ تضاف اختبارات مناسبة عند وجود الاستخدام. المجلدات لا تصنع عزل Assemblies، والوحدات لا تحتوي وظائف بعد. IntegrationTests تختبر CQRS وDI والتسجيل وHTTP middleware في S04؛ UnitTests لم تضف اختبارات بعد.
 
@@ -120,3 +122,41 @@ Merchants تملكStoreActivityChange وطلبها ومراجعتها. يستخ�
 ## تأسيس S07
 
 StoreAdministration وعقدها فيApplication.Merchants يقدمان مساراتAdmin المحدودة وقراءةAudit وأفعالStore. تستخدم تفاصيلالمتجر واللوجو والفروع نواةالحالاتالموجودة فيStoreService/BranchService معبوابةAdmin داخل المعاملة نفسها، دون تكرار قواعدالتخزين أو معاملةمتداخلة. تبقىالهويةوالأقفال مملوكة لـIdentity، والبيانات والمراجعة لـMerchants. تفصل علامةتعليقStore عنتعليقMerchantAccount المؤثرعلىالدخول، وتوحدMerchantStoreAccess أثرالحالة علىكل القراءاتالعامة وتعديلاتالمالك. enum العقود فيApplication يحوَّل إلىenumDomain داخلInfrastructure؛لااعتمادمباشرمنControllers علىDomain. [العقود والحالات وحدودالمعاملة](MERCHANT_OPERATIONS.md#s07-store-administration).
+
+## P05-S01 — نموذج المنتج وبيانات الصور
+
+Catalog تملك Product وProductImage ودورة المنتج؛ لا وحدة Products جديدة. ProductText يحفظ Name وDetails وNotes كلًا في عمود Unicode واحد يختار التاجر لغته. الاسم والتفاصيل مطلوبان والملاحظات اختيارية، مع حدود تخزين200/4000/2000؛ لا حد أدنى تجاري زائد. يبدأ المنتج Draft، ولا تضاف عملية نشر قبل سياسة S04.
+
+ProductConfiguration وProductImageConfiguration داخل Catalog؛ HawalekDbContext وUnitOfWork دون تغيير. علاقة Category داخل الوحدة مقيدة الحذف. FK Store primitive في Migration العامة دون Entity أوnavigation عابر. صور metadata تابعة للمنتج، مع خمسة مواضع فريدة وصورة رئيسية فريدة ومفتاحين داخليين مستقلين للعرض وthumbnail. لا ملفات فعلية أوHTTP في S01؛ S05/S06 توسع التخزين المؤسس بدل تكراره. يظل RowVersion على المنتج حد تعارض تعديل المجموعة، ويجب على خدمات الصور اللاحقة لمس صفه داخل المعاملة نفسها.
+
+## P05-S02 — سعر وتوافر الفرع
+
+Catalog تملك ProductListing؛ ProductId/StoreId يشيران إلى مفتاح مركب للمنتج داخل الوحدة، وBranchId/StoreId يشيران إلى مفتاح مركب تملكه Merchants عبر FK primitive في Migration العامة. هذا يمنع عبور المتجر حتى عند تجاوز حالة الاستخدام. Unique(ProductId,BranchId) يمنع التكرار؛ RowVersion مستقل لكل Listing وdecimal(18,2) غير سالب وثلاث حالات توافر. لا عروض أوخصومات أوكمية مخزون. المنتج يحذف Listings التابعة له، والفرع المرتبط محمي بـNoAction حتى تعالج حالة الاستخدام قواعد النشر والمراجع. أضيف المفتاح البديل إلى تكوين Branch داخل وحدته المالكة، دون Entities أوnavigations عابرة أوDbContext جديدة.
+
+## P05-S03 — حالات استخدام Draft
+
+IStoreContentAccess في Application.Merchants.Contracts تعرض حقائق مملوكة لـMerchants عن الملكية والحالة الحية والمتجر والفرع، ومنفذها StoreContentAccess ينضم إلى UoW الخارجية عبر MerchantStoreAccess وIAccountAccess القائمة. Catalog لا ترى Entity منMerchants أوIdentity. ProductDraftService تملك المعاملة وتحفظ Product/Listing وAudit معًا، وتتحقق من Category وآبائها داخل وحدتها تحت CatalogTreeLock. بناء DTO بعد Save وقبل Commit يتجنب قراءة SQL جديدة بعد نجاح Commit. لا Event أوJob أوOutbox جديدة لهذه التغييرات.
+
+Controllers في Api.Catalog وCommands/Handlers/Validators في Application.Catalog. الهوية منCookie/Sub والسياسة VerifiedMerchantSetup، ويعيد التحقق داخل الخدمة منعًا لتجاوزController أوالصلاحية القديمة. RowVersion على المنتج وListing، وتفرض الخدمات UPDATE حتى عند ثباتTimeProvider؛ لا زيادة مصطنعة فيLastUpdatedAt. DTO الصور يستبعد مفاتيح التخزين. [دليل المنتجات](PRODUCT_OPERATIONS.md) يشرح العقود الحالية، وقد نجح تحقق S03 المركز23 حالة مع Build0/0 وFormat verification؛ اعتماد المستخدم وV4 Pending.
+
+## P05-S04 — سياسة النشر وتكامل النشاط
+
+ProductPublicationFacts وسياسة ContentReady فيDomain.Catalog، وProductService/عقد IProductService في طبقتيهما المالكتين بعد توسيع Draft إلىPublished. تقرأ Catalog أهلية Store/Branch عبر IStoreContentAccess المملوكة لـMerchants؛ لا Entity أوDTO تنفيذ عابر. عامة المنتج تعيد التحقق الحي وتستبعد مفاتيح الملفات ونسخ التعديل. تبقى صور S04 metadata اختبارية إلى S05/S06.
+
+IProductActivityChanges عقدCatalog ينفذه ProductActivityChanges داخل UoW المستدعي. ActivityChangeService فيMerchants يستدعيه قبل Save/Commit مراجعة النشاط، مع تحويل غير المتوافق إلىDraft وAudit لكل منتج. لا Event مؤجل أومعاملة متداخلة أونقطة no-op. اختبارات SQL تثبت rollback بعد Save للمتجر والطلب والمنتج والسجلين، وتعارض RowVersion وتزامن نشر/تعديل عبر أقفال الحالة القائمة. حفظ النية القديمة أثناءPending والرفض مثبت.
+
+## P05-S05 — متغيرات الصور الآمنة
+
+IFileStorage فيApplication.Shared.Storage توسعت إلىStoredProductImages بdisplay/thumbnail، وLocalFileStorage وLogoImageDecoder المشتركتان تعيدان استعمالdecoder/policyوالكتابةوالmanifestوالصلاحيات. لاEntityCatalogفيShared، ولا Magick.NETفيDomain/Application، ولا تخزينمنتجاتمكرر. حدLogo2MiB/2048 محفوظ، وProduct8MiB/4096 ثم1600/320. EXIFوالتعليقاتتحذفبعدتصحيحالاتجاه وقبلPNGمُعادترميزه. الكودراتتبقىJPEG/PNGفقط؛ fixtureJPEGاستُبدلتبPNGمستقلةلتجنبcoderXCالمحظوردونتوسيعالسياسة.
+
+المعالجةserializedبمافيهabuffering، وAreaNativeتأخذ4097² كهامشcacheحتىينجحالمدخل4096²معDisk0وMemory128MiB. سقفالأبعادالتطبيقي4096واللوجو2048يُفحصانقبلالبكسلاتوبعدها. كتابةزوجالملفاتقدتفشلجزئيًا؛ S06تستهلكالواجهةمعRegistryالمراجعونواياالحذفوالتعويضالآمنعندCommitمبهم. لا JobأوEventجديدةفيS05.
+
+## P05-S06 — مراجع الملفات وربط الصور
+
+IStoredImageReferences في Shared لا تعرف Entities. كل من ProductImageReferences وStoreImageReferences يقرأ بيانات وحدته المملوكة دون تصفية العرض العام؛ StoredImageCleanup تفحص الجميع داخل معاملة جديدة وقفل المفتاح. LogoCleanup adapter متوافق لأسماء Jobs وOutbox القديمة، وStorage.DeleteImage.v1 تخدم الإزالة الفعلية الجديدة دون مصالحة دورية مكررة. فشل SQL يحتفظ بالملف، وCommit المبهم يعيد قراءة المراجع الملتزمة قبل أي تعويض.
+
+IProductImageService/Commands/Handlers/Validators في Application.Catalog، وخدمة ProductImageService وmetadata في Infrastructure.Catalog، وControllers في Api.Catalog. تستخدم الخدمة ProductService داخل الوحدة نفسها للملكية وDTO؛ لا تُكشف Entities عبر العقود. تعديلات metadata وAudit ونوايا الحذف في UoW واحدة، والملفات خارج Atomic SQL مع تعويض محروس. مسارات الصور العامة تستعمل سياسة المنتج الحية قبل وبعد File IO. Docker verifier الحالي يقرأ اللوجو والمتغيرين بعد restart وإعادة إنشاء الحاوية، مع حفظ volume مملوكة واختبار UID آخر.
+## P05-S07 — تحديث مباشر للسعر والتوافر
+
+SaveListing في ProductService تملك UoW نفسها للـDraft وPublished؛ التحديث يحفظ حالة النشر، ويتحقق من الملكية الحالية ونسختي المنتج وListing ومرجع الفرع، ثم يحفظ وقت TimeProvider وAudit ذريًا. لا حزمة أوMigration أوOutbox أوإشعار أوبحث جديد. UPDATE الإجباري يحفظ تعارض RowVersion عند ثبات الوقت دون وقت مصطنع. تبقى الأهلية العامة عبر عقد Merchants؛ LastUpdatedAt ليس تاريخ انتهاء، وحماية المراجع تمنع تنظيف الصور القديمة المرتبطة.
+P05-S08: Catalog تملك Trash30 يومًا والاسترجاع وProductPurgeJob وIProductAccountFiles. Merchants تملك IStoreContentMaintenance لقفل Identity owner داخل معاملة الجدولة/الحذف، وتستدعي عقد Catalog قبل cascade الحساب داخل معاملة Identity القائمة. العقود تحمل primitive IDs فقط، ولا Save/Commit داخلي أوEntities عابرة. نوايا الجدولة مشفرة، وQueue storage وOutbox/تنظيف الملفات الحاليان يعاد استعمالهما. Audit وSQL والحذف المنطقي أوالنهائي ذرية؛ الملفات تحذف بعد Commit وبعد فحص جميع المراجع الحية.

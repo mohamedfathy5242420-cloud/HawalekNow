@@ -1,16 +1,18 @@
+using HawalekNow.Application.Modules.Catalog.Contracts;
+using HawalekNow.Application.Modules.Merchants.Abstractions;
 using HawalekNow.Application.Modules.Merchants.Contracts;
-using HawalekNow.Application.Modules.Merchants;
+using HawalekNow.Application.Shared.Messaging;
+using HawalekNow.Application.Shared.Storage;
 using HawalekNow.Domain.Modules.Merchants;
+using HawalekNow.Infrastructure.Shared.Messaging;
 using HawalekNow.Infrastructure.Shared.Persistence;
 using HawalekNow.Infrastructure.Shared.Storage;
-using HawalekNow.Infrastructure.Shared.Messaging;
-using HawalekNow.Application.Shared.Messaging;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace HawalekNow.Infrastructure.Modules.Merchants;
 
-public sealed class MerchantAccounts(HawalekDbContext context, Func<LogoDeletionIntents>? deletionIntents = null) : IMerchantAccounts
+public sealed class MerchantAccounts(HawalekDbContext context, Func<LogoDeletionIntents>? deletionIntents = null, Func<IProductAccountFiles>? productFiles = null) : IMerchantAccounts
 {
     public Task CreatePendingAsync(Guid userId, CancellationToken cancellationToken = default)
     {
@@ -28,6 +30,12 @@ public sealed class MerchantAccounts(HawalekDbContext context, Func<LogoDeletion
     {
         if (context.Database.CurrentTransaction is null) throw new InvalidOperationException("Profile removal requires the owning SQL transaction.");
         var profileIds = context.Set<MerchantAccount>().Where(value => value.UserId == userId).Select(value => value.Id);
+        var storeIds = await context.Set<Store>().Where(value => profileIds.Contains(value.MerchantAccountId)).Select(value => value.Id).ToArrayAsync(cancellationToken);
+        if (storeIds.Length > 0)
+        {
+            var content = productFiles?.Invoke() ?? throw new InvalidOperationException("Commercial profile removal requires Catalog's transactional image cleanup.");
+            await content.QueueBeforeStorePurgeInsideTransactionAsync(userId, storeIds, cancellationToken);
+        }
         var keys = await context.Set<Store>().Where(value => profileIds.Contains(value.MerchantAccountId) && value.LogoKey != null).Select(value => value.LogoKey!).ToArrayAsync(cancellationToken);
         if (keys.Length > 0)
         {
@@ -43,12 +51,16 @@ public sealed class MerchantAccounts(HawalekDbContext context, Func<LogoDeletion
 public static class MerchantRegistration
 {
     public static IServiceCollection AddMerchantAccounts(this IServiceCollection services) => services.AddOutboxPersistence()
-        .AddScoped<IMerchantAccounts>(provider => new MerchantAccounts(provider.GetRequiredService<HawalekDbContext>(), () => provider.GetRequiredService<LogoDeletionIntents>()))
+        .AddScoped<IMerchantAccounts>(provider => new MerchantAccounts(provider.GetRequiredService<HawalekDbContext>(), () => provider.GetRequiredService<LogoDeletionIntents>(), () => provider.GetRequiredService<IProductAccountFiles>()))
         .AddScoped<LogoDeletionIntents>()
         .AddScoped<IMerchantReviewService, MerchantReviewService>();
 
     public static IServiceCollection AddMerchantStores(this IServiceCollection services) => services
         .AddLocalFileStorage().AddScoped<StoredFileLock>().AddScoped<MerchantStoreAccess>()
+        .AddScoped<StoredImageCleanup>().AddScoped<StoredImageDeletionIntents>()
+        .AddScoped<IStoredImageReferences, StoreImageReferences>().AddScoped<IOutboxHandler, StoredImageDeleteHandler>()
+        .AddScoped<HawalekNow.Application.Modules.Merchants.Contracts.IStoreContentAccess, StoreContentAccess>()
+        .AddScoped<HawalekNow.Application.Modules.Merchants.Contracts.IStoreContentMaintenance, StoreContentMaintenance>()
         .AddScoped<LogoCleanup>().AddScoped<LogoReconciliationJob>()
         .AddScoped<IOutboxHandler, LogoDeleteHandler>()
         .AddScoped<StoreService>().AddScoped<IStoreService>(provider => provider.GetRequiredService<StoreService>())

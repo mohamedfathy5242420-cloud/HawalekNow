@@ -142,3 +142,8 @@ UserApproval وV4 Pending، والتجربة الشخصية والشرح Deferre
 ## تحقق الإغلاق المحلي D022
 
 نجحت فحوص الإغلاق المحلية: locked restore وبناء Release بصفر تحذيرات وأخطاء، و597 اختبارًا (47 Architecture و352 Integration و198 Unit) دون فشل أوتخطٍّ، وFormat وفاحصا التوثيق وGit وdiff وDocker والتخزين وبوابات الرفض. الحالة Done/Approved قبول وإغلاق تقني؛ CI على Commit الإغلاق وReady/Squash وفحوص ما بعد الدمج ما زالت بوابات مستقلة قبل P05. لا تجربة شخصية أوشرح مكتمل: كلاهما Deferred.
+
+
+## إيصال الدمج وبوابة P05
+
+أغلقت PR #11 بـSquash عند01dc8f631add967852cc134cb0113967845a75e3، ونجحت فحوص ما بعد الدمج وCI main46195718006؛ تسليم P05 Ready وفق D023. [الإيصال](MERGE_RECEIPT.md) و[الأدلة](merge-verification.json) يحفظان الوقائع ونطاقها. العبارات السابقة Pending/Draft تعبر عن وقت كتابتها؛ التجربة الشخصية والشرح Deferred.

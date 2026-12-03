@@ -8,19 +8,25 @@ public sealed class OtpChallengeTests
     private static OtpChallenge Issued()
     {
         var challenge = OtpChallenge.Create(Guid.CreateVersion7(), OtpPurpose.EmailConfirmation);
-        Assert.True(challenge.Issue(Guid.CreateVersion7(), new string('A', 64), Now)); return challenge;
+        Assert.True(challenge.Issue(Guid.CreateVersion7(), new string('A', 64), Now));
+        return challenge;
     }
+
     [Fact]
     public void Expiry_boundary_and_single_use_are_enforced()
     {
         Assert.False(Issued().Consume(true, Now.AddMinutes(10)));
-        var challenge = Issued(); Assert.True(challenge.Consume(true, Now.AddMinutes(9))); Assert.False(challenge.Consume(true, Now.AddMinutes(9)));
+        var challenge = Issued();
+        Assert.True(challenge.Consume(true, Now.AddMinutes(9)));
+        Assert.False(challenge.Consume(true, Now.AddMinutes(9)));
     }
+
     [Fact]
     public void Resend_cannot_reset_attempts_or_bypass_cooldown_and_window_limit()
     {
         var challenge = Issued();
-        for (var attempt = 0; attempt < 4; attempt++) Assert.False(challenge.Consume(false, Now));
+        for (var attempt = 0; attempt < 4; attempt++)
+            Assert.False(challenge.Consume(false, Now));
         Assert.False(challenge.Issue(Guid.CreateVersion7(), new string('B', 64), Now.AddSeconds(59)));
         Assert.True(challenge.Issue(Guid.CreateVersion7(), new string('B', 64), Now.AddMinutes(1)));
         Assert.Equal(4, challenge.FailedAttempts);
@@ -30,6 +36,7 @@ public sealed class OtpChallengeTests
         Assert.True(challenge.Issue(Guid.CreateVersion7(), new string('D', 64), Now.AddMinutes(31)));
         Assert.True(challenge.Consume(true, Now.AddMinutes(31)));
     }
+
     [Fact]
     public void Only_three_issues_are_allowed_within_fifteen_minutes()
     {

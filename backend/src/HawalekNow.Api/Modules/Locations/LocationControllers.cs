@@ -1,7 +1,11 @@
 using HawalekNow.Api.Shared.Errors;
 using HawalekNow.Api.Shared.Security;
 using HawalekNow.Application.Modules.Identity.Contracts;
-using HawalekNow.Application.Modules.Locations;
+using HawalekNow.Application.Modules.Locations.Features.Locations.AdminLocations;
+using HawalekNow.Application.Modules.Locations.Features.Locations.DeleteLocation;
+using HawalekNow.Application.Modules.Locations.Features.Locations.LocationOptions;
+using HawalekNow.Application.Modules.Locations.Features.Locations.SaveLocation;
+using HawalekNow.Application.Modules.Locations.Models;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

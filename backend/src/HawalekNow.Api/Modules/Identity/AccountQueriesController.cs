@@ -1,7 +1,11 @@
 using System.Security.Claims;
 using HawalekNow.Api.Shared.Errors;
-using HawalekNow.Application.Modules.Identity;
+using HawalekNow.Application.Modules.Identity.Abstractions;
 using HawalekNow.Application.Modules.Identity.Contracts;
+using HawalekNow.Application.Modules.Identity.Features.Accounts.MyCustomerIdentity;
+using HawalekNow.Application.Modules.Identity.Features.Accounts.MySession;
+using HawalekNow.Application.Modules.Identity.Features.Accounts.MySessions;
+using HawalekNow.Application.Modules.Identity.Models;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

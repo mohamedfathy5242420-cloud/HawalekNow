@@ -17,14 +17,16 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Configuration;
 using Serilog;
+using ApiFactory = HawalekNow.IntegrationTests.Fixtures.ApiFoundation.ApiFactory;
+using RouteProbeProvider = HawalekNow.IntegrationTests.Fixtures.ApiFoundation.RouteProbeProvider;
+using ThrowingHealthService = HawalekNow.IntegrationTests.Fixtures.ApiFoundation.ThrowingHealthService;
 
 namespace HawalekNow.IntegrationTests;
 
 public sealed class ApiFoundationTests
 {
     private const string Header = CorrelationIdMiddleware.HeaderName;
-    private const string Secret = "internal-password-otp-token-connection-string-marker";
-
+    internal const string Secret = "internal-password-otp-token-connection-string-marker";
     [Theory]
     [InlineData("Development")]
     [InlineData("Production")]
@@ -88,8 +90,7 @@ public sealed class ApiFoundationTests
     [Fact]
     public async Task Development_document_contains_only_real_routes_and_exact_media_contracts()
     {
-        await using var factory = new ApiFactory("Development", services =>
-            services.AddControllers().ConfigureApplicationPartManager(parts => parts.FeatureProviders.Add(new RouteProbeProvider())));
+        await using var factory = new ApiFactory("Development", services => services.AddControllers().ConfigureApplicationPartManager(parts => parts.FeatureProviders.Add(new RouteProbeProvider())));
         using var client = factory.CreateClient();
         client.DefaultRequestHeaders.Add(Header, "s07-document");
         using var response = await client.GetAsync("/openapi/v1.json");
@@ -100,21 +101,26 @@ public sealed class ApiFoundationTests
         var root = document.RootElement;
         Assert.StartsWith("3.1", root.GetProperty("openapi").GetString());
         var paths = root.GetProperty("paths");
-        Assert.Equal(new[] { "/api/v1/admin/catalog/activities", "/api/v1/admin/catalog/activities/{id}", "/api/v1/admin/catalog/categories", "/api/v1/admin/catalog/categories/{id}", "/api/v1/admin/locations/areas", "/api/v1/admin/locations/areas/{id}", "/api/v1/admin/locations/cities", "/api/v1/admin/locations/cities/{id}", "/api/v1/admin/locations/governorates", "/api/v1/admin/locations/governorates/{id}", "/api/v1/admin/merchant-branches/{id}/audit", "/api/v1/admin/merchants", "/api/v1/admin/merchants/{id}/approve", "/api/v1/admin/merchants/{id}/audit", "/api/v1/admin/merchants/{id}/reinstate", "/api/v1/admin/merchants/{id}/reject", "/api/v1/admin/merchants/{id}/request-changes", "/api/v1/admin/merchants/{id}/suspend", "/api/v1/admin/search/synonym-groups", "/api/v1/admin/search/synonym-groups/{id}", "/api/v1/admin/store-activity-changes", "/api/v1/admin/store-activity-changes/{id}/approve", "/api/v1/admin/store-activity-changes/{id}/reject", "/api/v1/admin/stores", "/api/v1/admin/stores/{id}", "/api/v1/admin/stores/{id}/audit", "/api/v1/admin/stores/{id}/hide", "/api/v1/admin/stores/{id}/logo", "/api/v1/admin/stores/{id}/publish", "/api/v1/admin/stores/{id}/resume", "/api/v1/admin/stores/{id}/suspend", "/api/v1/admin/stores/{storeId}/branches", "/api/v1/admin/stores/{storeId}/branches/{id}", "/api/v1/branches/{id}", "/api/v1/catalog/activities", "/api/v1/catalog/categories", "/api/v1/health/live", "/api/v1/identity/account", "/api/v1/identity/admin/session", "/api/v1/identity/csrf", "/api/v1/identity/customer-profile", "/api/v1/identity/customers/register", "/api/v1/identity/email/request", "/api/v1/identity/email/verify", "/api/v1/identity/login", "/api/v1/identity/logout", "/api/v1/identity/logout-all", "/api/v1/identity/me", "/api/v1/identity/merchants/register", "/api/v1/identity/password/request", "/api/v1/identity/password/reset", "/api/v1/identity/recovery/request", "/api/v1/identity/recovery/verify", "/api/v1/identity/refresh", "/api/v1/identity/sessions", "/api/v1/identity/sessions/{sessionId}", "/api/v1/locations/areas", "/api/v1/locations/cities", "/api/v1/locations/governorates", "/api/v1/merchants/account", "/api/v1/merchants/account/publishing-access", "/api/v1/merchants/review", "/api/v1/merchants/review/resubmit", "/api/v1/merchants/store", "/api/v1/merchants/stores/{id}", "/api/v1/merchants/stores/{id}/logo", "/api/v1/merchants/stores/{storeId}/activity-change-requests", "/api/v1/merchants/stores/{storeId}/branches", "/api/v1/merchants/stores/{storeId}/branches/{id}", "/api/v1/stores/{id}", "/api/v1/stores/{id}/logo", "/api/v1/stores/{storeId}/branches" },
-            paths.EnumerateObject().Select(path => path.Name).Order().ToArray());
+        Assert.Equal(new[] { "/api/v1/admin/catalog/activities", "/api/v1/admin/catalog/activities/{id}", "/api/v1/admin/catalog/categories", "/api/v1/admin/catalog/categories/{id}", "/api/v1/admin/locations/areas", "/api/v1/admin/locations/areas/{id}", "/api/v1/admin/locations/cities", "/api/v1/admin/locations/cities/{id}", "/api/v1/admin/locations/governorates", "/api/v1/admin/locations/governorates/{id}", "/api/v1/admin/merchant-branches/{id}/audit", "/api/v1/admin/merchants", "/api/v1/admin/merchants/{id}/approve", "/api/v1/admin/merchants/{id}/audit", "/api/v1/admin/merchants/{id}/reinstate", "/api/v1/admin/merchants/{id}/reject", "/api/v1/admin/merchants/{id}/request-changes", "/api/v1/admin/merchants/{id}/suspend", "/api/v1/admin/products/{id}", "/api/v1/admin/products/{id}/audit", "/api/v1/admin/products/{id}/hide", "/api/v1/admin/products/{id}/images", "/api/v1/admin/products/{id}/images/{imageId}", "/api/v1/admin/products/{id}/images/{imageId}/primary", "/api/v1/admin/products/{id}/images/{imageId}/{variant}", "/api/v1/admin/products/{id}/listings/{branchId}", "/api/v1/admin/products/{id}/publish", "/api/v1/admin/products/{id}/restore", "/api/v1/admin/search/synonym-groups", "/api/v1/admin/search/synonym-groups/{id}", "/api/v1/admin/store-activity-changes", "/api/v1/admin/store-activity-changes/{id}/approve", "/api/v1/admin/store-activity-changes/{id}/reject", "/api/v1/admin/stores", "/api/v1/admin/stores/{id}", "/api/v1/admin/stores/{id}/audit", "/api/v1/admin/stores/{id}/hide", "/api/v1/admin/stores/{id}/logo", "/api/v1/admin/stores/{id}/publish", "/api/v1/admin/stores/{id}/resume", "/api/v1/admin/stores/{id}/suspend", "/api/v1/admin/stores/{storeId}/branches", "/api/v1/admin/stores/{storeId}/branches/{id}", "/api/v1/admin/stores/{storeId}/products", "/api/v1/branches/{id}", "/api/v1/catalog/activities", "/api/v1/catalog/categories", "/api/v1/health/live", "/api/v1/identity/account", "/api/v1/identity/admin/session", "/api/v1/identity/csrf", "/api/v1/identity/customer-profile", "/api/v1/identity/customers/register", "/api/v1/identity/email/request", "/api/v1/identity/email/verify", "/api/v1/identity/login", "/api/v1/identity/logout", "/api/v1/identity/logout-all", "/api/v1/identity/me", "/api/v1/identity/merchants/register", "/api/v1/identity/password/request", "/api/v1/identity/password/reset", "/api/v1/identity/recovery/request", "/api/v1/identity/recovery/verify", "/api/v1/identity/refresh", "/api/v1/identity/sessions", "/api/v1/identity/sessions/{sessionId}", "/api/v1/locations/areas", "/api/v1/locations/cities", "/api/v1/locations/governorates", "/api/v1/merchants/account", "/api/v1/merchants/account/publishing-access", "/api/v1/merchants/products/{id}", "/api/v1/merchants/products/{id}/images", "/api/v1/merchants/products/{id}/images/{imageId}", "/api/v1/merchants/products/{id}/images/{imageId}/primary", "/api/v1/merchants/products/{id}/images/{imageId}/{variant}", "/api/v1/merchants/products/{id}/listings/{branchId}", "/api/v1/merchants/products/{id}/publish", "/api/v1/merchants/products/{id}/restore", "/api/v1/merchants/review", "/api/v1/merchants/review/resubmit", "/api/v1/merchants/store", "/api/v1/merchants/stores/{id}", "/api/v1/merchants/stores/{id}/logo", "/api/v1/merchants/stores/{storeId}/activity-change-requests", "/api/v1/merchants/stores/{storeId}/branches", "/api/v1/merchants/stores/{storeId}/branches/{id}", "/api/v1/merchants/stores/{storeId}/products", "/api/v1/merchants/stores/{storeId}/products/trash", "/api/v1/products/{id}", "/api/v1/products/{id}/images/{imageId}/{variant}", "/api/v1/stores/{id}", "/api/v1/stores/{id}/logo", "/api/v1/stores/{storeId}/branches", }, paths.EnumerateObject().Select(path => path.Name).Order(StringComparer.Ordinal).ToArray());
         var operation = paths.GetProperty("/api/v1/health/live").GetProperty("get");
         var responses = operation.GetProperty("responses");
         Assert.Equal(new[] { "200", "500", "503" }, responses.EnumerateObject().Select(p => p.Name).Order().ToArray());
-        foreach (var status in new[] { "200", "503" })
+        foreach (var status in new[]
+        {
+            "200",
+            "503"
+        }
+
+        )
         {
             var result = responses.GetProperty(status);
             Assert.Equal("text/plain", Assert.Single(result.GetProperty("content").EnumerateObject()).Name);
             Assert.Equal("string", result.GetProperty("content").GetProperty("text/plain").GetProperty("schema").GetProperty("type").GetString());
         }
+
         var error = responses.GetProperty("500").GetProperty("content").GetProperty("application/problem+json").GetProperty("schema");
         Assert.False(error.GetProperty("additionalProperties").GetBoolean());
-        Assert.Equal(new[] { "code", "correlationId", "status", "title", "type" },
-            error.GetProperty("required").EnumerateArray().Select(p => p.GetString()).Order().ToArray());
+        Assert.Equal(new[] { "code", "correlationId", "status", "title", "type" }, error.GetProperty("required").EnumerateArray().Select(p => p.GetString()).Order().ToArray());
         Assert.All(responses.EnumerateObject(), item => Assert.True(item.Value.GetProperty("headers").TryGetProperty(Header, out _)));
         var header = Assert.Single(operation.GetProperty("parameters").EnumerateArray());
         Assert.Equal(Header, header.GetProperty("name").GetString());
@@ -122,7 +128,37 @@ public sealed class ApiFoundationTests
         var signup = paths.GetProperty("/api/v1/identity/customers/register").GetProperty("post");
         var csrf = Assert.Single(signup.GetProperty("parameters").EnumerateArray(), value => value.GetProperty("name").GetString() == BrowserSecurity.CsrfHeader);
         Assert.True(csrf.GetProperty("required").GetBoolean());
-        foreach (var code in new[] { "400", "403", "429" }) Assert.True(signup.GetProperty("responses").TryGetProperty(code, out _));
+        foreach (var code in new[]
+        {
+            "400",
+            "403",
+            "429"
+        }
+
+        )
+            Assert.True(signup.GetProperty("responses").TryGetProperty(code, out _));
+        var createProduct = paths.GetProperty("/api/v1/merchants/stores/{storeId}/products").GetProperty("post");
+        var listProducts = paths.GetProperty("/api/v1/merchants/stores/{storeId}/products").GetProperty("get");
+        Assert.False(listProducts.TryGetProperty("requestBody", out _));
+        Assert.Contains(listProducts.GetProperty("parameters").EnumerateArray(), value => value.GetProperty("name").GetString() == "page");
+        Assert.Contains(listProducts.GetProperty("parameters").EnumerateArray(), value => value.GetProperty("name").GetString() == "pageSize");
+        Assert.DoesNotContain(listProducts.GetProperty("parameters").EnumerateArray(), value => value.GetProperty("name").GetString() == BrowserSecurity.CsrfHeader);
+        foreach (var code in new[] { "200", "400", "401", "403", "404", "503" })
+            Assert.True(listProducts.GetProperty("responses").TryGetProperty(code, out _));
+        Assert.True(createProduct.GetProperty("requestBody").GetProperty("content").TryGetProperty("application/json", out _));
+        Assert.Contains(createProduct.GetProperty("parameters").EnumerateArray(), value => value.GetProperty("name").GetString() == BrowserSecurity.CsrfHeader && value.GetProperty("required").GetBoolean());
+        foreach (var code in new[]
+        {
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409"
+        }
+
+        )
+            Assert.True(createProduct.GetProperty("responses").TryGetProperty(code, out _));
         Assert.DoesNotContain("_tests", paths.GetRawText());
         // The same host really registered the hidden controller, so absence from the document is meaningful.
         using var probe = await client.GetAsync("/api/v1/_tests/routes");
@@ -158,20 +194,21 @@ public sealed class ApiFoundationTests
     {
         await using var factory = new ApiFactory("Development");
         using var client = factory.CreateClient();
-        if (incoming is not null) client.DefaultRequestHeaders.TryAddWithoutValidation(Header, incoming);
+        if (incoming is not null)
+            client.DefaultRequestHeaders.TryAddWithoutValidation(Header, incoming);
         using var response = await client.GetAsync("/api/v1/health/live");
         var actual = Assert.Single(response.Headers.GetValues(Header));
-        if (incoming == "valid_id-7") Assert.Equal(incoming, actual);
-        else Assert.Matches("^[a-f0-9]{32}$", actual);
+        if (incoming == "valid_id-7")
+            Assert.Equal(incoming, actual);
+        else
+            Assert.Matches("^[a-f0-9]{32}$", actual);
         Assert.Equal("Healthy", await response.Content.ReadAsStringAsync());
     }
 
     [Fact]
     public async Task Unhealthy_liveness_retains_503_plain_body_and_hides_check_details()
     {
-        await using var factory = new ApiFactory("Production", services => services.AddHealthChecks()
-            .AddCheck("private-" + Secret, () => HealthCheckResult.Unhealthy(Secret, new Exception(Secret),
-                new Dictionary<string, object> { ["connectionString"] = Secret }), tags: ["live"]));
+        await using var factory = new ApiFactory("Production", services => services.AddHealthChecks().AddCheck("private-" + Secret, () => HealthCheckResult.Unhealthy(Secret, new Exception(Secret), new Dictionary<string, object> { ["connectionString"] = Secret }), tags: ["live"]));
         using var client = factory.CreateClient();
         client.DefaultRequestHeaders.Add(Header, "s07-unhealthy");
         using var response = await client.GetAsync("/api/v1/health/live");
@@ -185,8 +222,7 @@ public sealed class ApiFoundationTests
     [Fact]
     public async Task Dependency_checks_do_not_turn_liveness_into_readiness()
     {
-        await using var factory = new ApiFactory("Production", services => services.AddHealthChecks()
-            .AddCheck("dependency", () => throw new InvalidOperationException("Dependency must not be called"), tags: ["ready"]));
+        await using var factory = new ApiFactory("Production", services => services.AddHealthChecks().AddCheck("dependency", () => throw new InvalidOperationException("Dependency must not be called"), tags: ["ready"]));
         using var client = factory.CreateClient();
         Assert.Equal("Healthy", await client.GetStringAsync("/api/v1/health/live"));
     }
@@ -194,8 +230,7 @@ public sealed class ApiFoundationTests
     [Fact]
     public async Task Unexpected_health_service_exception_uses_existing_safe_500_contract()
     {
-        await using var factory = new ApiFactory("Production", services =>
-            services.Replace(ServiceDescriptor.Singleton<HealthCheckService, ThrowingHealthService>()));
+        await using var factory = new ApiFactory("Production", services => services.Replace(ServiceDescriptor.Singleton<HealthCheckService, ThrowingHealthService>()));
         using var client = factory.CreateClient();
         client.DefaultRequestHeaders.Add(Header, "s07-failure");
         using var response = await client.GetAsync("/api/v1/health/live");
@@ -236,6 +271,7 @@ public sealed class ApiFoundationTests
             selector = new SelectorModel();
             action.Selectors.Add(selector);
         }
+
         selector.AttributeRouteModel = new AttributeRouteModel(new RouteAttribute(template));
         Assert.Throws<InvalidOperationException>(() => new ApiV1RouteConvention().Apply(model));
     }
@@ -255,41 +291,4 @@ public sealed class ApiFoundationTests
         Assert.Equal("about:blank", root.GetProperty("type").GetString());
         Assert.DoesNotContain(Secret, body);
     }
-
-    private sealed class ApiFactory(string environment, Action<IServiceCollection>? configure = null) : WebApplicationFactory<Program>
-    {
-        private readonly string identifierKey = TestIdentityConfiguration.NewKey();
-        protected override void ConfigureWebHost(IWebHostBuilder builder)
-        {
-            builder.UseEnvironment(environment);
-            builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(TestIdentityConfiguration.Values(
-                "Server=unused.invalid;Database=HawalekNow_HostContract;Integrated Security=True;Encrypt=True", identifierKey)));
-            // No copied service/pipeline configuration: all normal registrations and mappings come from Program.
-            builder.ConfigureTestServices(services =>
-            {
-                services.AddDataProtection().UseEphemeralDataProtectionProvider();
-                configure?.Invoke(services);
-            });
-        }
-    }
-
-    private sealed class RouteProbeProvider : IApplicationFeatureProvider<ControllerFeature>
-    {
-        public void PopulateFeature(IEnumerable<ApplicationPart> parts, ControllerFeature feature) => feature.Controllers.Add(typeof(RouteProbeController).GetTypeInfo());
-    }
-
-    private sealed class ThrowingHealthService : HealthCheckService
-    {
-        public override Task<HealthReport> CheckHealthAsync(Func<HealthCheckRegistration, bool>? predicate, CancellationToken cancellationToken = default) =>
-            throw new InvalidOperationException(Secret);
-    }
-}
-
-[ApiController]
-[Route("_tests/routes")]
-[ApiExplorerSettings(IgnoreApi = true)]
-public sealed class RouteProbeController : ControllerBase
-{
-    [HttpGet]
-    public ContentResult Get() => Content("test-only", "text/plain");
 }

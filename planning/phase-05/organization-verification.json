@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-02",
+  "authorization": "D024",
+  "scope": "Project-wide code organization; no business behavior changes",
+  "status": "Verified",
+  "execution": "LocalWorkingTree",
+  "baselineHead": "9d9315aa453dd7d6c6578ae9e03c08d5ef850640",
+  "phase": "P05",
+  "phaseStatus": "InReview",
+  "phaseUserApproval": "Pending",
+  "v4": "Pending",
+  "p06Status": "NotStarted",
+  "ci": "NotRunForUncommittedOrganizationChanges",
+  "implementation": {
+    "existingOrganizationReviewedAndCompleted": true,
+    "additionalTypesExtracted": 104,
+    "weeklyHoursInputModelsSeparated": 2,
+    "httpInputsCheckedRegardlessOfSuffix": true,
+    "identityValidatorsAndTestSupportChecked": true,
+    "applicationFeaturePlacementAndProductionNamespacesChecked": true,
+    "historicalSourceLinksRepaired": 24,
+    "fixtureCopiesSupportDeletedTrackedAndNewUntrackedPaths": true
+  },
+  "productionComparison": {
+    "method": "SDK Roslyn token-kind/value comparison by module, type name and member signature; namespaces/file paths intentionally reorganized",
+    "beforeMembers": 3185,
+    "afterMembers": 3185,
+    "removedMembers": [],
+    "addedMembers": [],
+    "changedMembers": [],
+    "limit": "Source token comparison is not a substitute for compilation and behavioral regression tests"
+  },
+  "backendSourceFingerprintBeforeRegression": {
+    "files": 792,
+    "sha256": "561A11C1007F3BBEED7AD0208DF2ACB1FB6026F3D5FCA46603DF10987F1FE1D9",
+    "scope": "Backend C# source, projects, solution, lockfiles, props and targets; bin/obj excluded"
+  },
+  "checks": {
+    "lockedRestore": { "status": "Passed", "exitCode": 0 },
+    "releaseBuild": { "status": "Passed", "exitCode": 0, "warnings": 0, "errors": 0 },
+    "requestHandlerLayoutTests": { "status": "Passed", "exitCode": 0, "passed": 8, "failed": 0, "skipped": 0 },
+    "formatVerification": { "status": "Passed", "exitCode": 0 },
+    "solutionTests": {
+      "status": "Passed", "exitCode": 0,
+      "passed": 799, "failed": 0, "skipped": 0,
+      "architecture": 55, "integration": 492, "unit": 252,
+      "environment": "Existing owned SQL and Mailpit; isolated per-test SQL databases; testhost outside sandbox",
+      "results": [
+        "tmp/layout-review/results/organization-20261202_net10.0_20261202102139.trx",
+        "tmp/layout-review/results/organization-20261202_net10.0_20261202105426.trx",
+        "tmp/layout-review/results/organization-20261202_net10.0_20261202105438.trx"
+      ]
+    },
+    "roadmap": { "status": "Passed", "exitCode": 0, "links": 1228 },
+    "gitWorkflow": { "status": "Passed", "exitCode": 0, "ignoredSamples": 27, "allowedSamples": 36 },
+    "gitDiffCheck": { "status": "Passed", "exitCode": 0 },
+    "phaseGateRejections": {
+      "status": "Passed", "exitCode": 0,
+      "p01": 46, "p02": 27, "p03": 43, "p04": 37, "p05": 27,
+      "totalRejected": 180,
+      "positiveBaselinesAccepted": true
+    },
+    "sourceUnchangedDuringRegression": {
+      "status": "Passed", "files": 792,
+      "sha256AfterRegression": "561A11C1007F3BBEED7AD0208DF2ACB1FB6026F3D5FCA46603DF10987F1FE1D9",
+      "method": "SHA256 of UTF-8, newline-joined sorted relative-path:uppercase-file-SHA256 entries; forward slashes; no trailing newline"
+    }
+  },
+  "history": [
+    "Initial existing organization built successfully before completion work.",
+    "Extracting nested test support exposed references to outer private helpers; accessibility/imports and explicit qualification were corrected without changing helper values or assertions.",
+    "The strengthened layout guard initially rejected the two weekly-hours input records still combined with HoursInput; both records were separated and HoursInput moved to Validation.",
+    "Moving HoursInput required two additional test imports; corrected before the final build.",
+    "Temporary analysis-tool failures were isolated from the solution: snapshot files were excluded from that tool's compile items, and formatting preservation checks compare token kinds/values to retain raw-string contents. No helper failure was recorded as a passed solution check."
+  ],
+  "preservation": {
+    "productionDatabaseMigratedOrModified": false,
+    "servicesStartedStoppedOrRecreated": false,
+    "sdkPackagesMigrationsSeedOrWordChanged": false,
+    "scheduleModifiedOrStaged": false,
+    "scheduleSha256": "26DC5102E591FA55D245C9294C3B2222B72DD6A57EA2E32AC29F999FDB5C2403",
+    "commitPushMergeOrP06Performed": false,
+    "existingUserChangesPreserved": true
+  },
+  "unresolvedBusinessReview": "The missing merchant-owned product list remains outside this organization-only change; P05 is not approved or closed.",
+  "preCommitReview": {
+    "date": "2026-12-02",
+    "authorization": "User follow-up authorizes separate organization and merchant-list commits, push and Draft PR update; no merge, phase approval or P06.",
+    "productionMembersCompared": 3185,
+    "removedAddedOrChangedMembers": 0,
+    "backendFingerprintMatches799TestRun": true,
+    "lockedRestore": "Passed",
+    "releaseBuild": "Passed: 0 warnings, 0 errors",
+    "requestHandlerLayoutTests": "Passed: 8",
+    "format": "Passed",
+    "documentationGitAndDiff": "Passed",
+    "historicalRecordPreserved": true,
+    "ciForOrganizationCommit": "Not yet run at this snapshot; follow-up delivery records new final-head CI separately."
+  },
+  "followup": {
+    "authorization": "D025",
+    "organizationCommit": "9dad975e27414284b6057f8d2a60a6578732f50a",
+    "observationResolvedBySource": "8cf432a2993994916ddbd268283476068dd30173",
+    "evidence": "merchant-product-list-verification.json",
+    "historicalSnapshotAbovePreserved": true
+  }
+}

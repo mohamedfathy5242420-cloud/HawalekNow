@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-01",
+  "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+  "protectedFiles": [
+    {
+      "path": "Hawalek_Now_Approved_Requirements_AR.docx",
+      "baselineBlob": "5657f38d693915ca98bb7d7f53827cfeb0dc61f0",
+      "currentBlob": "5657f38d693915ca98bb7d7f53827cfeb0dc61f0",
+      "sha256": "364BAEDD73E1759ADE17CE5DB78722232A175DE6F05096CB3A1200CAD7682635",
+      "status": "Unchanged"
+    },
+    {
+      "path": "Hawalek_Now_Backend_Master_Execution_Plan_AR.docx",
+      "baselineBlob": "a47f7d7c27b5753e16b8b0a8847b4813382b4ae8",
+      "currentBlob": "a47f7d7c27b5753e16b8b0a8847b4813382b4ae8",
+      "sha256": "03925C464A065AC46473C951EC3D362B1B952C94722B76C17877100CC9CC01CC",
+      "status": "Unchanged"
+    },
+    {
+      "path": "global.json",
+      "baselineBlob": "e1c5e9980fedfa6ce8a2a67c128634c78c392f46",
+      "currentBlob": "e1c5e9980fedfa6ce8a2a67c128634c78c392f46",
+      "sha256": "6A8E9044030D136BD4C04FFF9684111A3478B27559BFB6D19E4D380F0DE91510",
+      "status": "Unchanged"
+    },
+    {
+      "path": "backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/LICENSE.txt",
+      "baselineBlob": "10f443544a236a841a885a12259dda793e6c5ec1",
+      "currentBlob": "10f443544a236a841a885a12259dda793e6c5ec1",
+      "sha256": "1A5399958B19341FA159BD73E03F798C89D49BA48D336B1C1C62F6BD95386994",
+      "status": "Unchanged"
+    },
+    {
+      "path": "backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/SOURCE.md",
+      "baselineBlob": "f03db128d55270b9e11416fcf0e67a5fa3d12061",
+      "currentBlob": "f03db128d55270b9e11416fcf0e67a5fa3d12061",
+      "sha256": "A7CB4A166FB2657DDFDC7538A02E9B3EB9D1144BDF2900F15643D8A26E474F25",
+      "status": "Unchanged"
+    },
+    {
+      "path": "backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/all-district.json",
+      "baselineBlob": "7142efb89b0f3d281cc50a2fdc786c4783c35a6c",
+      "currentBlob": "7142efb89b0f3d281cc50a2fdc786c4783c35a6c",
+      "sha256": "F265357BDF7248FD162F1CC23B7C8A68F966CA4BC2988FED408AEF078C1C01D8",
+      "status": "Unchanged"
+    },
+    {
+      "path": "backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/all-governorate.json",
+      "baselineBlob": "074ef2a061adc7a728a7cbe7ab0ff7a808474f02",
+      "currentBlob": "074ef2a061adc7a728a7cbe7ab0ff7a808474f02",
+      "sha256": "EA86B0A7C7219D1DC7C79D6FAECF1C66325F78443277CC491D8D39A94CC9CA27",
+      "status": "Unchanged"
+    },
+    {
+      "path": "backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/all-shiyakha.json",
+      "baselineBlob": "3ba252ecfb183a78d53207ab0409303a42f4ac04",
+      "currentBlob": "3ba252ecfb183a78d53207ab0409303a42f4ac04",
+      "sha256": "A4458361D556ADB1617C836D804FDE399757FA849D0ED7351A5C428E21A51002",
+      "status": "Unchanged"
+    }
+  ],
+  "schedule": {
+    "sha256": "26DC5102E591FA55D245C9294C3B2222B72DD6A57EA2E32AC29F999FDB5C2403",
+    "staged": false,
+    "untracked": true,
+    "modified": false
+  },
+  "p04Branch": {
+    "remote": "9dae84a91263e378667431229506c7ac8667d565",
+    "local": "9dae84a91263e378667431229506c7ac8667d565",
+    "preserved": true
+  },
+  "main": "01dc8f631add967852cc134cb0113967845a75e3",
+  "volumes": [
+    {
+      "name": "hawaleknow_p04_store_files_40589019f0c6449a89312eb79a6d79b1",
+      "present": true
+    },
+    {
+      "name": "hawaleknow_p04_store_files_4113e24fa86e42fe8ef2de6dc8aa04c6",
+      "present": true
+    },
+    {
+      "name": "hawaleknow_p04_store_files_5c371ffb8ba24c8287774a738a63375b",
+      "present": true
+    },
+    {
+      "name": "hawaleknow_p04_store_files_7a278987ad04481c850e0544cee56dbd",
+      "present": true
+    },
+    {
+      "name": "hawaleknow_p04_store_files_a41e5a833b8a44ed8697869386ab67f2",
+      "present": true
+    },
+    {
+      "name": "hawaleknow_p04_store_files_ddd4aad78a564742aabea88c4da711ae",
+      "present": true
+    }
+  ],
+  "applicationDatabase": "No application migrations or writes; tests used master bootstrap and random owned HN_P02_Test databases only.",
+  "scope": "Actual file hashes, local/remote refs and presence of every owned volume named in P04 receipts plus S06/current receipts. No force/prune/global resource cleanup."
+}

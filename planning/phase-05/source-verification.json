@@ -1,0 +1,46 @@
+{
+  "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+  "entries": [
+    {
+      "path": "backend/src",
+      "gitObject": "0634a3fb3fc102e0b1ef9fed70214b3d426f689d"
+    },
+    {
+      "path": "backend/tests",
+      "gitObject": "cf0ceb04a258b4b8b7be40a69b9e6406f8a9d8fc"
+    },
+    {
+      "path": "docker",
+      "gitObject": "d2b80967bd0afcc797c9fc4d64356907b00ce60d"
+    },
+    {
+      "path": ".github/workflows",
+      "gitObject": "c63500dd38c5d82d269750e8caf8bffd1da887b7"
+    },
+    {
+      "path": ".config",
+      "gitObject": "7cbb3d1653a2e658cea614de57ecb6da55842960"
+    },
+    {
+      "path": "global.json",
+      "gitObject": "e1c5e9980fedfa6ce8a2a67c128634c78c392f46"
+    },
+    {
+      "path": "backend/HawalekNow.slnx",
+      "gitObject": "edbe0683121b2db40acecea7d892129ace525531"
+    },
+    {
+      "path": ".dockerignore",
+      "gitObject": "d06c1af38c5287023a3bde9b293bc60205119ab1"
+    },
+    {
+      "path": ".gitattributes",
+      "gitObject": "4ab98f0c6dd2f1f6a0f653393e2c129fcf0e2f80"
+    },
+    {
+      "path": ".gitignore",
+      "gitObject": "d4a65c13a500abd596e64d6b9e5fab4a5bd9d434"
+    }
+  ],
+  "scope": "Git blob/tree IDs normalize checkout EOL. Runtime/test/Docker/workflow/tool/SDK/solution inputs must stay unchanged in final metadata commits. Independent final PR-head CI and exact-labelled image are required before goal completion."
+}

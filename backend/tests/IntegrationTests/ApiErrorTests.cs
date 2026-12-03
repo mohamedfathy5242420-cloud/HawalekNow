@@ -1,10 +1,10 @@
-using System.ComponentModel.DataAnnotations;
+using HawalekNow.IntegrationTests.Fixtures.ApiErrors;
+using HawalekNow.IntegrationTests.Fixtures.Pipeline;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using FluentValidation;
-using FluentValidation.Results;
 using HawalekNow.Api.Shared.Diagnostics;
 using HawalekNow.Api.Shared.Errors;
 using HawalekNow.Application.Shared;
@@ -13,7 +13,6 @@ using HawalekNow.Application.Shared.Results;
 using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -23,18 +22,18 @@ namespace HawalekNow.IntegrationTests;
 
 public sealed class ApiErrorTests
 {
-    internal static async Task<(WebApplication App, HttpClient Client, PipelineTests.EventSink Sink)> StartAsync()
+    internal static async Task<(WebApplication App, HttpClient Client, EventSink Sink)> StartAsync()
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = "Development" });
         builder.WebHost.UseTestServer();
         builder.Logging.ClearProviders();
-        var sink = new PipelineTests.EventSink();
+        var sink = new EventSink();
         // Each host owns its logger; disposing it must not close another test's logger.
         builder.Services.AddSerilog(configuration => configuration.ConfigureSafePipelineLogging().WriteTo.Sink(sink),
             preserveStaticLogger: true);
         builder.Services.AddApplication(typeof(ApiErrorTests).Assembly);
         builder.Services.AddFoundationIdentityPorts();
-        builder.Services.AddScoped<PipelineTests.Probe>();
+        builder.Services.AddScoped<Probe>();
         builder.Services.AddSingleton<ClientCancellationProbe>();
         builder.Services.AddSingleton<StartedResponseProbe>();
         builder.Services.AddApiErrorHandling().AddApplicationPart(typeof(ErrorProbeController).Assembly);
@@ -95,7 +94,7 @@ public sealed class ApiErrorTests
         return problem;
     }
 
-    private static void AssertLogsSafe(PipelineTests.EventSink sink)
+    private static void AssertLogsSafe(EventSink sink)
     {
         Assert.All(sink.Events, entry =>
         {
@@ -322,93 +321,4 @@ public sealed class ApiErrorTests
             Assert.Empty(sink.Events);
         }
     }
-}
-
-public sealed class ClientCancellationProbe
-{
-    public TaskCompletionSource Entered { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
-    public TaskCompletionSource Ended { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
-}
-
-public sealed class StartedResponseProbe
-{
-    public TaskCompletionSource AllowFailure { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
-}
-
-[ApiController]
-[Route("probe")]
-public sealed class ErrorProbeController(ISender sender) : ControllerBase
-{
-    [HttpGet("result/{kind}")]
-    public async Task<IActionResult> Expected(ErrorKind kind) =>
-        (await sender.Send(new ExpectedCommand(kind), HttpContext.RequestAborted)).ToActionResult(HttpContext);
-
-    [HttpGet("generic-result/{kind}")]
-    public IActionResult GenericExpected(ErrorKind kind) => Result<int>.Failure(new Error(kind)).ToActionResult(HttpContext);
-
-    [HttpGet("success")]
-    public IActionResult Success() => Result<int>.Success(42).ToActionResult(HttpContext);
-
-    [HttpGet("null-success")]
-    public IActionResult NullSuccess() => Result<string?>.Success(null).ToActionResult(HttpContext);
-
-    [HttpGet("mvc-null")]
-    public IActionResult MvcNull() => Ok(null);
-
-    [HttpGet("empty")]
-    public IActionResult EmptySuccess() => Result.Success().ToActionResult(HttpContext);
-
-    [HttpGet("mvc-not-found")]
-    public IActionResult MvcNotFound() => NotFound();
-
-    [HttpGet("other-client-error")]
-    public IActionResult OtherClientError() => StatusCode(418);
-
-    [HttpPost("binding")]
-    public IActionResult Binding(BindingInput input) => Ok(input.Number);
-
-    [HttpPost("send/{mode}")]
-    public async Task<IActionResult> Send(string mode, SecretInput input) =>
-        (await sender.Send(new SecretCommand(mode, input), HttpContext.RequestAborted)).ToActionResult(HttpContext);
-}
-
-public sealed class BindingInput
-{
-    public int Number { get; set; }
-    [Required(ErrorMessage = "validation-secret")] public string? Password { get; set; }
-}
-
-public sealed class SecretInput
-{
-    public string? Password { get; set; }
-    public string? OTP { get; set; }
-    public string? Tokens { get; set; }
-}
-
-public sealed record ExpectedCommand(ErrorKind Kind) : IRequest<Result>;
-public sealed class ExpectedCommandHandler : IRequestHandler<ExpectedCommand, Result>
-{
-    public Task<Result> Handle(ExpectedCommand request, CancellationToken cancellationToken) =>
-        Task.FromResult(Result.Failure(new Error(request.Kind)));
-}
-
-public sealed record SecretCommand(string Mode, SecretInput Input) : IRequest<Result<int>>;
-public sealed class SecretCommandValidator : AbstractValidator<SecretCommand>
-{
-    public SecretCommandValidator()
-    {
-        RuleFor(command => command).Custom((command, context) =>
-        {
-            if (command.Mode != "validation") return;
-            foreach (var value in new[] { command.Input.Password, command.Input.OTP, command.Input.Tokens })
-                context.AddFailure(new ValidationFailure("Password-" + value, "validation-secret " + value, value)
-                { ErrorCode = "code-" + value, CustomState = command.Input });
-        });
-    }
-}
-
-public sealed class SecretCommandHandler : IRequestHandler<SecretCommand, Result<int>>
-{
-    public Task<Result<int>> Handle(SecretCommand request, CancellationToken cancellationToken) =>
-        throw new InvalidOperationException("exception-secret password-secret otp-secret token-secret");
 }

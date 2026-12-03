@@ -1,6 +1,14 @@
 using HawalekNow.Api.Shared.Errors;
 using HawalekNow.Api.Shared.Security;
-using HawalekNow.Application.Modules.Catalog;
+using HawalekNow.Application.Modules.Catalog.Features.ReferenceData.DeleteActivity;
+using HawalekNow.Application.Modules.Catalog.Features.ReferenceData.DeleteCategory;
+using HawalekNow.Application.Modules.Catalog.Features.ReferenceData.ListActivities;
+using HawalekNow.Application.Modules.Catalog.Features.ReferenceData.ListAdminActivities;
+using HawalekNow.Application.Modules.Catalog.Features.ReferenceData.ListAdminCategories;
+using HawalekNow.Application.Modules.Catalog.Features.ReferenceData.ListCategories;
+using HawalekNow.Application.Modules.Catalog.Features.ReferenceData.SaveActivity;
+using HawalekNow.Application.Modules.Catalog.Features.ReferenceData.SaveCategory;
+using HawalekNow.Application.Modules.Catalog.Models;
 using HawalekNow.Application.Modules.Identity.Contracts;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;

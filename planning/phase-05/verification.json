@@ -1,0 +1,1346 @@
+{
+  "phase": "P05",
+  "authorization": "D023",
+  "baseMain": "01dc8f631add967852cc134cb0113967845a75e3",
+  "userApproval": "Pending",
+  "v4": "Pending",
+  "p06Handoff": "Draft",
+  "checks": [
+    {
+      "name": "S01MigrationApiStartupAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet tool run dotnet-ef migrations add P05ProductModel --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Api --configuration Release --no-build --output-dir Shared/Persistence/Migrations",
+      "log": "tmp/p05-s01-migration.log",
+      "reason": "Api does not reference EF Design; use the existing Infrastructure design-time project, without adding a package."
+    },
+    {
+      "name": "S01MigrationGeneration",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet tool run dotnet-ef migrations add P05ProductModel --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Infrastructure --configuration Release --no-build --output-dir Shared/Persistence/Migrations",
+      "log": "tmp/p05-s01-migration-infrastructure.log",
+      "scope": "Generation only; no database connection/migration."
+    },
+    {
+      "name": "S01FormatSandboxAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet format backend/HawalekNow.slnx --no-restore --include backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs backend/src/HawalekNow.Domain/Modules/Catalog/ProductImage.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductConfiguration.cs backend/tests/UnitTests/ProductModelTests.cs backend/tests/IntegrationTests/ProductPersistenceTests.cs",
+      "log": "tmp/p05-s01-format.log",
+      "reason": "MSBuild named-pipe UnauthorizedAccessException in sandbox."
+    },
+    {
+      "name": "S01FormatPermitted",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --no-restore --include backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs backend/src/HawalekNow.Domain/Modules/Catalog/ProductImage.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductConfiguration.cs backend/tests/UnitTests/ProductModelTests.cs backend/tests/IntegrationTests/ProductPersistenceTests.cs",
+      "log": "tmp/p05-s01-format-permitted.log",
+      "scope": "Successful formatting through approved escalation, not yet final format verification."
+    },
+    {
+      "name": "S01InitialTests",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductModelTests|FullyQualifiedName~ProductPersistenceTests|FullyQualifiedName~ArchitectureTests' -Diagnostics",
+      "log": "tmp/p05-s01-tests.log",
+      "passed": 62,
+      "failed": 4,
+      "skipped": 0,
+      "reason": "All four SQL bodies failed preparing fixture user: NormalizedEmail missing when bypassing UserManager. Production constraints retained; fixture normalized columns corrected."
+    },
+    {
+      "name": "S01Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s01-final-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S01FixtureFixBuild",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s01-sql-fix-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S01Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductModelTests|FullyQualifiedName~ProductPersistenceTests|FullyQualifiedName~ArchitectureTests' -Diagnostics; ./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductPersistenceTests' -Diagnostics",
+      "logs": [
+        "tmp/p05-s01-tests.log",
+        "tmp/p05-s01-sql-retry.log"
+      ],
+      "architecture": 47,
+      "unit": 15,
+      "sql": 4,
+      "passed": 66,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Architecture and unit passed in initial run; all four SQL bodies rerun after fixture-only normalization fix, passed with cleanup exit0. Initial failed run retained separately."
+    },
+    {
+      "name": "S01Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductPersistenceTests' -Diagnostics",
+      "log": "tmp/p05-s01-sql-retry.log",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Fixture-owned DBs only; migration up/down preserves P04 store, real rowversion/rollback/reference and image constraints."
+    },
+    {
+      "name": "S01FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs backend/src/HawalekNow.Domain/Modules/Catalog/ProductImage.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductConfiguration.cs backend/tests/UnitTests/ProductModelTests.cs backend/tests/IntegrationTests/ProductPersistenceTests.cs",
+      "log": "tmp/p05-s01-format-verify.log"
+    },
+    {
+      "name": "S01Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/test-phase-gates.ps1",
+      "log": "tmp/p05-s01-all-gates.log",
+      "rejections": {
+        "p01": 46,
+        "p02": 27,
+        "p03": 43,
+        "p04": 37,
+        "p05": 16
+      },
+      "scope": "All historical fixture rejection cases retained; P05 authorization, predecessor, Pending approvals and truthful evidence checked."
+    },
+    {
+      "name": "S02InitialBuild",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s02-build.log",
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Initial listing model/configuration before generated migration and extra migration fixture coverage."
+    },
+    {
+      "name": "S02MigrationGeneration",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet tool run dotnet-ef migrations add P05ProductListings --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Infrastructure --configuration Release --no-build --output-dir Shared/Persistence/Migrations",
+      "log": "tmp/p05-s02-migration.log",
+      "scope": "Generation with nonconnecting design-time settings only."
+    },
+    {
+      "name": "S02BuildAfterMigrationAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s02-final-build.log",
+      "reason": "CS1061: typo Governnorate in newly added migration fixture; corrected to existing Governorate. Test stage not reached."
+    },
+    {
+      "name": "S02Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s02-build-retry.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S02Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~Product|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s02-tests.log",
+      "architecture": 1,
+      "integration": 17,
+      "unit": 20,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All real source module boundaries, S01/S02 model+SQL tests, plus seven existing production/foundation tests matched by case-insensitive Product substring."
+    },
+    {
+      "name": "S02Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~Product|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s02-tests.log",
+      "productPersistenceCases": 4,
+      "listingPersistenceCases": 6,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Real fixture-owned SQL migrations, composite ownership FK, duplicate insert race, rowversion, rollback, reference protection and store cascade. Other matched tests recorded separately in S02Tests."
+    },
+    {
+      "name": "S02FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Domain/Modules/Catalog/ProductListing.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductListingConfiguration.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductConfiguration.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/MerchantBranchConfiguration.cs backend/tests/UnitTests/ProductListingTests.cs backend/tests/IntegrationTests/ProductListingPersistenceTests.cs backend/tests/IntegrationTests/ProductPersistenceTests.cs",
+      "log": "tmp/p05-s02-format-verify.log"
+    },
+    {
+      "name": "S02Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/test-p05-gates.ps1",
+      "log": "tmp/p05-s02-gates.log",
+      "rejections": 16
+    },
+    {
+      "name": "S02Roadmap",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1",
+      "log": "tmp/p05-s02-verified-roadmap.log"
+    },
+    {
+      "name": "S03InitialBuild",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s03-build.log",
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Initial production service/contracts/controllers, before new tests and DTO read-before-commit refinement."
+    },
+    {
+      "name": "S03BuildWithTestsAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s03-final-build.log",
+      "reason": "CS0121: target-typed new in Unit ValidateAsync calls ambiguous between Command and ValidationContext overloads. Explicit command types added. Test stage not reached."
+    },
+    {
+      "name": "S03Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s03-build-retry.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S03Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductDraft|FullyQualifiedName~ProductRequestTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s03-tests.log",
+      "architecture": 1,
+      "integration": 9,
+      "unit": 13,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Real source semantic module boundaries, six HTTP journeys, three SQL/service transaction/authorization cases, thirteen command input validation cases."
+    },
+    {
+      "name": "S03Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductDraft|FullyQualifiedName~ProductRequestTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s03-tests.log",
+      "http": 6,
+      "sqlService": 3,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Fixture SQL + real HTTP and Cookie/CSRF; Pending Draft, ownership/role, frozen-clock rowversions, concurrent409, store suspension and after-save rollback of data+Audit."
+    },
+    {
+      "name": "S03PostmanStatic",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "node backend/postman/verify-p05.cjs",
+      "log": "tmp/p05-s03-postman-static.log",
+      "requests": 7,
+      "scope": "JSON/JavaScript syntax and mocked pre-request CSRF/HTTPS logic with empty secret defaults only. No network or personal Postman trial."
+    },
+    {
+      "name": "S03FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Application/Modules/Merchants/Contracts/IStoreContentAccess.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/StoreContentAccess.cs backend/src/HawalekNow.Application/Modules/Catalog/ProductRequests.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductDraftService.cs backend/src/HawalekNow.Api/Modules/Catalog/ProductControllers.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/CatalogRegistration.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/MerchantAccounts.cs backend/tests/UnitTests/ProductRequestTests.cs backend/tests/IntegrationTests/ProductDraftHttpTests.cs backend/tests/IntegrationTests/ProductDraftPersistenceTests.cs",
+      "log": "tmp/p05-s03-format-verify.log"
+    },
+    {
+      "name": "S03Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/test-p05-gates.ps1",
+      "log": "tmp/p05-s03-gates.log",
+      "rejections": 16
+    },
+    {
+      "name": "S03Roadmap",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1",
+      "log": "tmp/p05-s03-verified-roadmap.log"
+    },
+    {
+      "name": "S03FoundationInitial",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~PipelineTests.Valid_request_returns_result_and_executes_registered_pipeline_in_order'",
+      "log": "tmp/p05-s03-foundation-initial.log",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "reason": "Isolated foundation DI container validates all MediatR handlers but lacked test-only IProductDraftService port. Real Program container and product HTTP paths passed. Added throwing unused port in existing test-only FoundationCatalogPorts; ValidateOnBuild retained."
+    },
+    {
+      "name": "S03FoundationFirstRetry",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~PipelineTests|FullyQualifiedName~Logging|FullyQualifiedName~ErrorContract|FullyQualifiedName~Foundation'",
+      "log": "tmp/p05-s03-foundation-retry.log",
+      "passed": 44,
+      "failed": 1,
+      "skipped": 0,
+      "reason": "DI ports fixed and44 tests passed; strict OpenAPI route inventory lacked exactly three new merchant product paths. Added explicit expected paths; kept exact equality and all existing media/CSRF/correlation assertions."
+    },
+    {
+      "name": "S03FoundationBuild",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s03-foundation-second-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S03FoundationTests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~PipelineTests|FullyQualifiedName~Logging|FullyQualifiedName~ApiErrorTests|FullyQualifiedName~Foundation'",
+      "log": "tmp/p05-s03-foundation-second-retry.log",
+      "passed": 69,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Existing isolated pipeline/logger/error hosts and actual Program foundation/OpenAPI coverage; strict route equality, JSON, CSRF, correlation and error contract checks retained."
+    },
+    {
+      "name": "S03FollowupDiffAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "git -c safe.directory=D:/HwalekNow diff --check",
+      "reason": "Extra blank EOF line in CURRENT_STATE and S03 step after appending failure history; trimmed to one final newline."
+    },
+    {
+      "name": "S03FoundationFormat",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/tests/IntegrationTests/FoundationCatalogPorts.cs backend/tests/IntegrationTests/ApiFoundationTests.cs",
+      "log": "tmp/p05-s03-foundation-format.log"
+    },
+    {
+      "name": "S03FollowupDiff",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "git -c safe.directory=D:/HwalekNow diff --check",
+      "scope": "EOF whitespace corrected; existing failure retained separately."
+    },
+    {
+      "name": "S03CI",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs -ExpectedHead a3ac38a32be16872d39c05a93ef22e0f2b628e3c -RunId 46244218577; ./tmp/p05-github.ps1 -Mode Logs -ExpectedHead a3ac38a32be16872d39c05a93ef22e0f2b628e3c -JobId 141287652025",
+      "sourceHead": "a3ac38a32be16872d39c05a93ef22e0f2b628e3c",
+      "runId": 46244218577,
+      "receipt": "planning/phase-05/ci-s03-verification.json",
+      "passed": 649,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All three CI jobs succeeded on S03 follow-up head only; not a claim about later S04/final phase head."
+    },
+    {
+      "name": "S04Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s04-final-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S04Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductPublication|FullyQualifiedName~ProductActivityIntegration|FullyQualifiedName~ProductDraft|FullyQualifiedName~ActivityChange|FullyQualifiedName~ApiFoundationTests.Development_document|FullyQualifiedName~PipelineTests.Valid_request|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s04-tests.log",
+      "architecture": 1,
+      "integration": 45,
+      "unit": 16,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "S04Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductPublication|FullyQualifiedName~ProductActivityIntegration|FullyQualifiedName~ProductDraft|FullyQualifiedName~ActivityChange|FullyQualifiedName~ApiFoundationTests.Development_document|FullyQualifiedName~PipelineTests.Valid_request|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s04-tests.log",
+      "integration": 45,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Real SQL/HTTP fixture-owned DBs, live eligibility, published content/removal, combined activity transaction rollback and rowversion race, real concurrent publish/edit+approval, S03 and P04 activity regressions; image metadata fixtures only."
+    },
+    {
+      "name": "S04PostmanStatic",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "node backend/postman/verify-p05.cjs",
+      "log": "tmp/p05-s04-postman-static.log",
+      "requests": 11,
+      "scope": "JSON/JS + mocked CSRF/HTTPS only; no personal trial."
+    },
+    {
+      "name": "S04FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Api/Modules/Catalog/ProductControllers.cs backend/src/HawalekNow.Application/Modules/Catalog/Contracts/IProductActivityChanges.cs backend/src/HawalekNow.Application/Modules/Catalog/ProductRequests.cs backend/src/HawalekNow.Application/Modules/Merchants/Contracts/IStoreContentAccess.cs backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/CatalogRegistration.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductActivityChanges.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductService.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/ActivityChangeService.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/StoreContentAccess.cs backend/tests/IntegrationTests/ActivityChangeTestData.cs backend/tests/IntegrationTests/ApiFoundationTests.cs backend/tests/IntegrationTests/FoundationCatalogPorts.cs backend/tests/IntegrationTests/ProductActivityIntegrationTests.cs backend/tests/IntegrationTests/ProductDraftPersistenceTests.cs backend/tests/IntegrationTests/ProductPublicationHttpTests.cs backend/tests/IntegrationTests/ProductPublicationTestData.cs backend/tests/UnitTests/ProductPublicationTests.cs",
+      "log": "tmp/p05-s04-format-verify.log",
+      "files": [
+        "backend/src/HawalekNow.Api/Modules/Catalog/ProductControllers.cs",
+        "backend/src/HawalekNow.Application/Modules/Catalog/Contracts/IProductActivityChanges.cs",
+        "backend/src/HawalekNow.Application/Modules/Catalog/ProductRequests.cs",
+        "backend/src/HawalekNow.Application/Modules/Merchants/Contracts/IStoreContentAccess.cs",
+        "backend/src/HawalekNow.Domain/Modules/Catalog/Product.cs",
+        "backend/src/HawalekNow.Infrastructure/Modules/Catalog/CatalogRegistration.cs",
+        "backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductActivityChanges.cs",
+        "backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductService.cs",
+        "backend/src/HawalekNow.Infrastructure/Modules/Merchants/ActivityChangeService.cs",
+        "backend/src/HawalekNow.Infrastructure/Modules/Merchants/StoreContentAccess.cs",
+        "backend/tests/IntegrationTests/ActivityChangeTestData.cs",
+        "backend/tests/IntegrationTests/ApiFoundationTests.cs",
+        "backend/tests/IntegrationTests/FoundationCatalogPorts.cs",
+        "backend/tests/IntegrationTests/ProductActivityIntegrationTests.cs",
+        "backend/tests/IntegrationTests/ProductDraftPersistenceTests.cs",
+        "backend/tests/IntegrationTests/ProductPublicationHttpTests.cs",
+        "backend/tests/IntegrationTests/ProductPublicationTestData.cs",
+        "backend/tests/UnitTests/ProductPublicationTests.cs"
+      ]
+    },
+    {
+      "name": "S04GovernanceFixtureAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./planning/test-p05-gates.ps1",
+      "log": "tmp/p05-s04-gates.log",
+      "reason": "Fixture enumeration included deleted tracked ProductDraftService path before its rename was staged. Staged the reviewed rename; no gate assertions or isolation checks weakened."
+    },
+    {
+      "name": "S04Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/test-p05-gates.ps1",
+      "log": "tmp/p05-s04-gates-retry.log",
+      "rejections": 16,
+      "scope": "Reviewed rename staged before fixture copy; original failed preparation retained separately."
+    },
+    {
+      "name": "S04Roadmap",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1",
+      "log": "tmp/p05-s04-verified-roadmap.log"
+    },
+    {
+      "name": "S05InitialBuild",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s05-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S05InitialTests",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductImageStorageTests|FullyQualifiedName~LocalFileStorageTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s05-tests.log",
+      "architecture": 1,
+      "integrationPassed": 57,
+      "integrationFailed": 2,
+      "passed": 58,
+      "failed": 2,
+      "skipped": 0,
+      "reason": "4096-square valid input hit exact native Area cache threshold with Disk0; controlled probe showed area4097 squared fixes it at unchanged width4096/memory128MiB. JPEG fixture used forbidden XC coder; switched fixture to independent PNG bytes, policy unchanged."
+    },
+    {
+      "name": "S05NativeProbeBootstrap",
+      "status": "Failed",
+      "exitCode": -532462766,
+      "command": "dotnet run --project tmp/p05-native-probe/Probe.csproj -c Release",
+      "log": "tmp/p05-s05-native-probe.log",
+      "scope": "Temporary diagnostic console referenced existing binaries without NuGet runtime metadata; native DLL not on root probing path. Copied same already-pinned native DLL into diagnostic output only; not an application packaging failure."
+    },
+    {
+      "name": "S05NativeAreaDiagnostic",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet run --project tmp/p05-native-probe/Probe.csproj -c Release --no-restore",
+      "log": "tmp/p05-s05-native-area-probe.log",
+      "scope": "Controlled4096-square black PNG: width4096+area4096² fails native cache; width4096+area4097² succeeds; width4097+area4096² fails. Memory128MiB unchanged, Disk0 unchanged. Diagnostic result only; full retry still required."
+    },
+    {
+      "name": "S05FullRetry",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductImageStorageTests|FullyQualifiedName~LocalFileStorageTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s05-tests-retry.log",
+      "architecture": 1,
+      "integrationPassed": 58,
+      "integrationFailed": 1,
+      "passed": 59,
+      "failed": 1,
+      "skipped": 0,
+      "reason": "4096 boundary now passed. JPEG fixture writer reset requested EXIF rotation to its native orientation; set native orientation as well and assert it survives input encoding before calling decoder. Production codec unchanged after this run."
+    },
+    {
+      "name": "S05ExifFixtureBuildAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet build backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s05-exif-build.log",
+      "reason": "Fixture used outdated OrientationType enum name; pinned15.1.0 XML documents ImageMagick.Orientation. Corrected test code; no package upgrade."
+    },
+    {
+      "name": "S04CI",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs -ExpectedHead 7569f1cfc0fc7b920b63e2e75b747333509b3b9e -RunId 46246001742; ./tmp/p05-github.ps1 -Mode Logs -ExpectedHead 7569f1cfc0fc7b920b63e2e75b747333509b3b9e -JobId 141293177359",
+      "sourceHead": "7569f1cfc0fc7b920b63e2e75b747333509b3b9e",
+      "runId": 46246001742,
+      "receipt": "planning/phase-05/ci-s04-verification.json",
+      "passed": 679,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Three successful CI jobs on S04 head only, not on uncommitted S05."
+    },
+    {
+      "name": "S05Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1; dotnet build backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-restore --disable-build-servers -m:1",
+      "logs": [
+        "tmp/p05-s05-build-retry.log",
+        "tmp/p05-s05-exif-build-corrected.log"
+      ],
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S05Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductImageStorageTests|FullyQualifiedName~LocalFileStorageTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics; dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~ProductImageStorageTests.JPEG_orientation_is_applied_and_EXIF_GPS_artist_and_comment_are_removed_from_both_variants'",
+      "logs": [
+        "tmp/p05-s05-tests-retry.log",
+        "tmp/p05-s05-exif-retry.log"
+      ],
+      "architecture": 1,
+      "integration": 59,
+      "passed": 60,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Final required-case results: architecture1+integration58 passed in full retry; only remaining EXIF fixture corrected and its one case passed separately. Full retry failure is retained separately; no claim that its original process exited0. Product processing19 cases plus40 existing logo/storage/HTTP/SQL regressions."
+    },
+    {
+      "name": "S05Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -Filter 'FullyQualifiedName~ProductImageStorageTests|FullyQualifiedName~LocalFileStorageTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s05-tests-retry.log",
+      "scope": "Selected existing StorePersistence/StoreHttp SQL+HTTP regressions passed on fixture-owned databases. New product variants verified on real filesystem/native codec only; product SQL/image HTTP linking and Docker variants follow in S06."
+    },
+    {
+      "name": "S05FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Application/Shared/Storage/IFileStorage.cs backend/src/HawalekNow.Infrastructure/Shared/Storage/LocalFileStorage.cs backend/src/HawalekNow.Infrastructure/Shared/Storage/LogoImageDecoder.cs backend/tests/IntegrationTests/LocalFileStorageTests.cs backend/tests/IntegrationTests/ProductImageStorageTests.cs",
+      "log": "tmp/p05-s05-format-verify.log"
+    },
+    {
+      "name": "S05Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1; git -c safe.directory=D:/HwalekNow diff --check",
+      "logs": [
+        "tmp/p05-s05-verified-roadmap.log",
+        "tmp/p05-s05-gates.log"
+      ],
+      "scope": "Roadmap links and authorization state verified; 16 invalid P05 states rejected. TARGET_SCHEDULE remains untracked and SHA256 unchanged."
+    },
+    {
+      "name": "S05FirstCI",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs -ExpectedHead 5a202d0f01b44438941e1d517c52c8dcee61ffd1 -RunId 46248713902",
+      "sourceHead": "5a202d0f01b44438941e1d517c52c8dcee61ffd1",
+      "runId": 46248713902,
+      "receipt": "planning/phase-05/ci-s05-first-verification.json",
+      "passed": 697,
+      "failed": 1,
+      "skipped": 0,
+      "scope": "47 Architecture+240 Unit+410 Integration passed; LocalFileStorage concurrent same-key write failed on Linux with missing blob after racing temporary-file moves. Documentation and Docker jobs passed; backend format skipped after test failure. Fix uses exclusive CreateNew publication, pending verification."
+    },
+    {
+      "name": "S05CIFixLocalTestAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~LocalFileStorageTests|FullyQualifiedName~ProductImageStorageTests'",
+      "log": "tmp/p05-s05-ci-fix-tests.log",
+      "scope": "Test run aborted before cases: vstest could not connect to testhost after90seconds. No passing cases claimed. Rerun through proper execution permissions, keeping original failure."
+    },
+    {
+      "name": "S05CIFixFirstAuthorizedRetry",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~LocalFileStorageTests|FullyQualifiedName~ProductImageStorageTests'",
+      "log": "tmp/p05-s05-ci-fix-tests-authorized.log",
+      "passed": 41,
+      "failed": 1,
+      "skipped": 0,
+      "scope": "Exclusive-create same-key race passed. Existing foreign-directory collision produced UnauthorizedAccessException on Windows rather than the storage integrity contract. Detect any existing path before exclusive creation; assertions unchanged."
+    },
+    {
+      "name": "S05CIFixLinuxRaceDiagnostic",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 256m --pids-limit 64 --mount 'type=bind,source=D:/HwalekNow/tmp/p05-exclusive-probe/publish,target=/probe,readonly' --tmpfs '/tmp:rw,nosuid,noexec,size=64m' --tmpfs '/work:rw,nosuid,noexec,size=32m,mode=1777' --entrypoint dotnet hawaleknow/api:p04-post-merge-01dc8f6 /probe/Probe.dll /work/images",
+      "log": "tmp/p05-exclusive-probe/linux.log",
+      "scope": "100 real Linux same-key write races using current local storage library in isolated no-network/no-SQL container, exactly1 writer and intact image after every race. Narrow diagnostic only; not CI or exact-head image receipt."
+    },
+    {
+      "name": "S05CIFixVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1; dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter 'FullyQualifiedName~LocalFileStorageTests|FullyQualifiedName~ProductImageStorageTests'; dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Infrastructure/Shared/Storage/LocalFileStorage.cs backend/src/HawalekNow.Infrastructure/Shared/Storage/LogoImageDecoder.cs backend/tests/IntegrationTests/LocalFileStorageTests.cs",
+      "logs": [
+        "tmp/p05-s06-tests-build.log",
+        "tmp/p05-s05-ci-fix-tests-final.log",
+        "tmp/p05-s05-ci-fix-format.log"
+      ],
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Full build0/0; all23 existing local storage+19 product storage cases passed in one process; focused format verification0. Linux100-race diagnostic separate. Corrected CI head still required; unrelated S06 files remain uncommitted."
+    },
+    {
+      "name": "S06FirstTests",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductImageHttpTests|FullyQualifiedName~ProductImagePersistenceTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StoreFileRecoveryTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s06-tests.log",
+      "architecture": 1,
+      "integrationPassed": 61,
+      "integrationFailed": 3,
+      "passed": 62,
+      "failed": 3,
+      "skipped": 0,
+      "scope": "Real full image journey, lost Commit ACK, after-save rollback, ordered primary changes and remaining eligibility cases passed. Failures: route inventory sort relied on culture; cross-column reference fixture accidentally reused ThumbnailKey in same unique column; missing CSRF expected403 while established filter returns400 (foreign Origin case not yet established). Correct only test ordering/fixtures/expectations; production permissions unchanged. Retry required."
+    },
+    {
+      "name": "S06RetryTests",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductImageHttpTests|FullyQualifiedName~ProductImagePersistenceTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StoreFileRecoveryTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s06-tests-retry.log",
+      "passed": 64,
+      "failed": 1,
+      "skipped": 0,
+      "scope": "Route inventory and true cross-column reference fixture now passed. Newly added Origin test incorrectly sent a valid authenticated CSRF token while assuming an Origin-only rejection policy. Existing security uses token validation; corrected cross-site fixture omits CSRF and expects established400. Production security unchanged; full retry required."
+    },
+    {
+      "name": "S06RoadmapWrapperAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./planning/verify-roadmap.ps1; exit $LASTEXITCODE",
+      "log": "tmp/p05-s06-roadmap-inprogress.log",
+      "scope": "Verifier output passed all documentation checks. Wrapper incorrectly inherited an earlier native exit1 because this is a pure PowerShell verifier. Retry uses ErrorAction Stop and explicit success only after normal verifier return."
+    },
+    {
+      "name": "S06VerificationApprovalReview",
+      "status": "Unavailable",
+      "command": "Proposed build and SQL verification wrapper",
+      "scope": "Automatic approval review rejected the proposed unconditional exit0 because it could mask a failing S06 runner. Command was not executed and no results claimed. Safer replacement must propagate the native runner exit code and rethrow PowerShell failures."
+    },
+    {
+      "name": "S05CorrectedCI",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs -ExpectedHead 3472829bd4cb57af0cd953f109d8e88ff681e653 -RunId 46388393359; ./tmp/p05-github.ps1 -Mode Logs -ExpectedHead 3472829bd4cb57af0cd953f109d8e88ff681e653 -JobId 141744399160",
+      "sourceHead": "3472829bd4cb57af0cd953f109d8e88ff681e653",
+      "runId": 46388393359,
+      "receipt": "planning/phase-05/ci-s05-verification.json",
+      "scope": "All three jobs completed/success on corrected S05 head: backend tests/build/format, documentation/Git/negative gates, Docker/storage. Does not cover uncommitted S06.",
+      "passed": 698,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "S06CoreVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1; ./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductImageHttpTests|FullyQualifiedName~ProductImagePersistenceTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StoreFileRecoveryTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "logs": [
+        "tmp/p05-s06-final-retry-build.log",
+        "tmp/p05-s06-tests-final.log"
+      ],
+      "passed": 65,
+      "architecture": 1,
+      "integration": 64,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Core image services and logo/foundation regressions passed in one full selected process. Later explicit IgnoreQueryFilters guard and4 additional multipart limit cases are under separate complete-scope revalidation; this receipt does not imply their pass or Docker completion."
+    },
+    {
+      "name": "S06Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s06-complete-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S06Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductImageHttpTests|FullyQualifiedName~ProductImagePersistenceTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StoreFileRecoveryTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s06-tests-complete.log",
+      "passed": 69,
+      "architecture": 1,
+      "integration": 68,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All selected cases passed in one process on current product/shared-reference source, including4 added HTTP size/version/empty/large-valid cases.22 new image SQL/HTTP cases plus46 old logo/store/foundation integration regressions and1 semantic architecture case. No Unit cases selected; actual files/native codec, SQL and HTTP exercise these infrastructure changes."
+    },
+    {
+      "name": "S06Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductImageHttpTests|FullyQualifiedName~ProductImagePersistenceTests|FullyQualifiedName~StorePersistenceTests|FullyQualifiedName~StoreHttpTests|FullyQualifiedName~StoreFileRecoveryTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s06-tests-complete.log",
+      "scope": "Fixture-owned random SQL databases only: metadata/Audit/intent rollback after actual save; Commit ACK lost after real commit retains referenced pair; concurrent same-version upload; primary ordering/removal rollback; cross-column/logo/Draft references and outbox integrity retry/idempotency; HTTP5-image2-branch journey and current visibility. No application migration."
+    },
+    {
+      "name": "S06FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Api/Modules/Catalog/ProductImageControllers.cs backend/src/HawalekNow.Application/Modules/Catalog/ProductImageRequests.cs backend/src/HawalekNow.Application/Shared/Storage/IStoredImageReferences.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/CatalogRegistration.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductImageReferences.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductImageService.cs backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductService.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/LogoCleanup.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/MerchantAccounts.cs backend/src/HawalekNow.Infrastructure/Modules/Merchants/StoreImageReferences.cs backend/src/HawalekNow.Infrastructure/Shared/Storage/StoredImageCleanup.cs backend/tests/IntegrationTests/ApiFoundationTests.cs backend/tests/IntegrationTests/FoundationCatalogPorts.cs backend/tests/IntegrationTests/ProductImageHttpTests.cs backend/tests/IntegrationTests/ProductImagePersistenceTests.cs backend/tests/IntegrationTests/ProductImageTestData.cs backend/tests/IntegrationTests/StoreFileRecoveryTests.cs backend/tests/IntegrationTests/StorePersistenceTests.cs backend/tests/IntegrationTests/StoreTestData.cs",
+      "log": "tmp/p05-s06-format-verify.log",
+      "scope": "All modified/new backend C# source files passed. Standalone Docker verifier is compiled separately by storage verification."
+    },
+    {
+      "name": "S06PreDockerGovernance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1; ./planning/verify-git-workflow.ps1; git -c safe.directory=D:/HwalekNow diff --cached --check",
+      "logs": [
+        "tmp/p05-s06-roadmap-before-save.log",
+        "tmp/p05-s06-gates.log",
+        "tmp/p05-s06-git-rules.log"
+      ],
+      "scope": "Roadmap and current InProgress authorization state;16 rejection cases;27 ignored+36 allowed samples and573 tracked files; staged diff excludes protected schedule. Docker remains pending."
+    },
+    {
+      "name": "S06Postman",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "node backend/postman/verify-p05.cjs",
+      "log": "tmp/p05-s06-postman.log",
+      "scope": "16 request families, JavaScript syntax, multipart fields/boundary handling, empty secret defaults, mocked fresh-CSRF and trusted HTTPS. No network/personal Postman execution."
+    },
+    {
+      "name": "S06DockerSourceGuard",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "try { ./docker/test-store-files.ps1 -Image hawaleknow/api:p04-post-merge-01dc8f6; throw 'unexpected acceptance' } catch { if($_.Exception.Message -ne 'Commit the tested production source before verifying its image.'){throw} }",
+      "scope": "Expected rejection before Docker: guard compares HEAD, detecting staged and unstaged production source plus verifier/helper changes. Not a runtime persistence test."
+    },
+    {
+      "name": "S06Docker",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./docker/test-api-build-context.ps1 -Image hawaleknow/api:p05-s06-072c81d -KeepImage -ReportPath tmp/p05-s06-docker/context.json; ./docker/smoke-api.ps1 -Image hawaleknow/api:p05-s06-072c81d -ReportPath tmp/p05-s06-docker/runtime.json; ./docker/test-store-files.ps1 -Image hawaleknow/api:p05-s06-072c81d -ReportPath tmp/p05-s06-docker/storage.json",
+      "sourceHead": "072c81d778c50d8f6d05644869c265652c1018ce",
+      "receipts": [
+        "planning/phase-05/docker-s06-verification.json",
+        "planning/phase-05/storage-s06-verification.json"
+      ],
+      "logs": [
+        "tmp/p05-s06-docker/context.log",
+        "tmp/p05-s06-docker/runtime.log",
+        "tmp/p05-s06-docker/storage.log"
+      ],
+      "scope": "234 allowed/82 forbidden context fixtures; canonical seed/storage license artifacts passed; isolated API liveness/correlation/safe404/Production documentation gate. Smoke accepts Image only and ignored the extra ReportPath argument; its proof is runtime.log, no runtime JSON claimed. Actual host process restart, Docker restart same container and recreation different ID preserve logo/display1600x800/thumbnail320x160 hashes/dimensions. UID65534 denied all3 known existing images;0700/0600; owned volume retained. No SQL/application migrations in Docker verifier."
+    },
+    {
+      "name": "S06VerifiedGovernance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1",
+      "logs": [
+        "tmp/p05-s06-verified-roadmap.log",
+        "tmp/p05-s06-verified-gates.log"
+      ],
+      "scope": "Current S06 InReview/Verified accepted after actual Docker receipts and InternalReady handoff;16 unauthorized states rejected. Phase InProgress, all human approvals Pending and P06 not started."
+    },
+    {
+      "name": "S06CI",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs -ExpectedHead 072c81d778c50d8f6d05644869c265652c1018ce -RunId 46392369281; ./tmp/p05-github.ps1 -Mode Logs -ExpectedHead 072c81d778c50d8f6d05644869c265652c1018ce -JobId 141757738526",
+      "sourceHead": "072c81d778c50d8f6d05644869c265652c1018ce",
+      "runId": 46392369281,
+      "receipt": "planning/phase-05/ci-s06-verification.json",
+      "scope": "All three jobs completed/success on S06 source head; backend build/tests/format, documentation/Git/negative gates and Docker including actual restart/recreation and all3 image profiles. Does not cover uncommitted S07.",
+      "passed": 720,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "S07Build",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s07-build.log",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S07Tests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductAvailabilityTests|FullyQualifiedName~ProductListingTests|FullyQualifiedName~ProductRequestTests|FullyQualifiedName~ProductDraftHttpTests|FullyQualifiedName~ProductDraftPersistenceTests|FullyQualifiedName~ProductPublicationHttpTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s07-tests.log",
+      "passed": 52,
+      "architecture": 1,
+      "integration": 33,
+      "unit": 18,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "8 new real SQL/HTTP cases plus25 existing Draft/publication regressions,18 existing value/request rule cases and1 semantic architecture case. All passed in first runtime run. Three live availability states, independent branches, frozen clock and both versions, stale conflicts,180-day public metadata and real photos plus reference-protected reconciliation, post-SQL-save rollback, concurrent update and live owner/store permission."
+    },
+    {
+      "name": "S07Sql",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductAvailabilityTests|FullyQualifiedName~ProductListingTests|FullyQualifiedName~ProductRequestTests|FullyQualifiedName~ProductDraftHttpTests|FullyQualifiedName~ProductDraftPersistenceTests|FullyQualifiedName~ProductPublicationHttpTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s07-tests.log",
+      "scope": "Fixture-owned random databases only; published price/listing/product timestamp/Audit changes saved atomically, actual post-save rollback and competing version conflict. No application migration, approval workflow, notification or search side effect.180-day age does not hide eligible product or either real image variant."
+    },
+    {
+      "name": "S07Postman",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "node backend/postman/verify-p05.cjs",
+      "log": "tmp/p05-s07-postman.log",
+      "scope": "18 request families; syntax/multipart/mock CSRF and local HTTPS checks only. New Published update uses numeric price and fresh versions; public read checks timestamp/availability. Personal execution Deferred."
+    },
+    {
+      "name": "S07FormatVerification",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include backend/src/HawalekNow.Infrastructure/Modules/Catalog/ProductService.cs backend/tests/IntegrationTests/ProductAvailabilityTests.cs",
+      "log": "tmp/p05-s07-format-verify.log"
+    },
+    {
+      "name": "S07Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1; git -c safe.directory=D:/HwalekNow diff --cached --check",
+      "logs": [
+        "tmp/p05-s07-roadmap.log",
+        "tmp/p05-s07-gates.log"
+      ],
+      "scope": "Current S07 InReview/Verified and InternalReady S08 handoff accepted;16 invalid states rejected. Phase InProgress; all human approvals Pending, personal/teaching Deferred, P06 not started. Protected schedule remains untracked with original SHA256."
+    },
+    {
+      "name": "S08MigrationScaffoldAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet ef migrations add P05ProductTrash --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Api --output-dir Shared/Persistence/Migrations --configuration Release --no-build",
+      "log": "tmp/p05-s08-migration-scaffold.log",
+      "scope": "Incorrect API startup project lacks EF.Design by design; correct recorded S01/S02 pattern uses Infrastructure startup, already containing pinned EF.Design10.0.14. No package added and no database migration/application connection performed."
+    },
+    {
+      "name": "S07CI",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs -ExpectedHead 737d24455ce24548a2fb4003616828ca226b702b -RunId 46397376563; ./tmp/p05-github.ps1 -Mode Logs -ExpectedHead 737d24455ce24548a2fb4003616828ca226b702b -JobId 141774727462",
+      "sourceHead": "737d24455ce24548a2fb4003616828ca226b702b",
+      "runId": 46397376563,
+      "receipt": "planning/phase-05/ci-s07-verification.json",
+      "passed": 728,
+      "architecture": 47,
+      "integration": 441,
+      "unit": 240,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All3 jobs successful, build0/0, full tests and format. S07 head only; uncommitted S08 is not covered."
+    },
+    {
+      "name": "S08MigrationScaffold",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet tool run dotnet-ef migrations add P05ProductTrash --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Infrastructure --output-dir Shared/Persistence/Migrations --configuration Release --no-build",
+      "log": "tmp/p05-s08-migration-infrastructure.log",
+      "scope": "Generated20261130102106_P05ProductTrash and snapshot using offline DesignOnly connection; no database update or application migration, no new package."
+    },
+    {
+      "name": "S08DomainCore",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1; dotnet test backend/tests/UnitTests/HawalekNow.UnitTests.csproj -c Release --no-build --no-restore --filter FullyQualifiedName~ProductTrashTests",
+      "logs": [
+        "tmp/p05-s08-core-build.log",
+        "tmp/p05-s08-domain-tests.log"
+      ],
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Core schema/lifecycle source build0/0 and7 new domain transitions passed. Does not prove HTTP/SQL/Hangfire/Identity integration or full S08 completion."
+    },
+    {
+      "name": "S08HttpBuildAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "log": "tmp/p05-s08-http-build.log",
+      "scope": "New test referenced ApplicationUser without its Infrastructure.Identity namespace. Production core build/domain7 previously passed; SQL/HTTP tests did not start. Added missing test import, no production/security change."
+    },
+    {
+      "name": "S08FirstIntegration",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductTrash|FullyQualifiedName~ProductPurgeTests|FullyQualifiedName~ProductAccountLifecycleTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "log": "tmp/p05-s08-integration-tests.log",
+      "passed": 57,
+      "architecture": 1,
+      "integration": 49,
+      "unit": 7,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "22 new real SQL/HTTP/Hangfire/Identity integration cases+27 foundation regressions,7 domain transitions and1 semantic architecture case passed. Actual scheduled SQL job survived host restart and duplicate workers; real lost Hangfire ACK, lost purge Commit ACK, after-save rollback, old-generation/restore/deadline races, cross-column live refs, real Identity OTP recovery/final purge/cascade rollback, Trash immutable/paging/security and reversible migration/SQL constraints. Broader existing Identity/store/availability/activity/publication regression and final format still pending."
+    },
+    {
+      "name": "S08RegressionInterrupted",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter existing Identity/store/product regressions -Diagnostics",
+      "log": "tmp/p05-s08-regression-tests.log",
+      "scope": "Runner explicitly interrupted by user stop before terminal results. Not a completed test run, no passing count claimed. Resumed separately after explicit user تابع; source unchanged."
+    },
+    {
+      "log": "tmp/p05-s08-integration-build.log",
+      "status": "Passed",
+      "warnings": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "errors": 0,
+      "name": "S08Build",
+      "exitCode": 0
+    },
+    {
+      "architecture": 1,
+      "exitCode": 0,
+      "log": "tmp/p05-s08-integration-tests.log",
+      "failed": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductTrash|FullyQualifiedName~ProductPurgeTests|FullyQualifiedName~ProductAccountLifecycleTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "passed": 57,
+      "unit": 7,
+      "skipped": 0,
+      "name": "S08Tests",
+      "scope": "Complete new lifecycle integration/domain/foundation selection; unchanged C# source since this terminal successful run.22 new real SQL/HTTP/Hangfire/Identity integration cases plus27 existing foundation,7 domain,1 architecture. Full phase regression and exact-head CI still required.",
+      "status": "Passed",
+      "integration": 49
+    },
+    {
+      "log": "tmp/p05-s08-integration-tests.log",
+      "status": "Passed",
+      "scope": "Actual fixture-owned SQL databases only. Reversible migration and constraints, scheduling/worker restart/retry/duplicate/lost ACK, purge and restore races, transactional rollback after actual SQL, live shared refs and Identity OTP/recovery/final cascade rollback. Application database untouched.",
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter 'FullyQualifiedName~ProductTrash|FullyQualifiedName~ProductPurgeTests|FullyQualifiedName~ProductAccountLifecycleTests|FullyQualifiedName~ApiFoundationTests|FullyQualifiedName~All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules' -Diagnostics",
+      "name": "S08Sql",
+      "exitCode": 0
+    },
+    {
+      "observedFailed": 0,
+      "log": "tmp/p05-s08-regression-resume-tests.log",
+      "status": "Unavailable",
+      "scope": "Terminal Test Run Successful/68 integration cases observed after explicit user resume. Original runner session metadata was lost to output truncation; attached Process.ExitCode returned null, so monitor exit0 is NOT original runner exit proof. Not counted as a separate Passed exit0 gate. Full final suite/CI remain required.",
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter AccountLifecycleTests|StoreHttpTests|StorePersistenceTests|StoreFileRecoveryTests|ProductAvailabilityTests|ProductActivityIntegrationTests|ProductPublicationHttpTests -Diagnostics",
+      "name": "S08RegressionObservation",
+      "observedPassed": 68
+    },
+    {
+      "log": "tmp/p05-s08-format-resume.log",
+      "status": "Passed",
+      "scope": "Actual terminal runner45690 exit0 and persisted0. No C# source change since S08 integration57.",
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore --include changed and new S08 C# files",
+      "name": "S08FormatVerification",
+      "exitCode": 0
+    },
+    {
+      "log": "tmp/p05-s08-postman-resume.log",
+      "status": "Passed",
+      "scope": "21 requests; syntax, fresh-CSRF wiring, trusted-local-HTTPS and secret defaults; mocked execution only. Personal trials Deferred.",
+      "command": "node backend/postman/verify-p05.cjs",
+      "name": "S08Postman",
+      "exitCode": 0
+    },
+    {
+      "name": "S08GovernanceAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "git diff --cached --check",
+      "scope": "Roadmap and16 negative gates passed, but four edited Markdown files had blank lines at EOF. Whitespace corrected; no source/runtime change."
+    },
+    {
+      "name": "S08Governance",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1; git diff --cached --check",
+      "logs": [
+        "tmp/p05-s08-roadmap.log",
+        "tmp/p05-s08-gates.log"
+      ],
+      "scope": "Roadmap/current state accepted and16 invalid states rejected; final diff check after EOF whitespace correction required before commit. S08 technically Verified; phase InProgress and UserApproval/V4 Pending, personal/teaching Deferred, P06 not started."
+    },
+    {
+      "name": "S08FirstCI",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs/Logs -ExpectedHead f480db7e337b48f2755a1c876b70b4b1a2af6391 -RunId 46406987728 -JobId 141807787667",
+      "sourceHead": "f480db7e337b48f2755a1c876b70b4b1a2af6391",
+      "runId": 46406987728,
+      "receipt": "planning/phase-05/ci-s08-first-verification.json",
+      "passed": 756,
+      "failed": 1,
+      "skipped": 0,
+      "scope": "Backend failed one pre-existing S02 reversible-migration fixture, which queried S08 columns while downgraded to S01. Other756 tests and Docker/doc jobs passed. Format skipped. Correct only the downgraded read to schema-compatible exact rowversion SQL, preserving all version assertions and full EF read after upgrade. S09 expansion paused pending isolated S08 correction verification."
+    },
+    {
+      "name": "S08FixFirstTest",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "dotnet test tmp/p05-s08-regression-fix/backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-build --no-restore --filter Listing_migration_down_and_up_preserves_existing_product_and_branch_versions",
+      "log": "tmp/p05-s08-fix-first-test.log",
+      "scope": "Isolated S08 plus first test-only correction. SQL rowversion-to-text projection returned binary characters rather than expected hex. Exact assertion correctly failed. Replaced text conversion with parameterized ADO scalar byte[] and preserved original byte-for-byte version assertion; no production/schema/security change."
+    },
+    {
+      "name": "S08CorrectionTests",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-s08-fix-run.ps1 (isolated f480db7 plus only ProductListingPersistenceTests correction)",
+      "log": "tmp/p05-s08-fix-test.log",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Exact historical migration fixture now passes byte-for-byte Product and Branch version assertions on downgraded S01 and after upgrade. Parameterized ADO reads only the old column; no entity mapping against newer columns while downgraded. Isolated checkout contains no S09 source."
+    },
+    {
+      "name": "S08CorrectionBuildFormat",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "dotnet restore --locked-mode; dotnet build -c Release --no-restore --disable-build-servers -m:1; dotnet format --verify-no-changes --no-restore --include ProductListingPersistenceTests.cs (isolated S08 checkout)",
+      "logs": [
+        "tmp/p05-s08-fix-restore.log",
+        "tmp/p05-s08-fix-build.log",
+        "tmp/p05-s08-fix-format.log"
+      ],
+      "warnings": 0,
+      "errors": 0,
+      "scope": "Isolated f480db7 plus only test correction; restore/build/format terminal success, no package or production source change. Corrected CI remains pending on new head."
+    },
+    {
+      "name": "S09FirstIntegration",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter ProductAdministration|ProductModerationTests|ProductTrash|ProductPurgeTests|ProductAccountLifecycleTests|ApiFoundationTests|All_real_production_sources_follow_ownership_namespaces_layers_and_module_rules -Diagnostics",
+      "log": "tmp/p05-s09-first-tests.log",
+      "passed": 90,
+      "architecture": 1,
+      "integration": 77,
+      "unit": 12,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Actual terminal summaries and persisted runner exit0.28 new Admin integration cases+5 new domain cases,22 S08 integration+7 S08 domain,27 foundation and1 architecture. Includes actual create/listing/multipart/primary/publication/hide/edit/Trash/restore journey; all direct admin ports with5 invalid identities, post-IO permission revocation;7 public eligibility states;8 writes rollback after actual SQL; concurrent owner/admin version and lock-wait revocation; lost actual Commit ACK; SQL visibility and reversible migration. Does not include corrected historical S02 migration fixture; S08 isolated correction gate/CI still pending."
+    },
+    {
+      "exitCode": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "errors": 0,
+      "warnings": 0,
+      "status": "Passed",
+      "log": "tmp/p05-s09-final-case-build.log",
+      "name": "S09Build"
+    },
+    {
+      "scope": "90 selected cases plus2 distinct extra integration cases;29 new Admin integration+5 domain,22 S08 integration+7 S08 domain,27 foundation+1 historical migration+1 architecture. Both original runner exit files0. Full final suite still running.",
+      "exitCode": 0,
+      "skipped": 0,
+      "status": "Passed",
+      "integration": 79,
+      "failed": 0,
+      "command": "S09FirstIntegration command plus ./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Filter Admin_delete_schedules_for_actual_owner_restoration_fences_old_job_and_final_purge_preserves_admin_actor|Listing_migration_down_and_up_preserves_existing_product_and_branch_versions -Diagnostics",
+      "architecture": 1,
+      "passed": 92,
+      "name": "S09Tests",
+      "unit": 12,
+      "logs": [
+        "tmp/p05-s09-first-tests.log",
+        "tmp/p05-s09-final-case-tests.log"
+      ]
+    },
+    {
+      "logs": [
+        "tmp/p05-s09-first-tests.log",
+        "tmp/p05-s09-final-case-tests.log"
+      ],
+      "exitCode": 0,
+      "command": "S09FirstIntegration and S09 final2 fixture-owned SQL selections",
+      "scope": "79 actual integration cases total across selections. Real uploads and HTTP, live authorization, all administrative ports,8 after-save rollback cases, concurrent owner/admin mutation, lost Commit ACK, generation/restore/purge/deletion subjects and actors, migrations and constraints. No application database migration.",
+      "status": "Passed",
+      "name": "S09Sql"
+    },
+    {
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore",
+      "scope": "Whole solution; all current S09 source and tests included.",
+      "status": "Passed",
+      "log": "tmp/p05-final-format.log",
+      "name": "S09FormatVerification"
+    },
+    {
+      "exitCode": 0,
+      "command": "dotnet tool run dotnet-ef migrations add P05ProductModeration --project backend/src/HawalekNow.Infrastructure --startup-project backend/src/HawalekNow.Infrastructure --output-dir Shared/Persistence/Migrations --configuration Release --no-build",
+      "scope": "Offline DesignOnly scaffold20261130112122; no package/application migration.",
+      "status": "Passed",
+      "log": "tmp/p05-s09-migration.log",
+      "name": "S09Migration"
+    },
+    {
+      "exitCode": 0,
+      "command": "node backend/postman/verify-p05.cjs",
+      "scope": "38 requests including17 Admin requests, separate new/update listing bodies, reason-bearing multipart and empty Admin secrets; syntax/structure/CSRF/HTTPS mocked checks only. Personal execution Deferred.",
+      "status": "Passed",
+      "log": "tmp/p05-s09-postman.log",
+      "name": "S09Postman"
+    },
+    {
+      "unit": 247,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs/Logs -ExpectedHead c2377409db160cfaab348e003ad13f99ec7a40c4 -RunId 46614983423 -JobId 142529596987",
+      "integration": 463,
+      "architecture": 47,
+      "receipt": "planning/phase-05/ci-s08-verification.json",
+      "exitCode": 0,
+      "scope": "All3 jobs success, build0/0 and format. Corrected S08 source only, not S09.",
+      "failed": 0,
+      "passed": 757,
+      "skipped": 0,
+      "name": "S08CI",
+      "runId": 46614983423,
+      "sourceHead": "c2377409db160cfaab348e003ad13f99ec7a40c4",
+      "status": "Passed"
+    },
+    {
+      "logs": [
+        "tmp/p05-s09-roadmap-final.log",
+        "tmp/p05-s09-gates.log"
+      ],
+      "name": "S09Governance",
+      "status": "Passed",
+      "command": "./planning/verify-roadmap.ps1; ./planning/test-p05-gates.ps1; git diff --cached --check",
+      "exitCode": 0,
+      "scope": "S09 InReview/Verified and P06 Draft accepted;24 invalid states rejected, including premature phase review and unauthorized P06 readiness/approval. Full final phase requires all-suite restore/build/tests/format/docs/Git/negative gates/Docker/storage/CI/Postman/preservation and one open Draft PR. Human approvals Pending; no phase closure or P06."
+    },
+    {
+      "name": "FinalSourceManifestAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "git rev-parse sourceHead:backend/Directory.Build.props",
+      "scope": "Metadata fingerprint preparation assumed a props file that does not exist in this repository. Inspected actual tracked paths, removed nonexistent input. No build/test/runtime/source change or passing claim from failed command."
+    },
+    {
+      "name": "S09CI",
+      "status": "Passed",
+      "exitCode": 0,
+      "command": "./tmp/p05-github.ps1 -Mode Jobs/Logs -ExpectedHead 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a -RunId 46617999337 -JobId 142540020013",
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "runId": 46617999337,
+      "receipt": "planning/phase-05/ci-s09-verification.json",
+      "passed": 791,
+      "architecture": 47,
+      "integration": 492,
+      "unit": 252,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All3 jobs success; actual Backend log proves full791 and build0/0, with format successful in job steps. Documentation/Git/history gates46+27+43+37+24, Postman38 and Docker job also passed. Local full suite and exact-head local Docker receipts remain pending; final metadata head needs independent CI."
+    },
+    {
+      "name": "FinalGatePreparationInterrupted",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "wrapper calling test-phase-gates.ps1 then individual P02/P03/P04 gates",
+      "log": "tmp/p05-final-p01-gates.log",
+      "scope": "Stopped own pre-final fixture runner after inspection showed the generic gate script already dispatches all descendant gates. The planned outer loop would repeat them unnecessarily. Partial successful child summaries are not a completed final gate. Run the single aggregate script once after final report/evidence is assembled; no source/data/volume mutation."
+    },
+    {
+      "exitCode": 0,
+      "command": "dotnet restore backend/HawalekNow.slnx --locked-mode",
+      "log": "tmp/p05-final-restore.log",
+      "status": "Passed",
+      "name": "FinalLockedRestore"
+    },
+    {
+      "name": "FinalBuild",
+      "log": "tmp/p05-final-build.log",
+      "status": "Passed",
+      "warnings": 0,
+      "errors": 0,
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "exitCode": 0
+    },
+    {
+      "exitCode": 0,
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore",
+      "log": "tmp/p05-final-format.log",
+      "status": "Passed",
+      "name": "FinalFormat"
+    },
+    {
+      "failed": 0,
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "architecture": 47,
+      "integration": 492,
+      "scope": "Entire solution, no filter. All three terminal summaries and persisted original runner exit0. Locked restore/Release build0/0/full format0 preceded it. Fixture-owned SQL/HTTP/Hangfire/mail only; no application migration. Source/test trees unchanged from saved S09 head.",
+      "log": "tmp/p05-final-tests.log",
+      "unit": 252,
+      "exitCode": 0,
+      "command": "./backend/test-p02.ps1 -NoBuild -MaxParallelThreads 4 -Diagnostics",
+      "passed": 791,
+      "status": "Passed",
+      "skipped": 0,
+      "name": "FinalTests"
+    },
+    {
+      "scope": "Exact archived source;249 allowed/82 forbidden,3 seed resources and licenses,116 clean published files; non-root/read-only runtime health/correlation/404/Production docs. Smoke is not SQL/mail readiness.",
+      "exitCode": 0,
+      "receipt": "planning/phase-05/docker-review-verification.json",
+      "name": "FinalDocker",
+      "command": "./docker/test-api-build-context.ps1 -Image hawaleknow/api:p05-review-0c722c8 -KeepImage -ReportPath planning/phase-05/docker-review-verification.json; ./docker/smoke-api.ps1 -Image hawaleknow/api:p05-review-0c722c8",
+      "status": "Passed",
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "logs": [
+        "tmp/p05-final-docker-build.log",
+        "tmp/p05-final-docker-smoke.log"
+      ]
+    },
+    {
+      "scope": "Actual host restart, docker restart, different-container recreation; logo/display/thumbnail dimensions and byte hashes persist;0700/0600 and unrelated UID denied each existing profile. Owned volume retained.",
+      "exitCode": 0,
+      "receipt": "planning/phase-05/storage-review-verification.json",
+      "name": "FinalStorage",
+      "command": "./docker/test-store-files.ps1 -Image hawaleknow/api:p05-review-0c722c8 -ReportPath planning/phase-05/storage-review-verification.json",
+      "status": "Passed",
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "log": "tmp/p05-final-docker-storage.log"
+    },
+    {
+      "scope": "All3 completed success jobs on full implementation source. Final delivery metadata head requires independent CI before task completion, recorded in PR/Checks and ignored local final-head receipt to avoid self-reference.",
+      "skipped": 0,
+      "passed": 791,
+      "exitCode": 0,
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "name": "FinalCI",
+      "status": "Passed",
+      "command": "./tmp/p05-github.ps1 -Mode Jobs/Logs -ExpectedHead 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a -RunId 46617999337 -JobId 142540020013",
+      "receipt": "planning/phase-05/ci-s09-verification.json",
+      "failed": 0
+    },
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "requests": 38,
+      "log": "tmp/p05-s09-postman.log",
+      "name": "FinalPostman",
+      "scope": "Structural/JavaScript/multipart/trusted-local-HTTPS/fresh-CSRF mocked checks only. Empty secrets; personal execution Deferred.",
+      "command": "node backend/postman/verify-p05.cjs"
+    },
+    {
+      "protectedFiles": 8,
+      "exitCode": 0,
+      "receipt": "planning/phase-05/preservation-verification.json",
+      "name": "FinalPreservation",
+      "retainedNamedVolumes": 6,
+      "command": "./tmp/p05-prepare-review.ps1 (hashes, exact local/remote refs, named-volume inspection)",
+      "status": "Passed",
+      "scope": "Actual protected hashes, untracked/unstaged unchanged schedule, P04 local/remote9dae and main01dc, all recorded owned volumes still present. No application migration or broad deletion."
+    },
+    {
+      "state": "open",
+      "number": 12,
+      "merged": false,
+      "scope": "One open Draft PR12 at source head. Re-read independently at final metadata head before completion.",
+      "exitCode": 0,
+      "sourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "name": "FinalPR",
+      "status": "Passed",
+      "command": "./tmp/p05-github.ps1 -Mode Inspect -ExpectedHead 0c722c845c6e4f36b1bd9b24ecdb4027993ec89a",
+      "draft": true
+    },
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "log": "tmp/p05-final-review-roadmap-corrected.log",
+      "name": "FinalRoadmap",
+      "scope": "Final InReview metadata accepted with1242 local links/anchors, correct approvals and all final recorded source/runtime receipts. No runtime or GitHub success inferred by documentation checker.",
+      "command": "./planning/verify-roadmap.ps1"
+    },
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "log": "tmp/p05-final-review-git.log",
+      "name": "FinalGit",
+      "scope": "Completed final staged metadata check:625 tracked paths not ignored;27 ignore and36 allow samples, no sample files created. Original process terminal exit0.",
+      "command": "./planning/verify-git-workflow.ps1"
+    },
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "log": "tmp/p05-final-all-gates.log",
+      "name": "FinalNegativeGates",
+      "scope": "Completed single aggregate runner with final InReview state:46+27+43+37+27=180 distinct rejection cases passed. Includes all historical baselines, Pending/Deferred/P06 restrictions, full-suite scope, exact source attribution and Draft PR requirements. Interrupted earlier redundant wrapper is not counted.",
+      "command": "./planning/test-phase-gates.ps1",
+      "rejectedCases": 180
+    },
+    {
+      "name": "FinalReviewRoadmapAttempt",
+      "status": "Failed",
+      "exitCode": 1,
+      "command": "./planning/verify-roadmap.ps1",
+      "log": "tmp/p05-final-review-roadmap.log",
+      "scope": "New review metadata had one wrong relative report link in phase-root DESIGN.md (../ instead of same directory). Fixed link; no runtime/test/source change. Final-state gate not claimed from this failed attempt."
+    }
+  ],
+  "deliverySourceHead": "0c722c845c6e4f36b1bd9b24ecdb4027993ec89a"
+}

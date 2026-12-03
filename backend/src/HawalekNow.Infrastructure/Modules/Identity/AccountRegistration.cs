@@ -1,4 +1,5 @@
-using HawalekNow.Application.Modules.Identity;
+using HawalekNow.Application.Modules.Identity.Abstractions;
+using HawalekNow.Application.Modules.Identity.Models;
 using HawalekNow.Application.Modules.Merchants.Contracts;
 using HawalekNow.Application.Shared.Persistence;
 using HawalekNow.Application.Shared.Results;

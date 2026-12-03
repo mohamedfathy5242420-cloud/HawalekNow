@@ -1,6 +1,71 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-11-28
+آخر تحديث: 2026-12-02
+
+## D026 قبول P05 تقنيًا وإغلاقها ودمج PR12 فقط
+
+Status: Approved
+ApprovalDate: 2026-12-02
+ReviewedHead: 817830dccc60f0c00f675304309da0bddc773680
+AcceptanceBasis: ExplicitTechnicalEvidence
+PhaseUserApproval: Approved
+ClosureAuthorization: Approved
+MergeAuthorization: Approved
+MergeMethod: Squash
+P06Execution: NotAuthorized
+P06Handoff: ConditionalOnPostMergeGate
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+
+اعتمد المستخدم P05 قبولًا تقنيًا صريحًا بناءً على التنفيذ وأدلة التحقق، بما فيها تنظيم الكود وقائمة منتجات التاجر. أذن بإغلاق المرحلة وCommit/Push على نفس فرع PR12 ثم Ready وSquash Merge بعد فحوص الإغلاق وCI رأس الإغلاق وفحص الحماية والمراجعات والتعارضات دون تجاوز. لا يسجل الدمج قبل حدوثه. تبقى تجربة Scalar/Postman الشخصية والشرح Deferred وليست Passed؛ V4 Approved هنا قبول بشري تقني بناءً على الأدلة، وليس تنفيذًا لتجربة شخصية.
+
+تحدث main بـfast-forward فقط بعد الدمج، مع فحوص جديدة وCI على SHA الدمج. يصبح تسليم P06 Ready فقط بعد نجاح بوابة ما بعد الدمج؛ P06 NotStarted وغير مأذونة ولا تنشأ ملفات تنفيذها. يحفظ فرع P05 محليًا وبعيدًا وكل Word وSeed والحزم وSDK والبيانات والـvolumes، والجدول دون تعديل أوstaging. لا force push أوadmin bypass أوprune أوإعادة ضبط للبيانات أوتعديل لكود الإنتاج/الاختبارات لمجرد تمرير الإغلاق.
+
+يُسجّل إيصال الواقعة بعد تحققها على فرع P05 المحفوظ، كما تحفظ إيصالات المراحل السابقة خارج شجرة Squash التاريخية؛ تبقى main عند SHA الدمج المتحققة، ولا Commit مباشر عليها ولا إنشاء فرع تنفيذ P06. يحمل الإيصال الحالة الفعلية وتسليم Ready وروابط main CI، ويظل رأس الإغلاق السابق سجل ما قبل الدمج.
+
+## D025 استكمال قائمة منتجات المالك وتسليم تنظيم P05 للمراجعة
+
+Status: Approved
+ApprovalDate: 2026-12-02
+Scope: P05MerchantProductListAndOrganizationDelivery
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P06Execution: NotAuthorized
+
+أذن المستخدم بإضافة قائمة منتجات متجر التاجر الحالي فقط بعد التحقق من غيابها، مع حفظ تنظيم D024 وفصله في commit قابل للبناء عن الإضافة الوظيفية، وCommit/Push وتحديث Draft PR12 وانتظار CI على الرأس النهائي. القائمة تتبع صلاحيات المالك الحالية بما فيها تجهيز Pending، وتتحقق من الملكية داخل الوصول للبيانات، وتعرض Draft وPublished دون Trash، بصفحات محدودة وترتيب ثابت وDTO إدارة بلا مفاتيح تخزين. لا تغيير للقراءة العامة أوالنشر أوالموافقة، ولا بحث عام أووظائف P06. تبقى P05 InReview وUserApproval/V4 Pending وتسليم P06 Draft. يجب تمييز الفحوص الجديدة عن أدلة التسليم التاريخية، وحفظ Word وSeed والحزم وSDK والجدول دون تعديل أوstaging. لا يسمح هذا الإذن بدمج P05 أوتسجيل اعتماد المستخدم أوبدء P06.
+
+## D024 تنظيم ملفات الطلبات والمعالجات والتحقق قاعدة إلزامية للمشروع
+
+Status: Approved
+ApprovalDate: 2026-12-02
+Scope: ProjectWideCodeOrganization
+CurrentExecutionScope: P05OrganizationOnly
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P06Execution: NotAuthorized
+
+اعتمد المستخدم التنظيم الحالي قاعدة إلزامية لكل الموديولات والطبقات وطلبات HTTP والاختبارات: كل Request وCommand وQuery وHandler وValidator في ملف مستقل مطابق تمامًا لاسم النوع، مع جمع use case داخل Feature والموديول المالك. تبقى Contracts حدود التواصل بين الوحدات، وتوضع واجهات الخدمات في Abstractions والنماذج في Models والقواعد المشتركة في Validation. تشمل القاعدة نماذج HTTP مهما كانت لاحقتها وValidators الهوية وأدوات الاختبارات؛ لا توضع الطلبات أوالمعالجات أوValidators داخل كلاس اختبار.
+
+أذن المستخدم بمراجعة التعديلات الحالية واستكمالها مع حفظ منطق التنفيذ وأسماء الأنواع وعقود HTTP وتحديث المراجع وDI عند الحاجة. [AGENTS](../AGENTS.md) و[دليل التنظيم](../backend/CODE_ORGANIZATION.md) يثبتان القاعدة، وRequestHandlerLayoutTests وفحوص البناء والتنسيق والاختبارات المناسبة تتحقق منها. هذا القرار لا يعتمد مخرجات P05 ولا يجيز دمج PR12 أوبدء P06 أوإضافة وظائف Business جديدة. النتائج التاريخية قبل إعادة التنظيم تظل منسوبة لرؤوسها، ويجب تمييز فحوص الشجرة الحالية عنها.
+
+## D023 إذن تنفيذ P05 بعد نجاح بوابة P04
+
+Status: Approved
+ApprovalDate: 2026-11-29
+ExecutionMode: Phase
+AuthorizedPhase: P05
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P06Execution: NotAuthorized
+BaseMain: 01dc8f631add967852cc134cb0113967845a75e3
+PredecessorAcceptance: D022
+
+تحققت شروط إذن المستخدم في D022: أغلقت PR #11 بـSquash مع حفظ فرع P04 محليًا وبعيدًا، وحدثت main بـff-only إلى SHA أعلاه وطابقت شجرتها رأس الإغلاق 9dae84a91263e378667431229506c7ac8667d565. نجحت CI الإغلاق46194647307 وCI main46195718006 بالوظائف الثلاث، و597 اختبارًا محليًا بعد الدمج دون فشل أوتخطٍّ أوإخفاق تنظيف، وlocked restore وبناء0/0 وFormat والتوثيق وGit وdiff وDocker والتخزين والصلاحيات. [الإيصال](../planning/phase-04/MERGE_RECEIPT.md) و[الأدلة](../planning/phase-04/merge-verification.json) يثبتان البوابة؛ تسليم P05 Ready.
+
+بدأ فرع codex/p05-implement-products-listings-and-image-storage من main المتحقق منها. هذا إذن تنفيذ S01–S09 بالتتابع بعد التحقق التقني لكل خطوة، وليس اعتمادًا لمخرجات P05. تملك Catalog المنتج وصوره ودورة حياته، مع ProductListing مستقل لكل مكان، ونشر يقرأ أهلية Merchants الحالية، وتكامل تحويل المنتجات غير المتوافقة إلى Draft في معاملة قبول النشاط نفسها، وتوسعة التخزين المؤسس دون تكراره. تستمر حدود الأمن والمعاملات وAudit وIdentity والحذف والاسترجاع والموارد المملوكة في الطلب الأصلي.
+
+تسلم P05 كاملة InReview في Draft PR واحدة، واعتماد المستخدم وV4 Pending وتسليم P06 Draft؛ لا دمج P05 أوP06 أوFrontend أوGoogle Maps. التجربة الشخصية والشرح التعليمي Deferred وليسا Passed؛ الشرح التفصيلي رسالة مستقلة بعد التسليم. تحفظ Word وSeed وتراخيصها وبصماتها والجدول خارج التعديل وstaging والفروع والبيانات والـvolumes؛ لا force push أوprune أوتغيير موارد مشاريع أخرى. الإخفاقات السابقة محفوظة في سجلاتها؛ لا يعتبر تعذر العزل أوعداد الحالات الأخضر مع فشل التشغيل نجاحًا.
 
 ## D022 قبول P04 وإذن إغلاقها وبدء P05 بعد البوابة
 

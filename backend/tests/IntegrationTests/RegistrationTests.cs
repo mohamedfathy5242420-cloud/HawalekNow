@@ -10,6 +10,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using FailureObservation = HawalekNow.IntegrationTests.Fixtures.Registration.FailureObservation;
+using FailingMerchants = HawalekNow.IntegrationTests.Fixtures.Registration.FailingMerchants;
 
 namespace HawalekNow.IntegrationTests;
 
@@ -29,15 +31,34 @@ public sealed class RegistrationTests(SqlDatabase database) : IClassFixture<SqlD
         var clock = new ManualTimeProvider(new(2026, 11, 10, 0, 0, 0, TimeSpan.Zero));
         await using var factory = new IdentityApiFactory(database, clock);
         using var client = factory.CreateHttpsClient();
-        var body = new { username = details.Name, email = details.Email, password = details.Password, acceptTerms = true, accountType = "Admin", roles = new[] { "Admin" }, userId = suppliedId };
+        var body = new
+        {
+            username = details.Name,
+            email = details.Email,
+            password = details.Password,
+            acceptTerms = true,
+            accountType = "Admin",
+            roles = new[]
+            {
+                "Admin"
+            },
+            userId = suppliedId
+        };
         using var customer = await client.PostBrowserJsonAsync("/api/v1/identity/customers/register", body);
         using var merchant = await client.PostBrowserJsonAsync("/api/v1/identity/merchants/register", body);
-        foreach (var response in new[] { customer, merchant })
+        foreach (var response in new[]
+        {
+            customer,
+            merchant
+        }
+
+        )
         {
             Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
             Assert.Equal("", await response.Content.ReadAsStringAsync());
             Assert.False(response.Headers.Contains("Set-Cookie"));
         }
+
         await using var context = database.CreateContext();
         var users = await context.Set<ApplicationUser>().Where(user => user.UserName == details.Name).OrderBy(user => user.AccountType).ToArrayAsync();
         Assert.Equal(2, users.Length);
@@ -62,17 +83,37 @@ public sealed class RegistrationTests(SqlDatabase database) : IClassFixture<SqlD
         var details = Details();
         await using var factory = new IdentityApiFactory(database);
         using var client = factory.CreateHttpsClient();
-        var body = new { username = details.Name, email = details.Email, password = details.Password, acceptTerms = true };
+        var body = new
+        {
+            username = details.Name,
+            email = details.Email,
+            password = details.Password,
+            acceptTerms = true
+        };
         async Task<HttpResponseMessage> FromPeerAsync(int index)
         {
             using var peer = new HttpClient(factory.Server.CreateHandler(context => context.Connection.RemoteIpAddress = IPAddress.Parse("192.0.2." + (index + 1))))
-            { BaseAddress = new("https://localhost") };
-            using var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/identity/merchants/register") { Content = JsonContent.Create(body) };
+            {
+                BaseAddress = new("https://localhost")
+            };
+            using var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/identity/merchants/register")
+            {
+                Content = JsonContent.Create(body)
+            };
             await BrowserRequests.AddCsrfAsync(peer, request, rawCookie: "");
             return await peer.SendAsync(request);
         }
+
         var responses = await Task.WhenAll(Enumerable.Range(0, 6).Select(FromPeerAsync));
-        foreach (var response in responses) { using (response) { Assert.Equal(HttpStatusCode.NoContent, response.StatusCode); Assert.Equal("", await response.Content.ReadAsStringAsync()); } }
+        foreach (var response in responses)
+        {
+            using (response)
+            {
+                Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+                Assert.Equal("", await response.Content.ReadAsStringAsync());
+            }
+        }
+
         using var duplicateName = await client.PostBrowserJsonAsync("/api/v1/identity/merchants/register", new { username = details.Name.ToUpperInvariant(), email = "other-" + details.Email, password = details.Password, acceptTerms = true });
         using var duplicateEmail = await client.PostBrowserJsonAsync("/api/v1/identity/merchants/register", new { username = "other" + details.Name, email = details.Email.ToUpperInvariant(), password = details.Password, acceptTerms = true });
         Assert.Equal(HttpStatusCode.NoContent, duplicateName.StatusCode);
@@ -96,13 +137,7 @@ public sealed class RegistrationTests(SqlDatabase database) : IClassFixture<SqlD
         var password = invalid == "password" ? "secret-short" : details.Password;
         await using var factory = new IdentityApiFactory(database);
         using var client = factory.CreateHttpsClient();
-        using var response = await client.PostBrowserJsonAsync("/api/v1/identity/customers/register", new
-        {
-            username = name,
-            email = invalid == "email" ? "invalid-email" : details.Email,
-            password,
-            acceptTerms = invalid != "terms"
-        });
+        using var response = await client.PostBrowserJsonAsync("/api/v1/identity/customers/register", new { username = name, email = invalid == "email" ? "invalid-email" : details.Email, password, acceptTerms = invalid != "terms" });
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
         var text = await response.Content.ReadAsStringAsync();
@@ -144,11 +179,18 @@ public sealed class RegistrationTests(SqlDatabase database) : IClassFixture<SqlD
             var context = scope.ServiceProvider.GetRequiredService<HawalekDbContext>();
             await using var transaction = await context.BeginAsync();
             await scope.ServiceProvider.GetRequiredService<IdentifierLocks>().EnsureKeyBindingAsync(CancellationToken.None);
-            context.Add(ReservedIdentifier.Create(AccountType.Customer, IdentifierKind.Email,
-                digests.Hash(AccountType.Customer, IdentifierKind.Email, normalizer.NormalizeEmail(details.Email)!)));
-            await context.SaveChangesAsync(); await transaction.CommitAsync();
+            context.Add(ReservedIdentifier.Create(AccountType.Customer, IdentifierKind.Email, digests.Hash(AccountType.Customer, IdentifierKind.Email, normalizer.NormalizeEmail(details.Email)!)));
+            await context.SaveChangesAsync();
+            await transaction.CommitAsync();
         }
-        var body = new { username = details.Name, email = details.Email, password = details.Password, acceptTerms = true };
+
+        var body = new
+        {
+            username = details.Name,
+            email = details.Email,
+            password = details.Password,
+            acceptTerms = true
+        };
         using var customer = await client.PostBrowserJsonAsync("/api/v1/identity/customers/register", body);
         using var merchant = await client.PostBrowserJsonAsync("/api/v1/identity/merchants/register", body);
         Assert.Equal(HttpStatusCode.NoContent, customer.StatusCode);
@@ -159,20 +201,5 @@ public sealed class RegistrationTests(SqlDatabase database) : IClassFixture<SqlD
         var reservation = await verify.Set<ReservedIdentifier>().SingleAsync(value => value.AccountType == AccountType.Customer);
         Assert.Equal(64, reservation.Digest.Length);
         Assert.DoesNotContain(details.Email, reservation.Digest);
-    }
-
-    private sealed class FailureObservation { public Guid OwnerId { get; set; } }
-
-    private sealed class FailingMerchants(HawalekDbContext context, FailureObservation observation) : IMerchantAccounts
-    {
-        public async Task CreatePendingAsync(Guid userId, CancellationToken cancellationToken = default)
-        {
-            observation.OwnerId = userId;
-            await new MerchantAccounts(context).CreatePendingAsync(userId, cancellationToken);
-            await context.SaveChangesAsync(cancellationToken);
-            throw new InvalidOperationException("test-only-failure-secret");
-        }
-        public Task<MerchantAccountInfo?> FindByOwnerAsync(Guid userId, CancellationToken cancellationToken = default) => Task.FromResult<MerchantAccountInfo?>(null);
-        public Task RemoveIdentityProfileAsync(Guid userId, CancellationToken cancellationToken = default) => throw new InvalidOperationException("Unused test operation.");
     }
 }

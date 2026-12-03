@@ -1,4 +1,5 @@
-using HawalekNow.Application.Modules.Identity;
+using HawalekNow.Application.Modules.Identity.Abstractions;
+using HawalekNow.Application.Modules.Identity.Models;
 using HawalekNow.Domain.Modules.Identity;
 using HawalekNow.Infrastructure.Shared.Persistence;
 using Microsoft.EntityFrameworkCore;
