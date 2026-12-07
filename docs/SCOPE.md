@@ -52,3 +52,7 @@ P02 فقط وفق إذن D015 بعد إغلاق P01 ودمج PR #8: S01–S09 ب
 ## تنفيذ P05 الحالي D023
 
 نجحت بوابة P04 وأصبح تسليمها Ready. تنفذ S01–S09 بالترتيب والتحقق التقني الداخلي، وتسلم P05 في Draft PR واحدة مع UserApproval/V4 Pending وP06 Draft. المنتجات والصور ودورة حياتها مملوكة لـCatalog؛ لا Products module أوP06 أوFrontend أوMaps. التجربة الشخصية والشرح Deferred.
+
+## حدود التنفيذ الحالية D027
+
+P06-S01–S10 فقط وفق إذن2026-12-07، حتىDraft PR/InReview وCI الرأس النهائي. UserApproval/V4 Pending وتسليمP07 Draft/NotStarted. لاReady/Merge أوP07. راجع [التصميم](../planning/phase-06/DESIGN.md) و[الحالة](CURRENT_STATE.md). الأذونات الأقدم أعلاه تاريخية.

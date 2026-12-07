@@ -1,0 +1,239 @@
+{
+  "info": {
+    "name": "HawalekNow P06 local search",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Use an isolated migrated review database and trusted local HTTPS. Public GETs need no login. Prepare Published products with valid photos/listings, Approved merchant/store, active categories and location paths via P04/P05. Wait for the search worker and asynchronous FTS population. Empty results are valid; no radius expansion. Default20/max50 per tab; same product in two branches remains two priced listings. All price sorts affect Products; choose Products explicitly when paging products. Manual Area omits distance and rejects Nearest. Admin setting defaults true; use a confirmed active test Admin, fresh rowVersion and reason. Set showUnavailable false then repeat product pages; re-enable true after trial. Cookie jar and certificate validation must be enabled. Do not run this against the application database without separate authorization. Structural/mocked artifact checks are automated; personal Postman/Scalar trial and detailed walkthrough are Deferred; UserApproval/V4 Pending."
+  },
+  "event": [
+    {
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const method = pm.request.method.toUpperCase();",
+          "if (!['GET','HEAD','OPTIONS','TRACE'].includes(method)) {",
+          "  const base = pm.environment.get('baseUrl');",
+          "  if (!/^https:\\/\\/(localhost|127\\.0\\.0\\.1)(:\\d+)?$/.test(base || '')) throw new Error('Configure a trusted local HTTPS baseUrl.');",
+          "  pm.sendRequest({ url: base + '/api/v1/identity/csrf', method: 'GET' }, (error, response) => {",
+          "    if (error || response.code !== 200) throw new Error('CSRF bootstrap failed.');",
+          "    const csrf = response.json();",
+          "    pm.request.headers.upsert({ key: csrf.headerName, value: csrf.requestToken });",
+          "  });",
+          "}"
+        ]
+      },
+      "listen": "prerequest"
+    }
+  ],
+  "item": [
+    {
+      "name": "Anonymous local search",
+      "item": [
+        {
+          "name": "Arabic precise discovery",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/search?text=%D8%AA%D9%8A%D8%B4%D8%B1%D8%AA&latitude={{latitude}}&longitude={{longitude}}&pageSize=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "pm.test('Typed tabs', () => { const r=pm.response.json(); pm.expect(r.scope.mode).to.eql('Precise'); pm.expect(r.products.items).to.be.an('array'); pm.expect(r.stores.items).to.be.an('array'); pm.expect(r.categories.items).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "English branch listings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/search/products?text=cotton&latitude={{latitude}}&longitude={{longitude}}&sort=PriceAscending&pageSize=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "pm.test('No administration or storage fields', () => { const s=JSON.stringify(pm.response.json()); ['storageKey','ownerId','rowVersion','score'].forEach(k=>pm.expect(s).not.to.include('\\\"'+k+'\\\"')); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Manual Area without distance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/search?text={{query}}&areaId={{areaId}}&kind=Products"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "pm.test('No meter values', () => { const r=pm.response.json(); pm.expect(r.scope.mode).to.eql('Area'); r.products.items.forEach(i=>pm.expect(i).not.to.have.property('distanceMeters')); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Manual Area rejects Nearest",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/search?text={{query}}&areaId={{areaId}}&sort=Nearest"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject page size51",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/search?text={{query}}&latitude={{latitude}}&longitude={{longitude}}&pageSize=51"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Next product page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/search/products?text={{query}}&latitude={{latitude}}&longitude={{longitude}}&page=2&pageSize=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin unavailable setting",
+      "item": [
+        {
+          "name": "Confirmed test Admin login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/identity/login",
+            "body": {
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"accountType\": \"Admin\",\n  \"identifier\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "mode": "raw"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(204));",
+                  "pm.test('Correlation header', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.match(/^[A-Za-z0-9_-]{1,64}$/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read settings and capture current version",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/search/settings"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if(pm.response.code===200) pm.environment.set('settingsRowVersion',pm.response.json().rowVersion);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set unavailable visibility with reason",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/search/settings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"showUnavailable\": {{showUnavailable}},\n  \"rowVersion\": \"{{settingsRowVersion}}\",\n  \"reason\": \"{{adminReason}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+                  "if(pm.response.code===200) pm.environment.set('settingsRowVersion',pm.response.json().rowVersion);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,18 +1,21 @@
 param([string]$Root = (Split-Path $PSScriptRoot -Parent))
 $ErrorActionPreference = 'Stop'
 $state = Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw
+if ($state -match '(?m)^- Phase: P06\r?$') { $state = Get-Content (Join-Path $Root 'docs/P05_CLOSED_STATE.md') -Raw }
 if ($state -notmatch '(?m)^- AcceptanceDecision: D026\r?$') { return }
 $fixture = Join-Path $Root ('tmp/p05-closure-gates-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($fixture) | Out-Null
 $paths = @(& git -c "safe.directory=$([IO.Path]::GetFullPath($Root).Replace('\','/'))" -C $Root ls-files --cached --others --exclude-standard)
 if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate closure fixture.' }
 foreach ($path in $paths | Sort-Object -Unique) {
+    if ($path.StartsWith('planning/phase-06/')) { continue }
     $source = Join-Path $Root $path
     if ($path -eq 'docs/TARGET_SCHEDULE.md' -or -not [IO.File]::Exists($source)) { continue }
     $target = Join-Path $fixture $path
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     [IO.File]::Copy($source, $target)
 }
+& (Join-Path $PSScriptRoot 'initialize-p05-gate-fixture.ps1') -Root $Root -Fixture $fixture
 function Check-ClosureFixture { & (Join-Path $fixture 'planning/verify-roadmap.ps1') -Root $fixture | Out-Null }
 $script:rejectedClosure = 0
 function Reject-ClosureFixture($label, $path, [scriptblock]$mutation) {
@@ -39,7 +42,7 @@ Reject-ClosureFixture 'P06 started' 'docs/CURRENT_STATE.md' { param($t) $t.Repla
 Reject-ClosureFixture 'P06 authorized' 'planning/phase-05/handoffs/S09-to-P06.md' { param($t) $t.Replace('P06Authorization: NotAuthorized', 'P06Authorization: Approved') }
 Reject-ClosureFixture 'reviewed CI wrong head' 'planning/phase-05/closure-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.reviewedHeadCi.headSha='0'*40; $e|ConvertTo-Json -Depth 40 }
 Reject-ClosureFixture 'premature merge claim' 'planning/phase-05/closure-verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.mergeStatus='Merged'; $e|ConvertTo-Json -Depth 40 }
-if ((Get-Content (Join-Path $Root 'planning/phase-05/handoffs/S09-to-P06.md') -Raw) -match '(?m)^TransitionGate: Pending\r?$') {
+if ((Get-Content (Join-Path $fixture 'planning/phase-05/handoffs/S09-to-P06.md') -Raw) -match '(?m)^TransitionGate: Pending\r?$') {
     Reject-ClosureFixture 'Ready before actual post-merge receipt' 'planning/phase-05/handoffs/S09-to-P06.md' { param($t) $t.Replace('Status: Draft','Status: Ready').Replace('TransitionGate: Pending','TransitionGate: Passed') }
 }
 if ($state -match '(?m)^- Status: Done\r?$') {

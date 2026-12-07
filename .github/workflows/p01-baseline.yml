@@ -33,6 +33,8 @@ jobs:
         run: ./planning/test-phase-gates.ps1
       - name: Verify P05 Postman artifacts and mocked CSRF script
         run: node backend/postman/verify-p05.cjs
+      - name: Verify P06 Postman artifacts and mocked CSRF script
+        run: node backend/postman/verify-p06.cjs
       - name: Verify Docker smoke response parsing and rejection
         run: ./docker/test-smoke-contracts.ps1
       - name: Check whitespace in the commit
@@ -43,7 +45,7 @@ jobs:
   backend:
     name: Restore, build, tests and format
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
@@ -71,11 +73,13 @@ jobs:
           dotnet restore backend/HawalekNow.slnx --locked-mode
       - name: Build
         run: dotnet build backend/HawalekNow.slnx --configuration Release --no-restore
+      - name: Build the pinned SQL Server Full Text image for search integration tests
+        run: docker build --platform linux/amd64 --tag hawaleknow/sql-fts:p06-tests docker/sql
       - name: Start isolated SQL Server for actual migrations and transaction tests
         run: |
           p02_sql_password="Ci9!$(openssl rand -hex 24)"
           echo "::add-mask::$p02_sql_password"
-          p02_sql_image=$(sed -n 's/^FROM //p' docker/sql/Dockerfile | head -1)
+          p02_sql_image=hawaleknow/sql-fts:p06-tests
           test -n "$p02_sql_image"
           docker run --detach --name "$P02_SQL_CONTAINER" \
             --label "io.hawaleknow.test-run=${{ github.run_id }}" \

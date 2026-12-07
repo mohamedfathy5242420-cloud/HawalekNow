@@ -1,0 +1,294 @@
+{
+  "phase": "P06",
+  "authorization": "D027",
+  "baseMain": "86fba9366d14586dac956b280168929559603d30",
+  "userApproval": "Pending",
+  "v4": "Pending",
+  "p07Handoff": "Draft",
+  "checks": [
+    {
+      "name": "InitialLockedRestore",
+      "command": "dotnet restore backend/HawalekNow.slnx --locked-mode --disable-parallel",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "S01Build",
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S01Normalization",
+      "command": "dotnet test backend/tests/UnitTests/HawalekNow.UnitTests.csproj -c Release --no-build --no-restore --filter FullyQualifiedName~SearchTextTests",
+      "status": "Passed",
+      "exitCode": 0,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "S01Architecture",
+      "command": "dotnet test backend/tests/ArchitectureTests/HawalekNow.ArchitectureTests.csproj -c Release --no-build --no-restore",
+      "status": "Passed",
+      "exitCode": 0,
+      "passed": 55,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "S01Sql",
+      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchProjectionTests -Label s01-projection-retry",
+      "status": "Passed",
+      "exitCode": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "log": "tmp/p06/s01-projection-retry.log"
+    },
+    {
+      "name": "S02Build",
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S02Sql",
+      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchFullTextTests|FullyQualifiedName~SearchProjectionTests -Label s02-fulltext-retry",
+      "status": "Passed",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "log": "tmp/p06/s02-fulltext-retry.log"
+    },
+    {
+      "name": "S03Build",
+      "command": "dotnet build backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S03Sql",
+      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchRankingLearningTests -Label s03-ranking",
+      "status": "Passed",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log": "tmp/p06/s03-ranking.log"
+    },
+    {
+      "name": "S04Build",
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S04Sql",
+      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchMatchingTests|FullyQualifiedName~SearchExpressionTests -Label s04-matching",
+      "status": "Passed",
+      "exitCode": 0,
+      "integrationPassed": 1,
+      "unitPassed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": "tmp/p06/s04-matching.log"
+    },
+    {
+      "name": "S05Build",
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S05Sql",
+      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchPreciseTests|FullyQualifiedName~SearchInputTests -Label s05-precise",
+      "status": "Passed",
+      "exitCode": 0,
+      "integrationPassed": 2,
+      "unitPassed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log": "tmp/p06/s05-precise.log"
+    },
+    {
+      "name": "S06Build",
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S06Sql",
+      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchManualAreaTests|FullyQualifiedName~SearchInputTests|FullyQualifiedName~SearchPreciseTests -Label s06-manual",
+      "status": "Passed",
+      "exitCode": 0,
+      "integrationPassed": 3,
+      "unitPassed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "log": "tmp/p06/s06-manual.log"
+    },
+    {
+      "name": "S07Build",
+      "command": "dotnet build backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S07Sql",
+      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchOrderingTests|FullyQualifiedName~SearchLiveEligibilityTests -Label s07-ordering-eligibility",
+      "status": "Passed",
+      "exitCode": 0,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "log": "tmp/p06/s07-ordering-eligibility.log"
+    },
+    {
+      "name": "S08Build",
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S08Sql",
+      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchDiscoveryTests|FullyQualifiedName~SearchManualAreaTests|FullyQualifiedName~SearchPreciseTests|FullyQualifiedName~SearchOrderingTests -Label s08-discovery",
+      "status": "Passed",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "log": "tmp/p06/s08-discovery.log"
+    },
+    {
+      "name": "S09Build",
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S09Sql",
+      "command": "./tmp/p06-test.ps1 -Filter SearchPerformanceTests|SearchPaginationTests|SearchProjectionReliabilityTests|SearchRefreshConcurrencyTests|SearchFullTextTests|SearchLiveEligibilityTests|SearchDiscoveryTests|SearchPreciseTests|SearchManualAreaTests -Label s09-scope-snapshot",
+      "status": "Passed",
+      "exitCode": 0,
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "log": "tmp/p06/s09-scope-snapshot.log"
+    },
+    {
+      "name": "S10Build",
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "S10Sql",
+      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchSettings|FullyQualifiedName~SearchUnavailable|FullyQualifiedName~SearchFullTextTests|FullyQualifiedName~Architecture -Label s10-settings-retry",
+      "status": "Passed",
+      "exitCode": 0,
+      "architecture": 55,
+      "integration": 6,
+      "unit": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "attempts": [
+    {
+      "name": "InitialGitInspection",
+      "status": "Failed",
+      "reason": "Dubious ownership; corrected with per-command safe.directory; no global configuration change."
+    },
+    {
+      "name": "ReferenceExtraction",
+      "status": "Failed",
+      "reason": "Python console encoding; repeated successfully with -X utf8; original Word files unchanged."
+    },
+    {
+      "name": "S01FirstProjectionRun",
+      "status": "Unavailable",
+      "reason": "Started before build completed; old DLL matched zero new tests. Not Passed."
+    },
+    {
+      "name": "S01OverlappingBuild",
+      "status": "Failed",
+      "reason": "Four file-copy warnings from overlapping testhost; repeated sequential build completed with zero warnings/errors."
+    },
+    {
+      "name": "ParserShellProbe",
+      "status": "Failed",
+      "reason": "PowerShell native argument quoting caused sqlcmd unknown-option before SQL ran; parser verified through parameterized integration test instead."
+    },
+    {
+      "name": "S02ParserRepresentation",
+      "status": "Failed",
+      "passed": 2,
+      "failed": 1,
+      "reason": "Incorrect assumption that parser display_term equals original Arabic spelling. Compared neutral/Arabic parsers and accent modes, enabled accent sensitivity, retained actual retrieval and added a negative dotted-letter distinction case. Retry 3/0/0."
+    },
+    {
+      "name": "S04Compile",
+      "status": "Failed",
+      "exitCode": 1,
+      "reason": "LINQ range variable used reserved query keyword group, producing 19 syntax errors; renamed synonymGroup. Sequential rebuild 0 warnings/0 errors and behavior tests passed."
+    },
+    {
+      "name": "S07FixtureCompile",
+      "status": "Failed",
+      "exitCode": 1,
+      "reason": "Fixture assumed public setters/SetActive on Identity/Locations; actual APIs use EF state assignment and Locations.Edit. Corrected helper without production API changes or weakened assertions; rebuild0/0 and18 integration cases passed."
+    },
+    {
+      "name": "HistoricalP05FixtureContext",
+      "status": "Failed",
+      "exitCode": 1,
+      "reason": "Historical gate setup mixed current P06/root Pending handoff with captured P05 Ready fixture; one mutation made no change and S09-specific cases were skipped. Conditions now read fixture records; all27 P05 delivery and30 closure rejections passed on targeted retry. Original46/27/43/37 cases passed before this failure; full combined run still pending."
+    },
+    {
+      "name": "S09PlanCapture",
+      "status": "Failed",
+      "exitCode": 1,
+      "passed": 2,
+      "failed": 1,
+      "reason": "SQLClient returned actual ShowPlanXML as string rather than datatype xml. Capture now detects XML content and still requires actual runtime counters. Retry4/0/0 included real plans, paging, write-failure retry and concurrent refresh/read."
+    },
+    {
+      "name": "S09CoveringIndexExperiment",
+      "status": "Discarded",
+      "reason": "Same1000-product/3000-listing/100-branch corpus. Extending BranchId,StoreId index worsened broad Listinglogicalreads106165 to134744, retaining49950 product/branch probes. Reverted the uncommitted index and removed its two untracked experiment migration files only, with path/tracking checks; evidence retained. No application DB migration, commit history rewrite or volume deletion."
+    },
+    {
+      "name": "S10RestrictedTesthost",
+      "status": "Unavailable",
+      "reason": "Two testhost connection timeouts before executing tests in restricted local network. Stopped remaining run; reran with local networking available,55 Architecture+6 Integration+2 Unit passed."
+    },
+    {
+      "name": "P06SyntheticGateSetup",
+      "status": "Failed",
+      "exitCode": 1,
+      "reason": "Unanchored Status replacement also changed ExecutionStatus in the synthetic final-review fixture. Fixed replacement order; all30 rejection cases pass. Production records unchanged."
+    }
+  ]
+}

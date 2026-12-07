@@ -1,0 +1,66 @@
+{
+  "source": "SearchRankingLearningTests, s03-ranking TRX, 2026-12-07",
+  "queries": [
+    {
+      "query": "\"تيشرت\"",
+      "rows": [
+        {
+          "label": "ArabicCotton",
+          "rank": 16
+        },
+        {
+          "label": "MixedCotton",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "query": "\"cotton\"",
+      "rows": [
+        {
+          "label": "EnglishCotton",
+          "rank": 32
+        },
+        {
+          "label": "MixedCotton",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "query": "\"تيشرت\" AND \"cotton\"",
+      "rows": [
+        {
+          "label": "MixedCotton",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "query": "\"تيشرت\" OR \"cotton\"",
+      "rows": [
+        {
+          "label": "EnglishCotton",
+          "rank": 32
+        },
+        {
+          "label": "ArabicCotton",
+          "rank": 16
+        },
+        {
+          "label": "MixedCotton",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "query": "\"تيشرت قطن\"",
+      "rows": [
+        {
+          "label": "ArabicCotton",
+          "rank": 32
+        }
+      ]
+    }
+  ]
+}

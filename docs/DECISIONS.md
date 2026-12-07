@@ -2,6 +2,23 @@
 
 آخر تحديث: 2026-12-02
 
+## D027 إذن تنفيذ P06 كاملة حتى Draft PR
+
+Status: Approved
+ApprovalDate: 2026-12-07
+ExecutionMode: Phase
+AuthorizedPhase: P06
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P07Execution: NotAuthorized
+BaseMain: 86fba9366d14586dac956b280168929559603d30
+PredecessorAcceptance: D026
+
+أذن المستخدم بتنفيذ S01–S10 بالتتابع بعد نجاح التحقق التقني وفق D012، بما يشمل الكود والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظار CI الرأس النهائي. تحققت بوابة P05 فعليًا: PR12 merged/closed وmain وCI47068969407 عندSHA أعلاه؛ إيصال6de8c6e محفوظ على فرعP05. [مرجع البداية](../planning/phase-06/PREDECESSOR.md) يحفظ الحقائق دون إعادة دمجP05 أوكتابة تاريخها.
+
+تملك Search الإسقاط والبحث، والتواصل عبرContracts؛ أهلية المحتوى حية عند القراءة. نطاق1000م بلا توسع، ووضعArea بلا مسافة أوNearest، وListings مستقلة، وUnavailable في النهاية افتراضيًا مع إعدادAdmin مدقق. لا Analytics/Notifications/Favorites/Reports أوFrontend أوMaps أوRedis/Elasticsearch. تحفظ Word وSeed وتراخيصها وSDK والفروع والبيانات والـvolumes؛ TARGET_SCHEDULE دون تعديل أوstaging، وSQL على موارد اختبار معزولة فقط. [التصميم](../planning/phase-06/DESIGN.md) يسجل الاختيارات التقنية وحدود المعاملات.
+
+النهاية المطلوبة P06 InReview فيDraft PR واحدة، واعتماد المستخدم وV4 Pending وتسليمP07 Draft وP07 NotStarted. لاReady أوMerge أوP07. الشرح التعليمي والتجربة الشخصية مهمتان منفصلتان بعد التسليم ولا تسجلانPassed. عبارات «P06 غير مأذونة» الأقدم تاريخية قبل هذا الإذن.
 ## D026 قبول P05 تقنيًا وإغلاقها ودمج PR12 فقط
 
 Status: Approved

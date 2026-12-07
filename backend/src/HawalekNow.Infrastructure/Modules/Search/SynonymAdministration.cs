@@ -39,7 +39,18 @@ public sealed class SynonymTermConfiguration : IEntityTypeConfiguration<SynonymT
 
 public static class SearchRegistration
 {
-    public static IServiceCollection AddSearchReferenceData(this IServiceCollection services) => services.AddScoped<ISynonymAdministration, SynonymAdministration>();
+    public static IServiceCollection AddSearchReferenceData(this IServiceCollection services)
+    {
+        services.AddScoped<ISynonymAdministration, SynonymAdministration>();
+        services.AddScoped<SearchProjection>();
+        services.AddScoped<SearchMatcher>();
+        services.AddScoped<ISearchService, SearchService>();
+        services.AddScoped<ISearchSettingsService, SearchSettingsService>();
+        services.AddHostedService<SearchMaintenanceScheduler>();
+        services.AddScoped<HawalekNow.Application.Shared.Messaging.IOutboxHandler, SearchRefreshHandler>();
+        services.AddScoped<HawalekNow.Infrastructure.Shared.Messaging.ChangeOutboxInterceptor>();
+        return services;
+    }
 }
 
 public sealed class SynonymAdministration(HawalekDbContext context) : ISynonymAdministration

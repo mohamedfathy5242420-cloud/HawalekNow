@@ -1,4 +1,4 @@
-param([string]$Root = (Split-Path $PSScriptRoot -Parent))
+param([string]$Root = (Split-Path $PSScriptRoot -Parent), [string]$StatePath = 'docs/CURRENT_STATE.md', [switch]$AllowAuthorizedP06)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 function Read-P05($path) { Get-Content -LiteralPath (Join-Path $Root $path) -Raw }
@@ -9,7 +9,7 @@ function P05-Field($text, $name, $prefix = '') {
     $values[0].Groups[1].Value
 }
 function P05-Expect($text, $name, $expected, $prefix = '') { P05-Require ((P05-Field $text $name $prefix) -eq $expected) "Invalid P05 $name" }
-$state = Read-P05 'docs/CURRENT_STATE.md'
+$state = Read-P05 $StatePath
 $accepted = $state -match '(?m)^- AcceptanceDecision: D026\r?$'
 $approval = if ($accepted) { 'Approved' } else { 'Pending' }
 foreach ($pair in @(@('Phase','P05'), @('ExecutionAuthorization','D023'), @('ExecutionMode','Phase'), @('UserApproval',$approval), @('ReviewStatus',$approval), @('V4',$approval), @('P06Status','NotStarted'), @('BaseMain','01dc8f631add967852cc134cb0113967845a75e3'), @('UserScalarReview','Deferred'), @('UserPostmanReview','Deferred'), @('EducationalWalkthrough','Deferred'))) { P05-Expect $state $pair[0] $pair[1] '- ' }
@@ -83,7 +83,12 @@ if ($status -in @('InReview','Done')) {
         foreach ($pair in @(@('Status',$status), @('UserApproval',$approval), @('ReviewStatus',$approval), @('V4',$approval), @('UserScalarReview','Deferred'), @('UserPostmanReview','Deferred'), @('EducationalWalkthrough','Deferred'))) { P05-Expect $document $pair[0] $pair[1] }
     }
 }
-if ($accepted -or $status -eq 'Done') { & (Join-Path $PSScriptRoot 'verify-p05-closure.ps1') -Root $Root }
+if ($accepted -or $status -eq 'Done') { & (Join-Path $PSScriptRoot 'verify-p05-closure.ps1') -Root $Root -StatePath $StatePath -AllowAuthorizedP06:$AllowAuthorizedP06 }
 $future = Join-Path $Root 'planning/phase-06'
-P05-Require (-not (Test-Path $future) -or @(Get-ChildItem $future -File -Recurse).Count -eq 0) 'P06 execution is not authorized.'
-Write-Output "PASS: D023 and verified P04 merge; P05 $stepId $status; approval/V4 $approval; P06 not started. Recorded evidence only."
+if ($AllowAuthorizedP06) {
+    P05-Require ($accepted -and $status -eq 'Done') 'P06 requires approved and closed P05.'
+    & (Join-Path $PSScriptRoot 'verify-p06-predecessor.ps1') -Root $Root
+} else {
+    P05-Require (-not (Test-Path $future) -or @(Get-ChildItem $future -File -Recurse).Count -eq 0) 'P06 execution is not authorized.'
+}
+Write-Output "PASS: historical D023/P05 $stepId $status; approval/V4 $approval; authorized P06 continuation=$AllowAuthorizedP06. Recorded evidence only."
