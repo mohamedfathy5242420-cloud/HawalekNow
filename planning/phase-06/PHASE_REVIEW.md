@@ -1,6 +1,6 @@
 # مراجعة P06 — البحث والاكتشاف المحلي
 
-Status: InProgress
+Status: InReview
 UserApproval: Pending
 ReviewStatus: Pending
 V4: Pending
@@ -11,20 +11,31 @@ EducationalWalkthrough: Deferred
 P07Status: NotStarted
 P07Handoff: Draft
 
-نفذت S01–S10 بالتتابع بعد فحوصها التقنية: تطبيع وإسقاط مستقل، Full Text فعلي وعربي/إنجليزي، مرادفات آمنة وأوزان الاسم، نطاق geography شامل1000متر بلا توسع ومنطقةيدوية بلا مسافة، ترتيب وتوافر ثابتان، تبويباتمميزة وListing مستقل لكلفرع، pagination20/50 وقياسات وخطط، وإعدادAdmin محفوظ وAudit ذري.
+نفذت S01–S10 بالتتابع بعد فحوصها التقنية: تطبيع وإسقاط مستقل، Full Text فعلي وعربي/إنجليزي، مرادفات آمنة وأوزان الاسم، نطاق geography شامل 1000 متر بلا توسع ومنطقةيدوية بلا مسافة، ترتيب وتوافر ثابتان، تبويباتمميزة و Listing مستقل لكلفرع، pagination20/50 وقياسات وخطط، وإعداد Admin محفوظ و Audit ذري.
 
 ## الأدلة والنطاق
 
 [التصميم](DESIGN.md)، [خطوات التنفيذ](steps/S01.md)، [Learning checkpoint](LEARNING_CHECKPOINT.md)، [قياسات الأداء](PERFORMANCE.md)، [سجل الفحوص والمحاولات](verification.json)، [دليل التشغيل](../../backend/SEARCH_OPERATIONS.md)، [التقرير](DELIVERY_REPORT.md)، [فهرس الملفات](FILE_INDEX.md).
 
-Search تملكالإسقاط والاستعلام والإعداد فقط؛ الوحداتالأصلية تملكبياناتها وعقودالقراءة. الأهليةتفحصحية قبلpaging حتىمعفهرسمتأخر. لاAnalytics أوNotifications أوFavorites أوReports أوP07 أوFrontend أوRedis/Elasticsearch.
+Search تملكالإسقاط والاستعلام والإعداد فقط؛ الوحداتالأصلية تملكبياناتها وعقودالقراءة. الأهليةتفحصحية قبل paging حتىمعفهرسمتأخر. لا Analytics أو Notifications أو Favorites أو Reports أو P07 أو Frontend أو Redis/Elasticsearch.
 
 ## التحقق والمراجعة
 
-الفحوص الجديدة الفعلية مسجلةبالأمر وexitcode والعدد فيverification.json. نتائجP05 فيpredecessor تاريخية منفصلة، وإعادةفحصGitHub قبلإنشاءالفرع مسجلة. لايعدأيPending أوUnavailable أوتشغيلصفرmatchingtests نجاحًا. الفشل والإصلاح وتجربةالفهرسالمستبعدة مسجلون.
+الفحوص الجديدة الفعلية مسجلةبالأمر و exitcode والعدد في verification.json. نتائج P05 في predecessor تاريخية منفصلة، وإعادةفحص GitHub قبلإنشاءالفرع مسجلة. لايعدأي Pending أو Unavailable أوتشغيلصفر matchingtests نجاحًا. الفشل والإصلاح وتجربةالفهرسالمستبعدة مسجلون.
 
 ## القيود والتجربة البشرية
 
-FTSغيرمتزامن وfull refresh لهحدودأداءوذاكرة وأقفال موثقة. لاSLA أوقياسإنتاجي. النموذجالمقاس1000منتج/3000Listing/100فرع، ولايغطيأشجارمرادفاتوتصنيفاتكبيرة. pagesoffset قدتتحركمعالتغييرات بينالطلبات. لاcache يحتاجإبطالًا؛ NoStore والإعداد والمرادفات تقرأمنSQL لكلطلب.
+FTS غيرمتزامن و full refresh لهحدودأداءوذاكرة وأقفال موثقة. لا SLA أوقياسإنتاجي. النموذجالمقاس 1000 منتج/3000Listing/100 فرع، ولايغطيأشجارمرادفاتوتصنيفاتكبيرة. pagesoffset قدتتحركمعالتغييرات بينالطلبات. لا cache يحتاجإبطالًا؛ NoStore والإعداد والمرادفات تقرأمن SQL لكلطلب.
 
-الشرحالتعليميالتفصيلي والتجربةالشخصية بـScalar/Postman مهمتانمنفصلتان Deferred، ومراجعةLearningالبشريةPending. اعتمادP06 وV4 Pending. المخرجDraft PR واحدة فقط؛ لاReady أوMerge أوبدءP07.
+الشرحالتعليميالتفصيلي والتجربةالشخصية بـ Scalar/Postman مهمتانمنفصلتان Deferred ، ومراجعة Learning البشرية Pending. اعتماد P06 و V4 Pending. المخرج Draft PR واحدة فقط؛ لا Ready أو Merge أوبدء P07.
+
+أدلة التسليم الجديدة: 890 اختبارًا في CI (55 Architecture + 561 Integration + 274 Unit)، دون فشل أو تخط أو fixture failure. locked restore و Release Build0/0 و Format ، وبوابات 240 حالةرفض (180 أصلية+30 إغلاق P05+30P06)، و Postman39+9 و Docker context/runtime/storage نجحت.
+
+
+DeliverySourceHead: 6802ccc3f947ac8f66521cc501c0c619f2270078
+PR: https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/13
+SourceCI: https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47910836700
+
+الدليل أعلاه يخص مصدر التنفيذ 6802ccc ؛ رأس تحديث وثائق الأدلة يُفحص مستقلًا بعد Push ويظهر في Checks ووصف Draft PR والتقرير النهائي، دوننسبة CI قديمةإلىرأسجديد.
+
+نجح الفحص الشامل المحلي أيضًا قبل حفظ وثائق الأدلة: 890/890 (55 Architecture +561 Integration +274 Unit)، بصفر فشل أوتخط أوfixture failure، على نفس مصدر6802ccc. إيصال CI مستقل ومحدد بالرأس ورقم التشغيل، والنتيجتان محفوظتان فيtest-summary.json.

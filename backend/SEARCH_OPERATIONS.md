@@ -1,10 +1,10 @@
 # تشغيل وتجربة بحث P06
 
-تنفيذ P06 مأذون بـD027؛ التسليم InReview فيDraft PR، واعتماد المستخدم وV4 Pending، وP07 Draft/NotStarted. الشرح التفصيلي والتجربة الشخصية بـScalar/Postman Deferred؛ الفحوص الآلية لا تمثلهما.
+تنفيذ P06 مأذون بـ D027 ؛ التسليم InReview في Draft PR ، واعتماد المستخدم و V4 Pending ، و P07 Draft/NotStarted. الشرح التفصيلي والتجربة الشخصية بـ Scalar/Postman Deferred ؛ الفحوص الآلية لا تمثلهما.
 
-ابدأ من [إعدادAPI المحلي](README.md) و[CI](CI.md). لا تطبقMigrations على قاعدة التطبيق الأصلية دون إذن مستقل. الاختبارات تنشئ قواعد عشوائية جديدةHN_P02_Test_GUID على SQL اختبار مستقل وDatabase=master، وتتحقق منملكيتها قبلحذف قاعدةالاختبار فقط. لاreset أوprune أوحذفvolumes.
+ابدأ من [إعداد API المحلي](README.md) و[CI](CI.md). لا تطبق Migrations على قاعدة التطبيق الأصلية دون إذن مستقل. الاختبارات تنشئ قواعد عشوائية جديدة HN_P02_Test_GUID على SQL اختبار مستقل و Database=master ، وتتحقق منملكيتها قبلحذف قاعدةالاختبار فقط. لا reset أو prune أوحذف volumes.
 
-لإعادة التحقق جهّز SQL من [الصورة المثبتة](../docker/sql/Dockerfile) مع FTS وMailpit منفصلين، بأسماء ومنافذ وvolume جديدة. احتفظ بكلمة مرور عشوائية في ملف محلي مستبعد منGit، دونطباعتها. السكربت التالي لا يبدأ أو يوقف أو يرحّل أي قاعدة موجودة؛ يقرأ إعدادًا محليًا بالشكل `{ "connection": "<isolated SQL;Database=master>", "smtpPort": 6457, "httpPort": 6458 }` أو متغيراتHAWALEKNOW_TEST_* كمافيCI. منافذ المثال منجلسةP06 وليست ضمانًا لخدمات فعالة مستقبلًا.
+لإعادة التحقق جهّز SQL من [الصورة المثبتة](../docker/sql/Dockerfile) مع FTS و Mailpit منفصلين، بأسماء ومنافذ و volume جديدة. احتفظ بكلمة مرور عشوائية في ملف محلي مستبعد من Git ، دونطباعتها. السكربت التالي لا يبدأ أو يوقف أو يرحّل أي قاعدة موجودة؛ يقرأ إعدادًا محليًا بالشكل `{ "connection": "<isolated SQL;Database=master>", "smtpPort": 6457, "httpPort": 6458 }` أو متغيرات HAWALEKNOW_TEST_* كمافي CI. منافذ المثال منجلسة P06 وليست ضمانًا لخدمات فعالة مستقبلًا.
 
 ```powershell
 ./backend/test-search.ps1 -SettingsFile ./tmp/p06/services.private.json
@@ -16,23 +16,23 @@ dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore
 ./planning/test-phase-gates.ps1
 ```
 
-لتجربة HTTP، استخدم قاعدة مراجعة جديدة تملكها ومحددة بالاسم؛ رحّلها صراحة بأداةEF بعدمراجعةConnectionString حسبدليلREADME، ثمشغّلAPI علىHTTPS موثوق وBackground:Enabled=true. لا تشغّلAPI علىقواعدfixture التي ينهيهاالاختبار. حضّرMerchant مؤكدًا وApproved وStore/Branch مؤهلين مع geography SRID4326 ومسارمنطقةنشط عبرP04، ومنتجPublished بصورةصحيحة وListing بسعروتوافر عبرP05. لاseed تجاري جديد فيP06 ولاحسابAdmin إنتاجي افتراضي.
+لتجربة HTTP ، استخدم قاعدة مراجعة جديدة تملكها ومحددة بالاسم؛ رحّلها صراحة بأداة EF بعدمراجعة ConnectionString حسبدليل README ، ثمشغّل API على HTTPS موثوق و Background:Enabled=true. لا تشغّل API علىقواعد fixture التي ينهيهاالاختبار. حضّر Merchant مؤكدًا و Approved و Store/Branch مؤهلين مع geography SRID4326 ومسارمنطقةنشط عبر P04 ، ومنتج Published بصورةصحيحة و Listing بسعروتوافر عبر P05. لا seed تجاري جديد في P06 ولاحساب Admin إنتاجي افتراضي.
 
-فيDevelopment افتح `/scalar/v1` و`/openapi/v1.json`؛ OpenAPI يصفالأنواعوالنطاقوالـCSRF والإعداد. استورد [P06 collection](postman/HawalekNow.P06.postman_collection.json) و[environment](postman/HawalekNow.P06.Local.postman_environment.json). شغّلCookie jar وتحقق الشهادة، واضبط الإحداثيات قربفرعك وAreaId الحقيقي وكلماتالمنتجات وبياناتAdmin الاختبار المحلية؛ كلماتالمرور الافتراضية فارغة. collection تجيبCSRF حديثًا قبلأيmutation ولا ترسلها للبحثGET.
+في Development افتح `/scalar/v1` و`/openapi/v1.json`؛ OpenAPI يصفالأنواعوالنطاقوالـ CSRF والإعداد. استورد [P06 collection](postman/HawalekNow.P06.postman_collection.json) و[environment](postman/HawalekNow.P06.Local.postman_environment.json). شغّل Cookie jar وتحقق الشهادة، واضبط الإحداثيات قربفرعك و AreaId الحقيقي وكلماتالمنتجات وبيانات Admin الاختبار المحلية؛ كلماتالمرور الافتراضية فارغة. collection تجيب CSRF حديثًا قبلأي mutation ولا ترسلها للبحث GET.
 
 | الطلب | المتوقع مع بيانات صالحة |
 | --- | --- |
-| `GET /api/v1/search?text=تيشرت&latitude=0&longitude=0` | Products/Stores/Categories مميزة داخل1000متر فقط؛20نتيجةلكلtab، النطاقPrecise |
+| `GET /api/v1/search?text=تيشرت&latitude=0&longitude=0` | Products/Stores/Categories مميزة داخل 1000 متر فقط؛ 20 نتيجةلكل tab ، النطاق Precise |
 | `GET /api/v1/search/products?text=cotton&latitude=0&longitude=0&sort=PriceAscending` | Listing لكلفرع بسعروتوافرومسافةمستقلة؛ غيرالمتوفر فيالنهاية |
-| `GET /api/v1/search?text=cotton&areaId=<guid>&kind=Products` | المنطقةالمختارةفقط، بلاdistanceMeters أوradiusMeters |
-| نفسArea مع`sort=Nearest` أو`pageSize=51` | 400ProblemDetails آمنة |
-| `GET /api/v1/admin/search/settings` | Adminمؤكدونشط فقط؛ showUnavailable=true افتراضيًا وrowVersion |
-| `PUT /api/v1/admin/search/settings` | HTTPS/Cookie/CSRF وJSONبـshowUnavailable وrowVersion وreason؛200 معversionجديدة،409للقديمة،401/403لغيرالمصرح |
+| `GET /api/v1/search?text=cotton&areaId=<guid>&kind=Products` | المنطقةالمختارةفقط، بلا distanceMeters أو radiusMeters |
+| نفس Area مع`sort=Nearest` أو`pageSize=51` | 400ProblemDetails آمنة |
+| `GET /api/v1/admin/search/settings` | Admin مؤكدونشط فقط؛ showUnavailable=true افتراضيًا و rowVersion |
+| `PUT /api/v1/admin/search/settings` | HTTPS/Cookie/CSRF و JSON بـ showUnavailable و rowVersion و reason ؛ 200 مع version جديدة، 409 للقديمة، 401/403 لغيرالمصرح |
 
-مثالPUT: `{ "showUnavailable": false, "rowVersion": "<from GET>", "reason": "مراجعة ظهور غير المتوفر" }`. كرّرالبحث وصفحتهالثانية قبلوبعد؛الإخفاء يسبقpagination ويغيرHasMore بلاreindex. أعدtrue بالـversionالجديدة لاستعادةالوضعالافتراضي. الإعداد يخصنتائجالبحث، ولايغيّرCatalog availability أوتفاصيلالمنتجالمباشرة.
+مثال PUT: `{ "showUnavailable": false, "rowVersion": "<from GET>", "reason": "مراجعة ظهور غير المتوفر" }`. كرّرالبحث وصفحتهالثانية قبلوبعد؛الإخفاء يسبق pagination ويغير HasMore بلا reindex. أعد true بالـ version الجديدة لاستعادةالوضعالافتراضي. الإعداد يخصنتائجالبحث، ولايغيّر Catalog availability أوتفاصيلالمنتجالمباشرة.
 
-العبارات آمنة ومقيدة:1–160حرفًا،حد12كلمة و40حرفًاللكلمة. العلاماتوالتشكيل تطبع للبحث فقط،والنصالأصلي محفوظ. المرادفاتالإداريةالنشطة تطبق مباشرة؛ اسم المنتج أعلىوزنًا. لا تُرسلSQL أوصيغةCONTAINS خام. كلماتغيرمطابقة أوخارجالنطاق تعيدصفحاتفارغة دونتوسيع.
+العبارات آمنة ومقيدة:1–160 حرفًا،حد 12 كلمة و 40 حرفًاللكلمة. العلاماتوالتشكيل تطبع للبحث فقط،والنصالأصلي محفوظ. المرادفاتالإداريةالنشطة تطبق مباشرة؛ اسم المنتج أعلىوزنًا. لا تُرسل SQL أوصيغة CONTAINS خام. كلماتغيرمطابقة أوخارجالنطاق تعيدصفحاتفارغة دونتوسيع.
 
-تحديثالمصادر يحفظنيةSearch.Refresh.v1 مشفرة فينفسSaveChanges. Outboxيعيدالمحاولةحتى10، ومهمةsearch-reconcile-v1 كل5دقائق وعندالبدء علىqueue=search مع5إعادات. Projectionتحدثذريًا تحتexclusive applock وFTSيلحقلاحقًا؛خلالالتأخر تفحصالأهليةالحية وتمنعDraft/Trash/Hide/الحساباتغيرالمؤهلة. قدتتأخرالإضافاتأوالنصوصالجديدة حتىالمعالجةوالـpopulation. عندالفشل راجعstate/attempts وfailurecode الآمنة فيOutbox دونطباعةprotectedpayload أوالأسرار أوإحداثياتالمستخدم؛لاendpointعام لإعادةالبناء ولاHangfireDashboardمفتوح.
+تحديثالمصادر يحفظنية Search.Refresh.v1 مشفرة فينفس SaveChanges. Outbox يعيدالمحاولةحتى 10 ، ومهمة search-reconcile-v1 كل 5 دقائق وعندالبدء على queue=search مع 5 إعادات. Projection تحدثذريًا تحت exclusive applock و FTS يلحقلاحقًا؛خلالالتأخر تفحصالأهليةالحية وتمنع Draft/Trash/Hide/الحساباتغيرالمؤهلة. قدتتأخرالإضافاتأوالنصوصالجديدة حتىالمعالجةوالـ population. عندالفشل راجع state/attempts و failurecode الآمنة في Outbox دونطباعة protectedpayload أوالأسرار أوإحداثياتالمستخدم؛لا endpoint عام لإعادةالبناء ولا HangfireDashboard مفتوح.
 
-لاcache لنتائجالبحث أوالإعداد أوالمرادفات وHTTP NoStore؛ لذلك لاRedis أوإبطالcache مطلوب. [الأداء](../planning/phase-06/PERFORMANCE.md) يشرحfull refresh وحدودالذاكرةوالأقفالوالبياناتالمقاسة. لاSLA إنتاجي. [Learning checkpoint](../planning/phase-06/LEARNING_CHECKPOINT.md) يحتويأمثلةRANKفعلية؛الجلسةالبشريةمنفصلة.
+لا cache لنتائجالبحث أوالإعداد أوالمرادفات و HTTP NoStore ؛ لذلك لا Redis أوإبطال cache مطلوب. [الأداء](../planning/phase-06/PERFORMANCE.md) يشرح full refresh وحدودالذاكرةوالأقفالوالبياناتالمقاسة. لا SLA إنتاجي. [Learning checkpoint](../planning/phase-06/LEARNING_CHECKPOINT.md) يحتويأمثلة RANK فعلية؛الجلسةالبشريةمنفصلة.

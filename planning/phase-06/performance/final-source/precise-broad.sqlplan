@@ -1,0 +1,1530 @@
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.5015.4">
+  <BatchSequence>
+    <Batch>
+      <Statements>
+        <StmtSimple StatementText="SELECT [s].[Id] AS [ProductId], [p4].[Id] AS [ListingId], [h1].[StoreId], [h1].[BranchId], [s].[CategoryId], [s].[Name], [h1].[StoreName], [h1].[BranchName], [h1].[AreaId], [p4].[Price], CAST([p4].[Availability] AS int) AS [Availability], CASE&#xD;&#xA;    WHEN [s].[LastUpdatedAt] &gt; [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]&#xD;&#xA;    ELSE [p4].[LastUpdatedAt]&#xD;&#xA;END AS [LastUpdatedAt], [h1].[DistanceMeters], [h0].[Score]&#xD;&#xA;FROM [search].[Documents] AS [d]&#xD;&#xA;INNER JOIN (&#xD;&#xA;    SELECT [h].[DocumentId], MAX([h].[Score]) AS [Score]&#xD;&#xA;    FROM (&#xD;&#xA;        SELECT COALESCE(n.[KEY],b.[KEY]) AS DocumentId,&#xD;&#xA;               CASE WHEN n.[RANK] IS NULL THEN 0 ELSE 1000000+n.[RANK]*4 END+COALESCE(b.[RANK],0) AS Score&#xD;&#xA;        FROM CONTAINSTABLE(search.Documents,NameText,@p0,LANGUAGE 0) n&#xD;&#xA;        FULL OUTER JOIN CONTAINSTABLE(search.Documents,SearchText,@p1,LANGUAGE 0) b ON b.[KEY]=n.[KEY]&#xD;&#xA;    ) AS [h]&#xD;&#xA;    GROUP BY [h].[DocumentId]&#xD;&#xA;) AS [h0] ON [d].[Id] = [h0].[DocumentId]&#xD;&#xA;INNER JOIN (&#xD;&#xA;    SELECT [p].[Id], [p].[CategoryId], [p].[LastUpdatedAt], [p].[Name], [p].[StoreId], [c].[ActivityId]&#xD;&#xA;    FROM [catalog].[Products] AS [p]&#xD;&#xA;    INNER JOIN [catalog].[Categories] AS [c] ON [p].[CategoryId] = [c].[Id]&#xD;&#xA;    WHERE [p].[Status] = 2 AND [p].[DeletedAt] IS NULL AND [p].[IsHidden] = CAST(0 AS bit) AND [p].[CategoryId] IS NOT NULL AND (&#xD;&#xA;        SELECT COUNT(*)&#xD;&#xA;        FROM [catalog].[ProductImages] AS [p0]&#xD;&#xA;        WHERE [p].[Id] = [p0].[ProductId]) &gt;= 1 AND (&#xD;&#xA;        SELECT COUNT(*)&#xD;&#xA;        FROM [catalog].[ProductImages] AS [p1]&#xD;&#xA;        WHERE [p].[Id] = [p1].[ProductId]) &lt;= 5 AND (&#xD;&#xA;        SELECT COUNT(*)&#xD;&#xA;        FROM [catalog].[ProductImages] AS [p2]&#xD;&#xA;        WHERE [p].[Id] = [p2].[ProductId] AND [p2].[IsPrimary] = CAST(1 AS bit)) = 1 AND EXISTS (&#xD;&#xA;        SELECT 1&#xD;&#xA;        FROM [catalog].[ProductListings] AS [p3]&#xD;&#xA;        WHERE [p3].[ProductId] = [p].[Id])&#xD;&#xA;) AS [s] ON [d].[SourceId] = [s].[Id]&#xD;&#xA;INNER JOIN [catalog].[ProductListings] AS [p4] ON [s].[Id] = [p4].[ProductId]&#xD;&#xA;INNER JOIN (&#xD;&#xA;    SELECT StoreId,ActivityId,StoreName,BranchId,BranchName,AreaId,DistanceMeters&#xD;&#xA;    FROM OPENJSON(@p2) WITH(&#xD;&#xA;        StoreId uniqueidentifier '$.StoreId',&#xD;&#xA;        ActivityId uniqueidentifier '$.ActivityId',&#xD;&#xA;        StoreName nvarchar(200) '$.StoreName',&#xD;&#xA;        BranchId uniqueidentifier '$.BranchId',&#xD;&#xA;        BranchName nvarchar(200) '$.BranchName',&#xD;&#xA;        AreaId uniqueidentifier '$.AreaId',&#xD;&#xA;        DistanceMeters float '$.DistanceMeters')&#xD;&#xA;) AS [h1] ON [p4].[BranchId] = [h1].[BranchId] AND [p4].[StoreId] = [h1].[StoreId]&#xD;&#xA;WHERE [d].[Kind] = N'Product' AND [s].[StoreId] = [p4].[StoreId] AND [s].[ActivityId] = [h1].[ActivityId] AND [s].[CategoryId] = @categoryIds1&#xD;&#xA;ORDER BY CASE&#xD;&#xA;    WHEN [p4].[Availability] = 3 THEN 1&#xD;&#xA;    ELSE 0&#xD;&#xA;END, [h0].[Score] DESC, [h1].[DistanceMeters], CAST([p4].[Availability] AS int), CASE&#xD;&#xA;    WHEN [s].[LastUpdatedAt] &gt; [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]&#xD;&#xA;    ELSE [p4].[LastUpdatedAt]&#xD;&#xA;END DESC, [s].[Id], [h1].[BranchId], [p4].[Id]&#xD;&#xA;OFFSET @p4 ROWS FETCH NEXT @p5 ROWS ONLY" StatementId="1" StatementCompId="3" StatementType="SELECT" StatementSqlHandle="0x09006EA85BD3643A09A6A5D1F3C04B2E0BB40000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="0" StatementParameterizationType="1" RetrievedFromCache="true" StatementSubTreeCost="0.849818" StatementEstRows="21" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x8C42CC2CB0198D3C" QueryPlanHash="0xC39F804EF4B6CAA4" StatementOptmEarlyAbortReason="TimeOut" CardinalityEstimationModelVersion="170">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"></StatementSetOptions>
+          <QueryPlan DegreeOfParallelism="1" MemoryGrant="13544" CachedPlanSize="424" CompileTime="101" CompileCPU="86" CompileMemory="3160">
+            <MemoryGrantInfo SerialRequiredMemory="6656" SerialDesiredMemory="13544" RequiredMemory="6656" DesiredMemory="13544" RequestedMemory="13544" GrantWaitTime="0" MaxQueryMemory="275152" GrantedMemory="13544" MaxUsedMemory="3920" LastRequestedMemory="0" IsMemoryGrantFeedbackAdjusted="Yes: Percentile Adjusting"></MemoryGrantInfo>
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="17476" EstimatedPagesCached="13107" EstimatedAvailableDegreeOfParallelism="6" MaxCompileMemory="876192"></OptimizerHardwareDependentProperties>
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.97" ModificationCount="0" SamplingPercent="100" Statistics="[IX_ProductListings_ProductId_BranchId]" Table="[ProductListings]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:22.20" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Documents_Kind_SourceId]" Table="[Documents]" Schema="[search]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:22.46" ModificationCount="0" SamplingPercent="100" Statistics="[PK_ProductListings]" Table="[ProductListings]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:22.24" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_3F115E1A]" Table="[Documents]" Schema="[search]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.96" ModificationCount="0" SamplingPercent="100" Statistics="[IX_ProductImages_ProductId]" Table="[ProductImages]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.92" ModificationCount="0" SamplingPercent="100" Statistics="[IX_ProductImages_ProductId_Position]" Table="[ProductImages]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:22.39" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000003_367C1819]" Table="[ProductListings]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.91" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000011_29221CFB]" Table="[Products]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:15" ModificationCount="0" SamplingPercent="100" Statistics="[IX_ProductListings_ProductId_StoreId]" Table="[ProductListings]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:04.18" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Categories]" Table="[Categories]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.34" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Products_CategoryId]" Table="[Products]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.89" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_0000000B_29221CFB]" Table="[Products]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.36" ModificationCount="0" SamplingPercent="100" Statistics="[AK_Products_Id_StoreId]" Table="[Products]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:22.43" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_71D1E811]" Table="[Categories]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.93" ModificationCount="0" SamplingPercent="100" Statistics="[IX_ProductImages_DisplayKey]" Table="[ProductImages]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.88" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000007_29221CFB]" Table="[Products]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.35" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Products_StoreId]" Table="[Products]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.94" ModificationCount="0" SamplingPercent="100" Statistics="[IX_ProductImages_ThumbnailKey]" Table="[ProductImages]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:14.99" ModificationCount="0" SamplingPercent="100" Statistics="[IX_ProductListings_BranchId_StoreId]" Table="[ProductListings]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:18.11" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Documents]" Table="[Documents]" Schema="[search]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+            </OptimizerStatsUsage>
+            <WaitStats>
+              <Wait WaitType="RESERVED_MEMORY_ALLOCATION_EXT" WaitTimeMs="8" WaitCount="798"></Wait>
+              <Wait WaitType="MEMORY_ALLOCATION_EXT" WaitTimeMs="6" WaitCount="487"></Wait>
+            </WaitStats>
+            <QueryTimeStats ElapsedTime="77" CpuTime="77"></QueryTimeStats>
+            <RelOp NodeId="0" PhysicalOp="Top" LogicalOp="Top" EstimateRows="21" EstimateIO="0" EstimateCPU="2.1e-06" AvgRowSize="747" EstimatedTotalSubtreeCost="0.849818" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Column="Expr1003"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Id"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Price"></ColumnReference>
+                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreId"></ColumnReference>
+                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreName"></ColumnReference>
+                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchId"></ColumnReference>
+                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchName"></ColumnReference>
+                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="AreaId"></ColumnReference>
+                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="DistanceMeters"></ColumnReference>
+                <ColumnReference Column="Expr1018"></ColumnReference>
+                <ColumnReference Column="Expr1019"></ColumnReference>
+              </OutputList>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="21" Batches="0" ActualElapsedms="62" ActualCPUms="62" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+              </RunTimeInformation>
+              <Top RowCount="0" IsPercent="0" WithTies="0">
+                <OffsetExpression>
+                  <ScalarOperator ScalarString="CONVERT_IMPLICIT(bigint,[@p4],0)">
+                    <Identifier>
+                      <ColumnReference Column="ConstExpr1023">
+                        <ScalarOperator>
+                          <Convert DataType="bigint" Style="0" Implicit="1">
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Column="@p4"></ColumnReference>
+                              </Identifier>
+                            </ScalarOperator>
+                          </Convert>
+                        </ScalarOperator>
+                      </ColumnReference>
+                    </Identifier>
+                  </ScalarOperator>
+                </OffsetExpression>
+                <TopExpression>
+                  <ScalarOperator ScalarString="CONVERT_IMPLICIT(bigint,[@p5],0)">
+                    <Identifier>
+                      <ColumnReference Column="ConstExpr1022">
+                        <ScalarOperator>
+                          <Convert DataType="bigint" Style="0" Implicit="1">
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Column="@p5"></ColumnReference>
+                              </Identifier>
+                            </ScalarOperator>
+                          </Convert>
+                        </ScalarOperator>
+                      </ColumnReference>
+                    </Identifier>
+                  </ScalarOperator>
+                </TopExpression>
+                <RelOp NodeId="2" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="21" EstimateRowsWithoutRowGoal="211.497" EstimateIO="0.0112613" EstimateCPU="0.00264937" AvgRowSize="784" EstimatedTotalSubtreeCost="0.849816" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                    <ColumnReference Column="Expr1003"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Id"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Price"></ColumnReference>
+                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreId"></ColumnReference>
+                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreName"></ColumnReference>
+                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchId"></ColumnReference>
+                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchName"></ColumnReference>
+                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="AreaId"></ColumnReference>
+                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="DistanceMeters"></ColumnReference>
+                    <ColumnReference Column="Expr1018"></ColumnReference>
+                    <ColumnReference Column="Expr1019"></ColumnReference>
+                    <ColumnReference Column="Expr1020"></ColumnReference>
+                  </OutputList>
+                  <MemoryFractions Input="0.285714" Output="1"></MemoryFractions>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="21" Batches="0" ActualElapsedms="62" ActualCPUms="62" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="0" ActualExecutions="1" InputMemoryGrant="2480" OutputMemoryGrant="7016" UsedMemoryGrant="464" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                  </RunTimeInformation>
+                  <Sort Distinct="0">
+                    <OrderBy>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Column="Expr1020"></ColumnReference>
+                      </OrderByColumn>
+                      <OrderByColumn Ascending="0">
+                        <ColumnReference Column="Expr1003"></ColumnReference>
+                      </OrderByColumn>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="DistanceMeters"></ColumnReference>
+                      </OrderByColumn>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Column="Expr1018"></ColumnReference>
+                      </OrderByColumn>
+                      <OrderByColumn Ascending="0">
+                        <ColumnReference Column="Expr1019"></ColumnReference>
+                      </OrderByColumn>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                      </OrderByColumn>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                      </OrderByColumn>
+                    </OrderBy>
+                    <RelOp NodeId="3" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="211.497" EstimateRowsWithoutRowGoal="211.497" EstimateIO="0" EstimateCPU="2.11497e-05" AvgRowSize="784" EstimatedTotalSubtreeCost="0.835906" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                        <ColumnReference Column="Expr1003"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Id"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Price"></ColumnReference>
+                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreId"></ColumnReference>
+                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreName"></ColumnReference>
+                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchId"></ColumnReference>
+                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchName"></ColumnReference>
+                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="AreaId"></ColumnReference>
+                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="DistanceMeters"></ColumnReference>
+                        <ColumnReference Column="Expr1018"></ColumnReference>
+                        <ColumnReference Column="Expr1019"></ColumnReference>
+                        <ColumnReference Column="Expr1020"></ColumnReference>
+                      </OutputList>
+                      <ComputeScalar>
+                        <DefinedValues>
+                          <DefinedValue>
+                            <ColumnReference Column="Expr1019"></ColumnReference>
+                            <ScalarOperator ScalarString="CASE WHEN [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[LastUpdatedAt] as [p].[LastUpdatedAt]&gt;[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductListings].[LastUpdatedAt] as [p4].[LastUpdatedAt] THEN [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[LastUpdatedAt] as [p].[LastUpdatedAt] ELSE [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductListings].[LastUpdatedAt] as [p4].[LastUpdatedAt] END">
+                              <IF>
+                                <Condition>
+                                  <ScalarOperator>
+                                    <Compare CompareOp="GT">
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="LastUpdatedAt"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                    </Compare>
+                                  </ScalarOperator>
+                                </Condition>
+                                <Then>
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                </Then>
+                                <Else>
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="LastUpdatedAt"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                </Else>
+                              </IF>
+                            </ScalarOperator>
+                          </DefinedValue>
+                        </DefinedValues>
+                        <RelOp NodeId="4" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="211.497" EstimateIO="0" EstimateCPU="0.00625123" AvgRowSize="794" EstimatedTotalSubtreeCost="0.835885" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                          <OutputList>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                            <ColumnReference Column="Expr1003"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Id"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Price"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="LastUpdatedAt"></ColumnReference>
+                            <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreId"></ColumnReference>
+                            <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreName"></ColumnReference>
+                            <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchId"></ColumnReference>
+                            <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchName"></ColumnReference>
+                            <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="AreaId"></ColumnReference>
+                            <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="DistanceMeters"></ColumnReference>
+                            <ColumnReference Column="Expr1018"></ColumnReference>
+                            <ColumnReference Column="Expr1020"></ColumnReference>
+                          </OutputList>
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="1498" Batches="0" ActualElapsedms="57" ActualCPUms="57" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                          </RunTimeInformation>
+                          <NestedLoops Optimized="0">
+                            <Predicate>
+                              <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Categories].[ActivityId] as [c].[ActivityId]=OPENJSON_EXPLICIT.[ActivityId]">
+                                <Compare CompareOp="EQ">
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Categories]" Alias="[c]" Column="ActivityId"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="ActivityId"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                </Compare>
+                              </ScalarOperator>
+                            </Predicate>
+                            <RelOp NodeId="5" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="23" EstimatedTotalSubtreeCost="0.0032831" TableCardinality="1" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                              <OutputList>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Categories]" Alias="[c]" Column="ActivityId"></ColumnReference>
+                              </OutputList>
+                              <RunTimeInformation>
+                                <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="2" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                              </RunTimeInformation>
+                              <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                <DefinedValues>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Categories]" Alias="[c]" Column="ActivityId"></ColumnReference>
+                                  </DefinedValue>
+                                </DefinedValues>
+                                <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Categories]" Index="[PK_Categories]" Alias="[c]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                <SeekPredicates>
+                                  <SeekPredicateNew>
+                                    <SeekKeys>
+                                      <Prefix ScanType="EQ">
+                                        <RangeColumns>
+                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Categories]" Alias="[c]" Column="Id"></ColumnReference>
+                                        </RangeColumns>
+                                        <RangeExpressions>
+                                          <ScalarOperator ScalarString="[@categoryIds1]">
+                                            <Identifier>
+                                              <ColumnReference Column="@categoryIds1"></ColumnReference>
+                                            </Identifier>
+                                          </ScalarOperator>
+                                        </RangeExpressions>
+                                      </Prefix>
+                                    </SeekKeys>
+                                  </SeekPredicateNew>
+                                </SeekPredicates>
+                              </IndexScan>
+                            </RelOp>
+                            <RelOp NodeId="6" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="1495.51" EstimateIO="0" EstimateCPU="0.0555921" AvgRowSize="810" EstimatedTotalSubtreeCost="0.825902" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                              <OutputList>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                                <ColumnReference Column="Expr1003"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Id"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Price"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="LastUpdatedAt"></ColumnReference>
+                                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreId"></ColumnReference>
+                                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="ActivityId"></ColumnReference>
+                                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreName"></ColumnReference>
+                                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchId"></ColumnReference>
+                                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchName"></ColumnReference>
+                                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="AreaId"></ColumnReference>
+                                <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="DistanceMeters"></ColumnReference>
+                                <ColumnReference Column="Expr1018"></ColumnReference>
+                                <ColumnReference Column="Expr1020"></ColumnReference>
+                              </OutputList>
+                              <MemoryFractions Input="0.116144" Output="0.232666"></MemoryFractions>
+                              <RunTimeInformation>
+                                <RunTimeCountersPerThread Thread="0" ActualRows="1498" Batches="0" ActualElapsedms="56" ActualCPUms="56" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="1824" OutputMemoryGrant="2624" UsedMemoryGrant="640" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                              </RunTimeInformation>
+                              <Hash>
+                                <DefinedValues></DefinedValues>
+                                <HashKeysBuild>
+                                  <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchId"></ColumnReference>
+                                  <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreId"></ColumnReference>
+                                </HashKeysBuild>
+                                <HashKeysProbe>
+                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="StoreId"></ColumnReference>
+                                </HashKeysProbe>
+                                <ProbeResidual>
+                                  <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductListings].[BranchId] as [p4].[BranchId]=OPENJSON_EXPLICIT.[BranchId] AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductListings].[StoreId] as [p4].[StoreId]=OPENJSON_EXPLICIT.[StoreId]">
+                                    <Logical Operation="AND">
+                                      <ScalarOperator>
+                                        <Compare CompareOp="EQ">
+                                          <ScalarOperator>
+                                            <Identifier>
+                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                                            </Identifier>
+                                          </ScalarOperator>
+                                          <ScalarOperator>
+                                            <Identifier>
+                                              <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchId"></ColumnReference>
+                                            </Identifier>
+                                          </ScalarOperator>
+                                        </Compare>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Compare CompareOp="EQ">
+                                          <ScalarOperator>
+                                            <Identifier>
+                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="StoreId"></ColumnReference>
+                                            </Identifier>
+                                          </ScalarOperator>
+                                          <ScalarOperator>
+                                            <Identifier>
+                                              <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreId"></ColumnReference>
+                                            </Identifier>
+                                          </ScalarOperator>
+                                        </Compare>
+                                      </ScalarOperator>
+                                    </Logical>
+                                  </ScalarOperator>
+                                </ProbeResidual>
+                                <RelOp NodeId="7" PhysicalOp="Table-valued function" LogicalOp="Table-valued function" EstimateRows="50" EstimateIO="0" EstimateCPU="5.0157e-05" AvgRowSize="485" EstimatedTotalSubtreeCost="5.0157e-05" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                  <OutputList>
+                                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreId"></ColumnReference>
+                                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="ActivityId"></ColumnReference>
+                                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreName"></ColumnReference>
+                                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchId"></ColumnReference>
+                                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchName"></ColumnReference>
+                                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="AreaId"></ColumnReference>
+                                    <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="DistanceMeters"></ColumnReference>
+                                  </OutputList>
+                                  <MemoryFractions Input="0.598142" Output="0.598142"></MemoryFractions>
+                                  <RunTimeInformation>
+                                    <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="4152" OutputMemoryGrant="4152" UsedMemoryGrant="0" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                  </RunTimeInformation>
+                                  <TableValuedFunction>
+                                    <DefinedValues>
+                                      <DefinedValue>
+                                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreId"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="ActivityId"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="StoreName"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchId"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="BranchName"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="AreaId"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Table="[OPENJSON_EXPLICIT]" Column="DistanceMeters"></ColumnReference>
+                                      </DefinedValue>
+                                    </DefinedValues>
+                                    <Object Table="[OPENJSON_EXPLICIT]"></Object>
+                                    <ParameterList>
+                                      <ScalarOperator ScalarString="CONVERT_IMPLICIT(nvarchar(max),[@p2],0)">
+                                        <Identifier>
+                                          <ColumnReference Column="ConstExpr1021">
+                                            <ScalarOperator>
+                                              <Convert DataType="nvarchar(max)" Length="2147483647" Style="0" Implicit="1">
+                                                <ScalarOperator>
+                                                  <Identifier>
+                                                    <ColumnReference Column="@p2"></ColumnReference>
+                                                  </Identifier>
+                                                </ScalarOperator>
+                                              </Convert>
+                                            </ScalarOperator>
+                                          </ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator ScalarString="N'$'">
+                                        <Const ConstValue="N'$'"></Const>
+                                      </ScalarOperator>
+                                      <ScalarOperator ScalarString="N'$.StoreId'">
+                                        <Const ConstValue="N'$.StoreId'"></Const>
+                                      </ScalarOperator>
+                                      <ScalarOperator ScalarString="N'$.ActivityId'">
+                                        <Const ConstValue="N'$.ActivityId'"></Const>
+                                      </ScalarOperator>
+                                      <ScalarOperator ScalarString="N'$.StoreName'">
+                                        <Const ConstValue="N'$.StoreName'"></Const>
+                                      </ScalarOperator>
+                                      <ScalarOperator ScalarString="N'$.BranchId'">
+                                        <Const ConstValue="N'$.BranchId'"></Const>
+                                      </ScalarOperator>
+                                      <ScalarOperator ScalarString="N'$.BranchName'">
+                                        <Const ConstValue="N'$.BranchName'"></Const>
+                                      </ScalarOperator>
+                                      <ScalarOperator ScalarString="N'$.AreaId'">
+                                        <Const ConstValue="N'$.AreaId'"></Const>
+                                      </ScalarOperator>
+                                      <ScalarOperator ScalarString="N'$.DistanceMeters'">
+                                        <Const ConstValue="N'$.DistanceMeters'"></Const>
+                                      </ScalarOperator>
+                                    </ParameterList>
+                                  </TableValuedFunction>
+                                </RelOp>
+                                <RelOp NodeId="8" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="2991.02" EstimateIO="0" EstimateCPU="0.228686" AvgRowSize="349" EstimatedTotalSubtreeCost="0.770252" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                  <OutputList>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                                    <ColumnReference Column="Expr1003"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Id"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="StoreId"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Price"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="LastUpdatedAt"></ColumnReference>
+                                    <ColumnReference Column="Expr1018"></ColumnReference>
+                                    <ColumnReference Column="Expr1020"></ColumnReference>
+                                  </OutputList>
+                                  <MemoryFractions Input="0.119628" Output="0.239646"></MemoryFractions>
+                                  <RunTimeInformation>
+                                    <RunTimeCountersPerThread Thread="0" ActualRows="2997" Batches="0" ActualElapsedms="52" ActualCPUms="52" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="1848" OutputMemoryGrant="2672" UsedMemoryGrant="656" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                  </RunTimeInformation>
+                                  <Hash>
+                                    <DefinedValues></DefinedValues>
+                                    <HashKeysBuild>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="StoreId"></ColumnReference>
+                                    </HashKeysBuild>
+                                    <HashKeysProbe>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="ProductId"></ColumnReference>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="StoreId"></ColumnReference>
+                                    </HashKeysProbe>
+                                    <ProbeResidual>
+                                      <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[Id] as [p].[Id]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductListings].[ProductId] as [p4].[ProductId] AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[StoreId] as [p].[StoreId]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductListings].[StoreId] as [p4].[StoreId]">
+                                        <Logical Operation="AND">
+                                          <ScalarOperator>
+                                            <Compare CompareOp="EQ">
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                </Identifier>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="ProductId"></ColumnReference>
+                                                </Identifier>
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                          <ScalarOperator>
+                                            <Compare CompareOp="EQ">
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="StoreId"></ColumnReference>
+                                                </Identifier>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="StoreId"></ColumnReference>
+                                                </Identifier>
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                        </Logical>
+                                      </ScalarOperator>
+                                    </ProbeResidual>
+                                    <RelOp NodeId="10" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="1000" EstimateIO="0" EstimateCPU="0.0473657" AvgRowSize="269" EstimatedTotalSubtreeCost="0.295585" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                      <OutputList>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="StoreId"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                      </OutputList>
+                                      <MemoryFractions Input="0.149535" Output="0.119628"></MemoryFractions>
+                                      <RunTimeInformation>
+                                        <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="25" ActualCPUms="25" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="2048" OutputMemoryGrant="1848" UsedMemoryGrant="656" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                      </RunTimeInformation>
+                                      <Hash>
+                                        <DefinedValues></DefinedValues>
+                                        <HashKeysBuild>
+                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p3]" Column="ProductId"></ColumnReference>
+                                        </HashKeysBuild>
+                                        <HashKeysProbe>
+                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                        </HashKeysProbe>
+                                        <ProbeResidual>
+                                          <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductListings].[ProductId] as [p3].[ProductId]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[Id] as [p].[Id]">
+                                            <Compare CompareOp="EQ">
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p3]" Column="ProductId"></ColumnReference>
+                                                </Identifier>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                </Identifier>
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                        </ProbeResidual>
+                                        <RelOp NodeId="11" PhysicalOp="Stream Aggregate" LogicalOp="Aggregate" EstimateRows="1000" EstimateIO="0" EstimateCPU="0.002" AvgRowSize="23" EstimatedTotalSubtreeCost="0.0330264" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                          <OutputList>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p3]" Column="ProductId"></ColumnReference>
+                                          </OutputList>
+                                          <RunTimeInformation>
+                                            <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="6" ActualCPUms="6" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                          </RunTimeInformation>
+                                          <StreamAggregate>
+                                            <DefinedValues></DefinedValues>
+                                            <GroupBy>
+                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p3]" Column="ProductId"></ColumnReference>
+                                            </GroupBy>
+                                            <RelOp NodeId="12" PhysicalOp="Index Scan" LogicalOp="Index Scan" EstimateRows="3000" EstimatedRowsRead="3000" EstimateIO="0.0275694" EstimateCPU="0.003457" AvgRowSize="23" EstimatedTotalSubtreeCost="0.0310264" TableCardinality="3000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                              <OutputList>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p3]" Column="ProductId"></ColumnReference>
+                                              </OutputList>
+                                              <RunTimeInformation>
+                                                <RunTimeCountersPerThread Thread="0" ActualRows="3000" Batches="0" ActualElapsedms="5" ActualCPUms="5" ActualScans="1" ActualLogicalReads="36" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="3000" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                              </RunTimeInformation>
+                                              <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                                <DefinedValues>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p3]" Column="ProductId"></ColumnReference>
+                                                  </DefinedValue>
+                                                </DefinedValues>
+                                                <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Index="[IX_ProductListings_ProductId_BranchId]" Alias="[p3]" IndexKind="NonClustered" Storage="RowStore"></Object>
+                                              </IndexScan>
+                                            </RelOp>
+                                          </StreamAggregate>
+                                        </RelOp>
+                                        <RelOp NodeId="13" PhysicalOp="Filter" LogicalOp="Filter" EstimateRows="1000" EstimateIO="0" EstimateCPU="0.00088" AvgRowSize="269" EstimatedTotalSubtreeCost="0.21519" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                          <OutputList>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="StoreId"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                          </OutputList>
+                                          <RunTimeInformation>
+                                            <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="14" ActualCPUms="14" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                          </RunTimeInformation>
+                                          <Filter StartupExpression="0">
+                                            <RelOp NodeId="14" PhysicalOp="Hash Match" LogicalOp="Right Outer Join" EstimateRows="1000" EstimateIO="0" EstimateCPU="0.0500514" AvgRowSize="273" EstimatedTotalSubtreeCost="0.21431" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                              <OutputList>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="StoreId"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                                <ColumnReference Column="Expr1013"></ColumnReference>
+                                              </OutputList>
+                                              <MemoryFractions Input="0.149535" Output="0.119628"></MemoryFractions>
+                                              <RunTimeInformation>
+                                                <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="14" ActualCPUms="14" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="2048" OutputMemoryGrant="1840" UsedMemoryGrant="656" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                              </RunTimeInformation>
+                                              <Hash>
+                                                <DefinedValues></DefinedValues>
+                                                <HashKeysBuild>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p2]" Column="ProductId"></ColumnReference>
+                                                </HashKeysBuild>
+                                                <HashKeysProbe>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                </HashKeysProbe>
+                                                <ProbeResidual>
+                                                  <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[Id] as [p].[Id]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductImages].[ProductId] as [p2].[ProductId]">
+                                                    <Compare CompareOp="EQ">
+                                                      <ScalarOperator>
+                                                        <Identifier>
+                                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                        </Identifier>
+                                                      </ScalarOperator>
+                                                      <ScalarOperator>
+                                                        <Identifier>
+                                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p2]" Column="ProductId"></ColumnReference>
+                                                        </Identifier>
+                                                      </ScalarOperator>
+                                                    </Compare>
+                                                  </ScalarOperator>
+                                                </ProbeResidual>
+                                                <RelOp NodeId="15" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="1000" EstimateIO="0" EstimateCPU="0" AvgRowSize="27" EstimatedTotalSubtreeCost="0.00992644" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                  <OutputList>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p2]" Column="ProductId"></ColumnReference>
+                                                    <ColumnReference Column="Expr1013"></ColumnReference>
+                                                  </OutputList>
+                                                  <ComputeScalar>
+                                                    <DefinedValues>
+                                                      <DefinedValue>
+                                                        <ColumnReference Column="Expr1013"></ColumnReference>
+                                                        <ScalarOperator ScalarString="CONVERT_IMPLICIT(int,[Expr1031],0)">
+                                                          <Convert DataType="int" Style="0" Implicit="1">
+                                                            <ScalarOperator>
+                                                              <Identifier>
+                                                                <ColumnReference Column="Expr1031"></ColumnReference>
+                                                              </Identifier>
+                                                            </ScalarOperator>
+                                                          </Convert>
+                                                        </ScalarOperator>
+                                                      </DefinedValue>
+                                                    </DefinedValues>
+                                                    <RelOp NodeId="16" PhysicalOp="Stream Aggregate" LogicalOp="Aggregate" EstimateRows="1000" EstimateIO="0" EstimateCPU="0.0011" AvgRowSize="27" EstimatedTotalSubtreeCost="0.00992644" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                      <OutputList>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p2]" Column="ProductId"></ColumnReference>
+                                                        <ColumnReference Column="Expr1031"></ColumnReference>
+                                                      </OutputList>
+                                                      <RunTimeInformation>
+                                                        <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                      </RunTimeInformation>
+                                                      <StreamAggregate>
+                                                        <DefinedValues>
+                                                          <DefinedValue>
+                                                            <ColumnReference Column="Expr1031"></ColumnReference>
+                                                            <ScalarOperator ScalarString="Count(*)">
+                                                              <Aggregate AggType="countstar" Distinct="0"></Aggregate>
+                                                            </ScalarOperator>
+                                                          </DefinedValue>
+                                                        </DefinedValues>
+                                                        <GroupBy>
+                                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p2]" Column="ProductId"></ColumnReference>
+                                                        </GroupBy>
+                                                        <RelOp NodeId="17" PhysicalOp="Index Scan" LogicalOp="Index Scan" EstimateRows="1000" EstimatedRowsRead="1000" EstimateIO="0.00756944" EstimateCPU="0.001257" AvgRowSize="23" EstimatedTotalSubtreeCost="0.00882644" TableCardinality="1000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                          <OutputList>
+                                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p2]" Column="ProductId"></ColumnReference>
+                                                          </OutputList>
+                                                          <RunTimeInformation>
+                                                            <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="1" ActualLogicalReads="9" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1000" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                          </RunTimeInformation>
+                                                          <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                                            <DefinedValues>
+                                                              <DefinedValue>
+                                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p2]" Column="ProductId"></ColumnReference>
+                                                              </DefinedValue>
+                                                            </DefinedValues>
+                                                            <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Index="[IX_ProductImages_ProductId]" Filtered="1" Alias="[p2]" IndexKind="NonClustered" Storage="RowStore"></Object>
+                                                          </IndexScan>
+                                                        </RelOp>
+                                                      </StreamAggregate>
+                                                    </RelOp>
+                                                  </ComputeScalar>
+                                                </RelOp>
+                                                <RelOp NodeId="18" PhysicalOp="Filter" LogicalOp="Filter" EstimateRows="1000" EstimateIO="0" EstimateCPU="0.00088" AvgRowSize="269" EstimatedTotalSubtreeCost="0.154329" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                  <OutputList>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="StoreId"></ColumnReference>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                                  </OutputList>
+                                                  <RunTimeInformation>
+                                                    <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="11" ActualCPUms="11" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                  </RunTimeInformation>
+                                                  <Filter StartupExpression="0">
+                                                    <RelOp NodeId="19" PhysicalOp="Hash Match" LogicalOp="Right Outer Join" EstimateRows="1000" EstimateIO="0" EstimateCPU="0.0500514" AvgRowSize="273" EstimatedTotalSubtreeCost="0.153449" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                      <OutputList>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="StoreId"></ColumnReference>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                                        <ColumnReference Column="Expr1010"></ColumnReference>
+                                                      </OutputList>
+                                                      <MemoryFractions Input="0.149535" Output="0.119628"></MemoryFractions>
+                                                      <RunTimeInformation>
+                                                        <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="11" ActualCPUms="11" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="2048" OutputMemoryGrant="1848" UsedMemoryGrant="656" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                      </RunTimeInformation>
+                                                      <Hash>
+                                                        <DefinedValues></DefinedValues>
+                                                        <HashKeysBuild>
+                                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p1]" Column="ProductId"></ColumnReference>
+                                                        </HashKeysBuild>
+                                                        <HashKeysProbe>
+                                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                        </HashKeysProbe>
+                                                        <ProbeResidual>
+                                                          <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[Id] as [p].[Id]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductImages].[ProductId] as [p1].[ProductId]">
+                                                            <Compare CompareOp="EQ">
+                                                              <ScalarOperator>
+                                                                <Identifier>
+                                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                                </Identifier>
+                                                              </ScalarOperator>
+                                                              <ScalarOperator>
+                                                                <Identifier>
+                                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p1]" Column="ProductId"></ColumnReference>
+                                                                </Identifier>
+                                                              </ScalarOperator>
+                                                            </Compare>
+                                                          </ScalarOperator>
+                                                        </ProbeResidual>
+                                                        <RelOp NodeId="20" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="1000" EstimateIO="0" EstimateCPU="0" AvgRowSize="27" EstimatedTotalSubtreeCost="0.0106672" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                          <OutputList>
+                                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p1]" Column="ProductId"></ColumnReference>
+                                                            <ColumnReference Column="Expr1010"></ColumnReference>
+                                                          </OutputList>
+                                                          <ComputeScalar>
+                                                            <DefinedValues>
+                                                              <DefinedValue>
+                                                                <ColumnReference Column="Expr1010"></ColumnReference>
+                                                                <ScalarOperator ScalarString="CONVERT_IMPLICIT(int,[Expr1032],0)">
+                                                                  <Convert DataType="int" Style="0" Implicit="1">
+                                                                    <ScalarOperator>
+                                                                      <Identifier>
+                                                                        <ColumnReference Column="Expr1032"></ColumnReference>
+                                                                      </Identifier>
+                                                                    </ScalarOperator>
+                                                                  </Convert>
+                                                                </ScalarOperator>
+                                                              </DefinedValue>
+                                                            </DefinedValues>
+                                                            <RelOp NodeId="21" PhysicalOp="Stream Aggregate" LogicalOp="Aggregate" EstimateRows="1000" EstimateIO="0" EstimateCPU="0.0011" AvgRowSize="27" EstimatedTotalSubtreeCost="0.0106672" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                              <OutputList>
+                                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p1]" Column="ProductId"></ColumnReference>
+                                                                <ColumnReference Column="Expr1032"></ColumnReference>
+                                                              </OutputList>
+                                                              <RunTimeInformation>
+                                                                <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                              </RunTimeInformation>
+                                                              <StreamAggregate>
+                                                                <DefinedValues>
+                                                                  <DefinedValue>
+                                                                    <ColumnReference Column="Expr1032"></ColumnReference>
+                                                                    <ScalarOperator ScalarString="Count(*)">
+                                                                      <Aggregate AggType="countstar" Distinct="0"></Aggregate>
+                                                                    </ScalarOperator>
+                                                                  </DefinedValue>
+                                                                </DefinedValues>
+                                                                <GroupBy>
+                                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p1]" Column="ProductId"></ColumnReference>
+                                                                </GroupBy>
+                                                                <RelOp NodeId="22" PhysicalOp="Index Scan" LogicalOp="Index Scan" EstimateRows="1000" EstimatedRowsRead="1000" EstimateIO="0.00831019" EstimateCPU="0.001257" AvgRowSize="23" EstimatedTotalSubtreeCost="0.00956719" TableCardinality="1000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                                  <OutputList>
+                                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p1]" Column="ProductId"></ColumnReference>
+                                                                  </OutputList>
+                                                                  <RunTimeInformation>
+                                                                    <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="1" ActualLogicalReads="10" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1000" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                                  </RunTimeInformation>
+                                                                  <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                                                    <DefinedValues>
+                                                                      <DefinedValue>
+                                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p1]" Column="ProductId"></ColumnReference>
+                                                                      </DefinedValue>
+                                                                    </DefinedValues>
+                                                                    <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Index="[IX_ProductImages_ProductId_Position]" Alias="[p1]" IndexKind="NonClustered" Storage="RowStore"></Object>
+                                                                  </IndexScan>
+                                                                </RelOp>
+                                                              </StreamAggregate>
+                                                            </RelOp>
+                                                          </ComputeScalar>
+                                                        </RelOp>
+                                                        <RelOp NodeId="23" PhysicalOp="Hash Match" LogicalOp="Right Semi Join" EstimateRows="1000" EstimateIO="0" EstimateCPU="0.0473657" AvgRowSize="269" EstimatedTotalSubtreeCost="0.0927275" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                          <OutputList>
+                                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="StoreId"></ColumnReference>
+                                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                                          </OutputList>
+                                                          <MemoryFractions Input="0.149535" Output="0.119628"></MemoryFractions>
+                                                          <RunTimeInformation>
+                                                            <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="8" ActualCPUms="8" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="2048" OutputMemoryGrant="1848" UsedMemoryGrant="656" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                          </RunTimeInformation>
+                                                          <Hash>
+                                                            <DefinedValues></DefinedValues>
+                                                            <HashKeysBuild>
+                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p0]" Column="ProductId"></ColumnReference>
+                                                            </HashKeysBuild>
+                                                            <HashKeysProbe>
+                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                            </HashKeysProbe>
+                                                            <ProbeResidual>
+                                                              <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[Id] as [p].[Id]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductImages].[ProductId] as [p0].[ProductId]">
+                                                                <Compare CompareOp="EQ">
+                                                                  <ScalarOperator>
+                                                                    <Identifier>
+                                                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                                    </Identifier>
+                                                                  </ScalarOperator>
+                                                                  <ScalarOperator>
+                                                                    <Identifier>
+                                                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p0]" Column="ProductId"></ColumnReference>
+                                                                    </Identifier>
+                                                                  </ScalarOperator>
+                                                                </Compare>
+                                                              </ScalarOperator>
+                                                            </ProbeResidual>
+                                                            <RelOp NodeId="24" PhysicalOp="Index Scan" LogicalOp="Index Scan" EstimateRows="1000" EstimatedRowsRead="1000" EstimateIO="0.00831019" EstimateCPU="0.001257" AvgRowSize="23" EstimatedTotalSubtreeCost="0.00956719" TableCardinality="1000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                              <OutputList>
+                                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p0]" Column="ProductId"></ColumnReference>
+                                                              </OutputList>
+                                                              <RunTimeInformation>
+                                                                <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="1" ActualLogicalReads="10" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1000" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                              </RunTimeInformation>
+                                                              <IndexScan Ordered="0" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                                                <DefinedValues>
+                                                                  <DefinedValue>
+                                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Alias="[p0]" Column="ProductId"></ColumnReference>
+                                                                  </DefinedValue>
+                                                                </DefinedValues>
+                                                                <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductImages]" Index="[IX_ProductImages_ProductId_Position]" Alias="[p0]" IndexKind="NonClustered" Storage="RowStore"></Object>
+                                                              </IndexScan>
+                                                            </RelOp>
+                                                            <RelOp NodeId="25" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="1000" EstimatedRowsRead="1000" EstimateIO="0.0327546" EstimateCPU="0.001257" AvgRowSize="284" EstimatedTotalSubtreeCost="0.0340116" TableCardinality="1000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                              <OutputList>
+                                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="StoreId"></ColumnReference>
+                                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                                              </OutputList>
+                                                              <RunTimeInformation>
+                                                                <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="2" ActualCPUms="2" ActualScans="1" ActualLogicalReads="43" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1000" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                              </RunTimeInformation>
+                                                              <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                                                <DefinedValues>
+                                                                  <DefinedValue>
+                                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Id"></ColumnReference>
+                                                                  </DefinedValue>
+                                                                  <DefinedValue>
+                                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="StoreId"></ColumnReference>
+                                                                  </DefinedValue>
+                                                                  <DefinedValue>
+                                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                                                  </DefinedValue>
+                                                                  <DefinedValue>
+                                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Name"></ColumnReference>
+                                                                  </DefinedValue>
+                                                                  <DefinedValue>
+                                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="LastUpdatedAt"></ColumnReference>
+                                                                  </DefinedValue>
+                                                                </DefinedValues>
+                                                                <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Index="[PK_Products]" Alias="[p]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                                                <Predicate>
+                                                                  <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[CategoryId] as [p].[CategoryId]=[@categoryIds1] AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[Status] as [p].[Status]=(2) AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[IsHidden] as [p].[IsHidden]=(0) AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[DeletedAt] as [p].[DeletedAt] IS NULL AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Products].[CategoryId] as [p].[CategoryId] IS NOT NULL">
+                                                                    <Logical Operation="AND">
+                                                                      <ScalarOperator>
+                                                                        <Compare CompareOp="EQ">
+                                                                          <ScalarOperator>
+                                                                            <Identifier>
+                                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                                                            </Identifier>
+                                                                          </ScalarOperator>
+                                                                          <ScalarOperator>
+                                                                            <Identifier>
+                                                                              <ColumnReference Column="@categoryIds1"></ColumnReference>
+                                                                            </Identifier>
+                                                                          </ScalarOperator>
+                                                                        </Compare>
+                                                                      </ScalarOperator>
+                                                                      <ScalarOperator>
+                                                                        <Compare CompareOp="EQ">
+                                                                          <ScalarOperator>
+                                                                            <Identifier>
+                                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="Status"></ColumnReference>
+                                                                            </Identifier>
+                                                                          </ScalarOperator>
+                                                                          <ScalarOperator>
+                                                                            <Const ConstValue="(2)"></Const>
+                                                                          </ScalarOperator>
+                                                                        </Compare>
+                                                                      </ScalarOperator>
+                                                                      <ScalarOperator>
+                                                                        <Compare CompareOp="EQ">
+                                                                          <ScalarOperator>
+                                                                            <Identifier>
+                                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="IsHidden"></ColumnReference>
+                                                                            </Identifier>
+                                                                          </ScalarOperator>
+                                                                          <ScalarOperator>
+                                                                            <Const ConstValue="(0)"></Const>
+                                                                          </ScalarOperator>
+                                                                        </Compare>
+                                                                      </ScalarOperator>
+                                                                      <ScalarOperator>
+                                                                        <Compare CompareOp="IS">
+                                                                          <ScalarOperator>
+                                                                            <Identifier>
+                                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="DeletedAt"></ColumnReference>
+                                                                            </Identifier>
+                                                                          </ScalarOperator>
+                                                                          <ScalarOperator>
+                                                                            <Const ConstValue="NULL"></Const>
+                                                                          </ScalarOperator>
+                                                                        </Compare>
+                                                                      </ScalarOperator>
+                                                                      <ScalarOperator>
+                                                                        <Compare CompareOp="IS NOT">
+                                                                          <ScalarOperator>
+                                                                            <Identifier>
+                                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Products]" Alias="[p]" Column="CategoryId"></ColumnReference>
+                                                                            </Identifier>
+                                                                          </ScalarOperator>
+                                                                          <ScalarOperator>
+                                                                            <Const ConstValue="NULL"></Const>
+                                                                          </ScalarOperator>
+                                                                        </Compare>
+                                                                      </ScalarOperator>
+                                                                    </Logical>
+                                                                  </ScalarOperator>
+                                                                </Predicate>
+                                                              </IndexScan>
+                                                            </RelOp>
+                                                          </Hash>
+                                                        </RelOp>
+                                                      </Hash>
+                                                    </RelOp>
+                                                    <Predicate>
+                                                      <ScalarOperator ScalarString="CASE WHEN [Expr1010] IS NULL THEN (0) ELSE [Expr1010] END&lt;=(5)">
+                                                        <Compare CompareOp="LE">
+                                                          <ScalarOperator>
+                                                            <IF>
+                                                              <Condition>
+                                                                <ScalarOperator>
+                                                                  <Logical Operation="IS NULL">
+                                                                    <ScalarOperator>
+                                                                      <Identifier>
+                                                                        <ColumnReference Column="Expr1010"></ColumnReference>
+                                                                      </Identifier>
+                                                                    </ScalarOperator>
+                                                                  </Logical>
+                                                                </ScalarOperator>
+                                                              </Condition>
+                                                              <Then>
+                                                                <ScalarOperator>
+                                                                  <Const ConstValue="(0)"></Const>
+                                                                </ScalarOperator>
+                                                              </Then>
+                                                              <Else>
+                                                                <ScalarOperator>
+                                                                  <Identifier>
+                                                                    <ColumnReference Column="Expr1010"></ColumnReference>
+                                                                  </Identifier>
+                                                                </ScalarOperator>
+                                                              </Else>
+                                                            </IF>
+                                                          </ScalarOperator>
+                                                          <ScalarOperator>
+                                                            <Const ConstValue="(5)"></Const>
+                                                          </ScalarOperator>
+                                                        </Compare>
+                                                      </ScalarOperator>
+                                                    </Predicate>
+                                                  </Filter>
+                                                </RelOp>
+                                              </Hash>
+                                            </RelOp>
+                                            <Predicate>
+                                              <ScalarOperator ScalarString="CASE WHEN [Expr1013] IS NULL THEN (0) ELSE [Expr1013] END=(1)">
+                                                <Compare CompareOp="EQ">
+                                                  <ScalarOperator>
+                                                    <IF>
+                                                      <Condition>
+                                                        <ScalarOperator>
+                                                          <Logical Operation="IS NULL">
+                                                            <ScalarOperator>
+                                                              <Identifier>
+                                                                <ColumnReference Column="Expr1013"></ColumnReference>
+                                                              </Identifier>
+                                                            </ScalarOperator>
+                                                          </Logical>
+                                                        </ScalarOperator>
+                                                      </Condition>
+                                                      <Then>
+                                                        <ScalarOperator>
+                                                          <Const ConstValue="(0)"></Const>
+                                                        </ScalarOperator>
+                                                      </Then>
+                                                      <Else>
+                                                        <ScalarOperator>
+                                                          <Identifier>
+                                                            <ColumnReference Column="Expr1013"></ColumnReference>
+                                                          </Identifier>
+                                                        </ScalarOperator>
+                                                      </Else>
+                                                    </IF>
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Const ConstValue="(1)"></Const>
+                                                  </ScalarOperator>
+                                                </Compare>
+                                              </ScalarOperator>
+                                            </Predicate>
+                                          </Filter>
+                                        </RelOp>
+                                      </Hash>
+                                    </RelOp>
+                                    <RelOp NodeId="26" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="2991.02" EstimateIO="0" EstimateCPU="0.0652277" AvgRowSize="119" EstimatedTotalSubtreeCost="0.245974" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                      <OutputList>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                                        <ColumnReference Column="Expr1003"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Id"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="ProductId"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="StoreId"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Price"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="LastUpdatedAt"></ColumnReference>
+                                        <ColumnReference Column="Expr1018"></ColumnReference>
+                                        <ColumnReference Column="Expr1020"></ColumnReference>
+                                      </OutputList>
+                                      <MemoryFractions Input="0.176473" Output="0.241973"></MemoryFractions>
+                                      <RunTimeInformation>
+                                        <RunTimeCountersPerThread Thread="0" ActualRows="2997" Batches="0" ActualElapsedms="15" ActualCPUms="15" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="2232" OutputMemoryGrant="2688" UsedMemoryGrant="656" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                      </RunTimeInformation>
+                                      <Hash>
+                                        <DefinedValues></DefinedValues>
+                                        <HashKeysBuild>
+                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                                        </HashKeysBuild>
+                                        <HashKeysProbe>
+                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="ProductId"></ColumnReference>
+                                        </HashKeysProbe>
+                                        <ProbeResidual>
+                                          <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[search].[Documents].[SourceId] as [d].[SourceId]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductListings].[ProductId] as [p4].[ProductId]">
+                                            <Compare CompareOp="EQ">
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                                                </Identifier>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="ProductId"></ColumnReference>
+                                                </Identifier>
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                        </ProbeResidual>
+                                        <RelOp NodeId="27" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="997.006" EstimateIO="0" EstimateCPU="0.0446574" AvgRowSize="27" EstimatedTotalSubtreeCost="0.135343" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                          <OutputList>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                                            <ColumnReference Column="Expr1003"></ColumnReference>
+                                          </OutputList>
+                                          <MemoryFractions Input="0.274891" Output="0.30204"></MemoryFractions>
+                                          <RunTimeInformation>
+                                            <RunTimeCountersPerThread Thread="0" ActualRows="999" Batches="0" ActualElapsedms="4" ActualCPUms="4" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="2912" OutputMemoryGrant="3104" UsedMemoryGrant="640" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                          </RunTimeInformation>
+                                          <Hash>
+                                            <DefinedValues></DefinedValues>
+                                            <HashKeysBuild>
+                                              <ColumnReference Column="Expr1001"></ColumnReference>
+                                            </HashKeysBuild>
+                                            <HashKeysProbe>
+                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="Id"></ColumnReference>
+                                            </HashKeysProbe>
+                                            <ProbeResidual>
+                                              <ScalarOperator ScalarString="[Expr1001]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[search].[Documents].[Id] as [d].[Id]">
+                                                <Compare CompareOp="EQ">
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Column="Expr1001"></ColumnReference>
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="Id"></ColumnReference>
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                </Compare>
+                                              </ScalarOperator>
+                                            </ProbeResidual>
+                                            <RelOp NodeId="28" PhysicalOp="Stream Aggregate" LogicalOp="Aggregate" EstimateRows="999" EstimateIO="0" EstimateCPU="0.0010995" AvgRowSize="19" EstimatedTotalSubtreeCost="0.0811273" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                              <OutputList>
+                                                <ColumnReference Column="Expr1001"></ColumnReference>
+                                                <ColumnReference Column="Expr1003"></ColumnReference>
+                                              </OutputList>
+                                              <RunTimeInformation>
+                                                <RunTimeCountersPerThread Thread="0" ActualRows="999" Batches="0" ActualElapsedms="2" ActualCPUms="2" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                              </RunTimeInformation>
+                                              <StreamAggregate>
+                                                <DefinedValues>
+                                                  <DefinedValue>
+                                                    <ColumnReference Column="Expr1003"></ColumnReference>
+                                                    <ScalarOperator ScalarString="MAX([Expr1024])">
+                                                      <Aggregate Distinct="0" AggType="MAX">
+                                                        <ScalarOperator>
+                                                          <Identifier>
+                                                            <ColumnReference Column="Expr1024"></ColumnReference>
+                                                          </Identifier>
+                                                        </ScalarOperator>
+                                                      </Aggregate>
+                                                    </ScalarOperator>
+                                                  </DefinedValue>
+                                                </DefinedValues>
+                                                <GroupBy>
+                                                  <ColumnReference Column="Expr1001"></ColumnReference>
+                                                </GroupBy>
+                                                <RelOp NodeId="29" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="1000" EstimateIO="0.0112613" EstimateCPU="0.0156466" AvgRowSize="19" EstimatedTotalSubtreeCost="0.0800278" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                  <OutputList>
+                                                    <ColumnReference Column="Expr1001"></ColumnReference>
+                                                    <ColumnReference Column="Expr1024"></ColumnReference>
+                                                  </OutputList>
+                                                  <MemoryFractions Input="0.101811" Output="0.203623"></MemoryFractions>
+                                                  <RunTimeInformation>
+                                                    <RunTimeCountersPerThread Thread="0" ActualRows="999" Batches="0" ActualElapsedms="2" ActualCPUms="2" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="1208" OutputMemoryGrant="1528" UsedMemoryGrant="64" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                  </RunTimeInformation>
+                                                  <Sort Distinct="0">
+                                                    <OrderBy>
+                                                      <OrderByColumn Ascending="1">
+                                                        <ColumnReference Column="Expr1001"></ColumnReference>
+                                                      </OrderByColumn>
+                                                    </OrderBy>
+                                                    <RelOp NodeId="30" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="1000" EstimateIO="0" EstimateCPU="0.0001" AvgRowSize="19" EstimatedTotalSubtreeCost="0.0531199" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                      <OutputList>
+                                                        <ColumnReference Column="Expr1001"></ColumnReference>
+                                                        <ColumnReference Column="Expr1024"></ColumnReference>
+                                                      </OutputList>
+                                                      <ComputeScalar>
+                                                        <DefinedValues>
+                                                          <DefinedValue>
+                                                            <ColumnReference Column="Expr1001"></ColumnReference>
+                                                            <ScalarOperator ScalarString="CASE WHEN FulltextMatch.[docid] IS NOT NULL THEN FulltextMatch.[docid] ELSE FulltextMatch.[docid] END">
+                                                              <IF>
+                                                                <Condition>
+                                                                  <ScalarOperator>
+                                                                    <Compare CompareOp="IS NOT">
+                                                                      <ScalarOperator>
+                                                                        <Identifier>
+                                                                          <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                                        </Identifier>
+                                                                      </ScalarOperator>
+                                                                      <ScalarOperator>
+                                                                        <Const ConstValue="NULL"></Const>
+                                                                      </ScalarOperator>
+                                                                    </Compare>
+                                                                  </ScalarOperator>
+                                                                </Condition>
+                                                                <Then>
+                                                                  <ScalarOperator>
+                                                                    <Identifier>
+                                                                      <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                                    </Identifier>
+                                                                  </ScalarOperator>
+                                                                </Then>
+                                                                <Else>
+                                                                  <ScalarOperator>
+                                                                    <Identifier>
+                                                                      <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                                    </Identifier>
+                                                                  </ScalarOperator>
+                                                                </Else>
+                                                              </IF>
+                                                            </ScalarOperator>
+                                                          </DefinedValue>
+                                                          <DefinedValue>
+                                                            <ColumnReference Column="Expr1024"></ColumnReference>
+                                                            <ScalarOperator ScalarString="CASE WHEN FulltextMatch.[score] IS NULL THEN (0) ELSE (1000000)+FulltextMatch.[score]*(4) END+CASE WHEN FulltextMatch.[score] IS NOT NULL THEN FulltextMatch.[score] ELSE (0) END">
+                                                              <Arithmetic Operation="ADD">
+                                                                <ScalarOperator>
+                                                                  <IF>
+                                                                    <Condition>
+                                                                      <ScalarOperator>
+                                                                        <Compare CompareOp="IS">
+                                                                          <ScalarOperator>
+                                                                            <Identifier>
+                                                                              <ColumnReference Table="[FulltextMatch]" Column="score"></ColumnReference>
+                                                                            </Identifier>
+                                                                          </ScalarOperator>
+                                                                          <ScalarOperator>
+                                                                            <Const ConstValue="NULL"></Const>
+                                                                          </ScalarOperator>
+                                                                        </Compare>
+                                                                      </ScalarOperator>
+                                                                    </Condition>
+                                                                    <Then>
+                                                                      <ScalarOperator>
+                                                                        <Const ConstValue="(0)"></Const>
+                                                                      </ScalarOperator>
+                                                                    </Then>
+                                                                    <Else>
+                                                                      <ScalarOperator>
+                                                                        <Arithmetic Operation="ADD">
+                                                                          <ScalarOperator>
+                                                                            <Const ConstValue="(1000000)"></Const>
+                                                                          </ScalarOperator>
+                                                                          <ScalarOperator>
+                                                                            <Arithmetic Operation="MULT">
+                                                                              <ScalarOperator>
+                                                                                <Identifier>
+                                                                                  <ColumnReference Table="[FulltextMatch]" Column="score"></ColumnReference>
+                                                                                </Identifier>
+                                                                              </ScalarOperator>
+                                                                              <ScalarOperator>
+                                                                                <Const ConstValue="(4)"></Const>
+                                                                              </ScalarOperator>
+                                                                            </Arithmetic>
+                                                                          </ScalarOperator>
+                                                                        </Arithmetic>
+                                                                      </ScalarOperator>
+                                                                    </Else>
+                                                                  </IF>
+                                                                </ScalarOperator>
+                                                                <ScalarOperator>
+                                                                  <IF>
+                                                                    <Condition>
+                                                                      <ScalarOperator>
+                                                                        <Compare CompareOp="IS NOT">
+                                                                          <ScalarOperator>
+                                                                            <Identifier>
+                                                                              <ColumnReference Table="[FulltextMatch]" Column="score"></ColumnReference>
+                                                                            </Identifier>
+                                                                          </ScalarOperator>
+                                                                          <ScalarOperator>
+                                                                            <Const ConstValue="NULL"></Const>
+                                                                          </ScalarOperator>
+                                                                        </Compare>
+                                                                      </ScalarOperator>
+                                                                    </Condition>
+                                                                    <Then>
+                                                                      <ScalarOperator>
+                                                                        <Identifier>
+                                                                          <ColumnReference Table="[FulltextMatch]" Column="score"></ColumnReference>
+                                                                        </Identifier>
+                                                                      </ScalarOperator>
+                                                                    </Then>
+                                                                    <Else>
+                                                                      <ScalarOperator>
+                                                                        <Const ConstValue="(0)"></Const>
+                                                                      </ScalarOperator>
+                                                                    </Else>
+                                                                  </IF>
+                                                                </ScalarOperator>
+                                                              </Arithmetic>
+                                                            </ScalarOperator>
+                                                          </DefinedValue>
+                                                        </DefinedValues>
+                                                        <RelOp NodeId="31" PhysicalOp="Hash Match" LogicalOp="Full Outer Join" EstimateRows="1000" EstimateIO="0" EstimateCPU="0.0446607" AvgRowSize="31" EstimatedTotalSubtreeCost="0.0530199" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                          <OutputList>
+                                                            <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                            <ColumnReference Table="[FulltextMatch]" Column="score"></ColumnReference>
+                                                            <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                            <ColumnReference Table="[FulltextMatch]" Column="score"></ColumnReference>
+                                                          </OutputList>
+                                                          <MemoryFractions Input="0.478513" Output="0.376702"></MemoryFractions>
+                                                          <RunTimeInformation>
+                                                            <RunTimeCountersPerThread Thread="0" ActualRows="999" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="4320" OutputMemoryGrant="3616" UsedMemoryGrant="640" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                          </RunTimeInformation>
+                                                          <Hash>
+                                                            <DefinedValues></DefinedValues>
+                                                            <HashKeysBuild>
+                                                              <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                            </HashKeysBuild>
+                                                            <HashKeysProbe>
+                                                              <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                            </HashKeysProbe>
+                                                            <ProbeResidual>
+                                                              <ScalarOperator ScalarString="FulltextMatch.[docid]=FulltextMatch.[docid]">
+                                                                <Compare CompareOp="EQ">
+                                                                  <ScalarOperator>
+                                                                    <Identifier>
+                                                                      <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                                    </Identifier>
+                                                                  </ScalarOperator>
+                                                                  <ScalarOperator>
+                                                                    <Identifier>
+                                                                      <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                                    </Identifier>
+                                                                  </ScalarOperator>
+                                                                </Compare>
+                                                              </ScalarOperator>
+                                                            </ProbeResidual>
+                                                            <RelOp NodeId="32" PhysicalOp="Table-valued function" LogicalOp="Table-valued function" EstimateRows="999" EstimateIO="0.00361833" EstimateCPU="0.000559339" AvgRowSize="19" EstimatedTotalSubtreeCost="0.00417767" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                              <OutputList>
+                                                                <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                                <ColumnReference Table="[FulltextMatch]" Column="score"></ColumnReference>
+                                                              </OutputList>
+                                                              <MemoryFractions Input="0" Output="0"></MemoryFractions>
+                                                              <RunTimeInformation>
+                                                                <RunTimeCountersPerThread Thread="0" ActualRows="999" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                              </RunTimeInformation>
+                                                              <TableValuedFunction>
+                                                                <DefinedValues>
+                                                                  <DefinedValue>
+                                                                    <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                                  </DefinedValue>
+                                                                  <DefinedValue>
+                                                                    <ColumnReference Table="[FulltextMatch]" Column="score"></ColumnReference>
+                                                                  </DefinedValue>
+                                                                </DefinedValues>
+                                                                <Object Table="[FulltextMatch]"></Object>
+                                                                <ParameterList>
+                                                                  <ScalarOperator ScalarString="(0)">
+                                                                    <Const ConstValue="(0)"></Const>
+                                                                  </ScalarOperator>
+                                                                  <ScalarOperator ScalarString="(2)">
+                                                                    <Const ConstValue="(2)"></Const>
+                                                                  </ScalarOperator>
+                                                                  <ScalarOperator ScalarString="(0)">
+                                                                    <Const ConstValue="(0)"></Const>
+                                                                  </ScalarOperator>
+                                                                  <ScalarOperator ScalarString="NULL">
+                                                                    <Const ConstValue="NULL"></Const>
+                                                                  </ScalarOperator>
+                                                                  <ScalarOperator ScalarString="NULL">
+                                                                    <Const ConstValue="NULL"></Const>
+                                                                  </ScalarOperator>
+                                                                </ParameterList>
+                                                              </TableValuedFunction>
+                                                            </RelOp>
+                                                            <RelOp NodeId="33" PhysicalOp="Table-valued function" LogicalOp="Table-valued function" EstimateRows="1000" EstimateIO="0.00361883" EstimateCPU="0.000559737" AvgRowSize="19" EstimatedTotalSubtreeCost="0.00417856" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                              <OutputList>
+                                                                <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                                <ColumnReference Table="[FulltextMatch]" Column="score"></ColumnReference>
+                                                              </OutputList>
+                                                              <MemoryFractions Input="0" Output="0"></MemoryFractions>
+                                                              <RunTimeInformation>
+                                                                <RunTimeCountersPerThread Thread="0" ActualRows="999" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                              </RunTimeInformation>
+                                                              <TableValuedFunction>
+                                                                <DefinedValues>
+                                                                  <DefinedValue>
+                                                                    <ColumnReference Table="[FulltextMatch]" Column="docid"></ColumnReference>
+                                                                  </DefinedValue>
+                                                                  <DefinedValue>
+                                                                    <ColumnReference Table="[FulltextMatch]" Column="score"></ColumnReference>
+                                                                  </DefinedValue>
+                                                                </DefinedValues>
+                                                                <Object Table="[FulltextMatch]"></Object>
+                                                                <ParameterList>
+                                                                  <ScalarOperator ScalarString="(1)">
+                                                                    <Const ConstValue="(1)"></Const>
+                                                                  </ScalarOperator>
+                                                                  <ScalarOperator ScalarString="(2)">
+                                                                    <Const ConstValue="(2)"></Const>
+                                                                  </ScalarOperator>
+                                                                  <ScalarOperator ScalarString="(0)">
+                                                                    <Const ConstValue="(0)"></Const>
+                                                                  </ScalarOperator>
+                                                                  <ScalarOperator ScalarString="NULL">
+                                                                    <Const ConstValue="NULL"></Const>
+                                                                  </ScalarOperator>
+                                                                  <ScalarOperator ScalarString="NULL">
+                                                                    <Const ConstValue="NULL"></Const>
+                                                                  </ScalarOperator>
+                                                                </ParameterList>
+                                                              </TableValuedFunction>
+                                                            </RelOp>
+                                                          </Hash>
+                                                        </RelOp>
+                                                      </ComputeScalar>
+                                                    </RelOp>
+                                                  </Sort>
+                                                </RelOp>
+                                              </StreamAggregate>
+                                            </RelOp>
+                                            <RelOp NodeId="34" PhysicalOp="Index Seek" LogicalOp="Index Seek" EstimateRows="1000" EstimatedRowsRead="1000" EstimateIO="0.00829836" EstimateCPU="0.001257" AvgRowSize="31" EstimatedTotalSubtreeCost="0.00955536" TableCardinality="1002" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                              <OutputList>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="Id"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                                              </OutputList>
+                                              <RunTimeInformation>
+                                                <RunTimeCountersPerThread Thread="0" ActualRows="1000" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="1" ActualLogicalReads="10" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1000" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                              </RunTimeInformation>
+                                              <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                                <DefinedValues>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="Id"></ColumnReference>
+                                                  </DefinedValue>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="SourceId"></ColumnReference>
+                                                  </DefinedValue>
+                                                </DefinedValues>
+                                                <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Index="[IX_Documents_Kind_SourceId]" Alias="[d]" IndexKind="NonClustered" Storage="RowStore"></Object>
+                                                <SeekPredicates>
+                                                  <SeekPredicateNew>
+                                                    <SeekKeys>
+                                                      <Prefix ScanType="EQ">
+                                                        <RangeColumns>
+                                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[search]" Table="[Documents]" Alias="[d]" Column="Kind"></ColumnReference>
+                                                        </RangeColumns>
+                                                        <RangeExpressions>
+                                                          <ScalarOperator ScalarString="N'Product'">
+                                                            <Const ConstValue="N'Product'"></Const>
+                                                          </ScalarOperator>
+                                                        </RangeExpressions>
+                                                      </Prefix>
+                                                    </SeekKeys>
+                                                  </SeekPredicateNew>
+                                                </SeekPredicates>
+                                              </IndexScan>
+                                            </RelOp>
+                                          </Hash>
+                                        </RelOp>
+                                        <RelOp NodeId="35" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="3000" EstimateIO="0" EstimateCPU="0.0003" AvgRowSize="98" EstimatedTotalSubtreeCost="0.0454005" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                          <OutputList>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Id"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="ProductId"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="StoreId"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Price"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="LastUpdatedAt"></ColumnReference>
+                                            <ColumnReference Column="Expr1018"></ColumnReference>
+                                            <ColumnReference Column="Expr1020"></ColumnReference>
+                                          </OutputList>
+                                          <ComputeScalar>
+                                            <DefinedValues>
+                                              <DefinedValue>
+                                                <ColumnReference Column="Expr1018"></ColumnReference>
+                                                <ScalarOperator ScalarString="CONVERT(int,[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductListings].[Availability] as [p4].[Availability],0)">
+                                                  <Convert DataType="int" Style="0" Implicit="0">
+                                                    <ScalarOperator>
+                                                      <Identifier>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Availability"></ColumnReference>
+                                                      </Identifier>
+                                                    </ScalarOperator>
+                                                  </Convert>
+                                                </ScalarOperator>
+                                              </DefinedValue>
+                                              <DefinedValue>
+                                                <ColumnReference Column="Expr1020"></ColumnReference>
+                                                <ScalarOperator ScalarString="CASE WHEN [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[ProductListings].[Availability] as [p4].[Availability]=(3) THEN (1) ELSE (0) END">
+                                                  <IF>
+                                                    <Condition>
+                                                      <ScalarOperator>
+                                                        <Compare CompareOp="EQ">
+                                                          <ScalarOperator>
+                                                            <Identifier>
+                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Availability"></ColumnReference>
+                                                            </Identifier>
+                                                          </ScalarOperator>
+                                                          <ScalarOperator>
+                                                            <Const ConstValue="(3)"></Const>
+                                                          </ScalarOperator>
+                                                        </Compare>
+                                                      </ScalarOperator>
+                                                    </Condition>
+                                                    <Then>
+                                                      <ScalarOperator>
+                                                        <Const ConstValue="(1)"></Const>
+                                                      </ScalarOperator>
+                                                    </Then>
+                                                    <Else>
+                                                      <ScalarOperator>
+                                                        <Const ConstValue="(0)"></Const>
+                                                      </ScalarOperator>
+                                                    </Else>
+                                                  </IF>
+                                                </ScalarOperator>
+                                              </DefinedValue>
+                                            </DefinedValues>
+                                            <RelOp NodeId="36" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="3000" EstimatedRowsRead="3000" EstimateIO="0.0416435" EstimateCPU="0.003457" AvgRowSize="94" EstimatedTotalSubtreeCost="0.0451005" TableCardinality="3000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                              <OutputList>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Id"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="ProductId"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="StoreId"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Price"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Availability"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="LastUpdatedAt"></ColumnReference>
+                                              </OutputList>
+                                              <RunTimeInformation>
+                                                <RunTimeCountersPerThread Thread="0" ActualRows="3000" Batches="0" ActualElapsedms="3" ActualCPUms="3" ActualScans="1" ActualLogicalReads="55" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="3000" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                              </RunTimeInformation>
+                                              <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                                <DefinedValues>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Id"></ColumnReference>
+                                                  </DefinedValue>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="ProductId"></ColumnReference>
+                                                  </DefinedValue>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="StoreId"></ColumnReference>
+                                                  </DefinedValue>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="BranchId"></ColumnReference>
+                                                  </DefinedValue>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Price"></ColumnReference>
+                                                  </DefinedValue>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="Availability"></ColumnReference>
+                                                  </DefinedValue>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Alias="[p4]" Column="LastUpdatedAt"></ColumnReference>
+                                                  </DefinedValue>
+                                                </DefinedValues>
+                                                <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[ProductListings]" Index="[PK_ProductListings]" Alias="[p4]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                              </IndexScan>
+                                            </RelOp>
+                                          </ComputeScalar>
+                                        </RelOp>
+                                      </Hash>
+                                    </RelOp>
+                                  </Hash>
+                                </RelOp>
+                              </Hash>
+                            </RelOp>
+                          </NestedLoops>
+                        </RelOp>
+                      </ComputeScalar>
+                    </RelOp>
+                  </Sort>
+                </RelOp>
+              </Top>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@p4" ParameterDataType="int"></ColumnReference>
+              <ColumnReference Column="@p5" ParameterDataType="int"></ColumnReference>
+              <ColumnReference Column="@categoryIds1" ParameterDataType="uniqueidentifier"></ColumnReference>
+              <ColumnReference Column="@p2" ParameterDataType="nvarchar(max)"></ColumnReference>
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+      </Statements>
+    </Batch>
+  </BatchSequence>
+</ShowPlanXML>

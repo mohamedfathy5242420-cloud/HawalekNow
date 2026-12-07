@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-07T20:46:16.9597371+00:00",
+  "pr": {
+    "base": "main",
+    "branch": "codex/p06-implement-local-product-search",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/13",
+    "number": 13,
+    "draft": true,
+    "state": "open",
+    "sourceHead": "6802ccc3f947ac8f66521cc501c0c619f2270078",
+    "merged": false
+  },
+  "ci": {
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47910836700",
+    "jobs": [
+      {
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47910836700/job/146947537344",
+        "activeStep": ""
+      },
+      {
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47910836700/job/146947537785",
+        "activeStep": ""
+      },
+      {
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47910836700/job/146947537944",
+        "activeStep": ""
+      }
+    ],
+    "conclusion": "success",
+    "id": 47910836700,
+    "event": "pull_request",
+    "headSha": "6802ccc3f947ac8f66521cc501c0c619f2270078",
+    "status": "completed"
+  }
+}

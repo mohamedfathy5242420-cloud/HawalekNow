@@ -1,0 +1,854 @@
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.5015.4">
+  <BatchSequence>
+    <Batch>
+      <Statements>
+        <StmtSimple StatementText="SELECT [h].[ActivityId], [h].[AreaId], [h].[BranchId], [h].[BranchName], [h].[CityId], [h].[DistanceMeters], [h].[GovernorateId], [h].[OwnerUserId], [h].[StoreId], [h].[StoreName]&#xD;&#xA;FROM (&#xD;&#xA;    SELECT s.Id AS StoreId,a.UserId AS OwnerUserId,s.ActivityId,s.Name AS StoreName,&#xD;&#xA;           b.Id AS BranchId,b.Name AS BranchName,b.AreaId,b.CityId,b.GovernorateId,&#xD;&#xA;           CASE WHEN @p0 IS NULL THEN NULL ELSE b.Position.STDistance(geography::Point(@p1,@p2,4326)) END AS DistanceMeters&#xD;&#xA;    FROM merchants.Stores s&#xD;&#xA;    JOIN merchants.Accounts a ON a.Id=s.MerchantAccountId&#xD;&#xA;    JOIN merchants.Branches b ON b.StoreId=s.Id&#xD;&#xA;    WHERE s.IsHidden=0 AND s.IsSuspended=0 AND a.Status=3 AND b.PublicFixedAddressConfirmed=1&#xD;&#xA;) AS [h]&#xD;&#xA;INNER JOIN (&#xD;&#xA;    SELECT [a].[Id], [c].[Id] AS [Id0], [g].[Id] AS [Id1]&#xD;&#xA;    FROM [locations].[Areas] AS [a]&#xD;&#xA;    INNER JOIN [locations].[Cities] AS [c] ON [a].[CityId] = [c].[Id] AND [a].[GovernorateId] = [c].[GovernorateId]&#xD;&#xA;    INNER JOIN [locations].[Governorates] AS [g] ON [c].[GovernorateId] = [g].[Id]&#xD;&#xA;    WHERE [a].[IsActive] = CAST(1 AS bit) AND [c].[IsActive] = CAST(1 AS bit) AND [g].[IsActive] = CAST(1 AS bit)&#xD;&#xA;) AS [s] ON [h].[AreaId] = [s].[Id] AND [h].[CityId] = [s].[Id0] AND [h].[GovernorateId] = [s].[Id1]&#xD;&#xA;WHERE [h].[OwnerUserId] IN (&#xD;&#xA;    SELECT [u].[Id]&#xD;&#xA;    FROM [identity].[Users] AS [u]&#xD;&#xA;    WHERE [u].[AccountType] = 2 AND [u].[EmailConfirmed] = CAST(1 AS bit) AND [u].[AccessStatus] = 1&#xD;&#xA;) AND [h].[ActivityId] IN (&#xD;&#xA;    SELECT [a0].[Id]&#xD;&#xA;    FROM [catalog].[Activities] AS [a0]&#xD;&#xA;    WHERE [a0].[IsActive] = CAST(1 AS bit)&#xD;&#xA;) AND [h].[DistanceMeters] &lt;= 1000.0E0" StatementId="1" StatementCompId="3" StatementType="SELECT" StatementSqlHandle="0x090020AAC708E0A5C9442C102C3F8A4D37FE0000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="0" StatementParameterizationType="1" RetrievedFromCache="true" StatementSubTreeCost="0.14065" StatementEstRows="5.47723" SecurityPolicyApplied="false" QueryCompilationReplay="1" StatementOptmLevel="FULL" QueryHash="0x54F8E2E37C700259" QueryPlanHash="0xF21B8481559122C6" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="170">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"></StatementSetOptions>
+          <QueryPlan DegreeOfParallelism="1" CachedPlanSize="112" CompileTime="502" CompileCPU="501" CompileMemory="4512">
+            <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0"></MemoryGrantInfo>
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="17476" EstimatedPagesCached="13107" EstimatedAvailableDegreeOfParallelism="6" MaxCompileMemory="886392"></OptimizerHardwareDependentProperties>
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.80" ModificationCount="97" SamplingPercent="100" Statistics="[IX_Branches_AreaId_CityId_GovernorateId]" Table="[Branches]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:20.65" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Areas_GovernorateId_CityId_Id]" Table="[Areas]" Schema="[locations]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.66" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000006_6EF57B66]" Table="[Activities]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.74" ModificationCount="97" SamplingPercent="100" Statistics="[IX_Branches_StoreId_Id]" Table="[Branches]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:20.78" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000004_787EE5A0]" Table="[Governorates]" Schema="[locations]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.70" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000008_4D94879B]" Table="[Users]" Schema="[identity]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:20.66" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Areas_Id_CityId_GovernorateId]" Table="[Areas]" Schema="[locations]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:02.97" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Stores]" Table="[Stores]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.73" ModificationCount="97" SamplingPercent="100" Statistics="[_WA_Sys_0000000C_17036CC0]" Table="[Branches]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:02.83" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Accounts]" Table="[Accounts]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:02.64" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Accounts_UserId]" Table="[Accounts]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:20.80" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Cities_GovernorateId_Id]" Table="[Cities]" Schema="[locations]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:02.52" ModificationCount="1" SamplingPercent="100" Statistics="[PK_Users]" Table="[Users]" Schema="[identity]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.71" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000013_4D94879B]" Table="[Users]" Schema="[identity]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.63" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_0000000C_114A936A]" Table="[Stores]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:20.74" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000007_17036CC0]" Table="[Branches]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.81" ModificationCount="97" SamplingPercent="100" Statistics="[AK_Branches_Id_StoreId]" Table="[Branches]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:21.13" ModificationCount="0" SamplingPercent="100" Statistics="[AK_Cities_Id_GovernorateId]" Table="[Cities]" Schema="[locations]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:20.71" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000006_17036CC0]" Table="[Branches]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.65" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_0000000D_114A936A]" Table="[Stores]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.68" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Users_AccountType_NormalizedUserName]" Table="[Users]" Schema="[identity]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:02.51" ModificationCount="1" SamplingPercent="100" Statistics="[IX_Users_AccountType_NormalizedEmail]" Table="[Users]" Schema="[identity]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:02.69" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Activities]" Table="[Activities]" Schema="[catalog]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:20.62" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Areas_CityId_GovernorateId]" Table="[Areas]" Schema="[locations]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:20.59" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000005_7B5B524B]" Table="[Cities]" Schema="[locations]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.62" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Stores_MerchantAccountId]" Table="[Stores]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:20.82" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Governorates]" Table="[Governorates]" Schema="[locations]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.60" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Stores_ActivityId]" Table="[Stores]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:03.67" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Accounts_Status_Id]" Table="[Accounts]" Schema="[merchants]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:20.97" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Cities]" Table="[Cities]" Schema="[locations]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-07T20:29:20.27" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000006_00200768]" Table="[Areas]" Schema="[locations]" Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]"></StatisticsInfo>
+            </OptimizerStatsUsage>
+            <CardinalityFeedback>
+              <Entry Key="4934900679900252417" Value="128"></Entry>
+            </CardinalityFeedback>
+            <QueryTimeStats ElapsedTime="6" CpuTime="6"></QueryTimeStats>
+            <RelOp NodeId="0" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="5.47723" EstimateIO="0" EstimateCPU="5.47723e-07" AvgRowSize="534" EstimatedTotalSubtreeCost="0.14065" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Id"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="ActivityId"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Name"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Accounts]" Alias="[a]" Column="UserId"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Id"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Name"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                <ColumnReference Column="Expr1003"></ColumnReference>
+              </OutputList>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="5" ActualCPUms="5" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+              </RunTimeInformation>
+              <ComputeScalar>
+                <DefinedValues>
+                  <DefinedValue>
+                    <ColumnReference Column="Expr1003"></ColumnReference>
+                    <ScalarOperator ScalarString="CASE WHEN [@p0] IS NULL THEN NULL ELSE [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Branches].[Position] as [b].[Position].STDistance([geography]::Point([@p1],[@p2],(4326))) END">
+                      <IF>
+                        <Condition>
+                          <ScalarOperator>
+                            <Compare CompareOp="IS">
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Column="@p0"></ColumnReference>
+                                </Identifier>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Const ConstValue="NULL"></Const>
+                              </ScalarOperator>
+                            </Compare>
+                          </ScalarOperator>
+                        </Condition>
+                        <Then>
+                          <ScalarOperator>
+                            <Const ConstValue="NULL"></Const>
+                          </ScalarOperator>
+                        </Then>
+                        <Else>
+                          <ScalarOperator>
+                            <UDTMethod>
+                              <CLRFunction Assembly="Microsoft.SqlServer.Types" Class="Microsoft.SqlServer.Types.SqlGeography" Method="STDistance"></CLRFunction>
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                                </Identifier>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <UDTMethod>
+                                  <CLRFunction Assembly="Microsoft.SqlServer.Types" Class="Microsoft.SqlServer.Types.SqlGeography" Method="Point"></CLRFunction>
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Column="@p1"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Column="@p2"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Const ConstValue="(4326)"></Const>
+                                  </ScalarOperator>
+                                </UDTMethod>
+                              </ScalarOperator>
+                            </UDTMethod>
+                          </ScalarOperator>
+                        </Else>
+                      </IF>
+                    </ScalarOperator>
+                  </DefinedValue>
+                </DefinedValues>
+                <RelOp NodeId="1" PhysicalOp="Nested Loops" LogicalOp="Left Semi Join" EstimateRows="5.47723" EstimateIO="0" EstimateCPU="2.28948e-05" AvgRowSize="4552" EstimatedTotalSubtreeCost="0.14065" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Id"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="ActivityId"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Name"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Accounts]" Alias="[a]" Column="UserId"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Id"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Name"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="4" ActualCPUms="4" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                  </RunTimeInformation>
+                  <NestedLoops Optimized="0">
+                    <Predicate>
+                      <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Accounts].[UserId] as [a].[UserId]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[identity].[Users].[Id] as [u].[Id]">
+                        <Compare CompareOp="EQ">
+                          <ScalarOperator>
+                            <Identifier>
+                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Accounts]" Alias="[a]" Column="UserId"></ColumnReference>
+                            </Identifier>
+                          </ScalarOperator>
+                          <ScalarOperator>
+                            <Identifier>
+                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[identity]" Table="[Users]" Alias="[u]" Column="Id"></ColumnReference>
+                            </Identifier>
+                          </ScalarOperator>
+                        </Compare>
+                      </ScalarOperator>
+                    </Predicate>
+                    <RelOp NodeId="2" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="5.47723" EstimateIO="0" EstimateCPU="2.28948e-05" AvgRowSize="4552" EstimatedTotalSubtreeCost="0.136967" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Id"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="ActivityId"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Name"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Accounts]" Alias="[a]" Column="UserId"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Id"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Name"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                      </OutputList>
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="4" ActualCPUms="4" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                      </RunTimeInformation>
+                      <NestedLoops Optimized="0">
+                        <OuterReferences>
+                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="MerchantAccountId"></ColumnReference>
+                        </OuterReferences>
+                        <RelOp NodeId="3" PhysicalOp="Nested Loops" LogicalOp="Left Semi Join" EstimateRows="5.47723" EstimateIO="0" EstimateCPU="2.28948e-05" AvgRowSize="4552" EstimatedTotalSubtreeCost="0.13295" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                          <OutputList>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Id"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="MerchantAccountId"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="ActivityId"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Name"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Id"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Name"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                          </OutputList>
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="4" ActualCPUms="4" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                          </RunTimeInformation>
+                          <NestedLoops Optimized="0">
+                            <Predicate>
+                              <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Stores].[ActivityId] as [s].[ActivityId]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Activities].[Id] as [a0].[Id]">
+                                <Compare CompareOp="EQ">
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="ActivityId"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Activities]" Alias="[a0]" Column="Id"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                </Compare>
+                              </ScalarOperator>
+                            </Predicate>
+                            <RelOp NodeId="4" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="5.47723" EstimateIO="0" EstimateCPU="2.28948e-05" AvgRowSize="4552" EstimatedTotalSubtreeCost="0.129284" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                              <OutputList>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Id"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="MerchantAccountId"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="ActivityId"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Name"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Id"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Name"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                              </OutputList>
+                              <RunTimeInformation>
+                                <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="3" ActualCPUms="3" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                              </RunTimeInformation>
+                              <NestedLoops Optimized="0">
+                                <OuterReferences>
+                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="StoreId"></ColumnReference>
+                                </OuterReferences>
+                                <RelOp NodeId="5" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="5.47723" EstimateIO="0" EstimateCPU="2.28948e-05" AvgRowSize="4317" EstimatedTotalSubtreeCost="0.125265" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                  <OutputList>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Id"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="StoreId"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Name"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                                  </OutputList>
+                                  <RunTimeInformation>
+                                    <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="3" ActualCPUms="3" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                  </RunTimeInformation>
+                                  <NestedLoops Optimized="0">
+                                    <OuterReferences>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="CityId"></ColumnReference>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Governorates]" Alias="[g]" Column="Id"></ColumnReference>
+                                    </OuterReferences>
+                                    <RelOp NodeId="6" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="5.47723" EstimateIO="0" EstimateCPU="2.28948e-05" AvgRowSize="4350" EstimatedTotalSubtreeCost="0.121246" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                      <OutputList>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Id"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="StoreId"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Name"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="CityId"></ColumnReference>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Governorates]" Alias="[g]" Column="Id"></ColumnReference>
+                                      </OutputList>
+                                      <RunTimeInformation>
+                                        <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="2" ActualCPUms="2" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                      </RunTimeInformation>
+                                      <NestedLoops Optimized="0">
+                                        <OuterReferences>
+                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="GovernorateId"></ColumnReference>
+                                        </OuterReferences>
+                                        <RelOp NodeId="7" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="5.47723" EstimateIO="0" EstimateCPU="2.28948e-05" AvgRowSize="4350" EstimatedTotalSubtreeCost="0.11723" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                          <OutputList>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Id"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="StoreId"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Name"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="GovernorateId"></ColumnReference>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="CityId"></ColumnReference>
+                                          </OutputList>
+                                          <RunTimeInformation>
+                                            <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="2" ActualCPUms="2" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                          </RunTimeInformation>
+                                          <NestedLoops Optimized="0">
+                                            <OuterReferences>
+                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                                            </OuterReferences>
+                                            <RelOp NodeId="8" PhysicalOp="Filter" LogicalOp="Filter" EstimateRows="5.47723" EstimateIO="0" EstimateCPU="0.100188" AvgRowSize="4317" EstimatedTotalSubtreeCost="0.11321" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                              <OutputList>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Id"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="StoreId"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Name"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                                              </OutputList>
+                                              <RunTimeInformation>
+                                                <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                              </RunTimeInformation>
+                                              <Filter StartupExpression="0">
+                                                <RelOp NodeId="9" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="5.47723" EstimatedRowsRead="100" EstimateIO="0.0127546" EstimateCPU="0.000267" AvgRowSize="4318" EstimatedTotalSubtreeCost="0.0130216" TableCardinality="100" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                                  <OutputList>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Id"></ColumnReference>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="StoreId"></ColumnReference>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Name"></ColumnReference>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                                                  </OutputList>
+                                                  <Warnings>
+                                                    <ColumnsWithNoStatistics>
+                                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="StoreId"></ColumnReference>
+                                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                                                    </ColumnsWithNoStatistics>
+                                                  </Warnings>
+                                                  <RunTimeInformation>
+                                                    <RunTimeCountersPerThread Thread="0" ActualRows="100" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="16" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="100" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                                  </RunTimeInformation>
+                                                  <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                                    <DefinedValues>
+                                                      <DefinedValue>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Id"></ColumnReference>
+                                                      </DefinedValue>
+                                                      <DefinedValue>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="StoreId"></ColumnReference>
+                                                      </DefinedValue>
+                                                      <DefinedValue>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Name"></ColumnReference>
+                                                      </DefinedValue>
+                                                      <DefinedValue>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                                                      </DefinedValue>
+                                                      <DefinedValue>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                                                      </DefinedValue>
+                                                      <DefinedValue>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                                                      </DefinedValue>
+                                                      <DefinedValue>
+                                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                                                      </DefinedValue>
+                                                    </DefinedValues>
+                                                    <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Index="[PK_Branches]" Alias="[b]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                                    <Predicate>
+                                                      <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Branches].[PublicFixedAddressConfirmed] as [b].[PublicFixedAddressConfirmed]=(1)">
+                                                        <Compare CompareOp="EQ">
+                                                          <ScalarOperator>
+                                                            <Identifier>
+                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="PublicFixedAddressConfirmed"></ColumnReference>
+                                                            </Identifier>
+                                                          </ScalarOperator>
+                                                          <ScalarOperator>
+                                                            <Const ConstValue="(1)"></Const>
+                                                          </ScalarOperator>
+                                                        </Compare>
+                                                      </ScalarOperator>
+                                                    </Predicate>
+                                                  </IndexScan>
+                                                </RelOp>
+                                                <Predicate>
+                                                  <ScalarOperator ScalarString="CASE WHEN [@p0] IS NULL THEN NULL ELSE [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Branches].[Position] as [b].[Position].STDistance([geography]::Point([@p1],[@p2],(4326))) END&lt;=(1.0000000000000000e+003)">
+                                                    <Compare CompareOp="LE">
+                                                      <ScalarOperator>
+                                                        <IF>
+                                                          <Condition>
+                                                            <ScalarOperator>
+                                                              <Compare CompareOp="IS">
+                                                                <ScalarOperator>
+                                                                  <Identifier>
+                                                                    <ColumnReference Column="@p0"></ColumnReference>
+                                                                  </Identifier>
+                                                                </ScalarOperator>
+                                                                <ScalarOperator>
+                                                                  <Const ConstValue="NULL"></Const>
+                                                                </ScalarOperator>
+                                                              </Compare>
+                                                            </ScalarOperator>
+                                                          </Condition>
+                                                          <Then>
+                                                            <ScalarOperator>
+                                                              <Const ConstValue="NULL"></Const>
+                                                            </ScalarOperator>
+                                                          </Then>
+                                                          <Else>
+                                                            <ScalarOperator>
+                                                              <UDTMethod>
+                                                                <CLRFunction Assembly="Microsoft.SqlServer.Types" Class="Microsoft.SqlServer.Types.SqlGeography" Method="STDistance"></CLRFunction>
+                                                                <ScalarOperator>
+                                                                  <Identifier>
+                                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="Position"></ColumnReference>
+                                                                  </Identifier>
+                                                                </ScalarOperator>
+                                                                <ScalarOperator>
+                                                                  <UDTMethod>
+                                                                    <CLRFunction Assembly="Microsoft.SqlServer.Types" Class="Microsoft.SqlServer.Types.SqlGeography" Method="Point"></CLRFunction>
+                                                                    <ScalarOperator>
+                                                                      <Identifier>
+                                                                        <ColumnReference Column="@p1"></ColumnReference>
+                                                                      </Identifier>
+                                                                    </ScalarOperator>
+                                                                    <ScalarOperator>
+                                                                      <Identifier>
+                                                                        <ColumnReference Column="@p2"></ColumnReference>
+                                                                      </Identifier>
+                                                                    </ScalarOperator>
+                                                                    <ScalarOperator>
+                                                                      <Const ConstValue="(4326)"></Const>
+                                                                    </ScalarOperator>
+                                                                  </UDTMethod>
+                                                                </ScalarOperator>
+                                                              </UDTMethod>
+                                                            </ScalarOperator>
+                                                          </Else>
+                                                        </IF>
+                                                      </ScalarOperator>
+                                                      <ScalarOperator>
+                                                        <Const ConstValue="(1.0000000000000000e+003)"></Const>
+                                                      </ScalarOperator>
+                                                    </Compare>
+                                                  </ScalarOperator>
+                                                </Predicate>
+                                              </Filter>
+                                            </RelOp>
+                                            <RelOp NodeId="10" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="40" EstimatedTotalSubtreeCost="0.00399095" TableCardinality="1" Parallel="0" EstimateRebinds="0" EstimateRewinds="4.47723" EstimatedExecutionMode="Row">
+                                              <OutputList>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="GovernorateId"></ColumnReference>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="CityId"></ColumnReference>
+                                              </OutputList>
+                                              <RunTimeInformation>
+                                                <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="100" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="50" ActualEndOfScans="0" ActualExecutions="50" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                              </RunTimeInformation>
+                                              <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                                <DefinedValues>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="GovernorateId"></ColumnReference>
+                                                  </DefinedValue>
+                                                  <DefinedValue>
+                                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="CityId"></ColumnReference>
+                                                  </DefinedValue>
+                                                </DefinedValues>
+                                                <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Index="[PK_Areas]" Alias="[a]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                                <SeekPredicates>
+                                                  <SeekPredicateNew>
+                                                    <SeekKeys>
+                                                      <Prefix ScanType="EQ">
+                                                        <RangeColumns>
+                                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="Id"></ColumnReference>
+                                                        </RangeColumns>
+                                                        <RangeExpressions>
+                                                          <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Branches].[AreaId] as [b].[AreaId]">
+                                                            <Identifier>
+                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="AreaId"></ColumnReference>
+                                                            </Identifier>
+                                                          </ScalarOperator>
+                                                        </RangeExpressions>
+                                                      </Prefix>
+                                                    </SeekKeys>
+                                                  </SeekPredicateNew>
+                                                </SeekPredicates>
+                                                <Predicate>
+                                                  <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Branches].[CityId] as [b].[CityId]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[locations].[Areas].[CityId] as [a].[CityId] AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Branches].[GovernorateId] as [b].[GovernorateId]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[locations].[Areas].[GovernorateId] as [a].[GovernorateId] AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[locations].[Areas].[IsActive] as [a].[IsActive]=(1)">
+                                                    <Logical Operation="AND">
+                                                      <ScalarOperator>
+                                                        <Compare CompareOp="EQ">
+                                                          <ScalarOperator>
+                                                            <Identifier>
+                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="CityId"></ColumnReference>
+                                                            </Identifier>
+                                                          </ScalarOperator>
+                                                          <ScalarOperator>
+                                                            <Identifier>
+                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="CityId"></ColumnReference>
+                                                            </Identifier>
+                                                          </ScalarOperator>
+                                                        </Compare>
+                                                      </ScalarOperator>
+                                                      <ScalarOperator>
+                                                        <Compare CompareOp="EQ">
+                                                          <ScalarOperator>
+                                                            <Identifier>
+                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="GovernorateId"></ColumnReference>
+                                                            </Identifier>
+                                                          </ScalarOperator>
+                                                          <ScalarOperator>
+                                                            <Identifier>
+                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="GovernorateId"></ColumnReference>
+                                                            </Identifier>
+                                                          </ScalarOperator>
+                                                        </Compare>
+                                                      </ScalarOperator>
+                                                      <ScalarOperator>
+                                                        <Compare CompareOp="EQ">
+                                                          <ScalarOperator>
+                                                            <Identifier>
+                                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="IsActive"></ColumnReference>
+                                                            </Identifier>
+                                                          </ScalarOperator>
+                                                          <ScalarOperator>
+                                                            <Const ConstValue="(1)"></Const>
+                                                          </ScalarOperator>
+                                                        </Compare>
+                                                      </ScalarOperator>
+                                                    </Logical>
+                                                  </ScalarOperator>
+                                                </Predicate>
+                                              </IndexScan>
+                                            </RelOp>
+                                          </NestedLoops>
+                                        </RelOp>
+                                        <RelOp NodeId="11" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="24" EstimatedTotalSubtreeCost="0.00399095" TableCardinality="1" Parallel="0" EstimateRebinds="0" EstimateRewinds="4.47723" EstimatedExecutionMode="Row">
+                                          <OutputList>
+                                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Governorates]" Alias="[g]" Column="Id"></ColumnReference>
+                                          </OutputList>
+                                          <RunTimeInformation>
+                                            <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="100" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="50" ActualEndOfScans="0" ActualExecutions="50" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                          </RunTimeInformation>
+                                          <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                            <DefinedValues>
+                                              <DefinedValue>
+                                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Governorates]" Alias="[g]" Column="Id"></ColumnReference>
+                                              </DefinedValue>
+                                            </DefinedValues>
+                                            <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Governorates]" Index="[PK_Governorates]" Alias="[g]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                            <SeekPredicates>
+                                              <SeekPredicateNew>
+                                                <SeekKeys>
+                                                  <Prefix ScanType="EQ">
+                                                    <RangeColumns>
+                                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Governorates]" Alias="[g]" Column="Id"></ColumnReference>
+                                                    </RangeColumns>
+                                                    <RangeExpressions>
+                                                      <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[locations].[Areas].[GovernorateId] as [a].[GovernorateId]">
+                                                        <Identifier>
+                                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="GovernorateId"></ColumnReference>
+                                                        </Identifier>
+                                                      </ScalarOperator>
+                                                    </RangeExpressions>
+                                                  </Prefix>
+                                                </SeekKeys>
+                                              </SeekPredicateNew>
+                                            </SeekPredicates>
+                                            <Predicate>
+                                              <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[locations].[Governorates].[IsActive] as [g].[IsActive]=(1)">
+                                                <Compare CompareOp="EQ">
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Governorates]" Alias="[g]" Column="IsActive"></ColumnReference>
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Const ConstValue="(1)"></Const>
+                                                  </ScalarOperator>
+                                                </Compare>
+                                              </ScalarOperator>
+                                            </Predicate>
+                                          </IndexScan>
+                                        </RelOp>
+                                      </NestedLoops>
+                                    </RelOp>
+                                    <RelOp NodeId="12" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="24" EstimatedTotalSubtreeCost="0.00399095" TableCardinality="1" Parallel="0" EstimateRebinds="0" EstimateRewinds="4.47723" EstimatedExecutionMode="Row">
+                                      <OutputList></OutputList>
+                                      <RunTimeInformation>
+                                        <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="100" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="50" ActualEndOfScans="0" ActualExecutions="50" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                      </RunTimeInformation>
+                                      <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                        <DefinedValues></DefinedValues>
+                                        <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Cities]" Index="[PK_Cities]" Alias="[c]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                        <SeekPredicates>
+                                          <SeekPredicateNew>
+                                            <SeekKeys>
+                                              <Prefix ScanType="EQ">
+                                                <RangeColumns>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Cities]" Alias="[c]" Column="Id"></ColumnReference>
+                                                </RangeColumns>
+                                                <RangeExpressions>
+                                                  <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[locations].[Areas].[CityId] as [a].[CityId]">
+                                                    <Identifier>
+                                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Areas]" Alias="[a]" Column="CityId"></ColumnReference>
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                </RangeExpressions>
+                                              </Prefix>
+                                            </SeekKeys>
+                                          </SeekPredicateNew>
+                                        </SeekPredicates>
+                                        <Predicate>
+                                          <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[locations].[Cities].[GovernorateId] as [c].[GovernorateId]=[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[locations].[Governorates].[Id] as [g].[Id] AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[locations].[Cities].[IsActive] as [c].[IsActive]=(1)">
+                                            <Logical Operation="AND">
+                                              <ScalarOperator>
+                                                <Compare CompareOp="EQ">
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Cities]" Alias="[c]" Column="GovernorateId"></ColumnReference>
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Governorates]" Alias="[g]" Column="Id"></ColumnReference>
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                </Compare>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Compare CompareOp="EQ">
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[locations]" Table="[Cities]" Alias="[c]" Column="IsActive"></ColumnReference>
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Const ConstValue="(1)"></Const>
+                                                  </ScalarOperator>
+                                                </Compare>
+                                              </ScalarOperator>
+                                            </Logical>
+                                          </ScalarOperator>
+                                        </Predicate>
+                                      </IndexScan>
+                                    </RelOp>
+                                  </NestedLoops>
+                                </RelOp>
+                                <RelOp NodeId="13" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="260" EstimatedTotalSubtreeCost="0.00399095" TableCardinality="1" Parallel="0" EstimateRebinds="3.13688" EstimateRewinds="1.34035" EstimatedExecutionMode="Row">
+                                  <OutputList>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Id"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="MerchantAccountId"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="ActivityId"></ColumnReference>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Name"></ColumnReference>
+                                  </OutputList>
+                                  <RunTimeInformation>
+                                    <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="100" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="50" ActualEndOfScans="0" ActualExecutions="50" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                  </RunTimeInformation>
+                                  <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                    <DefinedValues>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Id"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="MerchantAccountId"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="ActivityId"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Name"></ColumnReference>
+                                      </DefinedValue>
+                                    </DefinedValues>
+                                    <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Index="[PK_Stores]" Alias="[s]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                    <SeekPredicates>
+                                      <SeekPredicateNew>
+                                        <SeekKeys>
+                                          <Prefix ScanType="EQ">
+                                            <RangeColumns>
+                                              <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="Id"></ColumnReference>
+                                            </RangeColumns>
+                                            <RangeExpressions>
+                                              <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Branches].[StoreId] as [b].[StoreId]">
+                                                <Identifier>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Branches]" Alias="[b]" Column="StoreId"></ColumnReference>
+                                                </Identifier>
+                                              </ScalarOperator>
+                                            </RangeExpressions>
+                                          </Prefix>
+                                        </SeekKeys>
+                                      </SeekPredicateNew>
+                                    </SeekPredicates>
+                                    <Predicate>
+                                      <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Stores].[IsHidden] as [s].[IsHidden]=(0) AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Stores].[IsSuspended] as [s].[IsSuspended]=(0)">
+                                        <Logical Operation="AND">
+                                          <ScalarOperator>
+                                            <Compare CompareOp="EQ">
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="IsHidden"></ColumnReference>
+                                                </Identifier>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Const ConstValue="(0)"></Const>
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                          <ScalarOperator>
+                                            <Compare CompareOp="EQ">
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="IsSuspended"></ColumnReference>
+                                                </Identifier>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Const ConstValue="(0)"></Const>
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                        </Logical>
+                                      </ScalarOperator>
+                                    </Predicate>
+                                  </IndexScan>
+                                </RelOp>
+                              </NestedLoops>
+                            </RelOp>
+                            <RelOp NodeId="14" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.0032035" EstimateCPU="7.96e-05" AvgRowSize="24" EstimatedTotalSubtreeCost="0.00363949" TableCardinality="1" Parallel="0" EstimateRebinds="0" EstimateRewinds="4.47723" EstimatedExecutionMode="Row">
+                              <OutputList>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Activities]" Alias="[a0]" Column="Id"></ColumnReference>
+                              </OutputList>
+                              <RunTimeInformation>
+                                <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="100" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="50" ActualEndOfScans="0" ActualExecutions="50" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                              </RunTimeInformation>
+                              <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                <DefinedValues>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Activities]" Alias="[a0]" Column="Id"></ColumnReference>
+                                  </DefinedValue>
+                                </DefinedValues>
+                                <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Activities]" Index="[PK_Activities]" Alias="[a0]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                <Predicate>
+                                  <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[catalog].[Activities].[IsActive] as [a0].[IsActive]=(1)">
+                                    <Compare CompareOp="EQ">
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[catalog]" Table="[Activities]" Alias="[a0]" Column="IsActive"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Const ConstValue="(1)"></Const>
+                                      </ScalarOperator>
+                                    </Compare>
+                                  </ScalarOperator>
+                                </Predicate>
+                              </IndexScan>
+                            </RelOp>
+                          </NestedLoops>
+                        </RelOp>
+                        <RelOp NodeId="15" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="27" EstimatedTotalSubtreeCost="0.00399095" TableCardinality="1" Parallel="0" EstimateRebinds="0" EstimateRewinds="4.47723" EstimatedExecutionMode="Row">
+                          <OutputList>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Accounts]" Alias="[a]" Column="UserId"></ColumnReference>
+                          </OutputList>
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="100" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="50" ActualEndOfScans="0" ActualExecutions="50" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                          </RunTimeInformation>
+                          <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                            <DefinedValues>
+                              <DefinedValue>
+                                <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Accounts]" Alias="[a]" Column="UserId"></ColumnReference>
+                              </DefinedValue>
+                            </DefinedValues>
+                            <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Accounts]" Index="[PK_Accounts]" Alias="[a]" IndexKind="Clustered" Storage="RowStore"></Object>
+                            <SeekPredicates>
+                              <SeekPredicateNew>
+                                <SeekKeys>
+                                  <Prefix ScanType="EQ">
+                                    <RangeColumns>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Accounts]" Alias="[a]" Column="Id"></ColumnReference>
+                                    </RangeColumns>
+                                    <RangeExpressions>
+                                      <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Stores].[MerchantAccountId] as [s].[MerchantAccountId]">
+                                        <Identifier>
+                                          <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Stores]" Alias="[s]" Column="MerchantAccountId"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                    </RangeExpressions>
+                                  </Prefix>
+                                </SeekKeys>
+                              </SeekPredicateNew>
+                            </SeekPredicates>
+                            <Predicate>
+                              <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[merchants].[Accounts].[Status] as [a].[Status]=(3)">
+                                <Compare CompareOp="EQ">
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[merchants]" Table="[Accounts]" Alias="[a]" Column="Status"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Const ConstValue="(3)"></Const>
+                                  </ScalarOperator>
+                                </Compare>
+                              </ScalarOperator>
+                            </Predicate>
+                          </IndexScan>
+                        </RelOp>
+                      </NestedLoops>
+                    </RelOp>
+                    <RelOp NodeId="16" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="1" EstimatedRowsRead="2" EstimateIO="0.0032035" EstimateCPU="8.07e-05" AvgRowSize="32" EstimatedTotalSubtreeCost="0.00364551" TableCardinality="2" Parallel="0" EstimateRebinds="0" EstimateRewinds="4.47723" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[identity]" Table="[Users]" Alias="[u]" Column="Id"></ColumnReference>
+                      </OutputList>
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="100" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="50" ActualEndOfScans="0" ActualExecutions="50" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                      </RunTimeInformation>
+                      <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                        <DefinedValues>
+                          <DefinedValue>
+                            <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[identity]" Table="[Users]" Alias="[u]" Column="Id"></ColumnReference>
+                          </DefinedValue>
+                        </DefinedValues>
+                        <Object Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[identity]" Table="[Users]" Index="[PK_Users]" Alias="[u]" IndexKind="Clustered" Storage="RowStore"></Object>
+                        <Predicate>
+                          <ScalarOperator ScalarString="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[identity].[Users].[AccountType] as [u].[AccountType]=(2) AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[identity].[Users].[EmailConfirmed] as [u].[EmailConfirmed]=(1) AND [HN_P02_Test_01a25231e68977d086ee86af089f0fa7].[identity].[Users].[AccessStatus] as [u].[AccessStatus]=(1)">
+                            <Logical Operation="AND">
+                              <ScalarOperator>
+                                <Compare CompareOp="EQ">
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[identity]" Table="[Users]" Alias="[u]" Column="AccountType"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Const ConstValue="(2)"></Const>
+                                  </ScalarOperator>
+                                </Compare>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Compare CompareOp="EQ">
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[identity]" Table="[Users]" Alias="[u]" Column="EmailConfirmed"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Const ConstValue="(1)"></Const>
+                                  </ScalarOperator>
+                                </Compare>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Compare CompareOp="EQ">
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[HN_P02_Test_01a25231e68977d086ee86af089f0fa7]" Schema="[identity]" Table="[Users]" Alias="[u]" Column="AccessStatus"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Const ConstValue="(1)"></Const>
+                                  </ScalarOperator>
+                                </Compare>
+                              </ScalarOperator>
+                            </Logical>
+                          </ScalarOperator>
+                        </Predicate>
+                      </IndexScan>
+                    </RelOp>
+                  </NestedLoops>
+                </RelOp>
+              </ComputeScalar>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@p2" ParameterDataType="float"></ColumnReference>
+              <ColumnReference Column="@p1" ParameterDataType="float"></ColumnReference>
+              <ColumnReference Column="@p0" ParameterDataType="float"></ColumnReference>
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+      </Statements>
+    </Batch>
+  </BatchSequence>
+</ShowPlanXML>

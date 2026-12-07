@@ -1,0 +1,259 @@
+{
+  "measuredAtUtc": "2026-12-07T20:29:50.1599957+00:00",
+  "sqlVersion": "17.0.5015.4",
+  "logicalProcessors": 12,
+  "corpus": {
+    "products": 1000,
+    "listings": 3000,
+    "branches": 100,
+    "stores": 1,
+    "categories": 1,
+    "activeSynonymGroups": 0
+  },
+  "projectionRefreshMs": 1763.8284,
+  "subsequentFullTextPopulationWaitMs": 3166.7497,
+  "measurements": [
+    {
+      "name": "precise-broad",
+      "warmups": 3,
+      "iterations": 20,
+      "medianNearestRankMs": 181.1465,
+      "p95NearestRankMs": 277.6234,
+      "minimumMs": 148.7109,
+      "maximumMs": 287.2072,
+      "samplesMs": [
+        234.155,
+        173.2079,
+        287.2072,
+        155.8617,
+        235.5002,
+        159.9571,
+        157.165,
+        251.7183,
+        211.4071,
+        196.9534,
+        209.8063,
+        174.3331,
+        264.3096,
+        277.6234,
+        210.3291,
+        155.3138,
+        148.7109,
+        181.1465,
+        166.3416,
+        164.8336
+      ]
+    },
+    {
+      "name": "area-broad",
+      "warmups": 3,
+      "iterations": 20,
+      "medianNearestRankMs": 257.6954,
+      "p95NearestRankMs": 475.4048,
+      "minimumMs": 127.3992,
+      "maximumMs": 3319.5663,
+      "samplesMs": [
+        323.2414,
+        204.8457,
+        272.5167,
+        212.5079,
+        131.6922,
+        206.227,
+        202.517,
+        127.3992,
+        330.1476,
+        257.6954,
+        248.578,
+        214.705,
+        326.1541,
+        408.1983,
+        251.6117,
+        367.9893,
+        305.8095,
+        363.9764,
+        475.4048,
+        3319.5663
+      ]
+    },
+    {
+      "name": "precise-selective",
+      "warmups": 3,
+      "iterations": 20,
+      "medianNearestRankMs": 213.7959,
+      "p95NearestRankMs": 382.9507,
+      "minimumMs": 163.8205,
+      "maximumMs": 1086.345,
+      "samplesMs": [
+        236.2039,
+        202.5947,
+        233.8775,
+        190.4138,
+        198.7515,
+        231.6001,
+        223.225,
+        163.8205,
+        196.6683,
+        176.8585,
+        210.5304,
+        234.2618,
+        192.2562,
+        213.7959,
+        1086.345,
+        198.3033,
+        215.0818,
+        382.9507,
+        299.2598,
+        366.7555
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "name": "precise-broad",
+      "actualRuntimeCounters": 30,
+      "operators": {
+        "Top": 1,
+        "Sort": 2,
+        "Compute Scalar": 5,
+        "Nested Loops": 1,
+        "Clustered Index Seek": 1,
+        "Hash Match": 9,
+        "Table-valued function": 3,
+        "Stream Aggregate": 4,
+        "Index Scan": 4,
+        "Filter": 2,
+        "Clustered Index Scan": 2,
+        "Index Seek": 1
+      },
+      "indexes": [
+        "[IX_Documents_Kind_SourceId]",
+        "[IX_ProductImages_ProductId_Position]",
+        "[IX_ProductImages_ProductId]",
+        "[IX_ProductListings_ProductId_BranchId]",
+        "[PK_Categories]",
+        "[PK_ProductListings]",
+        "[PK_Products]"
+      ]
+    },
+    {
+      "name": "precise-broad-scope",
+      "actualRuntimeCounters": 17,
+      "operators": {
+        "Compute Scalar": 1,
+        "Nested Loops": 7,
+        "Filter": 1,
+        "Clustered Index Scan": 3,
+        "Clustered Index Seek": 5
+      },
+      "indexes": [
+        "[PK_Accounts]",
+        "[PK_Activities]",
+        "[PK_Areas]",
+        "[PK_Branches]",
+        "[PK_Cities]",
+        "[PK_Governorates]",
+        "[PK_Stores]",
+        "[PK_Users]"
+      ]
+    },
+    {
+      "name": "area-broad",
+      "actualRuntimeCounters": 30,
+      "operators": {
+        "Top": 1,
+        "Sort": 2,
+        "Compute Scalar": 5,
+        "Nested Loops": 1,
+        "Clustered Index Seek": 1,
+        "Hash Match": 9,
+        "Table-valued function": 3,
+        "Stream Aggregate": 4,
+        "Index Scan": 4,
+        "Filter": 2,
+        "Clustered Index Scan": 2,
+        "Index Seek": 1
+      },
+      "indexes": [
+        "[IX_Documents_Kind_SourceId]",
+        "[IX_ProductImages_ProductId_Position]",
+        "[IX_ProductImages_ProductId]",
+        "[IX_ProductListings_ProductId_BranchId]",
+        "[PK_Categories]",
+        "[PK_ProductListings]",
+        "[PK_Products]"
+      ]
+    },
+    {
+      "name": "area-broad-scope",
+      "actualRuntimeCounters": 18,
+      "operators": {
+        "Compute Scalar": 1,
+        "Nested Loops": 8,
+        "Clustered Index Scan": 3,
+        "Index Seek": 1,
+        "Clustered Index Seek": 5
+      },
+      "indexes": [
+        "[IX_Areas_CityId_GovernorateId]",
+        "[PK_Accounts]",
+        "[PK_Activities]",
+        "[PK_Areas]",
+        "[PK_Branches]",
+        "[PK_Cities]",
+        "[PK_Governorates]",
+        "[PK_Stores]",
+        "[PK_Users]"
+      ]
+    },
+    {
+      "name": "precise-selective",
+      "actualRuntimeCounters": 30,
+      "operators": {
+        "Top": 1,
+        "Sort": 2,
+        "Compute Scalar": 5,
+        "Nested Loops": 1,
+        "Clustered Index Seek": 1,
+        "Hash Match": 9,
+        "Table-valued function": 3,
+        "Stream Aggregate": 4,
+        "Index Scan": 4,
+        "Filter": 2,
+        "Clustered Index Scan": 2,
+        "Index Seek": 1
+      },
+      "indexes": [
+        "[IX_Documents_Kind_SourceId]",
+        "[IX_ProductImages_ProductId_Position]",
+        "[IX_ProductImages_ProductId]",
+        "[IX_ProductListings_ProductId_BranchId]",
+        "[PK_Categories]",
+        "[PK_ProductListings]",
+        "[PK_Products]"
+      ]
+    },
+    {
+      "name": "precise-selective-scope",
+      "actualRuntimeCounters": 17,
+      "operators": {
+        "Compute Scalar": 1,
+        "Nested Loops": 7,
+        "Filter": 1,
+        "Clustered Index Scan": 3,
+        "Clustered Index Seek": 5
+      },
+      "indexes": [
+        "[PK_Accounts]",
+        "[PK_Activities]",
+        "[PK_Areas]",
+        "[PK_Branches]",
+        "[PK_Cities]",
+        "[PK_Governorates]",
+        "[PK_Stores]",
+        "[PK_Users]"
+      ]
+    }
+  ],
+  "limits": "Local synthetic warm service+SQL timings; includes eligibility/reference reads and a read transaction. Excludes HTTP, network, image IO, concurrent write load, large category/synonym trees and production capacity/SLA claims.",
+  "sourceHead": "6802ccc3f947ac8f66521cc501c0c619f2270078"
+}

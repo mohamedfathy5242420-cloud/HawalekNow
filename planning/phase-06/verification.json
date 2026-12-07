@@ -40,7 +40,7 @@
     },
     {
       "name": "S01Sql",
-      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchProjectionTests -Label s01-projection-retry",
+      "command": "./tmp/p06-test.ps1 -Filter 'FullyQualifiedName~SearchProjectionTests' -Label s01-projection-retry",
       "status": "Passed",
       "exitCode": 0,
       "passed": 2,
@@ -58,7 +58,7 @@
     },
     {
       "name": "S02Sql",
-      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchFullTextTests|FullyQualifiedName~SearchProjectionTests -Label s02-fulltext-retry",
+      "command": "./tmp/p06-test.ps1 -Filter 'FullyQualifiedName~SearchFullTextTests|FullyQualifiedName~SearchProjectionTests' -Label s02-fulltext-retry",
       "status": "Passed",
       "exitCode": 0,
       "passed": 3,
@@ -76,7 +76,7 @@
     },
     {
       "name": "S03Sql",
-      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchRankingLearningTests -Label s03-ranking",
+      "command": "./tmp/p06-test.ps1 -Filter 'FullyQualifiedName~SearchRankingLearningTests' -Label s03-ranking",
       "status": "Passed",
       "exitCode": 0,
       "passed": 1,
@@ -94,7 +94,7 @@
     },
     {
       "name": "S04Sql",
-      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchMatchingTests|FullyQualifiedName~SearchExpressionTests -Label s04-matching",
+      "command": "./tmp/p06-test.ps1 -Filter 'FullyQualifiedName~SearchMatchingTests|FullyQualifiedName~SearchExpressionTests' -Label s04-matching",
       "status": "Passed",
       "exitCode": 0,
       "integrationPassed": 1,
@@ -113,7 +113,7 @@
     },
     {
       "name": "S05Sql",
-      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchPreciseTests|FullyQualifiedName~SearchInputTests -Label s05-precise",
+      "command": "./tmp/p06-test.ps1 -Filter 'FullyQualifiedName~SearchPreciseTests|FullyQualifiedName~SearchInputTests' -Label s05-precise",
       "status": "Passed",
       "exitCode": 0,
       "integrationPassed": 2,
@@ -132,7 +132,7 @@
     },
     {
       "name": "S06Sql",
-      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchManualAreaTests|FullyQualifiedName~SearchInputTests|FullyQualifiedName~SearchPreciseTests -Label s06-manual",
+      "command": "./tmp/p06-test.ps1 -Filter 'FullyQualifiedName~SearchManualAreaTests|FullyQualifiedName~SearchInputTests|FullyQualifiedName~SearchPreciseTests' -Label s06-manual",
       "status": "Passed",
       "exitCode": 0,
       "integrationPassed": 3,
@@ -151,7 +151,7 @@
     },
     {
       "name": "S07Sql",
-      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchOrderingTests|FullyQualifiedName~SearchLiveEligibilityTests -Label s07-ordering-eligibility",
+      "command": "./tmp/p06-test.ps1 -Filter 'FullyQualifiedName~SearchOrderingTests|FullyQualifiedName~SearchLiveEligibilityTests' -Label s07-ordering-eligibility",
       "status": "Passed",
       "exitCode": 0,
       "passed": 18,
@@ -169,7 +169,7 @@
     },
     {
       "name": "S08Sql",
-      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchDiscoveryTests|FullyQualifiedName~SearchManualAreaTests|FullyQualifiedName~SearchPreciseTests|FullyQualifiedName~SearchOrderingTests -Label s08-discovery",
+      "command": "./tmp/p06-test.ps1 -Filter 'FullyQualifiedName~SearchDiscoveryTests|FullyQualifiedName~SearchManualAreaTests|FullyQualifiedName~SearchPreciseTests|FullyQualifiedName~SearchOrderingTests' -Label s08-discovery",
       "status": "Passed",
       "exitCode": 0,
       "passed": 7,
@@ -187,7 +187,7 @@
     },
     {
       "name": "S09Sql",
-      "command": "./tmp/p06-test.ps1 -Filter SearchPerformanceTests|SearchPaginationTests|SearchProjectionReliabilityTests|SearchRefreshConcurrencyTests|SearchFullTextTests|SearchLiveEligibilityTests|SearchDiscoveryTests|SearchPreciseTests|SearchManualAreaTests -Label s09-scope-snapshot",
+      "command": "./tmp/p06-test.ps1 -Filter 'SearchPerformanceTests|SearchPaginationTests|SearchProjectionReliabilityTests|SearchRefreshConcurrencyTests|SearchFullTextTests|SearchLiveEligibilityTests|SearchDiscoveryTests|SearchPreciseTests|SearchManualAreaTests' -Label s09-scope-snapshot",
       "status": "Passed",
       "exitCode": 0,
       "passed": 28,
@@ -205,7 +205,7 @@
     },
     {
       "name": "S10Sql",
-      "command": "./tmp/p06-test.ps1 -Filter FullyQualifiedName~SearchSettings|FullyQualifiedName~SearchUnavailable|FullyQualifiedName~SearchFullTextTests|FullyQualifiedName~Architecture -Label s10-settings-retry",
+      "command": "./tmp/p06-test.ps1 -Filter 'FullyQualifiedName~SearchSettings|FullyQualifiedName~SearchUnavailable|FullyQualifiedName~SearchFullTextTests|FullyQualifiedName~Architecture' -Label s10-settings-retry",
       "status": "Passed",
       "exitCode": 0,
       "architecture": 55,
@@ -224,7 +224,7 @@
     },
     {
       "name": "RepairAffectedTests",
-      "command": "./tmp/p06-test.ps1 -Filter PipelineTests,ApiErrorTests,ProductAvailabilityTests,SearchProjection,SearchUnavailable,RequestHandlerLayoutTests -Label repair-confirm (OR FullyQualifiedName filter)",
+      "command": "./tmp/p06-test.ps1 -Filter 'FullyQualifiedName~PipelineTests|FullyQualifiedName~ApiErrorTests|FullyQualifiedName~ProductAvailabilityTests|FullyQualifiedName~SearchProjection|FullyQualifiedName~SearchUnavailable|FullyQualifiedName~RequestHandlerLayoutTests' -Label repair-confirm",
       "status": "Passed",
       "exitCode": 0,
       "architecture": 8,
@@ -232,6 +232,123 @@
       "failed": 0,
       "skipped": 0,
       "unitMatched": 0
+    },
+    {
+      "name": "FinalLockedRestore",
+      "command": "dotnet restore backend/HawalekNow.slnx --locked-mode --disable-parallel",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "FinalReleaseBuild",
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "FinalFormat",
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "FinalTests",
+      "command": "dotnet test backend/HawalekNow.slnx --configuration Release --no-build --no-restore",
+      "status": "Passed",
+      "exitCode": 0,
+      "source": "GitHubActions",
+      "sourceHead": "6802ccc3f947ac8f66521cc501c0c619f2270078",
+      "runId": 47910836700,
+      "architecture": 55,
+      "integration": 561,
+      "unit": 274,
+      "passed": 890,
+      "failed": 0,
+      "skipped": 0,
+      "fixtureFailures": 0
+    },
+    {
+      "name": "AdditionalLocalFullRun",
+      "command": "./tmp/p06-test.ps1 -Label final-retry",
+      "status": "Passed",
+      "exitCode": 0,
+      "observation": "All three local suites completed on source6802ccc with zero failures/skips/fixture errors before the evidence commit.",
+      "architecture": 55,
+      "integration": 561,
+      "unit": 274,
+      "passed": 890,
+      "failed": 0,
+      "skipped": 0,
+      "fixtureFailures": 0
+    },
+    {
+      "name": "FinalRoadmap",
+      "command": "./planning/verify-roadmap.ps1",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "FinalGitRules",
+      "command": "./planning/verify-git-workflow.ps1",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "FinalGates",
+      "command": "./planning/test-phase-gates.ps1",
+      "status": "Passed",
+      "exitCode": 0,
+      "rejections": 240,
+      "originalCore": 180,
+      "p05Closure": 30,
+      "p06": 30
+    },
+    {
+      "name": "FinalDiffCheck",
+      "command": "git -c safe.directory=D:/HwalekNow diff --cached --check",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "FinalDocker",
+      "command": "./docker/test-api-build-context.ps1 -Image hawaleknow/api:p06-6802ccc -KeepImage -ReportPath ./tmp/p06/docker-context.json",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "FinalDockerRuntime",
+      "command": "./docker/smoke-api.ps1 -Image hawaleknow/api:p06-6802ccc",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "FinalDockerStorage",
+      "command": "./docker/test-store-files.ps1 -Image hawaleknow/api:p06-6802ccc -ReportPath ./tmp/p06/docker-storage.json",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "FinalPostman",
+      "command": "node backend/postman/verify-p05.cjs; node backend/postman/verify-p06.cjs",
+      "status": "Passed",
+      "exitCode": 0,
+      "p05Requests": 39,
+      "p06Requests": 9,
+      "personalTrial": "Deferred"
+    },
+    {
+      "name": "FinalCI",
+      "command": "GitHub REST GET actions/runs/47910836700 and jobs; exact delivery source head verified",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "FinalPR",
+      "command": "GitHub REST GET pulls/13; open Draft, unmerged, main base and exact branch verified",
+      "status": "Passed",
+      "exitCode": 0
     }
   ],
   "attempts": [
@@ -336,6 +453,97 @@
       "name": "GitHubStatusTransport",
       "status": "Unavailable",
       "reason": "Read-only GitHub status connection was interrupted by host transport. Retried the same run, did not restart jobs; terminal failure and job log were then retrieved."
+    },
+    {
+      "name": "SourceStagingWhitespace",
+      "status": "Failed",
+      "exitCode": 2,
+      "reason": "Staged diff check found extra terminal blank lines in four Markdown files. Trimmed those files and repeated staged diff check successfully before source commit."
+    },
+    {
+      "name": "DraftPrCreationHelper",
+      "status": "Failed",
+      "exitCode": 1,
+      "reason": "Branch push succeeded; empty REST PR array was wrapped as one item in PowerShell and produced GET /pulls/404. Corrected local helper array enumeration, verified zero existing PRs and created exactly one Draft PR13."
     }
-  ]
+  ],
+  "deliverySourceHead": "6802ccc3f947ac8f66521cc501c0c619f2270078",
+  "ci": {
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47910836700",
+    "jobs": [
+      {
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47910836700/job/146947537344",
+        "activeStep": ""
+      },
+      {
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47910836700/job/146947537785",
+        "activeStep": ""
+      },
+      {
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47910836700/job/146947537944",
+        "activeStep": ""
+      }
+    ],
+    "conclusion": "success",
+    "id": 47910836700,
+    "event": "pull_request",
+    "headSha": "6802ccc3f947ac8f66521cc501c0c619f2270078",
+    "status": "completed"
+  },
+  "pr": {
+    "base": "main",
+    "branch": "codex/p06-implement-local-product-search",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/13",
+    "number": 13,
+    "draft": true,
+    "state": "open",
+    "sourceHead": "6802ccc3f947ac8f66521cc501c0c619f2270078",
+    "merged": false
+  },
+  "docker": {
+    "run": "c15143219f8948c88c91ec09615292d7",
+    "sourceHead": "6802ccc3f947ac8f66521cc501c0c619f2270078",
+    "rulesSha256": "4BB69D525E3F57E071AD0E2B9D667BAB5E4596131C27B8111D047135F4A52BAF",
+    "status": "Passed",
+    "context": "Passed",
+    "forbidden": [],
+    "missing": [],
+    "unexpected": [],
+    "allowedCount": 669,
+    "forbiddenCount": 82,
+    "image": "hawaleknow/api:p06-6802ccc",
+    "artifacts": "Passed",
+    "imageId": "sha256:4b76c35c63f588077ac5373512c3712f8d9193c0a1e18cea3d2a94081677136e"
+  },
+  "storage": {
+    "status": "Passed",
+    "sourceHead": "6802ccc3f947ac8f66521cc501c0c619f2270078",
+    "image": "hawaleknow/api:p06-6802ccc",
+    "volume": "hawaleknow_p04_store_files_07833172832e4a6fa96973e5d9e4c272",
+    "owner": "07833172832e4a6fa96973e5d9e4c272",
+    "restart": "Passed",
+    "recreate": "Passed",
+    "initialContainerId": "e113012d1153d7739a934dbab16f9c1336e76bd34909e133f60afe4f5810e04d",
+    "recreatedContainerId": "ceea8267faab6726c322f0677e043b299e2fceead1465d74ea7b4e0d4074454a",
+    "permissions": "Passed: owner modes0700/0600; unrelated UID65534 denied each known logo/display/thumbnail and directory writes.",
+    "hostRestart": "Passed",
+    "volumeCreated": true,
+    "volumePreserved": true,
+    "imageProfiles": [
+      "Logo1x1",
+      "ProductDisplay1600x800",
+      "ProductThumbnail320x160"
+    ]
+  },
+  "protectedArtifactsUnchanged": true,
+  "featureBranchRetained": true
 }
