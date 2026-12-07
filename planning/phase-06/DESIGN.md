@@ -30,3 +30,5 @@ Search تملك SearchDocuments والنص المطبع فقط. Catalog تملك
 ## بوابة البداية والحفظ
 
 PR12 merged/closed وCI main47068969407 ناجحة فعليًا في قراءة GitHub بتاريخ2026-12-07. الإيصال محفوظ بفرع P05 عند6de8c6e0511d5dda15c013daa3888b93a09f83e9؛ المراجع الجديدة في PREDECESSOR.md. لا إعادة دمج أوكتابة تاريخ P05. موارد SQL/FTS وMailpit جديدة معزولة؛ لا Migration لقاعدة التطبيق ولا حذف volumes أوتعديل Word/Seed/SDK/TARGET_SCHEDULE. النهاية P06 InReview في Draft PR واحدة، واعتماد المستخدم وV4 Pending وP07 Draft/NotStarted.
+
+إصلاح التحقق الشامل: تجهيزات Pipeline/ApiError تسجل منفذي Search كـthrow-on-use test doubles داخل Fixtures، دون تغيير assertions. تعديلات السعر والتوافر والحداثة وحدها تقرأ حية ولا تنتج Search rebuild intent؛ تغيير النصوص/أهلية المنتج وإضافة/حذفListing ما زال يلتقط ذرّيًا. سجل الفشل وإعادة التحقق فيverification.json.

@@ -213,6 +213,25 @@
       "unit": 2,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "RepairBuild",
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "RepairAffectedTests",
+      "command": "./tmp/p06-test.ps1 -Filter PipelineTests,ApiErrorTests,ProductAvailabilityTests,SearchProjection,SearchUnavailable,RequestHandlerLayoutTests -Label repair-confirm (OR FullyQualifiedName filter)",
+      "status": "Passed",
+      "exitCode": 0,
+      "architecture": 8,
+      "integration": 55,
+      "failed": 0,
+      "skipped": 0,
+      "unitMatched": 0
     }
   ],
   "attempts": [
@@ -289,6 +308,34 @@
       "status": "Failed",
       "exitCode": 1,
       "reason": "Unanchored Status replacement also changed ExecutionStatus in the synthetic final-review fixture. Fixed replacement order; all30 rejection cases pass. Production records unchanged."
+    },
+    {
+      "name": "FullSource349d5ae",
+      "status": "Failed",
+      "exitCode": 1,
+      "sourceHead": "349d5ae4d374e81ea499511b098e1df4b130e01c",
+      "architecture": 55,
+      "integrationPassed": 513,
+      "integrationFailed": 48,
+      "unit": 274,
+      "skipped": 0,
+      "fixtureFailures": 0,
+      "ci": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47888564510",
+      "reason": "Local full solution and CI both failed the same48 cases:45 foundation DI hosts lacked the two new Search service port registrations;3 original ProductAvailability cases found unnecessary Search rebuild intents on price/availability/freshness-only writes. Added throw-on-use ports in named Fixtures files; observer now captures indexed text/eligibility and listing add/delete, while price/availability/freshness stay live. Existing assertions retained."
+    },
+    {
+      "name": "RepairAtomicitySetup",
+      "status": "Failed",
+      "exitCode": 1,
+      "architecture": 8,
+      "integrationPassed": 54,
+      "integrationFailed": 1,
+      "reason": "Affected retry fixed all48 original failures. The new Search atomicity test had only touched freshness on an already Draft product, which no longer needs an index intent. Changed setup to an actual indexed-name edit, retaining protected-payload/count/transaction rollback assertions and adding original-name rollback verification."
+    },
+    {
+      "name": "GitHubStatusTransport",
+      "status": "Unavailable",
+      "reason": "Read-only GitHub status connection was interrupted by host transport. Retried the same run, did not restart jobs; terminal failure and job log were then retrieved."
     }
   ]
 }

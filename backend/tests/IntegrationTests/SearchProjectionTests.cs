@@ -61,8 +61,8 @@ public sealed class SearchProjectionTests(SqlDatabase database) : IClassFixture<
             initial = await context.Set<OutboxMessage>().CountAsync(value => value.Kind == SearchRefreshMessage.Kind);
             await using var transaction = await context.BeginAsync();
             var product = await context.Set<Product>().SingleAsync(value => value.Id == seed.Product.Id);
-            product.MoveToDraft(DateTimeOffset.UtcNow.AddDays(1));
-            context.Entry(product).Property(value => value.LastUpdatedAt).IsModified = true;
+            Assert.True(ProductText.TryCreate("rollback indexed name", product.Details, product.Notes, out var text));
+            product.Update(text!, product.CategoryId, DateTimeOffset.UtcNow.AddDays(1));
             await context.SaveChangesAsync();
             var message = await context.Set<OutboxMessage>().Where(value => value.Kind == SearchRefreshMessage.Kind).OrderByDescending(value => value.CreatedAt).FirstAsync();
             Assert.StartsWith("v1.", message.ProtectedPayload);
@@ -71,5 +71,6 @@ public sealed class SearchProjectionTests(SqlDatabase database) : IClassFixture<
         await using var verify = database.CreateContext();
         Assert.Equal(initial, await verify.Set<OutboxMessage>().CountAsync(value => value.Kind == SearchRefreshMessage.Kind));
         Assert.Equal(seed.Product.LastUpdatedAt, (await verify.Set<Product>().SingleAsync(value => value.Id == seed.Product.Id)).LastUpdatedAt);
+        Assert.Equal(seed.Product.Name, (await verify.Set<Product>().SingleAsync(value => value.Id == seed.Product.Id)).Name);
     }
 }

@@ -42,3 +42,5 @@ BaseMain: 86fba9366d14586dac956b280168929559603d30
 فرعP05وإيصالهمحفوظان عند6de8c6e0511d5dda15c013daa3888b93a09f83e9؛لاremergeأوrewrite. مستندTARGET_SCHEDULEغيرمعدلوغيرstaged،والـvolumes محفوظة. رابطDraft PR ورأسالمصدرالمتحقق وروابطCI تضافبعدالتحققمنGitHub؛لاPassedلماإتعملش.
 
 الحالةالمطلوبة P06 InReview فيDraft PR،UserApproval/V4 Pending،وتسليمP07Draft وNotStarted. الشرحوالتجربةالشخصيةDeferred؛لاموافقةمفترضة أوReady أوMerge.
+
+إصلاح التحقق الشامل: تجهيزات Pipeline/ApiError تسجل منفذي Search كـthrow-on-use test doubles داخل Fixtures، دون تغيير assertions. تعديلات السعر والتوافر والحداثة وحدها تقرأ حية ولا تنتج Search rebuild intent؛ تغيير النصوص/أهلية المنتج وإضافة/حذفListing ما زال يلتقط ذرّيًا. سجل الفشل وإعادة التحقق فيverification.json.

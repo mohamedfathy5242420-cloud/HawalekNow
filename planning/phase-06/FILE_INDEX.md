@@ -234,3 +234,12 @@
 - [planning/verify-p06.ps1](../../planning/verify-p06.ps1)
 - [planning/verify-phase.ps1](../../planning/verify-phase.ps1)
 - [planning/verify-roadmap.ps1](../../planning/verify-roadmap.ps1)
+
+## إصلاح الفحص الشامل
+
+- [backend/tests/IntegrationTests/Fixtures/FoundationSearchPorts/UnusedSearch.cs](../../backend/tests/IntegrationTests/Fixtures/FoundationSearchPorts/UnusedSearch.cs)
+- [backend/tests/IntegrationTests/Fixtures/FoundationSearchPorts/UnusedSettings.cs](../../backend/tests/IntegrationTests/Fixtures/FoundationSearchPorts/UnusedSettings.cs)
+- [backend/tests/IntegrationTests/Fixtures/FoundationSearchPorts/FoundationSearchPorts.cs](../../backend/tests/IntegrationTests/Fixtures/FoundationSearchPorts/FoundationSearchPorts.cs)
+- [source-349d5ae-docker-context.json](attempts/source-349d5ae-docker-context.json)
+- [source-349d5ae-docker-storage.json](attempts/source-349d5ae-docker-storage.json)
+- [source-349d5ae-github.json](attempts/source-349d5ae-github.json)
