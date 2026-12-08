@@ -1,6 +1,29 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-12-02
+آخر تحديث: 2026-12-08
+
+## D028 قبول P06 تقنيًا وإغلاقها ودمج PR13 فقط
+
+Status: Approved
+ApprovalDate: 2026-12-08
+ReviewedHead: 8532bae75b6d862242e280fa8fe986333e7984ce
+AcceptanceBasis: ExplicitTechnicalEvidence
+PhaseUserApproval: Approved
+ClosureAuthorization: Approved
+MergeAuthorization: Approved
+MergeMethod: Squash
+P07Execution: NotAuthorized
+P07Handoff: ConditionalOnPostMergeGate
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+HumanLearningReview: Pending
+
+اعتمد المستخدم P06 قبولًا تقنيًا بشريًا صريحًا بناءً على التنفيذ وأدلة التحقق عند الرأس أعلاه، ويشمل البحث المحلي وFTS والمرادفات والترتيب وإعداد غير المتوفر والتحديث عبرOutbox، وحدود تأخر الفهرس والأداء الموثقة. V4 Approved هنا قبول للمرحلة بناءً على الأدلة، ولا يعني تنفيذ التجربة الشخصية أوالشرح أومراجعةLearning البشرية.
+
+يسمح الإذن بفحوص إغلاق جديدة وCommit/Push لوثائق وفاحصات الإغلاق على نفس فرعPR13، ثمReady وSquash بعد نجاحCI على رأس الإغلاق وفحص الحماية والمراجعات والـthreads والتعارضات وقابلية الدمج مباشرة، دونbypass أوforce push أوتغيير Branch Protection. لا تغيير إنتاج أوحزم أوSDK أوMigrations أوassertions/timeouts لمجرد تمرير الإغلاق.
+
+تُحدّث main بـfast-forward فقط إلىSHA الدمج، مع فحوص ما بعد الدمج وCI بحدثpush على نفسSHA. تسليمP07 يصبحReady فقط بعد نجاح البوابة؛ P07 NotStarted وغير مأذونة ولا تنشأ ملفات تنفيذها. يُحفظ فرعP06 محليًا وبعيدًا، ويسجل إيصال الواقعة بعد نجاح البوابة على الفرع المحفوظ وفق آلية المراحل، دونCommit مباشر علىmain أوإعادة كتابة التاريخ. تحفظWord وSeed وتراخيصها والحزم وSDK والبيانات والـvolumes والخدمات الأصلية، وTARGET_SCHEDULE دونتعديل أوstaging.
 
 ## D027 إذن تنفيذ P06 كاملة حتى Draft PR
 

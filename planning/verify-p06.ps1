@@ -11,12 +11,16 @@ function Field-P06([string]$text, [string]$name, [string]$prefix = '') {
 function Expect-P06($text, $name, $expected, $prefix = '') { Require-P06 ((Field-P06 $text $name $prefix) -eq $expected) "Invalid P06 $name" }
 & (Join-Path $PSScriptRoot 'verify-p06-predecessor.ps1') -Root $Root
 $state = Read-P06 'docs/CURRENT_STATE.md'
-foreach ($entry in @(@('Phase', 'P06'), @('ExecutionAuthorization', 'D027'), @('ExecutionMode', 'Phase'), @('UserApproval', 'Pending'), @('ReviewStatus', 'Pending'), @('V4', 'Pending'), @('P07Status', 'NotStarted'), @('P07Handoff', 'Draft'), @('BaseMain', '86fba9366d14586dac956b280168929559603d30'))) {
+$accepted = $state -match '(?m)^- AcceptanceDecision: D028\r?$'
+$approval = if ($accepted) { 'Approved' } else { 'Pending' }
+$nextHandoff = if ($accepted) { Field-P06 $state 'P07Handoff' '- ' } else { 'Draft' }
+Require-P06 ($nextHandoff -in @('Draft','Ready')) 'Invalid P07 transition gate.'
+foreach ($entry in @(@('Phase', 'P06'), @('ExecutionAuthorization', 'D027'), @('ExecutionMode', 'Phase'), @('UserApproval', $approval), @('ReviewStatus', $approval), @('V4', $approval), @('P07Status', 'NotStarted'), @('P07Handoff', $nextHandoff), @('BaseMain', '86fba9366d14586dac956b280168929559603d30'))) {
     Expect-P06 $state $entry[0] $entry[1] '- '
 }
 foreach ($name in @('UserScalarReview', 'UserPostmanReview', 'EducationalWalkthrough')) { Expect-P06 $state $name 'Deferred' '- ' }
 $status = Field-P06 $state 'Status' '- '
-Require-P06 ($status -in @('InProgress', 'InReview')) 'P06 has no closure/Ready/merge approval.'
+Require-P06 ($status -in @('InProgress', 'InReview') -or ($accepted -and $status -eq 'Done')) 'P06 closure requires explicit D028 acceptance.'
 $current = Field-P06 $state 'Step' '- '
 Require-P06 ($current -match '^P06-S(0[1-9]|10)$') 'Only P06 S01 through S10 are authorized.'
 $number = [int]$current.Substring(5)
@@ -41,24 +45,24 @@ for ($index = 1; $index -le 10; $index++) {
         continue
     }
     $step = Read-P06 $path
-    foreach ($entry in @(@('Phase', 'P06'), @('Authorization', 'D027'), @('ExecutionMode', 'Phase'), @('UserApproval', 'Pending'), @('ReviewStatus', 'Pending'), @('V4', 'Pending'))) { Expect-P06 $step $entry[0] $entry[1] }
+    foreach ($entry in @(@('Phase', 'P06'), @('Authorization', 'D027'), @('ExecutionMode', 'Phase'), @('UserApproval', $approval), @('ReviewStatus', $approval), @('V4', $approval))) { Expect-P06 $step $entry[0] $entry[1] }
     Expect-P06 $step 'PreviousStep' $(if ($index -eq 1) { 'P05-S09' } else { 'P06-S{0:d2}' -f ($index - 1) })
     Expect-P06 $step 'NextStep' $(if ($index -eq 10) { 'PhaseReview' } else { 'P06-S{0:d2}' -f ($index + 1) })
     foreach ($heading in [regex]::Matches($template, '(?m)^## .+$')) { Require-P06 ($step.Contains($heading.Value.Trim())) "Missing step heading: $id" }
     $execution = Field-P06 $step 'ExecutionStatus'
     $verification = Field-P06 $step 'VerificationStatus'
     $stepStatus = Field-P06 $step 'Status'
-    Require-P06 ($stepStatus -in @('InProgress', 'InReview') -and $execution -in @('InProgress', 'Verified') -and $verification -in @('Pending', 'Failed', 'Unavailable', 'Passed')) 'Invalid P06 step status.'
+    Require-P06 (($stepStatus -in @('InProgress', 'InReview') -or ($accepted -and $stepStatus -eq 'Done')) -and $execution -in @('InProgress', 'Verified') -and $verification -in @('Pending', 'Failed', 'Unavailable', 'Passed')) 'Invalid P06 step status.'
     Require-P06 (($execution -eq 'Verified') -eq ($verification -eq 'Passed')) 'Verified requires Passed technical verification.'
     $block = [regex]::Match($map, '(?ms)^### P06-' + $id + ' .*?(?=^### |\z)').Value
-    foreach ($value in @("Status: $stepStatus", "ExecutionStatus: $execution", "VerificationStatus: $verification", 'UserApproval: Pending', 'V4: Pending')) { Require-P06 ($block.Contains($value)) "Roadmap differs for $id : $value" }
+    foreach ($value in @("Status: $stepStatus", "ExecutionStatus: $execution", "VerificationStatus: $verification", "UserApproval: $approval", "V4: $approval")) { Require-P06 ($block.Contains($value)) "Roadmap differs for $id : $value" }
     if ($index -lt $number -or $execution -eq 'Verified') {
-        Expect-P06 $step 'Status' 'InReview'
+        Expect-P06 $step 'Status' $(if ($status -eq 'Done') { 'Done' } else { 'InReview' })
         Expect-P06 $step 'ExecutionStatus' 'Verified'
         foreach ($kind in @('Build', 'Sql')) { Require-P06 ($checks.ContainsKey("$id$kind") -and $checks["$id$kind"].status -eq 'Passed') "Missing actual $id$kind evidence." }
         if ($index -lt 10) {
             $handoff = Read-P06 ("planning/phase-06/handoffs/$id-to-S{0:d2}.md" -f ($index + 1))
-            foreach ($entry in @(@('Status', 'InternalReady'), @('UserApproval', 'Pending'), @('ReviewStatus', 'Pending'))) { Expect-P06 $handoff $entry[0] $entry[1] }
+            foreach ($entry in @(@('Status', 'InternalReady'), @('UserApproval', $approval), @('ReviewStatus', $approval))) { Expect-P06 $handoff $entry[0] $entry[1] }
         }
     }
 }
@@ -66,7 +70,7 @@ if ($number -ge 3) {
     $learning = Read-P06 'planning/phase-06/LEARNING_CHECKPOINT.md'
     foreach ($entry in @(@('EducationalWalkthrough', 'Deferred'), @('HumanLearningReview', 'Pending'), @('V4', 'Pending'))) { Expect-P06 $learning $entry[0] $entry[1] }
 }
-if ($status -eq 'InReview') {
+if ($status -in @('InReview','Done')) {
     Require-P06 ($number -eq 10 -and $execution -eq 'Verified') 'P06 review requires all ten verified steps.'
     foreach ($name in @('LockedRestore', 'ReleaseBuild', 'Format', 'Tests', 'Roadmap', 'GitRules', 'Gates', 'DiffCheck', 'Docker', 'DockerRuntime', 'DockerStorage', 'Postman', 'CI', 'PR')) {
         Require-P06 ($checks.ContainsKey("Final$name") -and $checks["Final$name"].status -eq 'Passed') "Missing full-phase Final$name evidence."
@@ -87,12 +91,13 @@ if ($status -eq 'InReview') {
     }
     Require-P06 ($evidence.docker.context -eq 'Passed' -and $evidence.docker.artifacts -eq 'Passed' -and $evidence.storage.volumePreserved -and $evidence.protectedArtifactsUnchanged -and $evidence.featureBranchRetained) 'Context, artifacts, volume and protected history must be preserved.'
     $handoff = Read-P06 'planning/phase-06/handoffs/S10-to-P07.md'
-    foreach ($entry in @(@('Status', 'Draft'), @('UserApproval', 'Pending'), @('ReviewStatus', 'Pending'), @('P07Authorization', 'NotAuthorized'), @('P07Status', 'NotStarted'))) { Expect-P06 $handoff $entry[0] $entry[1] }
+    foreach ($entry in @(@('Status', $nextHandoff), @('UserApproval', $approval), @('ReviewStatus', $approval), @('P07Authorization', 'NotAuthorized'), @('P07Status', 'NotStarted'))) { Expect-P06 $handoff $entry[0] $entry[1] }
     foreach ($path in @('planning/phase-06/PHASE_REVIEW.md', 'planning/phase-06/DELIVERY_REPORT.md')) {
         $review = Read-P06 $path
-        foreach ($entry in @(@('Status', 'InReview'), @('UserApproval', 'Pending'), @('ReviewStatus', 'Pending'), @('V4', 'Pending'))) { Expect-P06 $review $entry[0] $entry[1] }
+        foreach ($entry in @(@('Status', $status), @('UserApproval', $approval), @('ReviewStatus', $approval), @('V4', $approval))) { Expect-P06 $review $entry[0] $entry[1] }
     }
 }
+if ($accepted) { & (Join-Path $PSScriptRoot 'verify-p06-closure.ps1') -Root $Root }
 $future = Join-Path $Root 'planning/phase-07'
 Require-P06 (-not (Test-Path -LiteralPath $future) -or @(Get-ChildItem -LiteralPath $future -File -Recurse).Count -eq 0) 'P07 implementation is not authorized.'
-Write-Output "PASS: D027; $current $status; sequential technical gates and pending human approval/V4; P07 Draft/NotStarted. Recorded evidence only."
+Write-Output "PASS: D027; $current $status; sequential technical gates; human phase approval/V4=$approval; P07 $nextHandoff/NotStarted. Recorded evidence only."

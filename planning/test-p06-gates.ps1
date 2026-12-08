@@ -7,6 +7,21 @@ foreach ($path in @('docs/CURRENT_STATE.md', 'docs/DECISIONS.md', 'planning/ROAD
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     [IO.File]::Copy((Join-Path $Root $path),$target)
 }
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D028\r?$') {
+    [IO.File]::Copy((Join-Path $Root 'docs/P06_REVIEWED_STATE.md'), (Join-Path $fixture 'docs/CURRENT_STATE.md'), $true)
+    [IO.File]::Copy((Join-Path $Root 'planning/phase-06/REVIEW_BEFORE_D028.md'), (Join-Path $fixture 'planning/phase-06/PHASE_REVIEW.md'), $true)
+    [IO.File]::Copy((Join-Path $Root 'planning/phase-06/HANDOFF_BEFORE_D028.md'), (Join-Path $fixture 'planning/phase-06/handoffs/S10-to-P07.md'), $true)
+    foreach ($file in @(Get-ChildItem (Join-Path $fixture 'planning/phase-06/steps') -File) + @(Get-ChildItem (Join-Path $fixture 'planning/phase-06/handoffs') -File) + @(Get-Item (Join-Path $fixture 'planning/phase-06/DELIVERY_REPORT.md'))) {
+        $text=[IO.File]::ReadAllText($file.FullName)
+        foreach ($field in @('UserApproval','ReviewStatus','V4')) { $text=[regex]::Replace($text,'(?m)^'+$field+': Approved\r?$',$field+': Pending') }
+        $text=[regex]::Replace($text,'(?m)^Status: Done\r?$','Status: InReview')
+        [IO.File]::WriteAllText($file.FullName,$text)
+    }
+    $path=Join-Path $fixture 'planning/ROADMAP.md'
+    $text=[IO.File]::ReadAllText($path)
+    for ($i=1;$i -le 10;$i++) { $text=[regex]::Replace($text,('(?ms)^### P06-S{0:d2} .*?(?=^### |\z)' -f $i),{param($m) $m.Value.Replace('Status: Done؛','Status: InReview؛').Replace('UserApproval: Approved','UserApproval: Pending').Replace('V4: Approved','V4: Pending')}) }
+    [IO.File]::WriteAllText($path,$text)
+}
 function Check-P06 { & (Join-Path $PSScriptRoot 'verify-p06.ps1') -Root $fixture | Out-Null }
 $script:count=0
 function Reject-P06($label,$path,[scriptblock]$mutation) {

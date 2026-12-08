@@ -194,3 +194,7 @@ if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -m
 if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P06\r?$') {
     & (Join-Path $PSScriptRoot 'test-p06-gates.ps1') -Root $Root
 }
+
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D028\r?$') {
+    & (Join-Path $PSScriptRoot 'test-p06-closure-gates.ps1') -Root $Root
+}

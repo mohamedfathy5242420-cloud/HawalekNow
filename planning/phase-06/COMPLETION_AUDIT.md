@@ -1,8 +1,14 @@
 # مطابقة تسليم P06 مع الطلب
 
-Status: InReview
-UserApproval: Pending
-V4: Pending
+Status: Done
+UserApproval: Approved
+V4: Approved
+AcceptanceDecision: D028
+ApprovalDate: 2026-12-08
+ReviewedHead: 8532bae75b6d862242e280fa8fe986333e7984ce
+AcceptanceBasis: ExplicitTechnicalEvidence
+V4Scope: PhaseTechnicalAcceptance
+HumanLearningReview: Pending
 P07Handoff: Draft
 P07Status: NotStarted
 
@@ -30,3 +36,9 @@ P07Status: NotStarted
 الحفظ: قواعداختبارHN_P02_Test_GUID فقط علىSQL معزولة، لاMigration لقاعدة التطبيق، ولاprune أوreset أوحذفvolumes. Word وSeed وتراخيصها وSDK والحزم وفرعP05 محفوظة، وTARGET_SCHEDULE خارجالتعديلوالـstaging. بوابةP05 وCI main قبلالبدء مثبتة فيpredecessor بصورةتاريخية مستقلة عنفحوصP06.
 
 النهاية المطلوبة InReview فيDraft PR13 واحدة،UserApproval/V4 Pending،وP07 Draft/NotStarted. لاReady أوMerge؛ إيصالCI مصدر التنفيذ يختلف عنفحص رأسوثائقالأدلةالنهائي الذي يُنتظر بعدPush.
+
+
+قبول D028 هو الاعتماد التقني البشري الحالي؛ عبارات Pending ومنع الدمج في وصف التسليم الأقدم تاريخية. فحوص الإغلاق والدمج وما بعده قيد التحقق، وتسليم P07 Draft حتى البوابة. التجربة الشخصية والشرح Deferred ومراجعة Learning البشرية Pending.
+
+
+اكتملت بوابة الإغلاق المحلية الجديدة:890 اختبارًا كاملًا بلا فشل أوتخط أوfixture failures، وBuild0/0 وFormat وDocker والتخزين والحفظ. المرحلة Done/Approved وفق D028؛ Ready/Squash وفحوص main التالية لم تُسجل قبل وقوعها، وتسليم P07 Draft حتى البوابة.

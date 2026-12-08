@@ -1,12 +1,20 @@
 # تقرير تنفيذ P06 — البحث والاكتشاف المحلي
 
-Status: InReview
-UserApproval: Pending
-ReviewStatus: Pending
-V4: Pending
+Status: Done
+UserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
+AcceptanceDecision: D028
+ApprovalDate: 2026-12-08
+ReviewedHead: 8532bae75b6d862242e280fa8fe986333e7984ce
+AcceptanceBasis: ExplicitTechnicalEvidence
+V4Scope: PhaseTechnicalAcceptance
+HumanLearningReview: Pending
 Authorization: D027
 P07Status: NotStarted
 P07Handoff: Draft
+
+حالة الاعتماد الحالية في الحقول أعلاه وفق D028. الوصف التالي هو سجل التسليم قبل القبول، بما فيه هدف Draft/InReview وحقول Pending السابقة. [سجل الإغلاق الحالي](CLOSURE.md) وإيصاله يضيفان النتائج الجديدة دون نسبتها إلى رؤوس التنفيذ الأقدم.
 
 نفذنا S01–S10 على الفرع `codex/p06-implement-local-product-search`، بداية من main المتحقق منها `86fba9366d14586dac956b280168929559603d30`. التسليم للمراجعة في Draft PR واحدة؛ قبول المستخدم و V4 لسه Pending ، و P07 Draft/NotStarted. الشرح التفصيلي والتجربة الشخصية في Scalar/Postman يفضلوا Deferred ، ومش محسوبين ضمن نجاح الاختبارات الآلية.
 
@@ -70,3 +78,9 @@ SourceCI: https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/4
 الدليل أعلاه يخص مصدر التنفيذ 6802ccc ؛ رأس تحديث وثائق الأدلة يُفحص مستقلًا بعد Push ويظهر في Checks ووصف Draft PR والتقرير النهائي، دوننسبة CI قديمةإلىرأسجديد.
 
 نجح الفحص الشامل المحلي أيضًا قبل حفظ وثائق الأدلة: 890/890 (55 Architecture +561 Integration +274 Unit)، بصفر فشل أوتخط أوfixture failure، على نفس مصدر6802ccc. إيصال CI مستقل ومحدد بالرأس ورقم التشغيل، والنتيجتان محفوظتان فيtest-summary.json.
+
+
+قبول D028 هو الاعتماد التقني البشري الحالي؛ عبارات Pending ومنع الدمج في وصف التسليم الأقدم تاريخية. فحوص الإغلاق والدمج وما بعده قيد التحقق، وتسليم P07 Draft حتى البوابة. التجربة الشخصية والشرح Deferred ومراجعة Learning البشرية Pending.
+
+
+اكتملت بوابة الإغلاق المحلية الجديدة:890 اختبارًا كاملًا بلا فشل أوتخط أوfixture failures، وBuild0/0 وFormat وDocker والتخزين والحفظ. المرحلة Done/Approved وفق D028؛ Ready/Squash وفحوص main التالية لم تُسجل قبل وقوعها، وتسليم P07 Draft حتى البوابة.
