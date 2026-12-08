@@ -1,5 +1,7 @@
 # ملكية الوحدات وحدود التواصل
 
+تنفيذP06 وفق D027: Search تملك Documents والتطبيع وFTS وترتيب الاكتشاف. عقود CatalogSearchSource وMerchantSearchSource وLocationSearchSource وAccountSearchAccess نماذج قراءة بدائية قابلة لتركيب استعلامSQL داخلDbContext الواحد؛ لاEntity أوتنفيذ وحدة يعبر الحدود. كل وحدة تلتقط تغييراتها، والـinterceptor التقني يحفظ نيةSearch.Refresh.v1 المشفرة معSaveChanges نفسها؛ SearchRefreshHandler تستخدم العقود لتحديث الإسقاط. الأهلية والأسعار والتوافر والموقع تقرأ حية قبلpagination؛ [التصميم](../planning/phase-06/DESIGN.md). سجلات الملكية الأقدم محفوظة.
+
 OwnerStep: P01-S03
 Updated: 2026-12-01
 

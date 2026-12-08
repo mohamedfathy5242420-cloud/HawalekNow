@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-07T15:40:19.5415527+00:00",
+  "mergeSha": "86fba9366d14586dac956b280168929559603d30",
+  "receiptHead": "6de8c6e0511d5dda15c013daa3888b93a09f83e9",
+  "pr": {
+    "number": 12,
+    "state": "closed",
+    "merged": true,
+    "merge_commit_sha": "86fba9366d14586dac956b280168929559603d30",
+    "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/12"
+  },
+  "ci": {
+    "id": 47068969407,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "86fba9366d14586dac956b280168929559603d30",
+    "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47068969407"
+  },
+  "jobs": [
+    {
+      "name": "API and SQL image builds",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47068969407/job/144123176915"
+    },
+    {
+      "name": "Documentation and Git rules",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47068969407/job/144123177277"
+    },
+    {
+      "name": "Restore, build, tests and format",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47068969407/job/144123177300"
+    }
+  ]
+}

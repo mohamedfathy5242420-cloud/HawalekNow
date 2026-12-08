@@ -1,0 +1,105 @@
+{
+  "sourceHead": "6802ccc3f947ac8f66521cc501c0c619f2270078",
+  "source": "GitHubActions",
+  "runId": 47910836700,
+  "suites": [
+    {
+      "suite": "Unit",
+      "passed": 274,
+      "failed": 0,
+      "skipped": 0,
+      "total": 274
+    },
+    {
+      "suite": "Architecture",
+      "passed": 55,
+      "failed": 0,
+      "skipped": 0,
+      "total": 55
+    },
+    {
+      "suite": "Integration",
+      "passed": 561,
+      "failed": 0,
+      "skipped": 0,
+      "total": 561
+    }
+  ],
+  "passed": 890,
+  "failed": 0,
+  "skipped": 0,
+  "fixtureFailures": 0,
+  "additionalLocalRunAtReceipt": {
+    "name": "AdditionalLocalFullRun",
+    "command": "./tmp/p06-test.ps1 -Label final-retry",
+    "status": "Passed",
+    "exitCode": 0,
+    "observation": "All three local suites completed on source6802ccc with zero failures/skips/fixture errors before the evidence commit.",
+    "architecture": 55,
+    "integration": 561,
+    "unit": 274,
+    "passed": 890,
+    "failed": 0,
+    "skipped": 0,
+    "fixtureFailures": 0
+  },
+  "localSuites": [
+    {
+      "suite": "Architecture",
+      "total": "55",
+      "executed": "55",
+      "passed": "55",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    {
+      "suite": "Integration",
+      "total": "561",
+      "executed": "561",
+      "passed": "561",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    {
+      "suite": "Unit",
+      "total": "274",
+      "executed": "274",
+      "passed": "274",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    }
+  ]
+}

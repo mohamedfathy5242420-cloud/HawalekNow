@@ -1,4 +1,4 @@
-param([string]$Root = (Split-Path $PSScriptRoot -Parent))
+param([string]$Root = (Split-Path $PSScriptRoot -Parent), [string]$StatePath = 'docs/CURRENT_STATE.md', [switch]$AllowAuthorizedP06)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 function Read-Closure($path) { Get-Content -LiteralPath (Join-Path $Root $path) -Raw }
@@ -25,7 +25,7 @@ function Successful-ClosureDocker($record, $head) {
     Require-Closure ($record.docker.sourceHead -eq $head -and $record.docker.status -eq 'Passed' -and $record.docker.context -eq 'Passed' -and $record.docker.artifacts -eq 'Passed' -and @($record.docker.forbidden).Count -eq 0 -and @($record.docker.missing).Count -eq 0 -and @($record.docker.unexpected).Count -eq 0 -and $record.docker.allowedCount -eq 592 -and $record.docker.forbiddenCount -ge 82) 'Actual archived-source Docker proof required.'
     Require-Closure ($record.storage.sourceHead -eq $head -and $record.storage.status -eq 'Passed' -and $record.storage.hostRestart -eq 'Passed' -and $record.storage.restart -eq 'Passed' -and $record.storage.recreate -eq 'Passed' -and $record.storage.volumePreserved -eq $true -and $record.storage.imageProfiles.Count -eq 3 -and $record.storage.permissions -like 'Passed:*' -and $record.storage.initialContainerId -ne $record.storage.recreatedContainerId) 'Actual image persistence/permissions proof required.'
 }
-$state = Read-Closure 'docs/CURRENT_STATE.md'
+$state = Read-Closure $StatePath
 $decision = [regex]::Match((Read-Closure 'docs/DECISIONS.md'), '(?ms)^## D026 .*?(?=^## |\z)').Value
 $reviewed = '817830dccc60f0c00f675304309da0bddc773680'
 foreach ($pair in @(@('Status','Approved'), @('ReviewedHead',$reviewed), @('AcceptanceBasis','ExplicitTechnicalEvidence'), @('PhaseUserApproval','Approved'), @('ClosureAuthorization','Approved'), @('MergeAuthorization','Approved'), @('MergeMethod','Squash'), @('P06Execution','NotAuthorized'), @('P06Handoff','ConditionalOnPostMergeGate'))) { Expect-Closure $decision $pair[0] $pair[1] }
@@ -61,5 +61,10 @@ if ($gate -eq 'Passed') {
     Successful-ClosureDocker $merge $merge.mergeSha
 } else { Expect-Closure $handoff 'Status' 'Draft' }
 $future = Join-Path $Root 'planning/phase-06'
-Require-Closure (-not (Test-Path $future) -or @(Get-ChildItem $future -File -Recurse).Count -eq 0) 'P06 execution remains unauthorized.'
-Write-Output "PASS: D026 explicit technical acceptance; Deferred personal/teaching; post-merge gate $gate; P06 NotStarted."
+if ($AllowAuthorizedP06) {
+    Require-Closure ((Field-Closure $state 'Status' '- ') -eq 'Done') 'P06 requires completed P05 closure.'
+    & (Join-Path $PSScriptRoot 'verify-p06-predecessor.ps1') -Root $Root
+} else {
+    Require-Closure (-not (Test-Path $future) -or @(Get-ChildItem $future -File -Recurse).Count -eq 0) 'P06 execution remains unauthorized.'
+}
+Write-Output "PASS: historical D026 closure and Deferred personal/teaching; captured historical handoff gate=$gate; successor authorization checked independently when requested."

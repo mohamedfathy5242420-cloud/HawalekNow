@@ -1,5 +1,7 @@
 # Git workflow في HawalekNow
 
+إغلاق P06 وفق D028 بتاريخ 2026-12-08: قبول تقني بشري صريح للرأس `8532bae`، مع إذن Ready وSquash لـPR13 بعد فحوص الإغلاق وCI رأسها وفحص الحماية دون تجاوز. فحوص main وتسليم P07 كـReady مشروطان ببوابة ما بعد الدمج؛ تنفيذ P07 غير مأذون. التجربة الشخصية والشرح Deferred ومراجعة Learning البشرية Pending. يُحفظ إيصال الواقعة على فرع P06، دون Commit مباشر على main أو إعادة كتابة تاريخها. [سجل الإغلاق](../planning/phase-06/CLOSURE.md). الفقرات الأقدم تاريخية.
+
 Updated: 2026-11-10
 OwnerStep: P00-S04
 Status: Approved
@@ -100,3 +102,7 @@ git push -u origin chore/p00-s04-setup-git-workflow
 [.gitignore](../.gitignore) يستبعد bin/obj وnode_modules وdist وذاكرة Angular وبيانات Docker المحلية وإعدادات IDE وملفات التطوير المحلية والأسرار. Dockerfile وcompose وmigrations وملفات الحل والمشاريع وlockfiles غير مستبعدة. `.env.example` و`.env.*.example` مسموح تتبعها بمحتوى placeholders فقط. ملفات appsettings الأساسية ليست مستبعدة؛ راجع محتواها قبل الإضافة واجعل الأسرار في إعداد محلي أو secret store. ملف .gitignore لا يزيل ملفًا سبق تتبعه؛ راجع `git ls-files` أيضًا.
 
 يشغل [فحص قواعد Git](../planning/verify-git-workflow.ps1) عينات لمسارات ممنوعة ومسموحة باستخدام `git check-ignore --no-index` دون إنشاء ملفات أسرار أو build. حجب امتداد شهادة أو بيانات محلية استبعاد احترازي؛ إن احتاج المشروع شهادة عامة أو إعداد IDE مشترك، تُراجع إضافته المحددة أولًا.
+
+## تنفيذ P06 وفق D027
+
+فرع codex/p06-implement-local-product-search منmain86fba9366d14586dac956b280168929559603d30 المتحقق منها، مع حفظP05 وإيصالها علىفرعها. Commit/Push وDraft PR واحدة مأذونة؛ انتظارCI الرأس النهائي. P06 InReview وUserApproval/V4 Pending وتسليمP07 Draft/NotStarted. لاReady أوMerge أوP07؛ الجدول دونتعديل أوstaging.

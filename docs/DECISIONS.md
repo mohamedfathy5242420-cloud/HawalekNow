@@ -1,7 +1,47 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-12-02
+آخر تحديث: 2026-12-08
 
+## D028 قبول P06 تقنيًا وإغلاقها ودمج PR13 فقط
+
+Status: Approved
+ApprovalDate: 2026-12-08
+ReviewedHead: 8532bae75b6d862242e280fa8fe986333e7984ce
+AcceptanceBasis: ExplicitTechnicalEvidence
+PhaseUserApproval: Approved
+ClosureAuthorization: Approved
+MergeAuthorization: Approved
+MergeMethod: Squash
+P07Execution: NotAuthorized
+P07Handoff: ConditionalOnPostMergeGate
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+HumanLearningReview: Pending
+
+اعتمد المستخدم P06 قبولًا تقنيًا بشريًا صريحًا بناءً على التنفيذ وأدلة التحقق عند الرأس أعلاه، ويشمل البحث المحلي وFTS والمرادفات والترتيب وإعداد غير المتوفر والتحديث عبرOutbox، وحدود تأخر الفهرس والأداء الموثقة. V4 Approved هنا قبول للمرحلة بناءً على الأدلة، ولا يعني تنفيذ التجربة الشخصية أوالشرح أومراجعةLearning البشرية.
+
+يسمح الإذن بفحوص إغلاق جديدة وCommit/Push لوثائق وفاحصات الإغلاق على نفس فرعPR13، ثمReady وSquash بعد نجاحCI على رأس الإغلاق وفحص الحماية والمراجعات والـthreads والتعارضات وقابلية الدمج مباشرة، دونbypass أوforce push أوتغيير Branch Protection. لا تغيير إنتاج أوحزم أوSDK أوMigrations أوassertions/timeouts لمجرد تمرير الإغلاق.
+
+تُحدّث main بـfast-forward فقط إلىSHA الدمج، مع فحوص ما بعد الدمج وCI بحدثpush على نفسSHA. تسليمP07 يصبحReady فقط بعد نجاح البوابة؛ P07 NotStarted وغير مأذونة ولا تنشأ ملفات تنفيذها. يُحفظ فرعP06 محليًا وبعيدًا، ويسجل إيصال الواقعة بعد نجاح البوابة على الفرع المحفوظ وفق آلية المراحل، دونCommit مباشر علىmain أوإعادة كتابة التاريخ. تحفظWord وSeed وتراخيصها والحزم وSDK والبيانات والـvolumes والخدمات الأصلية، وTARGET_SCHEDULE دونتعديل أوstaging.
+
+## D027 إذن تنفيذ P06 كاملة حتى Draft PR
+
+Status: Approved
+ApprovalDate: 2026-12-07
+ExecutionMode: Phase
+AuthorizedPhase: P06
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P07Execution: NotAuthorized
+BaseMain: 86fba9366d14586dac956b280168929559603d30
+PredecessorAcceptance: D026
+
+أذن المستخدم بتنفيذ S01–S10 بالتتابع بعد نجاح التحقق التقني وفق D012، بما يشمل الكود والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظار CI الرأس النهائي. تحققت بوابة P05 فعليًا: PR12 merged/closed وmain وCI47068969407 عندSHA أعلاه؛ إيصال6de8c6e محفوظ على فرعP05. [مرجع البداية](../planning/phase-06/PREDECESSOR.md) يحفظ الحقائق دون إعادة دمجP05 أوكتابة تاريخها.
+
+تملك Search الإسقاط والبحث، والتواصل عبرContracts؛ أهلية المحتوى حية عند القراءة. نطاق1000م بلا توسع، ووضعArea بلا مسافة أوNearest، وListings مستقلة، وUnavailable في النهاية افتراضيًا مع إعدادAdmin مدقق. لا Analytics/Notifications/Favorites/Reports أوFrontend أوMaps أوRedis/Elasticsearch. تحفظ Word وSeed وتراخيصها وSDK والفروع والبيانات والـvolumes؛ TARGET_SCHEDULE دون تعديل أوstaging، وSQL على موارد اختبار معزولة فقط. [التصميم](../planning/phase-06/DESIGN.md) يسجل الاختيارات التقنية وحدود المعاملات.
+
+النهاية المطلوبة P06 InReview فيDraft PR واحدة، واعتماد المستخدم وV4 Pending وتسليمP07 Draft وP07 NotStarted. لاReady أوMerge أوP07. الشرح التعليمي والتجربة الشخصية مهمتان منفصلتان بعد التسليم ولا تسجلانPassed. عبارات «P06 غير مأذونة» الأقدم تاريخية قبل هذا الإذن.
 ## D026 قبول P05 تقنيًا وإغلاقها ودمج PR12 فقط
 
 Status: Approved

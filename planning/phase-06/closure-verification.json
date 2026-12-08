@@ -1,0 +1,259 @@
+{
+  "phase": "P06",
+  "acceptance": "D028",
+  "reviewedHead": "8532bae75b6d862242e280fa8fe986333e7984ce",
+  "acceptanceBasis": "ExplicitTechnicalEvidence",
+  "closureStatus": "Verified",
+  "mergeStatus": "Pending",
+  "postMergeVerification": "Pending",
+  "p07Handoff": "Draft",
+  "p07Execution": "NotAuthorized",
+  "userPersonalReview": "Deferred",
+  "educationalWalkthrough": "Deferred",
+  "humanLearningReview": "Pending",
+  "reviewedHeadCi": {
+    "id": 47921462006,
+    "event": "pull_request",
+    "headSha": "8532bae75b6d862242e280fa8fe986333e7984ce",
+    "jobs": [
+      {
+        "id": 146997561613,
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47921462006/job/146997561613"
+      },
+      {
+        "id": 146997566380,
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47921462006/job/146997566380"
+      },
+      {
+        "id": 146997565220,
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47921462006/job/146997565220"
+      }
+    ],
+    "conclusion": "success",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47921462006",
+    "status": "completed"
+  },
+  "checks": [
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "name": "LockedRestore",
+      "command": "dotnet restore backend/HawalekNow.slnx --locked-mode --disable-parallel"
+    },
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "name": "ReleaseBuild",
+      "command": "dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1"
+    },
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "name": "Format",
+      "command": "dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore"
+    },
+    {
+      "exitCode": 0,
+      "status": "Passed",
+      "name": "Tests",
+      "command": "dotnet test backend/HawalekNow.slnx -c Release --no-build --no-restore --disable-build-servers -m:1 --results-directory D:\\HwalekNow\\tmp\\p06-close\\pre-gc-retry-results --logger trx;LogFilePrefix=pre-gc-retry -- xUnit.MaxParallelThreads=2"
+    },
+    {
+      "name": "Roadmap",
+      "command": "./planning/verify-roadmap.ps1",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "GitRules",
+      "command": "./planning/verify-git-workflow.ps1",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "RejectionGates",
+      "command": "./planning/test-phase-gates.ps1",
+      "status": "Passed",
+      "exitCode": 0,
+      "cases": 273
+    },
+    {
+      "name": "DiffCheck",
+      "command": "git -c safe.directory=D:/HwalekNow diff --check",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "Docker",
+      "command": "./docker/test-api-build-context.ps1 -Image hawaleknow/api:p06-close-reviewed -KeepImage -ReportPath tmp/p06-close/pre-docker.json",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "DockerRuntime",
+      "command": "./docker/smoke-api.ps1 -Image hawaleknow/api:p06-close-reviewed",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "DockerStorage",
+      "command": "./docker/test-store-files.ps1 -Image hawaleknow/api:p06-close-reviewed -ReportPath tmp/p06-close/pre-storage.json",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "DockerSmokeContracts",
+      "command": "./docker/test-smoke-contracts.ps1",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "Postman",
+      "command": "node backend/postman/verify-p05.cjs; node backend/postman/verify-p06.cjs",
+      "status": "Passed",
+      "exitCode": 0
+    }
+  ],
+  "attempts": [
+    {
+      "name": "RestartedTestServicePorts",
+      "status": "Failed",
+      "exitCode": 1,
+      "architecture": 55,
+      "integrationPassed": 115,
+      "integrationFailed": 446,
+      "unit": 274,
+      "reason": "Owned containers restarted with newly assigned random host ports. Initial test settings still used previous ports, producing SQL fixture connection failures. Read actual mappings, updated only ignored local connection settings, verified SQL/FTS and Mailpit readiness and reran all checks; assertions/timeouts/code unchanged."
+    },
+    {
+      "name": "MovedHistoricalHandoffLinks",
+      "status": "Failed",
+      "exitCode": 1,
+      "reason": "Captured handoff moved out of handoffs directory and retained relative links. Pinned its links to the reviewed GitHub source; the documentation gate remains unchanged."
+    },
+    {
+      "name": "ClosureVerifierPropertyAdaptation",
+      "status": "Failed",
+      "exitCode": 1,
+      "reason": "Initial extension referenced predecessor p06Execution property instead of p07Execution. Corrected the P06 closure verifier property, retaining all closure assertions."
+    },
+    {
+      "name": "CsrfDuringSevereObservedHostMemoryPressure",
+      "status": "Failed",
+      "exitCode": 1,
+      "architecture": 55,
+      "integrationPassed": 560,
+      "integrationFailed": 1,
+      "unit": 274,
+      "skipped": 0,
+      "failedTest": "ProductAccountLifecycleTests.Actual_Identity_delete_and_OTP_recovery_hide_then_restore_eligible_product_photos_but_do_not_untrash_products_or_reuse_old_sessions",
+      "reason": "CSRF bootstrap returned non-success. Exact HTTP status/exception is not retained by the existing safe logger, so root cause is not proven. Host showed68MiB physical memory available and an independent command process failed to initialize (exit-1073741502). The unchanged failing test passed alone (1/1); this diagnostic is not a full-suite pass. All890 tests are being rerun unfiltered with process-local GC heap cap768MiB and ConserveMemory9 to bound host resource use, with no source/assertion/timeout/parallelism change.",
+      "diagnostic": "tmp/p06-close/csrf-diagnostic-results/csrf-diagnostic.trx",
+      "runtimeReference": "https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector"
+    },
+    {
+      "name": "InsufficientExperimentalGcHeapCap",
+      "status": "Failed",
+      "exitCode": 1,
+      "runAborted": true,
+      "architecture": 55,
+      "integrationPassed": 359,
+      "integrationFailed": 19,
+      "integrationReportedTotal": 378,
+      "integrationExpected": 561,
+      "integrationNotRun": 183,
+      "unit": 274,
+      "fixtureInitializationErrors": true,
+      "reason": "The process-local768MiB hard GC heap cap introduced while investigating host memory pressure was insufficient for the integration suite. EF metadata construction and DI validation threw OutOfMemoryException; the test host crashed. The entire attempt is Failed/Aborted, not a full890 run. Removed only the introduced hard cap, keeping process-local ConserveMemory9. No source/assertion/timeout/parallelism/SDK/package changes.",
+      "evidence": "tmp/p06-close/pre-memory-retry-results"
+    }
+  ],
+  "tests": {
+    "passed": 890.0,
+    "integration": 561,
+    "fixtureFailures": 0,
+    "failed": 0,
+    "architecture": 55,
+    "skipped": 0,
+    "unit": 274
+  },
+  "runtimeEnvironment": {
+    "scope": "Process-local memory conservation only, no hard heap cap; source/assertions/timeouts/parallelism unchanged.",
+    "DOTNET_GCConserveMemory": "9",
+    "DOTNET_GCHeapHardLimit": "Unset",
+    "reference": "https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector"
+  },
+  "verificationScope": "Fresh reviewed implementation tests plus closure documentation/verifiers in the working tree; exact closure-commit CI is recorded separately after Push.",
+  "docker": {
+    "run": "cdf0fb48040d4b838fbfed0eb034228b",
+    "sourceHead": "8532bae75b6d862242e280fa8fe986333e7984ce",
+    "rulesSha256": "4BB69D525E3F57E071AD0E2B9D667BAB5E4596131C27B8111D047135F4A52BAF",
+    "status": "Passed",
+    "context": "Passed",
+    "forbidden": [],
+    "missing": [],
+    "unexpected": [],
+    "allowedCount": 669,
+    "forbiddenCount": 82,
+    "image": "hawaleknow/api:p06-close-reviewed",
+    "artifacts": "Passed",
+    "imageId": "sha256:906395076dd90df360eac6cf750c7f736ccf3ce50f84250aae33dd1174953f5b"
+  },
+  "storage": {
+    "status": "Passed",
+    "sourceHead": "8532bae75b6d862242e280fa8fe986333e7984ce",
+    "image": "hawaleknow/api:p06-close-reviewed",
+    "volume": "hawaleknow_p04_store_files_a3426ae02872406e89f17fd360921df7",
+    "owner": "a3426ae02872406e89f17fd360921df7",
+    "restart": "Passed",
+    "recreate": "Passed",
+    "initialContainerId": "5a6f5a4d6006eeb09b09a7fd604f80c8846136cd33343423c43600e0596237be",
+    "recreatedContainerId": "b8446b905a2254dfa234367ca7311a6a9509549691ba31b452af80265e87b19e",
+    "permissions": "Passed: owner modes0700/0600; unrelated UID65534 denied each known logo/display/thumbnail and directory writes.",
+    "hostRestart": "Passed",
+    "volumeCreated": true,
+    "volumePreserved": true,
+    "imageProfiles": [
+      "Logo1x1",
+      "ProductDisplay1600x800",
+      "ProductThumbnail320x160"
+    ]
+  },
+  "preservation": {
+    "checkedAt": "2026-12-08T01:57:30.8376712+00:00",
+    "reviewedHead": "8532bae75b6d862242e280fa8fe986333e7984ce",
+    "protectedArtifactsUnchanged": true,
+    "productionAndBehaviorTestsUnchanged": true,
+    "scheduleUnstaged": true,
+    "p05BranchesPreserved": true,
+    "p07NotStarted": true
+  },
+  "isolatedServices": {
+    "run": "7c442367b7f140bc9bc610ef8800425e",
+    "sql": "hawaleknow-p06-sql-7c442367b7f140bc9bc610ef8800425e",
+    "mailpit": "hawaleknow-p06-mailpit-7c442367b7f140bc9bc610ef8800425e",
+    "volume": "hawaleknow_p06_sql_7c442367b7f140bc9bc610ef8800425e",
+    "image": "hawaleknow/sql-fts:17.0.5015.4-s06",
+    "port": 10231,
+    "smtpPort": 10232,
+    "httpPort": 10233
+  },
+  "rejectionGateCases": {
+    "total": 273,
+    "original": 180,
+    "p05Closure": 30,
+    "p06Review": 30,
+    "p06Closure": 33,
+    "state": "Done",
+    "result": "Passed"
+  }
+}

@@ -11,6 +11,7 @@ public static class LocationRegistration
     public static IServiceCollection AddLocationsReferenceData(this IServiceCollection services)
     {
         services.AddScoped<LocationStateLock>();
+        services.AddScoped<ILocationSearchSource, LocationSearchSource>();
         services.AddScoped<ILocationAdministration, LocationAdministration>();
         services.AddScoped<LocationQueries>();
         services.AddScoped<ILocationQueries, CachedLocationQueries>();

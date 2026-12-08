@@ -9,10 +9,12 @@ foreach ($path in $paths | Sort-Object -Unique) {
     # Copy the actual worktree; required documentation is still checked below.
     if (-not [IO.File]::Exists((Join-Path $Root $path))) { continue }
     if ($path -eq 'docs/TARGET_SCHEDULE.md') { continue }
+    if ($path.StartsWith('planning/phase-06/')) { continue }
     $destination = Join-Path $fixture $path
     [IO.Directory]::CreateDirectory((Split-Path $destination -Parent)) | Out-Null
     [IO.File]::Copy((Join-Path $Root $path), $destination)
 }
+& (Join-Path $PSScriptRoot 'initialize-p05-gate-fixture.ps1') -Root $Root -Fixture $fixture
 if ((Get-Content (Join-Path $fixture 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D026\r?$') {
     [IO.File]::Copy((Join-Path $fixture 'docs/P05_REVIEWED_STATE.md'), (Join-Path $fixture 'docs/CURRENT_STATE.md'), $true)
     [IO.File]::Copy((Join-Path $fixture 'planning/phase-05/REVIEW_BEFORE_D026.md'), (Join-Path $fixture 'planning/phase-05/PHASE_REVIEW.md'), $true)
@@ -59,13 +61,13 @@ Reject-P05 'evidence wrong base' 'planning/phase-05/verification.json' { param($
 Reject-P05 'P06 Ready' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.p06Handoff='Ready'; $e|ConvertTo-Json -Depth 35 }
 Reject-P05 'Passed with exit1' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.checks=@($e.checks)+@([pscustomobject]@{name='FalseCheck';status='Passed';exitCode=1;command='false'}); $e|ConvertTo-Json -Depth 35 }
 Reject-P05 'Passed without command' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; $e.checks=@($e.checks)+@([pscustomobject]@{name='FalseCheck';status='Passed';exitCode=0;command=''}); $e|ConvertTo-Json -Depth 35 }
-if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Step: P05-S09\r?$') {
+if ((Get-Content (Join-Path $fixture 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Step: P05-S09\r?$') {
     foreach ($pair in @(@('Status: Draft','Status: Ready'), @('UserApproval: Pending','UserApproval: Approved'), @('ReviewStatus: Pending','ReviewStatus: Approved'), @('V4: Pending','V4: Approved'), @('P06Authorization: NotAuthorized','P06Authorization: Approved'), @('TransitionGate: Pending','TransitionGate: Passed'))) {
         $old = $pair[0]; $new = $pair[1]
         Reject-P05 "P06 handoff $old" 'planning/phase-05/handoffs/S09-to-P06.md' { param($t) $t.Replace($old,$new) }
     }
     Reject-P05 'S09 full format missing' 'planning/phase-05/verification.json' { param($t) $e=$t|ConvertFrom-Json; ($e.checks | Where-Object name -eq 'S09FormatVerification').status='Pending'; $e|ConvertTo-Json -Depth 40 }
-    $currentState = Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw
+    $currentState = Get-Content (Join-Path $fixture 'docs/CURRENT_STATE.md') -Raw
     if ($currentState -match '(?m)^- Status: InProgress\r?$') {
         Reject-P05 'review before final full-phase evidence' 'docs/CURRENT_STATE.md' { param($t) $t.Replace('- Status: InProgress','- Status: InReview') }
     } else {

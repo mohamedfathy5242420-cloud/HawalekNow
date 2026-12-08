@@ -564,6 +564,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 
 ## P06 البحث والاكتشاف المحلي
+
+تنفيذ S01–S10 مأذون وفق D027 بتاريخ2026-12-07؛ بوابةP05 متحققة كما في [مرجع البداية](phase-06/PREDECESSOR.md). المراجعة البشرية وV4 Pending، وتسليمP07 Draft/NotStarted. عباراتD026 الأقدم تصف ما قبل هذا الإذن.
 - شرط خدمة أو قرار: Q003-03 Approved: استخدام Audit المؤسس في P04-S02.
 
 <a id="p06-s01"></a>
@@ -572,13 +574,19 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - AcceptanceDecision: D026؛ قبول تقني صريح، والتجربة الشخصية والشرح Deferred؛ الإغلاق والدمج قيد التحقق، وP06 غير مأذونة.
 ### P06-S01 تجهيز SearchText
 
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-06/steps/S01.md).
+
 - الاعتمادات السابقة: [P05-S09](#p05-s09) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: تطبيع وتجميع حقول المنتج والتصنيف والمتجر.
 - بوابة التحقق: V2 normalization وV3 index refresh.
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p06-s02"></a>
 
+
+- AcceptanceDecision: D028؛ قبول تقني صريح، والتجربة والشرح Deferred وLearning البشرية Pending؛ تسليم P07 مشروط بالبوابة، وتنفيذها غير مأذون.
 ### P06-S02 Full Text Catalog وIndex
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-06/steps/S02.md).
 
 - الاعتمادات السابقة: [P06-S01](#p06-s01).
 - المخرج المطلوب: Migration قابلة للعكس تعمل داخل SQL Server Docker.
@@ -586,7 +594,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p06-s03"></a>
 
+
+- AcceptanceDecision: D028؛ قبول تقني صريح، والتجربة والشرح Deferred وLearning البشرية Pending؛ تسليم P07 مشروط بالبوابة، وتنفيذها غير مأذون.
 ### P06-S03 تعلم CONTAINSTABLE وRANK
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-06/steps/S03.md).
 
 - الاعتمادات السابقة: [P06-S02](#p06-s02).
 - المخرج المطلوب: Learning checkpoint وتجارب عربية وإنجليزية موثقة.
@@ -594,7 +606,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p06-s04"></a>
 
+
+- AcceptanceDecision: D028؛ قبول تقني صريح، والتجربة والشرح Deferred وLearning البشرية Pending؛ تسليم P07 مشروط بالبوابة، وتنفيذها غير مأذون.
 ### P06-S04 توسيع المرادفات والأوزان
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-06/steps/S04.md).
 
 - الاعتمادات السابقة: [P06-S03](#p06-s03).
 - المخرج المطلوب: Synonym expansion واسم المنتج بوزن أعلى.
@@ -602,7 +618,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p06-s05"></a>
 
+
+- AcceptanceDecision: D028؛ قبول تقني صريح، والتجربة والشرح Deferred وLearning البشرية Pending؛ تسليم P07 مشروط بالبوابة، وتنفيذها غير مأذون.
 ### P06-S05 بحث الموقع الدقيق
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-06/steps/S05.md).
 
 - الاعتمادات السابقة: [P06-S04](#p06-s04).
 - المخرج المطلوب: فلترة geography داخل 1000 متر وحساب المسافة.
@@ -610,7 +630,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p06-s06"></a>
 
+
+- AcceptanceDecision: D028؛ قبول تقني صريح، والتجربة والشرح Deferred وLearning البشرية Pending؛ تسليم P07 مشروط بالبوابة، وتنفيذها غير مأذون.
 ### P06-S06 بحث المنطقة اليدوية
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-06/steps/S06.md).
 
 - الاعتمادات السابقة: [P06-S05](#p06-s05).
 - المخرج المطلوب: نتائج داخل Area دون عرض مسافة أو ترتيب الأقرب.
@@ -618,7 +642,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p06-s07"></a>
 
+
+- AcceptanceDecision: D028؛ قبول تقني صريح، والتجربة والشرح Deferred وLearning البشرية Pending؛ تسليم P07 مشروط بالبوابة، وتنفيذها غير مأذون.
 ### P06-S07 الترتيب والتوافر
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-06/steps/S07.md).
 
 - الاعتمادات السابقة: [P06-S06](#p06-s06).
 - المخرج المطلوب: Relevance ثم distance ثم availability ثم freshness وخيارات السعر.
@@ -626,7 +654,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p06-s08"></a>
 
+
+- AcceptanceDecision: D028؛ قبول تقني صريح، والتجربة والشرح Deferred وLearning البشرية Pending؛ تسليم P07 مشروط بالبوابة، وتنفيذها غير مأذون.
 ### P06-S08 نتائج المنتجات والمتاجر والتصنيفات
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-06/steps/S08.md).
 
 - الاعتمادات السابقة: [P06-S07](#p06-s07).
 - المخرج المطلوب: Tabs data contracts ونتائج مميزة حسب النوع.
@@ -634,7 +666,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p06-s09"></a>
 
+
+- AcceptanceDecision: D028؛ قبول تقني صريح، والتجربة والشرح Deferred وLearning البشرية Pending؛ تسليم P07 مشروط بالبوابة، وتنفيذها غير مأذون.
 ### P06-S09 Pagination والأداء
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-06/steps/S09.md).
 
 - الاعتمادات السابقة: [P06-S08](#p06-s08).
 - المخرج المطلوب: Page size 20 وحد أقصى 50 وفهارس وخطة استعلام.
@@ -642,7 +678,11 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - بوابة الانتقال: نجاح التحقق المناسب + مراجعة المستخدم وHandoff وفق القاعدة العامة أعلاه.
 <a id="p06-s10"></a>
 
+
+- AcceptanceDecision: D028؛ قبول تقني صريح، والتجربة والشرح Deferred وLearning البشرية Pending؛ تسليم P07 مشروط بالبوابة، وتنفيذها غير مأذون.
 ### P06-S10 إعداد غير المتوفر
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [سجل التنفيذ](phase-06/steps/S10.md).
 
 - الاعتمادات السابقة: [P06-S09](#p06-s09).
 - المخرج المطلوب: Admin toggle وAvailable ثم Limited ثم Unavailable.
@@ -653,6 +693,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 <a id="p07-s01"></a>
 
+
+- AcceptanceDecision: D028؛ قبول تقني صريح، والتجربة والشرح Deferred وLearning البشرية Pending؛ تسليم P07 مشروط بالبوابة، وتنفيذها غير مأذون.
 ### P07-S01 مفضلة المنتجات
 
 - الاعتمادات السابقة: [P06-S10](#p06-s10) + Phase Review وHandoff للمرحلة السابقة.

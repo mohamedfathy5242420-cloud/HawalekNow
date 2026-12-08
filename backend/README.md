@@ -1,5 +1,7 @@
 # Backend
 
+P06 وفق D027: البحث العام المحلي وإعداد غير المتوفر موثقان في [SEARCH_OPERATIONS](SEARCH_OPERATIONS.md)، مع [Postman P06](postman/HawalekNow.P06.postman_collection.json) وOpenAPI/Scalar. التسليم Draft PR/InReview واعتماد المستخدم وV4 Pending؛ التجربة الشخصية والشرح Deferred وP07 NotStarted. الفقرات الأقدم أدناه تاريخية في نطاقها.
+
 الحالة الحالية وفق D023: أغلقت ودمجت P04 عند01dc8f631add967852cc134cb0113967845a75e3 بعدنجاحالبوابة. تسلم P05-S01–S09 InReview فيDraft PR12 واحدة؛791 اختبارًا محليًا وفيCI المصدر، وBuild0/0 وlocked restore وFormat وDocker/storage ناجحة. [تقريرالتسليم](../planning/phase-05/DELIVERY_REPORT.md) يفصلإيصالات المصدر وفحص رأس تحديث الوثائق المستقل. UserApproval/V4 Pending وتسليمP06 Draft؛ التجربة الشخصية والشرحDeferred، ولاReady/Merge أوP06.
 
 الفقرة التالية سجل التسليم السابق قبل D022:

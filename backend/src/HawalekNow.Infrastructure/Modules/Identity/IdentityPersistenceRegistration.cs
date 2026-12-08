@@ -13,6 +13,8 @@ public static class IdentityPersistenceRegistration
 {
     public static IServiceCollection AddIdentityPersistence(this IServiceCollection services)
     {
+        services.AddScoped<IAccountSearchAccess, AccountSearchAccess>();
+        services.AddSingleton<HawalekNow.Infrastructure.Shared.Messaging.IOutboxChangeSource, AccountSearchChanges>();
         services.AddIdentityCore<ApplicationUser>(options =>
         {
             options.User.RequireUniqueEmail = false; // The custom validator and SQL enforce uniqueness inside AccountType.

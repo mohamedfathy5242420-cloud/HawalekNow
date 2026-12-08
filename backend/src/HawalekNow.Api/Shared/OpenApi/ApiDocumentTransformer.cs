@@ -18,7 +18,12 @@ public sealed class ApiDocumentTransformer : IOpenApiDocumentTransformer
             "Self-delete requires password reauthentication and is forbidden for Admin. AccountRecovery OTP restores before the exact30-day deadline without reviving sessions. " +
             "Public Catalog options expose active paths only and use bounded pages with ar/en display names. Admin Catalog writes require AdminOnly, HTTPS, CSRF, quotas and a rowVersion for updates/deletes; conflicting tree moves or references return 409. " +
             "Locations options use governorate/city parent filters and hide inactive ancestor paths; their administration uses the same protections. " +
-            "Search synonym groups are AdminOnly reference data, with bilingual group names, original terms and atomic rowVersion updates; no public search endpoint is implemented. " +
+            "Public Search is anonymous: supply either latitude/longitude for a fixed inclusive1000m geography radius without expansion, or areaId without distance/Nearest. " +
+            "GET search returns separately paged Products/Stores/Categories tabs (kind=All by default); search/products returns the product page. Page size defaults20, maximum50 per tab. " +
+            "Product listings remain separate per branch with live price/availability. Unavailable appears last; old updates and closed branches are not hidden. " +
+            "Relevance, Nearest, PriceAscending and PriceDescending are supported; price orders Products, while other tabs use relevance in All. Explicit Stores/Categories reject price sort. " +
+            "AdminOnly GET/PUT admin/search/settings controls showUnavailable (default true), with CSRF, current rowVersion, required reason and atomic audit. The setting filters listings before pagination; there is no search result/settings cache. " +
+            "Search synonym groups are AdminOnly reference data, with bilingual group names, original terms and atomic rowVersion updates. Search normalizes original free text only in its projection and expands active administrative synonyms without raw query syntax. " +
             "SQL/email readiness is not checked. " +
             "Unmatched routes return 404 and unsupported methods return 405 as application/problem+json " +
             "with type, title, status, code and correlationId; no request path or internal diagnostics.";

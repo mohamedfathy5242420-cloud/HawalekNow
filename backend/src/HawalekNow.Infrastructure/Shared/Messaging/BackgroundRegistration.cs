@@ -46,7 +46,7 @@ public sealed class HangfireWorker(IServiceProvider provider, IConfiguration con
         if (!configuration.GetValue("Background:Enabled", true))
             return Task.CompletedTask;
         var storage = provider.GetRequiredService<JobStorage>();
-        server = new BackgroundJobServer(new BackgroundJobServerOptions { WorkerCount = 1, Queues = ["identity", "storage"], SchedulePollingInterval = TimeSpan.FromSeconds(1), StopTimeout = TimeSpan.FromSeconds(5), ShutdownTimeout = TimeSpan.FromSeconds(10), Activator = new AspNetCoreJobActivator(provider.GetRequiredService<IServiceScopeFactory>()) }, storage);
+        server = new BackgroundJobServer(new BackgroundJobServerOptions { WorkerCount = 1, Queues = ["identity", "storage", "search"], SchedulePollingInterval = TimeSpan.FromSeconds(1), StopTimeout = TimeSpan.FromSeconds(5), ShutdownTimeout = TimeSpan.FromSeconds(10), Activator = new AspNetCoreJobActivator(provider.GetRequiredService<IServiceScopeFactory>()) }, storage);
         provider.GetRequiredService<IRecurringJobManager>().AddOrUpdate<OutboxPump>("outbox-v1", job => job.RunAsync(CancellationToken.None), Cron.Minutely(), new RecurringJobOptions { TimeZone = TimeZoneInfo.Utc });
         provider.GetRequiredService<IBackgroundJobClient>().Enqueue<OutboxPump>(job => job.RunAsync(CancellationToken.None));
         return Task.CompletedTask;
