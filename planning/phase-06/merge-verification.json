@@ -1,0 +1,795 @@
+{
+  "phase": "P06",
+  "acceptance": "D028",
+  "acceptanceBasis": "ExplicitTechnicalEvidence",
+  "mergeSha": "bd945b583a31a46baaaf9b3e182812df5b546605",
+  "closureHead": "74285af113d4d46aa483eb7284b6369655f040ca",
+  "mergeMethod": "squash",
+  "mergedAt": "2026-12-08T02:27:51Z",
+  "postMergeVerification": "Passed",
+  "mainUpdate": {
+    "mergeSha": "bd945b583a31a46baaaf9b3e182812df5b546605",
+    "localMain": "bd945b583a31a46baaaf9b3e182812df5b546605",
+    "remoteMain": "bd945b583a31a46baaaf9b3e182812df5b546605",
+    "closureHead": "74285af113d4d46aa483eb7284b6369655f040ca",
+    "treeMatch": true,
+    "method": "Scoped fetch and ff-only; no direct main commit, rebase, reset or force."
+  },
+  "featureBranchRetained": true,
+  "protectedArtifactsUnchanged": true,
+  "userPersonalReview": "Deferred",
+  "educationalWalkthrough": "Deferred",
+  "humanLearningReview": "Pending",
+  "p07Handoff": "Ready",
+  "p07Execution": "NotAuthorized",
+  "p07Status": "NotStarted",
+  "pr": {
+    "number": 13,
+    "state": "closed",
+    "merged": true,
+    "mergeCommitSha": "bd945b583a31a46baaaf9b3e182812df5b546605",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/13"
+  },
+  "closureCi": {
+    "id": 47968557859,
+    "headSha": "74285af113d4d46aa483eb7284b6369655f040ca",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47968557859",
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 147148473805,
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47968557859/job/147148473805"
+      },
+      {
+        "id": 147148473475,
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47968557859/job/147148473475"
+      },
+      {
+        "id": 147148473771,
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47968557859/job/147148473771"
+      }
+    ],
+    "tests": {
+      "architecture": 55,
+      "integration": 561,
+      "unit": 274,
+      "passed": 890,
+      "failed": 0,
+      "skipped": 0,
+      "source": "Actual backend job log of this exact-head workflow run",
+      "jobId": 147148473771
+    }
+  },
+  "ci": {
+    "id": 47971011756,
+    "headSha": "bd945b583a31a46baaaf9b3e182812df5b546605",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47971011756",
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 147156817714,
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47971011756/job/147156817714"
+      },
+      {
+        "id": 147156818075,
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47971011756/job/147156818075"
+      },
+      {
+        "id": 147156817967,
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47971011756/job/147156817967"
+      }
+    ],
+    "tests": {
+      "architecture": 55,
+      "integration": 561,
+      "unit": 274,
+      "passed": 890,
+      "failed": 0,
+      "skipped": 0,
+      "source": "Actual backend job log of this exact-head workflow run",
+      "jobId": 147156817967
+    }
+  },
+  "checks": [
+    {
+      "name": "LockedRestore",
+      "command": "docker exec hawaleknow-p06-close-sdk-c9e614332a2f45aeae2b8e2bda5ecb12 dotnet restore backend/HawalekNow.slnx --locked-mode --disable-parallel",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "ReleaseBuild",
+      "command": "docker exec hawaleknow-p06-close-sdk-c9e614332a2f45aeae2b8e2bda5ecb12 dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1",
+      "status": "Passed",
+      "exitCode": 0,
+      "warningCount": 13,
+      "errorCount": 0,
+      "warningCodes": [
+        "NU1902",
+        "NU1903"
+      ]
+    },
+    {
+      "name": "Format",
+      "command": "docker exec hawaleknow-p06-close-sdk-c9e614332a2f45aeae2b8e2bda5ecb12 dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "Tests",
+      "command": "docker exec hawaleknow-p06-close-sdk-c9e614332a2f45aeae2b8e2bda5ecb12 dotnet test backend/HawalekNow.slnx -c Release --no-build --no-restore --disable-build-servers -m:1 --results-directory /workspace/.p06-evidence/results --logger 'trx;LogFilePrefix=post-linux' -- xUnit.MaxParallelThreads=2",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "Roadmap",
+      "command": "./planning/verify-roadmap.ps1",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "GitRules",
+      "command": "./planning/verify-git-workflow.ps1",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "RejectionGates",
+      "command": "./planning/test-phase-gates.ps1",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "DiffCheck",
+      "command": "git -c safe.directory=D:/HwalekNow diff --check",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "Docker",
+      "command": "./docker/test-api-build-context.ps1 -Image hawaleknow/api:p06-post-bd945b583a31 -KeepImage -ReportPath tmp/p06-close/post-docker.json",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "DockerRuntime",
+      "command": "./docker/smoke-api.ps1 -Image hawaleknow/api:p06-post-bd945b583a31",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "DockerStorage",
+      "command": "./docker/test-store-files.ps1 -Image hawaleknow/api:p06-post-bd945b583a31 -ReportPath tmp/p06-close/post-storage.json",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "DockerSmokeContracts",
+      "command": "./docker/test-smoke-contracts.ps1",
+      "status": "Passed",
+      "exitCode": 0
+    },
+    {
+      "name": "Postman",
+      "command": "node backend/postman/verify-p05.cjs; node backend/postman/verify-p06.cjs",
+      "status": "Passed",
+      "exitCode": 0
+    }
+  ],
+  "tests": {
+    "architecture": 55,
+    "integration": 561,
+    "unit": 274,
+    "passed": 890,
+    "failed": 0,
+    "skipped": 0,
+    "fixtureFailures": 0
+  },
+  "docker": {
+    "run": "545287d3290b4ba48ff3730868178b81",
+    "sourceHead": "bd945b583a31a46baaaf9b3e182812df5b546605",
+    "rulesSha256": "4BB69D525E3F57E071AD0E2B9D667BAB5E4596131C27B8111D047135F4A52BAF",
+    "status": "Passed",
+    "context": "Passed",
+    "forbidden": [],
+    "missing": [],
+    "unexpected": [],
+    "allowedCount": 669,
+    "forbiddenCount": 82,
+    "image": "hawaleknow/api:p06-post-bd945b583a31",
+    "artifacts": "Passed",
+    "imageId": "sha256:9f5eb1f849ad2a5bd0537cafe58dbf45fd66f79e80eab50c296c495f6e23ca32"
+  },
+  "storage": {
+    "status": "Passed",
+    "sourceHead": "bd945b583a31a46baaaf9b3e182812df5b546605",
+    "image": "hawaleknow/api:p06-post-bd945b583a31",
+    "volume": "hawaleknow_p04_store_files_504bee6d00254767859232dcaf56c4e4",
+    "owner": "504bee6d00254767859232dcaf56c4e4",
+    "restart": "Passed",
+    "recreate": "Passed",
+    "initialContainerId": "563a5dbcbb82b2301f8025901cc2fe218a57bac26824ddc820ce5674ad64dec6",
+    "recreatedContainerId": "b3d3abecbe00f57221b05fa26facbaf3805f141c78f72e15545fdec2d0a52a16",
+    "permissions": "Passed: owner modes0700/0600; unrelated UID65534 denied each known logo/display/thumbnail and directory writes.",
+    "hostRestart": "Passed",
+    "volumeCreated": true,
+    "volumePreserved": true,
+    "imageProfiles": [
+      "Logo1x1",
+      "ProductDisplay1600x800",
+      "ProductThumbnail320x160"
+    ]
+  },
+  "isolatedServices": {
+    "run": "7c442367b7f140bc9bc610ef8800425e",
+    "sql": "hawaleknow-p06-sql-7c442367b7f140bc9bc610ef8800425e",
+    "mailpit": "hawaleknow-p06-mailpit-7c442367b7f140bc9bc610ef8800425e",
+    "volume": "hawaleknow_p06_sql_7c442367b7f140bc9bc610ef8800425e",
+    "image": "hawaleknow/sql-fts:17.0.5015.4-s06",
+    "port": 10231,
+    "smtpPort": 10232,
+    "httpPort": 10233
+  },
+  "githubBeforeMerge": {
+    "checkedAt": "2026-12-08T02:27:48.7068290+00:00",
+    "pr": {
+      "number": 13,
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "clean",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/13",
+      "merge_commit_sha": "99cf6f02e52ce357772b42d6c10bd87fa3dcaba0",
+      "head": {
+        "label": "mohamedfathy5242420-cloud:codex/p06-implement-local-product-search",
+        "ref": "codex/p06-implement-local-product-search",
+        "repo": {
+          "id": 1399639282,
+          "node_id": "R_kgDOU2zM8g",
+          "name": "HawalekNow",
+          "full_name": "mohamedfathy5242420-cloud/HawalekNow",
+          "owner": {
+            "login": "mohamedfathy5242420-cloud",
+            "id": 231031874,
+            "node_id": "U_kgDODcVEQg",
+            "avatar_url": "https://avatars.githubusercontent.com/u/231031874?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/mohamedfathy5242420-cloud",
+            "html_url": "https://github.com/mohamedfathy5242420-cloud",
+            "followers_url": "https://api.github.com/users/mohamedfathy5242420-cloud/followers",
+            "following_url": "https://api.github.com/users/mohamedfathy5242420-cloud/following{/other_user}",
+            "gists_url": "https://api.github.com/users/mohamedfathy5242420-cloud/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/mohamedfathy5242420-cloud/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/mohamedfathy5242420-cloud/subscriptions",
+            "organizations_url": "https://api.github.com/users/mohamedfathy5242420-cloud/orgs",
+            "repos_url": "https://api.github.com/users/mohamedfathy5242420-cloud/repos",
+            "events_url": "https://api.github.com/users/mohamedfathy5242420-cloud/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/mohamedfathy5242420-cloud/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "private": false,
+          "fork": false,
+          "archived": false,
+          "disabled": false,
+          "description": null,
+          "homepage": null,
+          "language": "C#",
+          "visibility": "public",
+          "is_template": false,
+          "topics": [],
+          "forks_count": 0,
+          "forks": 0,
+          "stargazers_count": 0,
+          "watchers_count": 0,
+          "watchers": 0,
+          "open_issues_count": 1,
+          "open_issues": 1,
+          "size": 3948,
+          "default_branch": "main",
+          "has_issues": true,
+          "has_projects": true,
+          "has_wiki": true,
+          "has_pages": false,
+          "has_downloads": false,
+          "has_discussions": false,
+          "has_pull_requests": true,
+          "pushed_at": "2026-12-08T02:09:46Z",
+          "created_at": "2026-10-01T09:22:00Z",
+          "updated_at": "2026-11-10T11:01:05Z",
+          "allow_forking": true,
+          "web_commit_signoff_required": false,
+          "pull_request_creation_policy": "all",
+          "license": null,
+          "url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow",
+          "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow",
+          "archive_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/{archive_format}{/ref}",
+          "assignees_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/branches{/branch}",
+          "collaborators_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/comments{/number}",
+          "commits_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/contributors",
+          "deployments_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/deployments",
+          "downloads_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/downloads",
+          "events_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/events",
+          "forks_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/forks",
+          "git_commits_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/git/tags{/sha}",
+          "git_url": "git://github.com/mohamedfathy5242420-cloud/HawalekNow.git",
+          "issue_comment_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/issues{/number}",
+          "keys_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/labels{/name}",
+          "languages_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/languages",
+          "merges_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/merges",
+          "milestones_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/notifications{?since,all,participating}",
+          "pulls_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/pulls{/number}",
+          "releases_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/releases{/id}",
+          "ssh_url": "git@github.com:mohamedfathy5242420-cloud/HawalekNow.git",
+          "stargazers_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/stargazers",
+          "statuses_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/subscribers",
+          "subscription_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/subscription",
+          "tags_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/tags",
+          "teams_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/teams",
+          "trees_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/git/trees{/sha}",
+          "clone_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow.git",
+          "mirror_url": null,
+          "hooks_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/hooks",
+          "svn_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow"
+        },
+        "sha": "74285af113d4d46aa483eb7284b6369655f040ca",
+        "user": {
+          "login": "mohamedfathy5242420-cloud",
+          "id": 231031874,
+          "node_id": "U_kgDODcVEQg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/231031874?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/mohamedfathy5242420-cloud",
+          "html_url": "https://github.com/mohamedfathy5242420-cloud",
+          "followers_url": "https://api.github.com/users/mohamedfathy5242420-cloud/followers",
+          "following_url": "https://api.github.com/users/mohamedfathy5242420-cloud/following{/other_user}",
+          "gists_url": "https://api.github.com/users/mohamedfathy5242420-cloud/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/mohamedfathy5242420-cloud/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/mohamedfathy5242420-cloud/subscriptions",
+          "organizations_url": "https://api.github.com/users/mohamedfathy5242420-cloud/orgs",
+          "repos_url": "https://api.github.com/users/mohamedfathy5242420-cloud/repos",
+          "events_url": "https://api.github.com/users/mohamedfathy5242420-cloud/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/mohamedfathy5242420-cloud/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      },
+      "base": {
+        "label": "mohamedfathy5242420-cloud:main",
+        "ref": "main",
+        "repo": {
+          "id": 1399639282,
+          "node_id": "R_kgDOU2zM8g",
+          "name": "HawalekNow",
+          "full_name": "mohamedfathy5242420-cloud/HawalekNow",
+          "owner": {
+            "login": "mohamedfathy5242420-cloud",
+            "id": 231031874,
+            "node_id": "U_kgDODcVEQg",
+            "avatar_url": "https://avatars.githubusercontent.com/u/231031874?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/mohamedfathy5242420-cloud",
+            "html_url": "https://github.com/mohamedfathy5242420-cloud",
+            "followers_url": "https://api.github.com/users/mohamedfathy5242420-cloud/followers",
+            "following_url": "https://api.github.com/users/mohamedfathy5242420-cloud/following{/other_user}",
+            "gists_url": "https://api.github.com/users/mohamedfathy5242420-cloud/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/mohamedfathy5242420-cloud/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/mohamedfathy5242420-cloud/subscriptions",
+            "organizations_url": "https://api.github.com/users/mohamedfathy5242420-cloud/orgs",
+            "repos_url": "https://api.github.com/users/mohamedfathy5242420-cloud/repos",
+            "events_url": "https://api.github.com/users/mohamedfathy5242420-cloud/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/mohamedfathy5242420-cloud/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "private": false,
+          "fork": false,
+          "archived": false,
+          "disabled": false,
+          "description": null,
+          "homepage": null,
+          "language": "C#",
+          "visibility": "public",
+          "is_template": false,
+          "topics": [],
+          "forks_count": 0,
+          "forks": 0,
+          "stargazers_count": 0,
+          "watchers_count": 0,
+          "watchers": 0,
+          "open_issues_count": 1,
+          "open_issues": 1,
+          "size": 3948,
+          "default_branch": "main",
+          "has_issues": true,
+          "has_projects": true,
+          "has_wiki": true,
+          "has_pages": false,
+          "has_downloads": false,
+          "has_discussions": false,
+          "has_pull_requests": true,
+          "pushed_at": "2026-12-08T02:09:46Z",
+          "created_at": "2026-10-01T09:22:00Z",
+          "updated_at": "2026-11-10T11:01:05Z",
+          "allow_forking": true,
+          "web_commit_signoff_required": false,
+          "pull_request_creation_policy": "all",
+          "license": null,
+          "url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow",
+          "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow",
+          "archive_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/{archive_format}{/ref}",
+          "assignees_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/branches{/branch}",
+          "collaborators_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/comments{/number}",
+          "commits_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/contributors",
+          "deployments_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/deployments",
+          "downloads_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/downloads",
+          "events_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/events",
+          "forks_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/forks",
+          "git_commits_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/git/tags{/sha}",
+          "git_url": "git://github.com/mohamedfathy5242420-cloud/HawalekNow.git",
+          "issue_comment_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/issues{/number}",
+          "keys_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/labels{/name}",
+          "languages_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/languages",
+          "merges_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/merges",
+          "milestones_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/notifications{?since,all,participating}",
+          "pulls_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/pulls{/number}",
+          "releases_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/releases{/id}",
+          "ssh_url": "git@github.com:mohamedfathy5242420-cloud/HawalekNow.git",
+          "stargazers_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/stargazers",
+          "statuses_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/subscribers",
+          "subscription_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/subscription",
+          "tags_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/tags",
+          "teams_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/teams",
+          "trees_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/git/trees{/sha}",
+          "clone_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow.git",
+          "mirror_url": null,
+          "hooks_url": "https://api.github.com/repos/mohamedfathy5242420-cloud/HawalekNow/hooks",
+          "svn_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow"
+        },
+        "sha": "86fba9366d14586dac956b280168929559603d30",
+        "user": {
+          "login": "mohamedfathy5242420-cloud",
+          "id": 231031874,
+          "node_id": "U_kgDODcVEQg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/231031874?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/mohamedfathy5242420-cloud",
+          "html_url": "https://github.com/mohamedfathy5242420-cloud",
+          "followers_url": "https://api.github.com/users/mohamedfathy5242420-cloud/followers",
+          "following_url": "https://api.github.com/users/mohamedfathy5242420-cloud/following{/other_user}",
+          "gists_url": "https://api.github.com/users/mohamedfathy5242420-cloud/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/mohamedfathy5242420-cloud/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/mohamedfathy5242420-cloud/subscriptions",
+          "organizations_url": "https://api.github.com/users/mohamedfathy5242420-cloud/orgs",
+          "repos_url": "https://api.github.com/users/mohamedfathy5242420-cloud/repos",
+          "events_url": "https://api.github.com/users/mohamedfathy5242420-cloud/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/mohamedfathy5242420-cloud/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      }
+    },
+    "reviewState": {
+      "id": "PR_kwDOU2zM8s8AAAABU5i-mQ",
+      "reviewDecision": null,
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewThreads": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": []
+      }
+    },
+    "reviews": [],
+    "comments": [],
+    "ci": {
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "id": 47968557859,
+      "jobs": [
+        {
+          "id": 147148473805,
+          "name": "API and SQL image builds",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47968557859/job/147148473805"
+        },
+        {
+          "id": 147148473475,
+          "name": "Documentation and Git rules",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47968557859/job/147148473475"
+        },
+        {
+          "id": 147148473771,
+          "name": "Restore, build, tests and format",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47968557859/job/147148473771"
+        }
+      ],
+      "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/47968557859",
+      "headSha": "74285af113d4d46aa483eb7284b6369655f040ca"
+    },
+    "protectionStatus": 404,
+    "protection": null,
+    "rulesStatus": 200,
+    "rules": null,
+    "repository": {
+      "allow_squash_merge": true,
+      "allow_merge_commit": true,
+      "allow_rebase_merge": true,
+      "delete_branch_on_merge": false
+    }
+  },
+  "receiptLocation": "Retained P06 feature branch; main stays at verified squash SHA. No direct main metadata commit or history rewrite.",
+  "runtimeEnvironment": {
+    "platform": "Linux/amd64 local Docker",
+    "sdkImage": "mcr.microsoft.com/dotnet/sdk:10.0.401@sha256:e70cdb7f80b0348f5cb85f19a8f670fca061f033d57eed12fa003d58b0e06317",
+    "sdkVersion": "10.0.401",
+    "DOTNET_GCConserveMemory": "9",
+    "parallelism": "xUnit.MaxParallelThreads=2 unchanged",
+    "temporaryPowerRequest": "ES_CONTINUOUS|ES_SYSTEM_REQUIRED during the runner process only; restored in finally",
+    "resources": {
+      "run": "c9e614332a2f45aeae2b8e2bda5ecb12",
+      "sourceHead": "bd945b583a31a46baaaf9b3e182812df5b546605",
+      "sdkImage": "mcr.microsoft.com/dotnet/sdk:10.0.401@sha256:e70cdb7f80b0348f5cb85f19a8f670fca061f033d57eed12fa003d58b0e06317",
+      "container": "hawaleknow-p06-close-sdk-c9e614332a2f45aeae2b8e2bda5ecb12",
+      "network": "hawaleknow-p06-close-net-c9e614332a2f45aeae2b8e2bda5ecb12",
+      "originalTestRun": "7c442367b7f140bc9bc610ef8800425e",
+      "sql": "hawaleknow-p06-sql-7c442367b7f140bc9bc610ef8800425e",
+      "mailpit": "hawaleknow-p06-mailpit-7c442367b7f140bc9bc610ef8800425e",
+      "memory": "2GiB RAM,3GiB RAM+swap; isolated SDK container only",
+      "nugetSource": "Read-only host cache copied to owned container layer",
+      "status": "Ready",
+      "archiveSha256": "62956C8D828123DBD82ACB635B33F59305099A25BEAE099685C0327B1D48E467",
+      "sdkVersion": "10.0.401"
+    }
+  },
+  "rejectionGateCases": {
+    "total": 273,
+    "original": 180,
+    "p05Closure": 30,
+    "p06Review": 30,
+    "p06Closure": 33,
+    "result": "Passed"
+  },
+  "isolatedServicesAfterChecks": {
+    "run": "7c442367b7f140bc9bc610ef8800425e",
+    "sqlStopped": true,
+    "mailpitStopped": true,
+    "volumePreserved": true,
+    "volume": "hawaleknow_p06_sql_7c442367b7f140bc9bc610ef8800425e",
+    "observedAt": "2026-12-10T13:40:58.7871842+00:00"
+  },
+  "testDatabaseInventory": {
+    "beforeMerge": {
+      "observedAt": "2026-12-08T02:12:54.2459592+00:00",
+      "run": "7c442367b7f140bc9bc610ef8800425e",
+      "container": "hawaleknow-p06-sql-7c442367b7f140bc9bc610ef8800425e",
+      "retainedTestDatabaseCount": 4,
+      "otherNonSystemDatabaseCount": 0,
+      "action": "Read-only count; no migrations, cleanup or deletion. Retained data is preserved; count is not attributed to one attempt without an initial baseline."
+    },
+    "afterChecks": {
+      "observedAt": "2026-12-10T13:39:52.6164979+00:00",
+      "run": "7c442367b7f140bc9bc610ef8800425e",
+      "container": "hawaleknow-p06-sql-7c442367b7f140bc9bc610ef8800425e",
+      "retainedTestDatabaseCount": 4,
+      "otherNonSystemDatabaseCount": 0,
+      "action": "Read-only count; no migrations, cleanup or deletion. Retained data is preserved; count is not attributed to one attempt without an initial baseline."
+    }
+  },
+  "postMergeAttempts": [
+    {
+      "sourceHead": "bd945b583a31a46baaaf9b3e182812df5b546605",
+      "status": "Failed",
+      "exitCode": 1,
+      "passed": 889,
+      "failed": 1,
+      "skipped": 0,
+      "suites": [
+        {
+          "file": "post_net10.0_20261208043930.trx",
+          "total": 55,
+          "passed": 55,
+          "failed": 0,
+          "notExecuted": 0,
+          "error": 0
+        },
+        {
+          "file": "post_net10.0_20261208094013.trx",
+          "total": 561,
+          "passed": 560,
+          "failed": 1,
+          "notExecuted": 0,
+          "error": 0
+        },
+        {
+          "file": "post_net10.0_20261208094016.trx",
+          "total": 274,
+          "passed": 274,
+          "failed": 0,
+          "notExecuted": 0,
+          "error": 0
+        }
+      ],
+      "failedTests": [
+        {
+          "testName": "HawalekNow.IntegrationTests.BranchHttpTests.Validation_requires_real_hierarchy_coordinates_public_address_and_current_versions_and_CSRF",
+          "duration": "03:46:49.1669537",
+          "startTime": "2026-12-08T05:48:41.7406466+02:00",
+          "endTime": "2026-12-08T09:35:33.9464268+02:00"
+        }
+      ],
+      "systemPowerEvents": [
+        {
+          "TimeCreated": "2026-12-08T09:35:36.2576213+02:00",
+          "Id": 507,
+          "Message": "The system is exiting Modern Standby \r\n\r\nReason: Lid."
+        },
+        {
+          "TimeCreated": "2026-12-08T09:34:58.0770982+02:00",
+          "Id": 506,
+          "Message": "The system is entering Modern Standby \r\n\r\nReason: AC/DC Display Burst Suppressed."
+        },
+        {
+          "TimeCreated": "2026-12-08T09:34:58.072029+02:00",
+          "Id": 507,
+          "Message": "The system is exiting Modern Standby \r\n\r\nReason: AC/DC Display Burst Suppressed."
+        },
+        {
+          "TimeCreated": "2026-12-08T07:57:37.9167022+02:00",
+          "Id": 506,
+          "Message": "The system is entering Modern Standby \r\n\r\nReason: Lid."
+        },
+        {
+          "TimeCreated": "2026-12-08T07:57:37.9130928+02:00",
+          "Id": 507,
+          "Message": "The system is exiting Modern Standby \r\n\r\nReason: Lid."
+        },
+        {
+          "TimeCreated": "2026-12-08T07:57:19.2051442+02:00",
+          "Id": 506,
+          "Message": "The system is entering Modern Standby \r\n\r\nReason: AC/DC Display Burst Suppressed."
+        },
+        {
+          "TimeCreated": "2026-12-08T07:57:19.1987122+02:00",
+          "Id": 507,
+          "Message": "The system is exiting Modern Standby \r\n\r\nReason: AC/DC Display Burst Suppressed."
+        },
+        {
+          "TimeCreated": "2026-12-08T05:48:44.8589968+02:00",
+          "Id": 506,
+          "Message": "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+        }
+      ],
+      "diagnosis": "A 3h46 test interval overlaps recorded Modern Standby entry (Idle Timeout) and resume/lid events. Expected400 became401. Expiry of browser cookies across the long suspension is consistent with this result, but no exception/cookie trace proves the complete causal chain. No assertion, timeout, source, SDK or package change. The entire local post-merge attempt remains Failed; CI on the exact merge SHA independently passed890.",
+      "retry": "Full unfiltered solution verification in an owned Linux SDK10.0.401 container from an exact merge archive; temporary thread execution request prevents automatic idle sleep during execution without a persistent power-plan change."
+    }
+  ],
+  "dependencyAudit": {
+    "status": "WarningsUnresolved",
+    "warningCount": 13,
+    "packagesUnchanged": true,
+    "auditNotSuppressed": true,
+    "gate": "Existing repository build uses exit code; no TreatWarningsAsErrors/WarningsAsErrors/NoWarn/NuGetAudit override was added. Errors must remain0. All application test assertions and timeouts are unchanged.",
+    "advisories": [
+      {
+        "id": "GHSA-47j5-f64q-w7xc",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc",
+        "severity": "Moderate",
+        "affectedLockedPackages": {
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.14",
+          "Microsoft.Extensions.Identity.Core": "10.0.14"
+        },
+        "upstreamFixedVersion": "10.0.16"
+      },
+      {
+        "id": "GHSA-jhxf-6qff-p2jg",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+        "severity": "High",
+        "affectedLockedPackages": {
+          "Microsoft.Bcl.Cryptography": "10.0.2"
+        },
+        "upstreamFixedVersion": "10.0.16"
+      }
+    ],
+    "limit": "Exact exposure/exploitability of this application was not proven. The affected locked versions remain; closure is not security remediation or production certification. Package/SDK upgrades are outside this authorized documentation-only closure.",
+    "sharedRuntimeEvidence": [
+      "Microsoft.AspNetCore.App 10.0.12 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 10.0.12 [/usr/share/dotnet/shared/Microsoft.NETCore.App]"
+    ],
+    "sharedRuntimeImpact": "The pinned .NET/ASP.NET shared runtimes10.0.12 are also inside the upstream affected ranges; no runtime or image digest was changed."
+  },
+  "linuxRetryCleanup": {
+    "run": "c9e614332a2f45aeae2b8e2bda5ecb12",
+    "container": "hawaleknow-p06-close-sdk-c9e614332a2f45aeae2b8e2bda5ecb12",
+    "containerStopped": true,
+    "containerRetained": true,
+    "network": "hawaleknow-p06-close-net-c9e614332a2f45aeae2b8e2bda5ecb12",
+    "networkRemoved": true,
+    "originalBridgePreserved": true,
+    "dataAndVolumesPreserved": true,
+    "observedAt": "2026-12-10T13:40:46.8018609+00:00"
+  },
+  "sourceHead": "bd945b583a31a46baaaf9b3e182812df5b546605",
+  "localVerificationStartedAt": "2026-12-10T12:44:06Z",
+  "localVerificationFinishedAt": "2026-12-10T13:39:22Z",
+  "requestHandlerLayoutCasesPassed": 8,
+  "temporaryPowerRequest": {
+    "previous": 2147483648,
+    "restored": true,
+    "scope": "Thread execution request only, no power-plan change",
+    "finishedAt": "2026-12-10T13:39:22.9819537+00:00"
+  },
+  "receiptDocumentationVerification": {
+    "status": "Passed",
+    "observedAt": "2026-12-10T14:01:10.134191+00:00",
+    "scope": "Actual Done/Approved/Ready receipt working tree on retained P06 branch; source implementation is unchanged from the verified squash SHA. This does not claim new CI or rerun .NET tests on a receipt commit.",
+    "localLinksVerified": 1670,
+    "rejectionGateCases": 273,
+    "gitRules": "Passed",
+    "postman": "39+9 structural/mocked only, personal trial Deferred",
+    "dockerSmokeContracts": "2 accepted representations and8 rejected invalid/leaking responses",
+    "diffCheck": "Passed"
+  }
+}
