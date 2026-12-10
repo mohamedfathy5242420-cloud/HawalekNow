@@ -5,9 +5,9 @@ ApprovalDate: 2026-12-08
 ReviewedHead: 8532bae75b6d862242e280fa8fe986333e7984ce
 AcceptanceBasis: ExplicitTechnicalEvidence
 ClosureStatus: Verified
-MergeStatus: Pending
-PostMergeVerification: Pending
-P07Handoff: Draft
+MergeStatus: Merged
+PostMergeVerification: Passed
+P07Handoff: Ready
 P07Execution: NotAuthorized
 UserScalarReview: Deferred
 UserPostmanReview: Deferred
@@ -30,3 +30,6 @@ HumanLearningReview: Pending
 
 
 اجتازت حالة Done فاحص التوثيق و1620 رابطًا، وفاحص Git و273 حالة رفض كاملة (180 أصلية،30 إغلاقP05،30 مراجعةP06،33 إغلاقD028). نجحت أيضًا Postman39+9 وعقود Docker smoke بقبول صيغتي النص/البايت ورفض8 استجابات غير صحيحة، وdiff. لا تغيير إنتاج أو اختبار سلوكي أو حزم أو SDK أو Migrations؛ Ready/Squash وCI رأس الإغلاق وفحوص main ما زالت خطوات لاحقة ولم تسجّل قبل وقوعها.
+
+
+[إيصال الدمج الفعلي](MERGE_RECEIPT.md) وmerge-verification.json يحفظان الواقعة الجديدة. closure-verification.json لقطة قبل الدمج تظل دون إعادة كتابة. P07 غير مأذونة للتنفيذ.

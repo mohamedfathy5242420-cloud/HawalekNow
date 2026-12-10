@@ -1,6 +1,24 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-12-08
+آخر تحديث: 2026-12-10
+
+## D029 صيانة أمنية مستقلة لاعتمادات وRuntime .NET10
+
+Status: Approved
+ApprovalDate: 2026-12-10
+Scope: IndependentSecurityMaintenance
+ExecutionAuthorization: Approved
+MaintenanceUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P07Execution: NotAuthorized
+P07Status: NotStarted
+BaseMain: bd945b583a31a46baaaf9b3e182812df5b546605
+
+أذن المستخدم بتشخيص NuGetAudit للمباشر والانتقالي، وأقل تحديث servicing متوافق ضمن.NET10 يعالج GHSA-47j5-f64q-w7xc وGHSA-jhxf-6qff-p2jg، بما يشمل SDK وصور Docker وCI والتحقق من Runtime الفعلية. تشمل الصلاحية الاختبارات والتوثيق وCommit/Push وDraft PR مستقلة وانتظار CI الرأس النهائي؛ لا Merge أوReady أوبدءP07 أوإعادةفتحP06. يظل MediatR12.5.0 وباقي الحزم غير المرتبطة محفوظًا دون ضرورة مثبتة.
+
+تظل P06 Done/Approved وتسليمP07 Ready تاريخيًا وفق D028. نقلت نسخة مطابقة بالبايت من بيانات إيصال0d847a242f887d58900ec4ba338703f61af52ba3 على فرعP06 المحفوظ إلى هذا الفرع لتبقى روابط الإيصال وبوابةReady متسقة؛ نتائجها والنسخ القديمة وحدودها لا تصبح أدلة على النسخ المصححة. [ملف الصيانة](maintenance/dotnet10-security/README.md) هو مرجع النتائج الجديدة المستقلة.
+
+لا تغيير Business أوHTTP أوMigrations أوSeed، ولاFavorites/Reports/Notifications أوأيP07. التدقيق مفعّل للمباشر والانتقالي، دونNoWarn أوNuGetAuditSuppress؛ بوابةCI ترفض المتوسط والعالي والحرج وفشل مصدر التدقيق. موارد وقواعد اختبار معزولة فقط، دون ترحيل التطبيق الأصلي أوreset/prune/حذف جماعي. تحفظ Word والتراخيص والفروع والبيانات والـvolumes والخدمات الأصلية وTARGET_SCHEDULE دون تعديل أوstaging. لا تغييرPATH أوإعداداتالجهازالعامة؛ يستخدم SDK مصحح معزول عند الحاجة. التجربة الشخصية والشرح Deferred ومراجعةLearning البشرية Pending.
 
 ## D028 قبول P06 تقنيًا وإغلاقها ودمج PR13 فقط
 

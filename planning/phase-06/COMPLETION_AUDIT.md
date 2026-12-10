@@ -9,7 +9,7 @@ ReviewedHead: 8532bae75b6d862242e280fa8fe986333e7984ce
 AcceptanceBasis: ExplicitTechnicalEvidence
 V4Scope: PhaseTechnicalAcceptance
 HumanLearningReview: Pending
-P07Handoff: Draft
+P07Handoff: Ready
 P07Status: NotStarted
 
 الجدول يربط كل جزء مطلوب بفحص سلوكي فعلي، ولا يحوّل المراجعة البشرية إلى نجاح تقني. النتيجة النهائية للحل كله وCI وDocker تُثبت في [سجل التحقق](verification.json) بإيصال المصدر المحدد، بعد اكتمالها. محاولات المصدر349d5ae الفاشلة منفصلة فيattempts، ولا تُحسب نجاحًا للمصدر المصحح.
@@ -42,3 +42,6 @@ P07Status: NotStarted
 
 
 اكتملت بوابة الإغلاق المحلية الجديدة:890 اختبارًا كاملًا بلا فشل أوتخط أوfixture failures، وBuild0/0 وFormat وDocker والتخزين والحفظ. المرحلة Done/Approved وفق D028؛ Ready/Squash وفحوص main التالية لم تُسجل قبل وقوعها، وتسليم P07 Draft حتى البوابة.
+
+
+الحالة الفعلية بعد الدمج وفق D028: PR13 Merged/Closed بـSquash عند `bd945b583a31a46baaaf9b3e182812df5b546605`، وmain المحلية والبعيدة متطابقتان بعد ff-only. نجحت فحوص ما بعد الدمج وCI main و890 اختبارًا كاملًا دون فشل أو تخطٍ أو أخطاء fixtures، وBuild exit0 دون أخطاء وFormat وDocker والتخزين. تحذيرات NuGetAudit الحالية غير معالجة ومسجلة بعددها ومصادرها، ولم تعطل أو تُسجّل صفرًا. [الإيصال](MERGE_RECEIPT.md) مرجع الواقعة؛ عبارات Pending/Draft السابقة تخص لقطات قبل الدمج. تسليم P07 Ready والمرحلة NotStarted وغير مأذونة للتنفيذ؛ لا اعتماد أمني أو إنتاجي جديد. التجربة الشخصية والشرح Deferred ومراجعة Learning البشرية Pending.

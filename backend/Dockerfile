@@ -1,17 +1,17 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0.401@sha256:e70cdb7f80b0348f5cb85f19a8f670fca061f033d57eed12fa003d58b0e06317 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS build
 WORKDIR /source
-COPY global.json ./
+COPY global.json Directory.Build.props NuGet.Config ./
 COPY backend/src/HawalekNow.Domain/*.csproj backend/src/HawalekNow.Domain/packages.lock.json backend/src/HawalekNow.Domain/
 COPY backend/src/HawalekNow.Application/*.csproj backend/src/HawalekNow.Application/packages.lock.json backend/src/HawalekNow.Application/
 COPY backend/src/HawalekNow.Infrastructure/*.csproj backend/src/HawalekNow.Infrastructure/packages.lock.json backend/src/HawalekNow.Infrastructure/
 COPY backend/src/HawalekNow.Api/*.csproj backend/src/HawalekNow.Api/packages.lock.json backend/src/HawalekNow.Api/
-RUN test "$(dotnet --version)" = "10.0.401" \
-    && dotnet restore backend/src/HawalekNow.Api/HawalekNow.Api.csproj --locked-mode
+RUN test "$(dotnet --version)" = "10.0.405" \
+    && dotnet restore backend/src/HawalekNow.Api/HawalekNow.Api.csproj --locked-mode -p:HawalekNowAuditGate=true
 COPY backend/src/ backend/src/
 RUN dotnet publish backend/src/HawalekNow.Api/HawalekNow.Api.csproj \
     --configuration Release --no-restore --no-self-contained --output /app/publish -p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.12@sha256:222759b391a1aaf241166672c8f99b2d4ada452e7b5319f3c6e8f265a37b5ad4 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7 AS runtime
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080 \
     ASPNETCORE_ENVIRONMENT=Production

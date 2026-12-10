@@ -1,6 +1,8 @@
 # Docker rules, not Git rules: include files explicitly, never whole directory trees.
 **
 !global.json
+!Directory.Build.props
+!NuGet.Config
 !backend/src/HawalekNow.Domain/HawalekNow.Domain.csproj
 !backend/src/HawalekNow.Domain/packages.lock.json
 !backend/src/HawalekNow.Domain/**/*.cs

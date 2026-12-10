@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "parameters": "--vulnerable --include-transitive",
+  "sources": [
+    "https://api.nuget.org/v3/index.json",
+    "C:/Program Files (x86)/Microsoft SDKs/NuGetPackages/"
+  ],
+  "projects": [
+    {
+      "path": "D:/HwalekNow/backend/src/HawalekNow.Api/HawalekNow.Api.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "transitivePackages": [
+            {
+              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "resolvedVersion": "10.0.14",
+              "vulnerabilities": [
+                {
+                  "severity": "Moderate",
+                  "advisoryurl": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+                }
+              ]
+            },
+            {
+              "id": "Microsoft.Bcl.Cryptography",
+              "resolvedVersion": "10.0.2",
+              "vulnerabilities": [
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:/HwalekNow/backend/src/HawalekNow.Application/HawalekNow.Application.csproj"
+    },
+    {
+      "path": "D:/HwalekNow/backend/src/HawalekNow.Domain/HawalekNow.Domain.csproj"
+    },
+    {
+      "path": "D:/HwalekNow/backend/src/HawalekNow.Infrastructure/HawalekNow.Infrastructure.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "topLevelPackages": [
+            {
+              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "requestedVersion": "[10.0.14]",
+              "resolvedVersion": "10.0.14",
+              "vulnerabilities": [
+                {
+                  "severity": "Moderate",
+                  "advisoryurl": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+                }
+              ]
+            }
+          ],
+          "transitivePackages": [
+            {
+              "id": "Microsoft.Bcl.Cryptography",
+              "resolvedVersion": "10.0.2",
+              "vulnerabilities": [
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:/HwalekNow/backend/tests/ArchitectureTests/HawalekNow.ArchitectureTests.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "transitivePackages": [
+            {
+              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "resolvedVersion": "10.0.14",
+              "vulnerabilities": [
+                {
+                  "severity": "Moderate",
+                  "advisoryurl": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+                }
+              ]
+            },
+            {
+              "id": "Microsoft.Bcl.Cryptography",
+              "resolvedVersion": "10.0.2",
+              "vulnerabilities": [
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+                }
+              ]
+            },
+            {
+              "id": "Microsoft.Extensions.Identity.Core",
+              "resolvedVersion": "10.0.14",
+              "vulnerabilities": [
+                {
+                  "severity": "Moderate",
+                  "advisoryurl": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:/HwalekNow/backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "transitivePackages": [
+            {
+              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "resolvedVersion": "10.0.14",
+              "vulnerabilities": [
+                {
+                  "severity": "Moderate",
+                  "advisoryurl": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+                }
+              ]
+            },
+            {
+              "id": "Microsoft.Bcl.Cryptography",
+              "resolvedVersion": "10.0.2",
+              "vulnerabilities": [
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+                }
+              ]
+            },
+            {
+              "id": "Microsoft.Extensions.Identity.Core",
+              "resolvedVersion": "10.0.14",
+              "vulnerabilities": [
+                {
+                  "severity": "Moderate",
+                  "advisoryurl": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:/HwalekNow/backend/tests/UnitTests/HawalekNow.UnitTests.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "transitivePackages": [
+            {
+              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "resolvedVersion": "10.0.14",
+              "vulnerabilities": [
+                {
+                  "severity": "Moderate",
+                  "advisoryurl": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+                }
+              ]
+            },
+            {
+              "id": "Microsoft.Bcl.Cryptography",
+              "resolvedVersion": "10.0.2",
+              "vulnerabilities": [
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+                }
+              ]
+            },
+            {
+              "id": "Microsoft.Extensions.Identity.Core",
+              "resolvedVersion": "10.0.14",
+              "vulnerabilities": [
+                {
+                  "severity": "Moderate",
+                  "advisoryurl": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
