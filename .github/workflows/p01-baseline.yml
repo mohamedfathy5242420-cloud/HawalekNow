@@ -165,12 +165,18 @@ jobs:
           dotnet-version: ${{ steps.storage_sdk.outputs.version }}
       - name: Verify Docker exclusions, build API and inspect embedded seed artifacts
         shell: pwsh
-        run: ./docker/test-api-build-context.ps1 -Image hawaleknow/api:p01-ci -KeepImage
+        run: |
+          $report = Join-Path $env:RUNNER_TEMP 'security-api-image.json'
+          ./docker/test-api-build-context.ps1 -Image hawaleknow/api:p01-ci -KeepImage -ReportPath $report
+          Get-Content -LiteralPath $report -Raw
       - name: Verify application startup and environment gates in Docker
         shell: pwsh
         run: ./docker/smoke-api.ps1 -Image hawaleknow/api:p01-ci
       - name: Verify logo and product variants across real process/container restarts and unrelated-user denial
         shell: pwsh
-        run: ./docker/test-store-files.ps1 -Image hawaleknow/api:p01-ci
+        run: |
+          $report = Join-Path $env:RUNNER_TEMP 'security-storage.json'
+          ./docker/test-store-files.ps1 -Image hawaleknow/api:p01-ci -ReportPath $report
+          Get-Content -LiteralPath $report -Raw
       - name: Build the existing SQL Full Text image
         run: docker build --pull --platform linux/amd64 --tag hawaleknow/sql-fts:p01-ci docker/sql
