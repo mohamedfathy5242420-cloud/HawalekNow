@@ -28,13 +28,32 @@ foreach ($check in $record.checks) {
     $seen[$check.name] = $true
     Require-P07 ($check.status -in @('Pending','Passed','Failed','Unavailable')) 'Invalid P07 check status.'
     if ($check.status -eq 'Passed') { Require-P07 ($check.exitCode -eq 0 -and -not [string]::IsNullOrWhiteSpace($check.command)) 'P07 Passed requires exit0 and actual command.' }
+    if ($check.status -eq 'Failed') { Require-P07 ($check.exitCode -ne 0) 'P07 Failed requires nonzero exit.' }
 }
+$predecessor = Read-P07 'planning/phase-07/predecessor-recheck.json' | ConvertFrom-Json
+Require-P07 ($predecessor.main -eq $record.baseMain -and $predecessor.pr.number -eq 14 -and $predecessor.pr.merged -and $predecessor.pr.state -eq 'closed' -and $predecessor.pr.mergeSha -eq $record.baseMain) 'P07 requires actual merged PR14 and verified main.'
+Require-P07 (@($predecessor.runs | Where-Object { $_.head_sha -eq $record.baseMain -and $_.status -eq 'completed' -and $_.conclusion -eq 'success' }).Count -gt 0) 'P07 predecessor requires exact-main successful CI.'
 for ($i=1; $i -le 6; $i++) {
     $path = 'planning/phase-07/steps/S{0:d2}.md' -f $i
     if ($i -gt $number) { Require-P07 (-not (Test-Path (Join-Path $Root $path))) 'Future P07 step started early.'; continue }
     $text = Read-P07 $path
     foreach ($field in @('Phase: P07','Authorization: D031','UserApproval: Pending','ReviewStatus: Pending','V4: Pending')) { Require-P07 ($text.Contains($field)) ('Invalid step: '+$field) }
-    if ($i -lt $number) { Require-P07 ((Field-P07 $text 'ExecutionStatus') -eq 'Verified' -and (Field-P07 $text 'VerificationStatus') -eq 'Passed') 'P07 predecessor must be technically verified.' }
+    if ($i -lt $number -or $status -eq 'InReview') {
+        Require-P07 ((Field-P07 $text 'ExecutionStatus') -eq 'Verified' -and (Field-P07 $text 'VerificationStatus') -eq 'Passed') 'P07 predecessor must be technically verified.'
+        $id = 'S{0:d2}' -f $i
+        $entries = @($record.steps | Where-Object id -eq $id)
+        Require-P07 ($entries.Count -eq 1) 'A verified P07 step requires one evidence record.'
+        $entry = $entries[0]
+        Require-P07 ($entry.status -eq 'Verified' -and $entry.sourceHead -match '^[0-9a-f]{40}$' -and $entry.failed -eq 0 -and $entry.skipped -eq 0 -and $entry.architecture -ge 55 -and $entry.unit -gt 0 -and $entry.integration -gt 0) 'P07 step needs complete affected tests without failures or skips.'
+        $ci = Read-P07 ("planning/phase-07/evidence/$id-ci.json") | ConvertFrom-Json
+        Require-P07 ($ci.headSha -eq $entry.sourceHead -and $ci.status -eq 'completed' -and $ci.conclusion -eq 'success' -and $ci.url -eq $entry.ci -and $ci.jobs.Count -gt 0 -and @($ci.jobs | Where-Object { $_.status -ne 'completed' -or $_.conclusion -ne 'success' }).Count -eq 0) 'P07 exact-step CI evidence mismatch.'
+        foreach ($kind in @('Architecture','Unit','Integration')) {
+            $lines = @($ci.testLines | Where-Object { $_ -match ('HawalekNow\.' + $kind + 'Tests\.dll') })
+            Require-P07 ($lines.Count -eq 1) 'P07 actual test log summary required.'
+            $match = [regex]::Match($lines[0], 'Failed:\s*(\d+), Passed:\s*(\d+), Skipped:\s*(\d+), Total:\s*(\d+)')
+            Require-P07 ($match.Success -and [int]$match.Groups[1].Value -eq 0 -and [int]$match.Groups[3].Value -eq 0 -and [int]$match.Groups[2].Value -eq $entry.($kind.ToLowerInvariant()) -and [int]$match.Groups[4].Value -eq $entry.($kind.ToLowerInvariant())) 'P07 counts must match actual CI summaries.'
+        }
+    }
 }
 Require-P07 (-not (Test-Path (Join-Path $Root 'planning/phase-08'))) 'P08 execution remains unauthorized.'
 Write-Output "PASS: D031 P07 $step $status; prior steps verified; user approval/V4 Pending; P08 Draft/NotStarted. Recorded evidence only."

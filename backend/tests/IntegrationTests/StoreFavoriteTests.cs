@@ -50,7 +50,11 @@ public sealed class StoreFavoriteTests(SqlDatabase database) : IClassFixture<Sql
         Assert.Equal(HttpStatusCode.NoContent, save.StatusCode);
         Assert.Equal(setup.Store.Name, Assert.Single((await client.GetFromJsonAsync<FavoritePage>("/api/v1/me/favorites/stores"))!.Items).Name);
         await using (var context = database.CreateContext())
-            await context.Set<Store>().Where(value => value.Id == setup.Store.Id).ExecuteUpdateAsync(setters => setters.SetProperty(value => value.IsHidden, true));
+        {
+            var store = await context.Set<Store>().SingleAsync(value => value.Id == setup.Store.Id);
+            Assert.True(store.TryModerate(StoreModerationAction.Hide, "private-admin-reason"));
+            await context.SaveChangesAsync();
+        }
         var page = (await client.GetFromJsonAsync<FavoritePage>("/api/v1/me/favorites/stores"))!;
         Assert.False(Assert.Single(page.Items).Available);
         Assert.Null(page.Items[0].Name);

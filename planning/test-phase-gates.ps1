@@ -201,3 +201,6 @@ if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -m
 if (Test-Path -LiteralPath (Join-Path $Root 'docs/maintenance/dotnet10-security/closure-verification.json')) {
     & (Join-Path $PSScriptRoot 'test-d029-closure-gates.ps1') -Root $Root
 }
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P07\r?$') {
+    & (Join-Path $PSScriptRoot 'test-p07-gates.ps1') -Root $Root
+}
