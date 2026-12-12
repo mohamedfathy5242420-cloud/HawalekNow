@@ -1,5 +1,7 @@
 # Git workflow في HawalekNow
 
+D031 يأذن بتنفيذ P07 من main311ede1 على codex/p07-implement-favorites-reports-and-merchant-notifications، مع Commit/Push وDraft PR واحدة وCI الرأس النهائي. لا Ready أوMerge أوP08. الأذونات الأقدم تاريخية. [التصميم](../planning/phase-07/DESIGN.md).
+
 D030 يجيز إغلاق D029 وCommit/Push على نفس فرع PR14 ثم Ready/Squash بعد CI رأس الإغلاق وفحص الحماية والمراجعات والـthreads دون bypass أو force. تحدث main باستخدام ff-only، ويسجل إيصال الدمج بعد CI بحدث push على نفس SHA، على فرع الصيانة المحفوظ فقط. لا Commit مباشر على main أو حذف فروع أو بدء P07. [سجل الإغلاق](maintenance/dotnet10-security/CLOSURE.md). الأذونات الأقدم تاريخية.
 
 D029 —2026-12-10: صيانة أمنية مستقلة من main bd945b5 على codex/security-patch-dotnet10-dependencies-and-runtime؛ Commit/Push وDraft PR منفصلة وانتظار CI الرأس النهائي فقط. لا دمج أوReady أوحذف فروع أوتغيير حماية أوP07. إيصال P06 المنسوخ يحفظ الواقعة التاريخية والنسخ وقتها، ولا يعاد تصنيفه كتحقق للترقيع. [العمل الجاري](maintenance/dotnet10-security/README.md).
@@ -110,3 +112,7 @@ git push -u origin chore/p00-s04-setup-git-workflow
 ## تنفيذ P06 وفق D027
 
 فرع codex/p06-implement-local-product-search منmain86fba9366d14586dac956b280168929559603d30 المتحقق منها، مع حفظP05 وإيصالها علىفرعها. Commit/Push وDraft PR واحدة مأذونة؛ انتظارCI الرأس النهائي. P06 InReview وUserApproval/V4 Pending وتسليمP07 Draft/NotStarted. لاReady أوMerge أوP07؛ الجدول دونتعديل أوstaging.
+
+## تسليم P07 وفق D031
+
+[Draft PR #15](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15) واحدة على `codex/p07-implement-favorites-reports-and-merchant-notifications`. رأس التنفيذ `fcb63d88daf8eaa89d82bc5b969904ad576336d4` وCI الكاملة ناجحة. CI آخر commit تُنتظر قبل التسليم. UserApproval/V4 Pending وتسليم P08 Draft/NotStarted. الفروع والجدول محفوظة؛ لا Ready أو Merge أو force أو prune أو تغيير حماية.

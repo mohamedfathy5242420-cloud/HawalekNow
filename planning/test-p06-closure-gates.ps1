@@ -15,6 +15,14 @@ foreach ($path in $paths | Sort-Object -Unique) {
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     [IO.File]::Copy($source, $target)
 }
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P07\r?$') {
+    Copy-Item (Join-Path $Root 'docs/P06_CLOSED_STATE.md') (Join-Path $fixture 'docs/CURRENT_STATE.md') -Force
+    foreach ($document in Get-ChildItem $fixture -Filter '*.md' -Recurse -File) {
+        $text = [IO.File]::ReadAllText($document.FullName)
+        $text = [regex]::Replace($text, '\[([^\]\r\n]+)\]\([^)\r\n]*phase-07[^)\r\n]*\)', '$1')
+        [IO.File]::WriteAllText($document.FullName, $text, [Text.UTF8Encoding]::new($false))
+    }
+}
 function Check-ClosureFixture { & (Join-Path $fixture 'planning/verify-roadmap.ps1') -Root $fixture | Out-Null }
 $script:rejectedClosure = 0
 function Reject-ClosureFixture($label, $path, [scriptblock]$mutation) {

@@ -2,6 +2,22 @@
 
 آخر تحديث: 2026-12-12
 
+## D031 إذن تنفيذ P07 كاملة حتى Draft PR
+
+Status: Approved
+ApprovalDate: 2026-12-12
+ExecutionMode: Phase
+AuthorizedPhase: P07
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P08Execution: NotAuthorized
+BaseMain: 311ede1190fcb5d3517bcf98a8697f64408a928b
+PredecessorAcceptance: D028,D030
+
+أذن المستخدم بتنفيذ S01–S06 بالتتابع بعد نجاح التحقق التقني وفق D012، مع الكود والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظار CI الرأس النهائي. عقد Validation وProblemDetails الحالي محفوظ. المفضلة للعميل المؤكد وبلاغ المنتج ونقطة الاستلام والمراجعة اليدوية والصورة الخاصة وإشعار التاجر عبر Outbox/Hangfire داخل حدود الوحدات؛ لا إخفاء تلقائي أوAdmin Module أوP08.
+
+قرئت الإيصالات على الفروع المحفوظة قبل الانتقال. أكد GitHub PR14 Merged/Closed وmain311ede1 وCI push48963084180 Success. [التصميم](../planning/phase-07/DESIGN.md) يسجل ملكية البيانات والصلاحيات والخصوصية والمعاملات والحذف وحدود تسليم البريد. الإذن مستقل؛ عبارات منع P07 في القرارات الأقدم تاريخية. النهاية P07 InReview واعتماد المستخدم وV4 Pending وتسليم P08 Draft/NotStarted، دونReady أوMerge. التجربة الشخصية والشرح التعليمي Deferred وLearning البشرية Pending؛ تحفظ الفروع وWord وSeed والتراخيص والخدمات والـvolumes والبيانات وTARGET_SCHEDULE دون تعديل أوstaging. تستخدم SDK405 وRuntime16 معزولتين أوCI؛ قواعد اختبار فقط ولا تغييرPATH العام.
+
 ## D030 قبول D029 تقنيًا وإغلاقها ودمج PR14 فقط
 
 Status: Approved

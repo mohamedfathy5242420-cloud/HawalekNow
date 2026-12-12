@@ -1,14 +1,14 @@
 param([string]$Root = (Split-Path $PSScriptRoot -Parent))
 $ErrorActionPreference = 'Stop'
 $state = Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw
-if ($state -match '(?m)^- Phase: P06\r?$') { $state = Get-Content (Join-Path $Root 'docs/P05_CLOSED_STATE.md') -Raw }
+if ($state -match '(?m)^- Phase: P0[67]\r?$') { $state = Get-Content (Join-Path $Root 'docs/P05_CLOSED_STATE.md') -Raw }
 if ($state -notmatch '(?m)^- AcceptanceDecision: D026\r?$') { return }
 $fixture = Join-Path $Root ('tmp/p05-closure-gates-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($fixture) | Out-Null
 $paths = @(& git -c "safe.directory=$([IO.Path]::GetFullPath($Root).Replace('\','/'))" -C $Root ls-files --cached --others --exclude-standard)
 if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate closure fixture.' }
 foreach ($path in $paths | Sort-Object -Unique) {
-    if ($path.StartsWith('planning/phase-06/')) { continue }
+    if ($path.StartsWith('planning/phase-06/') -or $path.StartsWith('planning/phase-07/')) { continue }
     $source = Join-Path $Root $path
     if ($path -eq 'docs/TARGET_SCHEDULE.md' -or -not [IO.File]::Exists($source)) { continue }
     $target = Join-Path $fixture $path

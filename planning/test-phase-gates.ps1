@@ -9,7 +9,7 @@ foreach ($path in $paths | Sort-Object -Unique) {
     # Copy the actual worktree; required documentation is still checked below.
     if (-not [IO.File]::Exists((Join-Path $Root $path))) { continue }
     if ($path -eq 'docs/TARGET_SCHEDULE.md') { continue }
-    if ($path.StartsWith('planning/phase-06/')) { continue }
+    if ($path.StartsWith('planning/phase-06/') -or $path.StartsWith('planning/phase-07/')) { continue }
     # The original 46 cases remain a P01 fixture. P02 is exercised separately below.
     if ($path.StartsWith('planning/phase-02/') -or $path.StartsWith('planning/phase-03/') -or $path.StartsWith('planning/phase-04/') -or $path.StartsWith('planning/phase-05/')) { continue }
     $destination = Join-Path $fixture $path
@@ -23,7 +23,7 @@ function Write-Fixture([string]$Path, [string]$Text) {
     [IO.File]::WriteAllText($destination, $Text, $utf8)
 }
 function Read-Fixture([string]$Path) { [IO.File]::ReadAllText((Join-Path $fixture $Path)) }
-if ((Read-Fixture 'docs/CURRENT_STATE.md') -match '(?m)^- Phase: P0[23456]\r?$') {
+if ((Read-Fixture 'docs/CURRENT_STATE.md') -match '(?m)^- Phase: P0[234567]\r?$') {
     $legacyState = (Read-Fixture 'planning/phase-01/CLOSED_STATE.md').Replace('(CLOSURE.md)', '(../planning/phase-01/CLOSURE.md)').Replace('(PHASE_REVIEW.md)', '(../planning/phase-01/PHASE_REVIEW.md)')
     Write-Fixture 'docs/CURRENT_STATE.md' $legacyState
     $legacyMap = Read-Fixture 'planning/ROADMAP.md'
@@ -39,7 +39,7 @@ if ((Read-Fixture 'docs/CURRENT_STATE.md') -match '(?m)^- Phase: P0[23456]\r?$')
     # Modern documentation links are outside the historical P01 fixture, whose gate prohibits all P02 files.
     foreach ($legacyDoc in (Get-ChildItem -LiteralPath $fixture -Filter '*.md' -Recurse -File)) {
         $legacyText = [IO.File]::ReadAllText($legacyDoc.FullName)
-        $legacyText = [regex]::Replace($legacyText, '\[([^\]\r\n]+)\]\([^)\r\n]*phase-0[23456][^)\r\n]*\)', '$1')
+        $legacyText = [regex]::Replace($legacyText, '\[([^\]\r\n]+)\]\([^)\r\n]*phase-0[234567][^)\r\n]*\)', '$1')
         [IO.File]::WriteAllText($legacyDoc.FullName, $legacyText)
     }
 }
@@ -178,26 +178,29 @@ if ($closedBaseline) {
     Check-Fixture
 }
 Write-Output "PASS: actual state, unapproved review and approved closure baselines accepted; $script:rejections invalid transitions/evidence claims rejected. Original 24 review rejections retained; source files and user schedule untouched."
-if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[23456]\r?$') {
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[234567]\r?$') {
     & (Join-Path $PSScriptRoot 'test-p02-gates.ps1') -Root $Root
 }
-if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[3456]\r?$') {
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[34567]\r?$') {
     & (Join-Path $PSScriptRoot 'test-p03-gates.ps1') -Root $Root
 }
-if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[456]\r?$') {
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[4567]\r?$') {
     & (Join-Path $PSScriptRoot 'test-p04-gates.ps1') -Root $Root
 }
 
-if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[56]\r?$') {
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[567]\r?$') {
     & (Join-Path $PSScriptRoot 'test-p05-gates.ps1') -Root $Root
 }
-if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P06\r?$') {
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[67]\r?$') {
     & (Join-Path $PSScriptRoot 'test-p06-gates.ps1') -Root $Root
 }
 
-if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D028\r?$') {
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- (AcceptanceDecision: D028|Phase: P07)\r?$') {
     & (Join-Path $PSScriptRoot 'test-p06-closure-gates.ps1') -Root $Root
 }
 if (Test-Path -LiteralPath (Join-Path $Root 'docs/maintenance/dotnet10-security/closure-verification.json')) {
     & (Join-Path $PSScriptRoot 'test-d029-closure-gates.ps1') -Root $Root
+}
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P07\r?$') {
+    & (Join-Path $PSScriptRoot 'test-p07-gates.ps1') -Root $Root
 }

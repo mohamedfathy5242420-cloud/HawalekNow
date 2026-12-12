@@ -1,5 +1,7 @@
 # HawalekNow — حوالك ناو
 
+الحالة الحالية **P07 InReview** وفق D031 في [Draft PR #15](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15) واحدة. S01–S06 Verified تقنيًا، واعتماد المستخدم وV4 Pending، وتسليم P08 Draft/NotStarted. [التقرير](planning/phase-07/DELIVERY_REPORT.md) و[التشغيل](backend/P07_OPERATIONS.md) و[الأدلة](planning/phase-07/verification.json). الشرح والتجربة الشخصية Deferred وLearning البشرية Pending. لا Ready أو Merge أو بدء P08. الفقرات الأقدم أدناه تاريخية.
+
 D030: قبول تقني صريح للصيانة D029 على `3ae396d`، مع إذن Ready/Squash لـPR14 بعد بوابات الإغلاق وCI الرأس الفعلي. [الإغلاق](docs/maintenance/dotnet10-security/CLOSURE.md) يحفظ الحدود؛ لا تثبيت SDK عام أو بدء P07 أو إعادة تصنيف محاولة Windows. الفقرات الأقدم تاريخية.
 
 الصيانة D029 مستقلة عن المراحل وفي InReview: [ترقيع .NET10 الأمني](docs/maintenance/dotnet10-security/README.md)، حتى Draft PR والتحقق، دون دمج أوP07. سجل P06 التالي تاريخي ويحفظ نسخها وقت الإغلاق.

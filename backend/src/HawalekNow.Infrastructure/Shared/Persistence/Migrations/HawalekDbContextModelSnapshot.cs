@@ -18,7 +18,7 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -377,6 +377,42 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
 
                             t.HasCheckConstraint("CK_ProductListings_Price", "[Price] >= 0");
                         });
+                });
+
+            modelBuilder.Entity("HawalekNow.Domain.Modules.Favorites.ProductFavorite", b =>
+                {
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TargetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("SavedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("OwnerId", "TargetId");
+
+                    b.HasIndex("OwnerId", "SavedAt", "TargetId");
+
+                    b.ToTable("Products", "favorites");
+                });
+
+            modelBuilder.Entity("HawalekNow.Domain.Modules.Favorites.StoreFavorite", b =>
+                {
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TargetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("SavedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("OwnerId", "TargetId");
+
+                    b.HasIndex("OwnerId", "SavedAt", "TargetId");
+
+                    b.ToTable("Stores", "favorites");
                 });
 
             modelBuilder.Entity("HawalekNow.Domain.Modules.Identity.AccountDeletion", b =>
@@ -958,6 +994,126 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                             t.HasCheckConstraint("CK_ActivityChanges_Review", "([Status]=1 AND [ReviewedBy] IS NULL AND [ReviewedAt] IS NULL AND [ReviewReason] IS NULL) OR ([Status] IN (2,3) AND [ReviewedBy] IS NOT NULL AND [ReviewedAt] IS NOT NULL AND ([Status]=2 OR NULLIF(LTRIM(RTRIM([ReviewReason])), '') IS NOT NULL))");
 
                             t.HasCheckConstraint("CK_ActivityChanges_Status", "[Status] IN (1,2,3)");
+                        });
+                });
+
+            modelBuilder.Entity("HawalekNow.Domain.Modules.Notifications.ReportNotification", b =>
+                {
+                    b.Property<Guid>("ReportId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("MerchantUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MessageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("SmtpAcceptedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("SuppressedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("TargetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("TargetKind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)");
+
+                    b.HasKey("ReportId");
+
+                    b.HasIndex("MessageId")
+                        .IsUnique();
+
+                    b.ToTable("ReportNotifications", "notifications", t =>
+                        {
+                            t.HasCheckConstraint("CK_ReportNotifications_Outcome", "[SmtpAcceptedAt] IS NULL OR [SuppressedAt] IS NULL");
+
+                            t.HasCheckConstraint("CK_ReportNotifications_TargetKind", "[TargetKind] IN ('Product','PickupPoint')");
+                        });
+                });
+
+            modelBuilder.Entity("HawalekNow.Domain.Modules.Reports.Report", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("ImageKey")
+                        .HasMaxLength(32)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(32)");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("MerchantUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<Guid>("ReporterId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ReviewReason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTimeOffset?>("ReviewedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ReviewedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TargetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ImageKey")
+                        .IsUnique()
+                        .HasFilter("[ImageKey] IS NOT NULL");
+
+                    b.HasIndex("CreatedAt", "Id");
+
+                    b.HasIndex("ReporterId", "CreatedAt");
+
+                    b.ToTable("Reports", "reports", t =>
+                        {
+                            t.HasCheckConstraint("CK_Reports_Kind", "[Kind] IN (1,2)");
+
+                            t.HasCheckConstraint("CK_Reports_Review", "([Status]=1 AND [ReviewedBy] IS NULL AND [ReviewReason] IS NULL AND [ReviewedAt] IS NULL) OR ([Status] IN (2,3,4) AND [ReviewedBy] IS NOT NULL AND [ReviewedAt] IS NOT NULL AND [ReviewReason] IS NOT NULL AND LEN(LTRIM(RTRIM([ReviewReason]))) BETWEEN 1 AND 1000)");
+
+                            t.HasCheckConstraint("CK_Reports_Status", "[Status] IN (1,2,3,4)");
                         });
                 });
 

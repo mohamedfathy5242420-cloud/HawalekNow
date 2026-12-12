@@ -1,0 +1,171 @@
+{
+  "headSha": "ca57327340f0387bb43ebb8beac87545f1fec3db",
+  "id": 48994268197,
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48994268197",
+  "attempt": 1,
+  "jobs": [
+    {
+      "id": 150695659718,
+      "name": "Restore, build, tests and format",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48994268197/job/150695659718",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T15:54:50Z",
+          "completed_at": "2026-12-12T15:54:52Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T15:54:52Z",
+          "completed_at": "2026-12-12T15:54:57Z"
+        },
+        {
+          "name": "Read the pinned SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T15:54:57Z",
+          "completed_at": "2026-12-12T15:54:57Z"
+        },
+        {
+          "name": "Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T15:54:57Z",
+          "completed_at": "2026-12-12T15:55:06Z"
+        },
+        {
+          "name": "Verify the selected SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T15:55:06Z",
+          "completed_at": "2026-12-12T15:55:06Z"
+        },
+        {
+          "name": "Audit the locked direct and transitive dependency graph",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T15:55:06Z",
+          "completed_at": "2026-12-12T15:55:21Z"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T15:55:21Z",
+          "completed_at": "2026-12-12T15:55:39Z"
+        },
+        {
+          "name": "Build the pinned SQL Server Full Text image for search integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T15:55:39Z",
+          "completed_at": "2026-12-12T15:56:58Z"
+        },
+        {
+          "name": "Start isolated SQL Server for actual migrations and transaction tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T15:56:58Z",
+          "completed_at": "2026-12-12T15:57:05Z"
+        },
+        {
+          "name": "Start isolated local Mailpit for SMTP acceptance and lost-ACK tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-12T15:57:05Z",
+          "completed_at": "2026-12-12T15:57:06Z"
+        },
+        {
+          "name": "Test P07 affected behavior and every architecture rule",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-12T15:57:06Z",
+          "completed_at": "2026-12-12T15:57:33Z"
+        },
+        {
+          "name": "Verify P07 Postman contracts and CSRF script",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-12T15:57:33Z",
+          "completed_at": "2026-12-12T15:57:35Z"
+        },
+        {
+          "name": "Verify format without modifying files",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-12T15:57:35Z",
+          "completed_at": "2026-12-12T15:58:05Z"
+        },
+        {
+          "name": "Remove only this run's SQL container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-12T15:58:05Z",
+          "completed_at": "2026-12-12T15:58:05Z"
+        },
+        {
+          "name": "Remove only this run's Mailpit container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-12T15:58:05Z",
+          "completed_at": "2026-12-12T15:58:05Z"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-12T15:58:05Z",
+          "completed_at": "2026-12-12T15:58:06Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-12T15:58:06Z",
+          "completed_at": "2026-12-12T15:58:06Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-12T15:58:06Z",
+          "completed_at": "2026-12-12T15:58:06Z"
+        }
+      ]
+    }
+  ],
+  "testLines": [
+    "2026-12-12T15:55:13.6579486Z   NuGet audit covered 7/7 projects.",
+    "2026-12-12T15:55:21.7104985Z PASS: audit report covers all 7 projects, direct/transitive; no moderate/high/critical findings or source problems; low findings=0. Fresh forced restore/source availability must also pass.",
+    "2026-12-12T15:57:09.0854510Z Passed!  - Failed:     0, Passed:    25, Skipped:     0, Total:    25, Duration: 124 ms - HawalekNow.UnitTests.dll (net10.0)",
+    "2026-12-12T15:57:31.7612940Z Passed!  - Failed:     0, Passed:    92, Skipped:     0, Total:    92, Duration: 15 s - HawalekNow.IntegrationTests.dll (net10.0)",
+    "2026-12-12T15:57:33.4038262Z Passed!  - Failed:     0, Passed:    55, Skipped:     0, Total:    55, Duration: 24 s - HawalekNow.ArchitectureTests.dll (net10.0)"
+  ]
+}
