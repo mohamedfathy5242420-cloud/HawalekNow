@@ -56,3 +56,7 @@ P02 فقط وفق إذن D015 بعد إغلاق P01 ودمج PR #8: S01–S09 ب
 ## حدود التنفيذ الحالية D027
 
 P06-S01–S10 فقط وفق إذن2026-12-07، حتىDraft PR/InReview وCI الرأس النهائي. UserApproval/V4 Pending وتسليمP07 Draft/NotStarted. لاReady/Merge أوP07. راجع [التصميم](../planning/phase-06/DESIGN.md) و[الحالة](CURRENT_STATE.md). الأذونات الأقدم أعلاه تاريخية.
+
+## حدود التنفيذ الحالية D031
+
+P07-S01–S06 كاملة حتى Draft PR/InReview وCI الرأس النهائي، مع UserApproval/V4 Pending وتسليم P08 Draft/NotStarted. يظل عقد Validation الحالي ثابتًا. [التصميم](../planning/phase-07/DESIGN.md) يحدد المفضلة والبلاغات والمرفق الخاص والمراجعة اليدوية وOutbox/Hangfire وإشعار البريد دون هوية المبلغ. لا Ready أوMerge أوP08؛ تحفظ بقية حدود الملفات والموارد والتجربة والشرح المستقلين. الأذونات الأقدم تاريخية.

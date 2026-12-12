@@ -191,11 +191,11 @@ if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -m
 if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[567]\r?$') {
     & (Join-Path $PSScriptRoot 'test-p05-gates.ps1') -Root $Root
 }
-if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P06\r?$') {
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[67]\r?$') {
     & (Join-Path $PSScriptRoot 'test-p06-gates.ps1') -Root $Root
 }
 
-if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D028\r?$') {
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- (AcceptanceDecision: D028|Phase: P07)\r?$') {
     & (Join-Path $PSScriptRoot 'test-p06-closure-gates.ps1') -Root $Root
 }
 if (Test-Path -LiteralPath (Join-Path $Root 'docs/maintenance/dotnet10-security/closure-verification.json')) {

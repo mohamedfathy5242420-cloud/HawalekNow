@@ -2,22 +2,15 @@
 
 آخر تحديث: 2026-12-12
 
-الحالة الجارية D031: تنفيذ P07 مأذون حتى Draft PR/InReview فقط. UserApproval/V4 Pending وP08 Draft/NotStarted. النصوص التالية الخاصة بإغلاق P06 والصيانة سجل تاريخي. [تصميم P07](../planning/phase-07/DESIGN.md).
-
 - Phase: P07
 - Step: P07-S01
 - Status: InProgress
 - ExecutionMode: Phase
+- ExecutionAuthorization: D031
 - UserApproval: Pending
 - ReviewStatus: Pending
 - V4: Pending
-- PredecessorAcceptanceDecision: D028
-- ApprovalDate: 2026-12-08
-- ReviewedHead: 8532bae75b6d862242e280fa8fe986333e7984ce
-- AcceptanceBasis: ExplicitTechnicalEvidence
-- V4Scope: PhaseTechnicalAcceptance
 - HumanLearningReview: Pending
-- ExecutionAuthorization: D031
 - BaseMain: 311ede1190fcb5d3517bcf98a8697f64408a928b
 - ActiveStepFile: planning/phase-07/steps/S01.md
 - UserScalarReview: Deferred
@@ -26,9 +19,14 @@
 - P07Status: InProgress
 - P08Status: NotStarted
 - P08Handoff: Draft
-- P07Handoff: Ready
-- NextStep: إغلاق D029 وفق D030؛ Ready/Squash بعد CI رأس الإغلاق وفحص الحماية، ثم ff-only وفحوص main وإيصال الواقعة. لا بدء P07.
+- NextStep: إكمال P07 بالتتابع بعد التحقق التقني، ثم Draft PR/InReview وCI الرأس النهائي. لا Ready أوMerge أوP08.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
+
+تنفيذ P07 مأذون وفق D031، مع حفظ عقد Validation الحالي. [التصميم](../planning/phase-07/DESIGN.md) و[حقائق البداية](../planning/phase-07/PREDECESSOR.md). التجربة الشخصية والشرح منفصلان ولاPassed دون تنفيذ. اعتماد المستخدم وV4 Pending.
+
+## سجل P06 والصيانة التاريخي
+
+P06 Done/Approved وD029 Done/Approved وفق D030؛ PR14 Merged/Closed وmain311ede1 وCI48963084180 Success وفق التحقق المباشر قبل P07. تفاصيل الإيصال على فرع الصيانة المحفوظ. النصوص التالية سجلات أقدم، بما فيها حالات الإغلاق التي كانت Pending وقتها.
 
 بدأت P06 وفق D027 بعد التحقق الفعلي من إغلاق ودمجP05 وCI main؛ [مرجع البداية](../planning/phase-06/PREDECESSOR.md) و[التصميم](../planning/phase-06/DESIGN.md). [حالةP05 السابقة](P05_CLOSED_STATE.md) تاريخية؛ الإيصال النهائي على فرعها المحفوظ. لا تحتسب اختباراتP05 التاريخية فحوصًا جديدة. التجربة والشرح منفصلان ولاPassed دون تنفيذ.
 
