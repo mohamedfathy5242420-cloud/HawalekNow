@@ -25,6 +25,7 @@ public sealed class ApiDocumentTransformer : IOpenApiDocumentTransformer
             "AdminOnly GET/PUT admin/search/settings controls showUnavailable (default true), with CSRF, current rowVersion, required reason and atomic audit. The setting filters listings before pagination; there is no search result/settings cache. " +
             "Search synonym groups are AdminOnly reference data, with bilingual group names, original terms and atomic rowVersion updates. Search normalizes original free text only in its projection and expands active administrative synonyms without raw query syntax. " +
             "VerifiedCustomer GET/PUT/DELETE me/favorites/products and me/favorites/stores use the session owner, idempotent writes and independent pages (default20, maximum50). Hidden or deleted targets remain unavailable references without private content. " +
+            "VerifiedCustomer POST reports/products/{id} accepts multipart reason (WrongPrice, WrongAvailability, MisleadingContent, ProhibitedProduct, Other), optional note up to2000 characters and one optional JPEG/PNG image up to2MiB/2048px. Images are reencoded without metadata and remain private; receipts omit reporter identity, notes and storage keys. Reports never automatically hide or suspend content. " +
             "SQL/email readiness is not checked. " +
             "Unmatched routes return 404 and unsupported methods return 405 as application/problem+json " +
             "with type, title, status, code and correlationId; no request path or internal diagnostics.";

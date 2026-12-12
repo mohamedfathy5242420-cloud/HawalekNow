@@ -257,6 +257,90 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Product reports — confirmed customer",
+      "item": [
+        {
+          "name": "Create product report without image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/products/{{productId}}",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "reason",
+                  "value": "WrongPrice",
+                  "type": "text"
+                },
+                {
+                  "key": "note",
+                  "value": "ملاحظة اختبار خاصة",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Report receipt\", () => pm.response.to.have.status(200));",
+                  "const receipt = pm.response.json();",
+                  "pm.environment.set(\"reportId\", receipt.id);",
+                  "pm.test(\"Private fields omitted\", () => { for (const field of [\"reporterId\",\"merchantUserId\",\"imageKey\",\"note\"]) pm.expect(receipt).not.to.have.property(field); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create product report with selected local private image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/products/{{productId}}",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "reason",
+                  "value": "WrongPrice",
+                  "type": "text"
+                },
+                {
+                  "key": "note",
+                  "value": "ملاحظة اختبار خاصة",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Report receipt\", () => pm.response.to.have.status(200));",
+                  "const receipt = pm.response.json();",
+                  "pm.environment.set(\"reportId\", receipt.id);",
+                  "pm.test(\"Private fields omitted\", () => { for (const field of [\"reporterId\",\"merchantUserId\",\"imageKey\",\"note\"]) pm.expect(receipt).not.to.have.property(field); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -17,6 +17,17 @@
       "integration": 7,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "id": "S02",
+      "status": "Verified",
+      "sourceHead": "72adfb528eb0448464ea99f40077d65448b4cc0b",
+      "ci": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48992906468",
+      "architecture": 55,
+      "unit": 14,
+      "integration": 83,
+      "failed": 0,
+      "skipped": 0
     }
   ]
 }
