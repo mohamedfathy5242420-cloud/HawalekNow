@@ -35,7 +35,7 @@ Open → UnderReview أوDismissed؛ UnderReview → Resolved أوDismissed. Res
 
 ## الإشعار وحدود التسليم
 
-في S06 يحفظ عقد Notifications نية Report.Validated.v1 داخل Outbox المشفرة في معاملة Resolved نفسها، بمفتاح ثابت report-validated:{ReportId}. سجل منع التكرار بملكية Notifications، والعامل القائم OutboxPump/Hangfire يعيد المحاولة ويستأنف بعد إعادة التشغيل. يستخدم البريد القائم؛ الحمولة تحوي هوية البلاغ والهدف والتاجر فقط، دون المبلغ أوالملاحظة أوالصورة أوسبب الإدارة الحر. فشل المعاملة يرجع القرار وAudit والنية معًا. حفظ القرار والنية لا يعني تسليم البريد؛ فقد استجابة SMTP بعد قبول المزود قد يكرر البريد. لا ضمان exactly-once أووصول لصندوق المستلم.
+في S06 يحفظ عقد Notifications نية notifications.report-validated.v1 داخل Outbox المشفرة في معاملة Resolved نفسها. مفتاح منع التكرار المنطقي report-validated:{ReportId} يمثله PKReportId في notifications.ReportNotifications معMessageId ثابت. سجل منع التكرار بملكية Notifications، والعامل القائم OutboxPump/Hangfire يعيد المحاولة ويستأنف بعد إعادة التشغيل. يستخدم البريد القائم؛ الحمولة المشفرة تحوي ReportId فقط، وسجل Notifications يملك مراجع التاجر والهدف البدائية، دون المبلغ أوالملاحظة أوالصورة أوسبب الإدارة الحر. فشل المعاملة يرجع القرار وAudit والنية معًا. حفظ القرار والنية لا يعني تسليم البريد؛ فقد استجابة SMTP بعد قبول المزود أوفشل حفظ marker قد يكرر البريد. لا ضمان exactly-once أووصول لصندوق المستلم. SmtpAcceptedAt تؤكد إقرارSMTP فقط. الحساب المحذوف أوغيرالنشط أوغيرالمؤكد يقمع التسليم ولا يرسل إلىبريد غيرمؤكد. Mailpit الحالية مقيدة بالتطوير وloopback؛ لا تعتمد هذه المرحلة ربطBrevo الإنتاجي أوتسليمًا حقيقيًا لمستلمين.
 
 ## التحقق
 

@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using HawalekNow.Application.Modules.Notifications.Contracts;
 using HawalekNow.Application.Modules.Identity.Contracts;
 using HawalekNow.Application.Modules.Reports.Abstractions;
 using HawalekNow.Application.Modules.Reports.Models;
@@ -13,7 +14,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HawalekNow.Infrastructure.Modules.Reports;
 
-public sealed class ReportReviewService(HawalekDbContext context, IAccountAccess accounts, IFileStorage files, TimeProvider clock) : IReportReviewService
+public sealed class ReportReviewService(HawalekDbContext context, IAccountAccess accounts, IFileStorage files, TimeProvider clock, IValidatedReportNotifications notifications) : IReportReviewService
 {
     public async Task<Result<ReportPage>> ListAsync(Guid actorId, int page, int pageSize, CancellationToken cancellationToken)
     {
@@ -77,6 +78,8 @@ public sealed class ReportReviewService(HawalekDbContext context, IAccountAccess
             var now = clock.GetUtcNow();
             if (!report.TryReview(next, actorId, reason, now))
                 return Fail<AdminReportDto>(ErrorKind.Conflict);
+            if (next == ReportStatus.Resolved)
+                await notifications.AddInsideTransactionAsync(report.Id, report.MerchantUserId, report.TargetId, report.Kind.ToString(), cancellationToken);
             context.Add(AuditEntry.Record(actorId, "Report.Review", "Report", id, reason, now, previous.ToString(), next.ToString()));
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
@@ -87,7 +90,7 @@ public sealed class ReportReviewService(HawalekDbContext context, IAccountAccess
             context.ChangeTracker.Clear();
             return Fail<AdminReportDto>(ErrorKind.Conflict);
         }
-        catch (SqlException error) when (error.Number is 1205 or 1222 or 51003)
+        catch (SqlException error) when (error.Number is 1205 or 1222 or 51003 or 51031)
         {
             context.ChangeTracker.Clear();
             return Fail<AdminReportDto>(ErrorKind.Conflict);

@@ -35,6 +35,26 @@ function inspect(item) {
   for (const child of item.item || []) inspect(child);
 }
 inspect(collection);
-assert.ok(requests.length >= 6);
+assert.equal(requests.length, 21);
 for (const method of ['PUT', 'DELETE', 'GET']) assert.ok(requests.some(request => request.method === method && request.url.includes('me/favorites/products')));
+for (const method of ['PUT', 'DELETE', 'GET']) assert.ok(requests.some(request => request.method === method && request.url.includes('me/favorites/stores')));
+for (const path of ['reports/products/{{productId}}', 'reports/pickup-points/{{pickupPointId}}']) {
+  const writes = requests.filter(request => request.method === 'POST' && request.url.endsWith(path));
+  assert.ok(writes.length > 0);
+  for (const write of writes) {
+    assert.equal(write.body.mode, 'formdata');
+    assert.ok(write.body.formdata.some(field => field.key === 'reason' && field.type === 'text' && field.value));
+    assert.ok(write.body.formdata.filter(field => field.type === 'file').length <= 1);
+    assert.ok(!write.body.formdata.some(field => ['actorId', 'reporterId', 'storeId', 'imageKey'].includes(field.key)));
+  }
+}
+assert.ok(requests.some(request => request.method === 'GET' && request.url.endsWith('admin/reports/{{reportId}}/attachment')));
+const reviews = requests.filter(request => request.method === 'PUT' && request.url.endsWith('admin/reports/{{reportId}}/review'));
+assert.equal(reviews.length, 3);
+for (const review of reviews) {
+  const body = JSON.parse(review.body.raw);
+  assert.equal(body.rowVersion, '{{reportRowVersion}}');
+  assert.ok(body.reason.trim());
+  assert.deepEqual(Object.keys(body).sort(), ['reason', 'rowVersion', 'status']);
+}
 console.log(`PASS: ${requests.length} P07 requests; script syntax, fresh CSRF, local HTTPS guards, failure rejection and blank secrets. Personal trial Deferred.`);

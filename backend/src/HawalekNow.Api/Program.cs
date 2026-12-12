@@ -1,5 +1,6 @@
 using HawalekNow.Infrastructure.Modules.Favorites;
 using HawalekNow.Infrastructure.Modules.Reports;
+using HawalekNow.Infrastructure.Modules.Notifications;
 using HawalekNow.Infrastructure.Modules.Search;
 using HawalekNow.Api.Shared.Diagnostics;
 using HawalekNow.Api.Modules.Identity;
@@ -81,6 +82,7 @@ builder.Services.AddPersistence(builder.Configuration).AddIdentityPersistence().
 builder.Services.AddCatalogReferenceData();
 builder.Services.AddFavorites();
 builder.Services.AddReports();
+builder.Services.AddReportNotifications();
 builder.Services.AddLocationsReferenceData();
 builder.Services.AddSearchReferenceData();
 builder.Services.AddApiErrorHandling().AddMvcOptions(options => options.Conventions.Add(new ApiV1RouteConvention()));

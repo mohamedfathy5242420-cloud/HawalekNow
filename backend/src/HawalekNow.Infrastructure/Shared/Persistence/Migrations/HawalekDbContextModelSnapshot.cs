@@ -997,6 +997,49 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("HawalekNow.Domain.Modules.Notifications.ReportNotification", b =>
+                {
+                    b.Property<Guid>("ReportId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("MerchantUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MessageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("SmtpAcceptedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("SuppressedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("TargetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("TargetKind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)");
+
+                    b.HasKey("ReportId");
+
+                    b.HasIndex("MessageId")
+                        .IsUnique();
+
+                    b.ToTable("ReportNotifications", "notifications", t =>
+                        {
+                            t.HasCheckConstraint("CK_ReportNotifications_Outcome", "[SmtpAcceptedAt] IS NULL OR [SuppressedAt] IS NULL");
+
+                            t.HasCheckConstraint("CK_ReportNotifications_TargetKind", "[TargetKind] IN ('Product','PickupPoint')");
+                        });
+                });
+
             modelBuilder.Entity("HawalekNow.Domain.Modules.Reports.Report", b =>
                 {
                     b.Property<Guid>("Id")

@@ -114,7 +114,7 @@ public sealed class ReportReviewTests(SqlDatabase database) : IClassFixture<SqlD
         var receipt = await ReportReviewTestData.CreateAsync(factory, customer.Id, setup.Product.Id);
         await using (var context = ReportTestData.Context(database, new RejectReportSave()))
         {
-            var service = ReportReviewTestData.Service(context, files);
+            var service = ReportReviewTestData.Service(database, context, files);
             var dto = (await service.GetAsync(setup.Admin.Id, receipt.Id, default)).Value;
             Assert.Equal(ErrorKind.Conflict, (await service.ReviewAsync(setup.Admin.Id, receipt.Id, "UnderReview", dto.RowVersion, "reason", default)).Error!.Kind);
         }
@@ -144,6 +144,19 @@ public sealed class ReportReviewTests(SqlDatabase database) : IClassFixture<SqlD
         await using var verify = database.CreateContext();
         var key = (await verify.Set<Report>().SingleAsync(value => value.Id == receipt.Id)).ImageKey!;
         Assert.Equal(await new LocalFileStorage(root, TimeProvider.System).ReadImageAsync(key, default), await image.Content.ReadAsByteArrayAsync());
+        using var reporterClient = factory.CreateHttpsClient();
+        await MerchantTestAccounts.LoginAsync(reporterClient, customer);
+        using var ownDenied = await reporterClient.GetAsync($"/api/v1/admin/reports/{receipt.Id}/attachment");
+        Assert.Equal(HttpStatusCode.Forbidden, ownDenied.StatusCode);
+        var otherCustomer = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer);
+        using var otherClient = factory.CreateHttpsClient();
+        await MerchantTestAccounts.LoginAsync(otherClient, otherCustomer);
+        using var otherDenied = await otherClient.GetAsync($"/api/v1/admin/reports/{receipt.Id}/attachment");
+        Assert.Equal(HttpStatusCode.Forbidden, otherDenied.StatusCode);
+        using var merchantClient = factory.CreateHttpsClient();
+        await MerchantTestAccounts.LoginAsync(merchantClient, setup.Owner);
+        using var merchantDenied = await merchantClient.GetAsync($"/api/v1/admin/reports/{receipt.Id}/attachment");
+        Assert.Equal(HttpStatusCode.Forbidden, merchantDenied.StatusCode);
         var plain = await ReportReviewTestData.CreateAsync(factory, customer.Id, setup.Product.Id);
         using var missing = await client.GetAsync($"/api/v1/admin/reports/{plain.Id}/attachment");
         Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
