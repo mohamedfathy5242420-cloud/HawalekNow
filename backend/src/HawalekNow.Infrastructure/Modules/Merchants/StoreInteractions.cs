@@ -7,6 +7,14 @@ namespace HawalekNow.Infrastructure.Modules.Merchants;
 
 public sealed class StoreInteractions(HawalekDbContext context, StoreService stores) : IStoreInteractions
 {
+    public async Task<StoreInteractionInfo?> PublicPickupPointStoreAsync(Guid pickupPointId, CancellationToken cancellationToken)
+    {
+        var storeId = await context.Set<MerchantBranch>().AsNoTracking()
+            .Where(value => value.Id == pickupPointId && value.Kind == MerchantPlaceKind.PickupPoint && value.PublicFixedAddressConfirmed)
+            .Select(value => (Guid?)value.StoreId).SingleOrDefaultAsync(cancellationToken);
+        return storeId is null ? null : await PublicAsync(storeId.Value, cancellationToken);
+    }
+
     public async Task<StoreInteractionInfo?> PublicAsync(Guid storeId, CancellationToken cancellationToken)
     {
         var result = await stores.PublicAsync(storeId, cancellationToken);

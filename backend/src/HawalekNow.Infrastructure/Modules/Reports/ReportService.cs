@@ -16,6 +16,10 @@ namespace HawalekNow.Infrastructure.Modules.Reports;
 public sealed class ReportService(HawalekDbContext context, IAccountAccess accounts, IProductInteractions products,
     IStoreInteractions stores, IFileStorage files, StoredFileLock fileLock, StoredImageCleanup cleanup, TimeProvider clock) : IReportService
 {
+    public Task<Result<ReportReceipt>> CreatePickupPointAsync(Guid actorId, Guid targetId, string reason,
+        string? note, Stream? image, CancellationToken cancellationToken) =>
+        CreateAsync(actorId, targetId, reason, note, image, ReportTargetKind.PickupPoint, cancellationToken);
+
     public Task<Result<ReportReceipt>> CreateProductAsync(Guid actorId, Guid targetId, string reason,
         string? note, Stream? image, CancellationToken cancellationToken) =>
         CreateAsync(actorId, targetId, reason, note, image, ReportTargetKind.Product, cancellationToken);
@@ -87,6 +91,11 @@ public sealed class ReportService(HawalekDbContext context, IAccountAccess accou
 
     private async Task<(Guid StoreId, Guid OwnerId)?> TargetAsync(Guid targetId, ReportTargetKind kind, CancellationToken cancellationToken)
     {
+        if (kind == ReportTargetKind.PickupPoint)
+        {
+            var pickupStore = await stores.PublicPickupPointStoreAsync(targetId, cancellationToken);
+            return pickupStore is null ? null : (pickupStore.StoreId, pickupStore.OwnerUserId);
+        }
         if (kind != ReportTargetKind.Product)
             return null;
         var product = await products.PublicAsync(targetId, cancellationToken);
