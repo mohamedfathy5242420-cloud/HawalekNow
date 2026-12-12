@@ -397,6 +397,24 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                     b.ToTable("Products", "favorites");
                 });
 
+            modelBuilder.Entity("HawalekNow.Domain.Modules.Favorites.StoreFavorite", b =>
+                {
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TargetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("SavedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("OwnerId", "TargetId");
+
+                    b.HasIndex("OwnerId", "SavedAt", "TargetId");
+
+                    b.ToTable("Stores", "favorites");
+                });
+
             modelBuilder.Entity("HawalekNow.Domain.Modules.Identity.AccountDeletion", b =>
                 {
                     b.Property<Guid>("Id")

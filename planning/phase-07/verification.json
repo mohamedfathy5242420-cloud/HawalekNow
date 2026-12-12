@@ -6,5 +6,17 @@
   "v4": "Pending",
   "p08Handoff": "Draft",
   "checks": [],
-  "steps": []
+  "steps": [
+    {
+      "id": "S01",
+      "status": "Verified",
+      "sourceHead": "b3c220cdcc05ccb7fae4d0f05f8fb92d67cc7033",
+      "ci": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48991360130",
+      "architecture": 55,
+      "unit": 7,
+      "integration": 7,
+      "failed": 0,
+      "skipped": 0
+    }
+  ]
 }

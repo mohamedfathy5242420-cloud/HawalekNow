@@ -98,6 +98,8 @@ jobs:
           test "$p02_mailpit_ready" = true
       - name: Test P07 affected behavior and every architecture rule
         run: dotnet test backend/HawalekNow.slnx --configuration Release --no-build --no-restore --filter 'FullyQualifiedName~Favorite|FullyQualifiedName~Report|FullyQualifiedName~Notification|FullyQualifiedName~HawalekNow.ArchitectureTests'
+      - name: Verify P07 Postman contracts and CSRF script
+        run: node backend/postman/verify-p07.cjs
       - name: Verify format without modifying files
         run: dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore
       - name: Remove only this run's SQL container

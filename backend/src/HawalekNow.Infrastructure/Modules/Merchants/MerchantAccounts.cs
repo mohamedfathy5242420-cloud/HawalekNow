@@ -56,6 +56,7 @@ public static class MerchantRegistration
         .AddScoped<IMerchantReviewService, MerchantReviewService>();
 
     public static IServiceCollection AddMerchantStores(this IServiceCollection services) => services
+        .AddScoped<HawalekNow.Application.Modules.Merchants.Contracts.IStoreInteractions, StoreInteractions>()
         .AddScoped<HawalekNow.Application.Modules.Merchants.Contracts.IMerchantSearchSource, MerchantSearchSource>()
         .AddSingleton<HawalekNow.Infrastructure.Shared.Messaging.IOutboxChangeSource, MerchantSearchChanges>()
         .AddLocalFileStorage().AddScoped<StoredFileLock>().AddScoped<MerchantStoreAccess>()
