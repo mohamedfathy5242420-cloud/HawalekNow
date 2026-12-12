@@ -1,7 +1,7 @@
-# صيانة .NET10 الأمنية المستقلة
+# صيانة .NET 10 الأمنية المستقلة
 
 Authorization: D029
-Status: InProgress
+Status: InReview
 ReviewStatus: Pending
 MergeAuthorization: NotAuthorized
 BaseMain: bd945b583a31a46baaaf9b3e182812df5b546605
@@ -11,48 +11,66 @@ P07Handoff: Ready
 P07Status: NotStarted
 P07Execution: NotAuthorized
 
-تعالج المهمة التنبيهات المعلنة بعد إغلاق P06 في فرع وDraft PR مستقلين. [الإذن](../../DECISIONS.md) و[إيصال P06 التاريخي](../../../planning/phase-06/MERGE_RECEIPT.md) منفصلان عن الأدلة الجديدة. بيانات إيصال0d847a2 منسوخة مطابقة بالبايت إلى هذا الفرع وفق [بصمات المصدر](p06-receipt-import.json)، دون إعادة دمج كود P06 أو تعديل نتائجها أو نسخها التاريخية. تخص تغييرات README/CURRENT_STATE الحالية الصيانة الجديدة.
+هذه صيانة مستقلة للتنبيهات المعلنة بعد إغلاق P06، على فرع منفصل وDraft PR للمراجعة. [الإذن D029](../../DECISIONS.md) لا يشمل الدمج أو بدء P07 أو إعادة فتح P06. نُقلت بيانات [إيصال P06 التاريخي](../../../planning/phase-06/MERGE_RECEIPT.md) من commit `0d847a2` مطابقة بالبايت قبل إضافة توثيق الصيانة؛ [بصمات النقل](p06-receipt-import.json) تحفظ المصدر. لا يعاد تصنيف نسخ P06 القديمة ونتائجها وتحذيراتها كدليل للترقيع.
 
 ## التشخيص والإصلاح
 
-[التدقيق قبل التحديث](audit-before.json) حديث منSDK الجهاز10.0.401 مع forced locked restore وHTTP cache معزول، ويشمل المشاريع السبعة والمباشر والانتقالي. سجل13 مشاهدة للتنبيهين، في3 حزم مميزة؛ SDK الجهاز و.NET/ASP.NET Runtime10.0.12 كانت متأثرة. وجود نسخ متأثرة مثبت؛ قابلية استغلال التطبيق تحديدًا لم تثبت، وغياب إثباتها ليس معالجة.
+[التدقيق السابق](audit-before.json) شمل المشاريع السبعة والحزم المباشرة والانتقالية، بعد forced locked restore مع HTTP cache معزول. سجل 13 مشاهدة للتنبيهين في ثلاث حزم مميزة. وجود إصدارات متأثرة مثبت؛ قابلية استغلال هذا التطبيق تحديدًا لم تُثبت، وغياب إثباتها ليس معالجة.
 
-| التنبيه | السابق | التحديث | سلسلة الاعتماد |
+| التنبيه | السابق | المصحح المختبر | سلسلة الاعتماد |
 | --- | --- | --- | --- |
-| [GHSA-47j5-f64q-w7xc](https://github.com/advisories/GHSA-47j5-f64q-w7xc) | Identity.EntityFrameworkCore وExtensions.Identity.Core10.0.14؛ ASP.NET shared runtime10.0.12 | حزمتا Identity10.0.16 وRuntime10.0.16 | Infrastructure → Identity EF → Identity.Stores → Identity.Core؛ Core توفرها أيضًا ASP.NET في تطبيق الويب |
-| [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) | Bcl.Cryptography10.0.2؛ .NET shared runtime10.0.12 | pin صريح Bcl.Cryptography10.0.16 داخل Infrastructure وRuntime10.0.16 | Tokens.Jwt8.19.2 → IdentityModel.Tokens8.19.2 → Bcl.Cryptography10.0.2؛ توجد أيضًا سلسلة SqlClient/IdentityModel الانتقالية |
+| [GHSA-47j5-f64q-w7xc](https://github.com/advisories/GHSA-47j5-f64q-w7xc) | Identity.EntityFrameworkCore وExtensions.Identity.Core ‏10.0.14؛ ASP.NET runtime ‏10.0.12 | الحزمتان وASP.NET runtime ‏10.0.16 | Infrastructure → Identity EF → Identity.Stores → Identity.Core؛ توفر ASP.NET أيضًا Core لتطبيق الويب |
+| [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) | Bcl.Cryptography ‏10.0.2؛ .NET runtime ‏10.0.12 | الحزمة و.NET runtime ‏10.0.16 | Tokens.Jwt ‏8.19.2 → IdentityModel.Tokens ‏8.19.2 → Bcl.Cryptography؛ توجد كذلك سلسلة SqlClient/IdentityModel الانتقالية |
 
-فُحصت metadata الرسمية لIdentityModel.Tokens8.20 و8.21 و8.22 و8.23 و8.25: كلها ما زالت تطلب Cryptography10.0.2. لذلك لم تتغير عائلة JWT؛ override exact محدود للحزمة المتأثرة إلى [10.0.16](https://www.nuget.org/packages/Microsoft.Bcl.Cryptography/10.0.16). يراجع إزالته عند تحديث مناسب للمصدر يغني عنه. لا ترقية MediatR12.5.0 أوSerilog أوHangfire أوMagick أوحزم غير مرتبطة مباشرة.
+راجعت metadata الرسمية لـIdentityModel.Tokens ‏8.20 و8.21 و8.22 و8.23 و8.25؛ كلها ما زالت تطلب Cryptography ‏10.0.2. لذلك بقيت عائلة JWT كما هي، وأضيف pin مباشر exact لـ[Bcl.Cryptography ‏10.0.16](https://www.nuget.org/packages/Microsoft.Bcl.Cryptography/10.0.16) داخل Infrastructure. يراجع إلغاء هذا override عندما يوفر تحديث مناسب للمصدر الاعتماد المصحح.
 
-Identity EF16 تتطلب Relational/Identity.Stores16، ولذلك ضُبطت حزم SQLServer وNTS وDesign والأداة dotnet-ef على16، وLogging.Abstractions16 لتلبية الحد الأدنى. SqlClient6.1.8 تغيير انتقالي يفرضه SQLServer16، وتبعته ConfigurationManager/EventLog/ProtectedData9.0.21. لا downgrades مقصودة أو override لتعارض. [الرسم والفروق لكل مشروع والتراخيص](package-delta.json):125 زوجًا قبل وبعد، و32 زوج نسخة جديدًا، كلها MIT بحسب nuspec المستعادة. شروط الحزم القديمة LGPL وشروط Microsoft الخاصة وإشعاراتها محفوظة.
+Identity EF ‏10.0.16 تتطلب Relational وIdentity.Stores ‏10.0.16؛ ضُبطت حزم EF SQLServer وNTS وDesign والأداة dotnet-ef على نفس patch، وLogging.Abstractions ‏10.0.16 لتلبية الحد الأدنى. SqlClient ‏6.1.8 تغيير انتقالي يفرضه EF SQLServer، وتبعته ConfigurationManager وEventLog وProtectedData ‏9.0.21. لا ترقية لـMediatR ‏12.5.0 أوJWT أوSerilog أوHangfire أوMagick أوالمباشر غير المرتبط.
 
-فُحصت بقية أسماء الحزم في التنبيهين وفق [نطاق المصدر الرسمي الكامل](advisory-scope.json): System.Formats.Cbor وSystem.Text.Json لا تظهر كحزم NuGet مستقلة في lockfiles السبعة، ولا أضيفتا لإخفاء اعتماد Runtime. System.Text.Json الموجودة في shared runtime تعالج بتحديثه إلى16. Web.ProjectTemplates10.0 كانت ضمنSDK401؛ ملف templates فيSDK405 المعزولة هوmicrosoft.dotnet.web.projecttemplates.10.0.10.0.16.nupkg. لا.NET11 أوself-contained runtime packs لمنصات أخرى في الرسم؛ الاستخدام الحالي Windows/x64 محلي وLinux/amd64 فيDocker/CI. أسماء حزم runtime للمعماريات الأخرى موثقة كتوفرات غير مستخدمة، وليست فحوصًا منفذة لتلك المعماريات.
+[الفروق لكل مشروع والتراخيص](package-delta.json): بقي العدد 125 زوج اسم/نسخة قبل وبعد؛ فُحصت nuspec للأزواج ذات النسخ الجديدة، وعددها 32، وكلها MIT. شروط الحزم القديمة LGPL وشروط Microsoft الخاصة وإشعاراتها محفوظة؛ لا توصف كل الحزم بأنها MIT.
 
-## SDK والصور
+## بقية النطاق وSDK والصور
 
-[بيانات Microsoft وقت التنفيذ](https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json) تربط إصدار الأمان10.0.16 بـSDK10.0.405. بقي feature band10.0.4xx وrollForward=latestPatch وallowPrerelease=false وnet10.0. SDK معزولة فيtmp بعد تحققSHA512 الرسمي؛ لاPATH أوتثبيت جهاز عام تغير. SDK الجهاز10.0.401 وRuntime10.0.12 ما زالت مثبتة، ولا تحسب دليلًا للترقيع. لتشغيل أوامر المشروع باسمdotnet مباشرة خارج التحقق المعزول، يلزم تثبيتSDK405 المتوافق لاحقًا؛ لم ينفذ تثبيت عام.
+[نطاق المصدر الرسمي الكامل](advisory-scope.json) يحفظ جميع الأسماء والنطاقات. System.Formats.Cbor وSystem.Text.Json لا تظهر كحزم NuGet مستقلة في lockfiles السبعة؛ لم تضف مراجع غير لازمة لهما. System.Text.Json الموجودة في shared runtime عولجت بتحديثه إلى 10.0.16، وسُجل ProductVersion الفعلي داخل النسخة المعزولة.
 
-| الموضع | قبل | الهدف الجديد |
+ملف Web.ProjectTemplates داخل SDK ‏10.0.405 المعزولة هو `microsoft.dotnet.web.projecttemplates.10.0.10.0.16.nupkg`. لا .NET 11 أوself-contained runtime packs لمنصات أخرى في الرسم. الاستخدام المختبر Windows/x64 محليًا وLinux/amd64 في CI وDocker؛ لا ادعاء باختبار المعماريات الأخرى.
+
+[بيانات Microsoft](https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json)، المراجعة مجددًا يوم12 ديسمبر، تربط إصدار الأمان 10.0.16 بـSDK ‏10.0.405. بقي feature band ‏10.0.4xx وrollForward=latestPatch وallowPrerelease=false وnet10.0. نُزلت SDK معزولة بعد تحقق SHA512 الرسمي دون تغيير PATH أو تثبيت الجهاز العام.
+
+| الموضع | قبل | الجديد المختبر |
 | --- | --- | --- |
-| SDK المستودع/CI/build | 10.0.401 | 10.0.405 |
+| SDK المستودع وCI وbuild image | 10.0.401 | 10.0.405 |
 | .NET وASP.NET shared runtime | 10.0.12 | 10.0.16 |
-| SDK image digest | e70cdb7f80b0348f5cb85f19a8f670fca061f033d57eed12fa003d58b0e06317 | aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd |
-| ASP.NET image digest | 222759b391a1aaf241166672c8f99b2d4ada452e7b5319f3c6e8f265a37b5ad4 | e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7 |
 
-الـdigests منMCR الرسمية. SQL وMailpit وصورهما بقيت كما هي. فحص صورةAPI الفعلية وRuntime وdeps.json والنشر والتخزين قيد التنفيذ؛ لا يعتبر توافرTag وحده تحققًا للصورة الناتجة.
+الـdigests مثبتة من MCR الرسمية ومذكورة كاملة في [الإيصال](verification.json) مع SHA512 للنسخة المعزولة. صور SQL وMailpit بقيت كما هي. [تقرير الصورة الفعلي](docker-ci-verification.json) يحفظ imageId وRuntime والحزم المنشورة والصلاحيات، وليس مجرد توافر tag.
 
-## بوابة التدقيق
+## التدقيق والنتائج
 
-NuGet.Config يحدد مصدرNuGetV3 ومصدرAudit صريحًا. Directory.Build.props يفعّلNuGetAudit=true وMode=all؛ لاNoWarn أوNuGetAuditSuppress. شرطHawalekNowAuditGate=true يحول فقط NU1900/1902/1903/1904/1905 إلى أخطاء، لا كل تحذيرات المترجم. Directory.Solution.targets يرفضRestore لايدقق كل المشاريع. تستخدمCI forced locked restore معno-http-cache، ثم JSON حديثًا يشمل الانتقالي و[فاحص التقرير](../../../backend/verify-nuget-audit.ps1). لا مصدر متعذر أوتقرير ناقص يعتبر نظيفًا. تظهر low findings في تقريرJSON وتقبلها البوابة؛ التدقيق الحالي سجلصفرًا.
+NuGet.Config يحدد مصدرNuGetV3 ومصدرAudit صريحًا. Directory.Build.props يفعّل NuGetAudit=true وMode=all وLevel=moderate. شرط HawalekNowAuditGate=true يحول فقط NU1900/1902/1903/1904/1905 إلى أخطاء، دون تحويل كل تحذيرات المترجم. لا NoWarn أوNuGetAuditSuppress أوتعطيل للتدقيق.
 
-نجحت تحديث graph وlocked restore تحتSDK405، وتأكدAudit7/7 وصفر findings في [التقرير بعد التحديث](audit-after.json). نجحBuild بصفرwarnings/errors وFormat وArchitecture55/55. نجح[اختبار الفاحص](../../../backend/test-nuget-audit-gate.ps1) بقبول2 ورفض10، ورفض التقرير الفعلي القديم. الحل الكامل وDocker وCI والفاحصان والبوابات ما زالت Pending؛ لاResolved شامل قبل اكتمالها. لا تغييرassertions أوtimeouts أوBusiness أوHTTP أوMigrations أوSeed. الموارد المملوكة للاختبار معزولة وتحفظالبيانات والـvolumes؛ لاApp DB migration أوreset أوprune.
+Directory.Solution.targets يرفض restore لا يدقق كل المشاريع. تستخدم CI forced locked restore مع no-http-cache، ثم JSON يشمل الانتقالي و[فاحص التقرير](../../../backend/verify-nuget-audit.ps1). لا يعتبر مصدر متعذر أوتقرير ناقص نتيجة نظيفة. تقبل البوابة Low وتُبقيها ظاهرة في JSON؛ التدقيق الحالي سجل صفرًا بكل الشدات.
 
-## الحدود والتسليم
+نجح [اختبار الفاحص](../../../backend/test-nuget-audit-gate.ps1) بقبول حالتين ورفض عشر، ورفض التقرير القديم الفعلي. ورفضت بوابة NuGet الأصلية حزمة متوسطة NU1902 وحزمة عالية NU1903 ومصدرًا متعذرًا NU1900. [التدقيق المحلي الجديد بتاريخ12 ديسمبر](audit-final.json) أكد7/7 مشاريع وصفر findings بعد forced locked restore دونHTTP cache.
 
-## محاولة Windows الأولى وفجوة الطاقة
+نجحت [CI التمهيدية](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48685926823) على `1c6ccc0dd139ff77dcfd4748722db73de20abdb4` بثلاث وظائف: Restore/Audit7/7 وRelease Build وFormat و890 اختبارًا كاملًا:55 Architecture و561 Integration و274 Unit، بلا فشل أوتخطٍ. تشمل Architecture ثماني حالات RequestHandlerLayout. لا اختلاف عن العدد الأساسي890؛ اختبارات بوابة التدقيق PowerShell منفصلة عنه. [دليل CI](ci-preliminary.json) يحدد الرأس والمصدر.
 
-التشغيل الكامل عندc9bf0c9 بدأ علىSDK405 وCoreCLR16 الفعلية، واجتازArchitecture55. ظهر فشل فيتهيئة قاعدةSessionTests عندتنفيذMigration داخلSQL المعزولة، بـExecution Timeout بعدفجوة تجاوزت10ساعات. سجلKernel-Power دخولModern Standby بسببLid بتاريخ10 ديسمبر16:59 بالتوقيت المحلي، وخروجًا11 ديسمبر02:45–02:46؛ SQL وMailpit بقيتاrunning وOOM=false. هذا تزامن مثبت وليس إثباتًا قاطعًا لكلسببSQL. المحاولة فاشلة ولا تسجلPassed أوك890ناجحة. تبقىassertions وtimeouts والمصدرالسلوكي كماهي؛ لا ترحيلللتطبيق أوتنظيفبيانات.
+نجح Docker فعليًا:671 مدخلًا مسموحًا و82 عينة ممنوعة، وسلامة Seed وتراخيصها والنشر، وRuntime.NET/ASP.NET10.0.16 وIdentityEF/Cryptography10.0.16 داخل الصورة، وnon-root/read-only وstartup/environment gates. استمر اللوجو وصورتا المنتج عبر إعادة تشغيل العملية والحاوية وإعادة إنشائها؛ نجحت صلاحيات0700/0600 ورفضUID65534. مواردCI مؤقتة تخصrunner ولا تمثل بيانات الجهاز. [الأدلة التفصيلية](docker-ci-verification.json).
 
-تستخدمإعادةالتحقق runnerCI معزولًا بنفسSDK405 وRuntime16، وتُحفظنسخ وأعدادنتيجته مستقلة عنالمحاولةالمحلية. تطبعCI تقريريالصورةوالتخزين العموميين لإبقاءنسخRuntime وdeps.json والبصمات والصلاحيات متاحةبعدانتهاءrunner، دونأسرار. لا تعنيإعادةتشغيلCI إصلاحًا لإعداداتطاقةالجهاز أوترقيةSDK العامة.
+هذه النتائج تخص الرأس المذكور؛ رأسCommit التوثيق النهائي يحتاج CI مستقلة بعدPush. تثبت روابطها ورأسها فيالـDraft PR والتقرير النهائي، دون نسبة نتيجة رأس سابق إليه أو ادعاء نتيجة مستقبلية داخل هذا الإيصال.
 
-النهاية المستهدفة Draft PR/InReview للصيانة، دونMerge أوReady أوP07. تبقىP06 Done/Approved وتسليمهاP07 Ready تاريخيًا؛ P07 NotStarted وغير مأذونة. التجربة الشخصية والشرح Deferred ومراجعةLearning البشرية Pending. تحفظWord وSeed وتراخيصها والفروع والبيانات والخدمات الأصلية وTARGET_SCHEDULE دون تعديل أوstaging. حدودFTS والأداء عندP06 لا يعاد قياسها أوتصنيفها كسعة إنتاج بهذه الصيانة.
+## محاولة Windows الفاشلة
+
+بدأ التشغيل المحلي الكامل عند `c9bf0c9bfea8a0ef6cf05a628ae634baeffc396b` علىSDK405 وCoreCLR16 الفعلية. ظهر SQL Execution Timeout فيتهيئة قاعدةSessionTests داخل SQL المعزولة. أثبتKernel-Power دخولModern Standby بسببLid في10 ديسمبر16:59 وخروجًا11 ديسمبر02:45–02:46 بتوقيت القاهرة. لوحظ لاحقًا14MiB ذاكرة حرة. هذا تزامن مثبت؛ سلسلة السبب الكاملة لعملية SQL لم تثبت.
+
+أُوقف فقط testhost المملوك للمحاولة بعد فشلها المثبت وضغط الذاكرة، مع تحقق مساره وأبيه. انتهت **Failed/Aborted**:55 Architecture و429 Integration و274 Unit ناجحة، بإجمالي758؛ اختبارIntegration واحد فاشل و131 Integration لم تُشغّل. لا تعد نجاح890 ولا تخطيًا ناجحًا، ولا تغيرها CI المستقلة إلىPassed. تحرر طلب الطاقة المؤقت فيfinally دون تغيير خطة الطاقة أوPATH. [المحاولة بأعدادها وأحداثها](native-attempt.json).
+
+## الحفظ والإجراءات المحلية المتبقية
+
+[البصمات](preservation.json) تؤكد حفظWord وSeed وتراخيصها وMagick notices وTARGET_SCHEDULE دون تعديل أوstaging، وحفظ كودBusiness وHTTP وMigrations وملفاتC# والفروع. لا ترحيل لقاعدة التطبيق الأصلية أوreset/prune/حذف جماعي. لم تتغير assertions أوtimeouts.
+
+لم ينفذ تثبيتSDK عام؛ الجهاز يظلSDK10.0.401 وRuntime10.0.12. لتشغيل المشروع باسمdotnet خارج التحقق المعزول يلزمSDK405/host16 مناسب. استخدم الصورة المثبتة16 أوالنسخة المعزولة؛ ناتجframework-dependent يعتمد علىRuntime الهوست، ولا يعتبر تشغيله علىهوست قديم دليلًا للترقيع.
+
+Docker Desktop غيرمتاح محليًا بتاريخ12 ديسمبر، ولم أعد تشغيله حفاظًا على حالته الحالية. محاولة إيقاف موارد الاختبار لم تتصل بالمحرك ولم تغير حاويات أوبيانات. لم تُحذف أيvolume؛ لا ادعاء بفحص وجودها الحالي مع غياب المحرك. [رصد الموارد](resources-observation.json) يحفظ أسماءSQL/Mailpit والvolume المملوكة للمحاولة. عند إتاحةDocker يمكن إعادة فحص ملكيتها وإيقاف حاويات الاختبار إن لزم، مع حفظ كل البيانات والـvolumes. لم تُلمس الخدمات الأصلية.
+
+## التسليم
+
+الصيانة InReview للمراجعة فيDraft PR مستقلة، واعتمادها البشريPending، ولاMerge أوReady. تبقىP06 Done/Approved وإيصالها التاريخي دون إعادة تصنيف؛ تسليمP07 Ready تاريخيًا وP07 NotStarted وغيرمأذونة. التجربة الشخصية والشرحDeferred ومراجعةLearning البشريةPending. المعالجة مثبتة للحزم والهوستات والصور المختبرة؛ لا ادعاء بإصلاحSDK الجهاز العامة أو اعتماد إنتاج شامل.

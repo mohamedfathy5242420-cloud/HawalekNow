@@ -1,0 +1,193 @@
+{
+  "sourceHead": "c9bf0c9bfea8a0ef6cf05a628ae634baeffc396b",
+  "status": "Failed/Aborted",
+  "exitCode": 1,
+  "passed": 758,
+  "failed": 1,
+  "integrationNotRun": 131,
+  "notAFull890Pass": true,
+  "suites": {
+    "Architecture": {
+      "file": "security_net10.0_20261210163121.trx",
+      "counters": {
+        "total": "55",
+        "executed": "55",
+        "passed": "55",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "outcome": "Completed"
+    },
+    "Integration": {
+      "file": "security_net10.0_20261211030514.trx",
+      "counters": {
+        "total": "430",
+        "executed": "430",
+        "passed": "429",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "outcome": "Failed"
+    },
+    "Unit": {
+      "file": "security_net10.0_20261211030528.trx",
+      "counters": {
+        "total": "274",
+        "executed": "274",
+        "passed": "274",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "outcome": "Completed"
+    }
+  },
+  "failedCases": [
+    {
+      "name": "HawalekNow.IntegrationTests.SessionTests.Actual_authentication_rejects_invalid_signature_issuer_audience_algorithm_or_time(invalid: \"future\")",
+      "outcome": "Failed",
+      "duration": "00:00:00.0010000",
+      "startTime": "2026-12-10T16:58:09.5265759+02:00",
+      "endTime": "2026-12-11T02:48:05.6598047+02:00"
+    }
+  ],
+  "environment": {
+    "sourceHead": "c9bf0c9bfea8a0ef6cf05a628ae634baeffc396b",
+    "startedAt": "2026-12-10T14:29:52.2944036+00:00",
+    "finishedAt": "2026-12-11T01:05:29.0829807+00:00",
+    "restored": true,
+    "scope": "Temporary execution-state request only; no power-plan or PATH/machine SDK change",
+    "sdk": "10.0.405",
+    "parallelism": "xUnit.MaxParallelThreads=2, matching P06 local baseline",
+    "runtimes": [
+      "Microsoft.AspNetCore.App 10.0.16 [D:\\HwalekNow\\tmp\\security-dotnet10\\sdk-10.0.405\\shared\\Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 10.0.16 [D:\\HwalekNow\\tmp\\security-dotnet10\\sdk-10.0.405\\shared\\Microsoft.NETCore.App]",
+      "Microsoft.WindowsDesktop.App 10.0.16 [D:\\HwalekNow\\tmp\\security-dotnet10\\sdk-10.0.405\\shared\\Microsoft.WindowsDesktop.App]"
+    ]
+  },
+  "agentAbort": {
+    "sourceHead": "c9bf0c9bfea8a0ef6cf05a628ae634baeffc396b",
+    "stoppedAt": "2026-12-11T01:05:13.0645545+00:00",
+    "processId": 696,
+    "exe": "D:\\HwalekNow\\backend\\tests\\IntegrationTests\\bin\\Release\\net10.0\\testhost.exe",
+    "reason": "Already recorded SQL fixture failure after10h16 Modern Standby gap; only14MiB host memory available. Stop only the owned failed testhost to release resources. No assertions/timeouts/source change; remains Failed/Aborted, never Passed."
+  },
+  "memoryObservation": {
+    "observedAt": "2026-12-11T01:03:54.1428410+00:00",
+    "hostMemory": {
+      "TotalVisibleMemorySize": 8004760,
+      "FreePhysicalMemory": 14276
+    },
+    "testProcess": {
+      "Id": 696,
+      "CPU": 1954.359375,
+      "WorkingSet64": 649494528,
+      "StartTime": "2026-12-10T16:31:24.6588461+02:00"
+    },
+    "ownedSqlActiveRequests": [
+      "55 background UNKNOWN TOKEN FT_IFTSHC_MUTEX 22448 0 master",
+      "57 sleeping TASK MANAGER NULL 0 0 master",
+      "64 background TRACE QUEUE TASK SQLTRACE_INCREMENTAL_FLUSH_SLEEP 1677 0 master",
+      "65 background SYSTEM_HEALTH_MONITOR SP_SERVER_DIAGNOSTICS_SLEEP 239348 0 master",
+      "66 sleeping TASK MANAGER NULL 0 0 master",
+      "67 background BRKR EVENT HNDLR BROKER_EVENTHANDLER 23742 0 master",
+      "68 background TASK MANAGER ONDEMAND_TASK_QUEUE 3236856 0 master",
+      "70 background HADR_AR_MGR_NOTIFICATION_WORKER HADR_NOTIFICATION_DEQUEUE 3236846 0 master",
+      "71 background CHECKPOINT CHECKPOINT_QUEUE 24456 0 master",
+      "72 background BRKR TASK BROKER_TRANSMITTER 3236442 0 master",
+      "73 background BRKR TASK HADR_FILESTREAM_IOMGR_IOCOMPLETION 381 0 master",
+      "74 background BRKR TASK SLEEP_TASK 418 0 master",
+      "77 sleeping TASK MANAGER NULL 0 0 master"
+    ]
+  },
+  "powerEvents": [
+    {
+      "TimeCreated": "2026-12-11T02:47:23.2935023+02:00",
+      "Id": 506,
+      "Message": "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+    },
+    {
+      "TimeCreated": "2026-12-11T02:46:17.8959619+02:00",
+      "Id": 507,
+      "Message": "The system is exiting Modern Standby \r\n\r\nReason: Lid."
+    },
+    {
+      "TimeCreated": "2026-12-11T02:46:16.5515855+02:00",
+      "Id": 506,
+      "Message": "The system is entering Modern Standby \r\n\r\nReason: Sleep, Hibernate, or Shutdown."
+    },
+    {
+      "TimeCreated": "2026-12-11T02:45:56.8557307+02:00",
+      "Id": 507,
+      "Message": "The system is exiting Modern Standby \r\n\r\nReason: Sleep, Hibernate, or Shutdown."
+    },
+    {
+      "TimeCreated": "2026-12-10T22:45:14.051169+02:00",
+      "Id": 506,
+      "Message": "The system is entering Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+      "TimeCreated": "2026-12-10T22:45:14.0471342+02:00",
+      "Id": 507,
+      "Message": "The system is exiting Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+      "TimeCreated": "2026-12-10T16:59:09.797431+02:00",
+      "Id": 506,
+      "Message": "The system is entering Modern Standby \r\n\r\nReason: Lid."
+    },
+    {
+      "TimeCreated": "2026-12-10T16:58:36.3420211+02:00",
+      "Id": 507,
+      "Message": "The system is exiting Modern Standby \r\n\r\nReason: Lid."
+    },
+    {
+      "TimeCreated": "2026-12-10T16:58:19.7342187+02:00",
+      "Id": 506,
+      "Message": "The system is entering Modern Standby \r\n\r\nReason: AC/DC Display Burst Suppressed."
+    },
+    {
+      "TimeCreated": "2026-12-10T16:58:19.7267505+02:00",
+      "Id": 507,
+      "Message": "The system is exiting Modern Standby \r\n\r\nReason: AC/DC Display Burst Suppressed."
+    },
+    {
+      "TimeCreated": "2026-12-10T16:58:16.8303085+02:00",
+      "Id": 506,
+      "Message": "The system is entering Modern Standby \r\n\r\nReason: Lid."
+    }
+  ],
+  "diagnosis": "SQL migration fixture timeout after an observed10h16 interval overlapping Modern Standby Lid/sleep events; host free memory14MiB. Exact SQL causal chain not proven. The owned already-failed testhost was stopped to release resources; this caused abort of the remaining Integration cases. Assertions, timeouts, business source and migrations unchanged. Isolated CI evidence is independent and never reclassifies this attempt."
+}

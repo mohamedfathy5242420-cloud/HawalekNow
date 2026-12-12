@@ -1,0 +1,24 @@
+{
+  "observedAt": "2026-12-12T08:53:56.884188+00:00",
+  "engine": "Docker Desktop stopped/unavailable; expected local Linux-engine pipe missing and desktop status unavailable on2026-12-12",
+  "action": "Engine not restarted; current off state preserved. Stop attempt failed before any container mutation. No volume/image/data deletion issued.",
+  "ownedRun": {
+    "run": "db0e50847d3444d0b075c019699c7809",
+    "sql": "hawaleknow-security-sql-db0e50847d3444d0b075c019699c7809",
+    "mailpit": "hawaleknow-security-mailpit-db0e50847d3444d0b075c019699c7809",
+    "volume": "hawaleknow_security_sql_db0e50847d3444d0b075c019699c7809",
+    "sqlImage": "hawaleknow/sql-fts:17.0.5015.4-s06",
+    "mailpitImage": "axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387",
+    "sqlPort": 8166,
+    "smtpPort": 8167,
+    "httpPort": 8168,
+    "status": "Ready"
+  },
+  "individualContainerState": "Cannot re-inspect while engine unavailable; no currently running local engine for these containers. Default restart policy was not changed from no.",
+  "volumeCurrentInspection": "Unavailable; creation and retention actions are recorded, but no fresh physical volume claim is made.",
+  "remainingLocalAction": "When Docker is available, inspect only these labelled containers/volume and stop owned test containers if needed; retain all data and volumes.",
+  "temporaryPowerRequestReleased": true,
+  "ownedFailedTesthostStopped": true,
+  "machineWideSdkChanged": false,
+  "pathChanged": false
+}

@@ -1,0 +1,48 @@
+{
+  "id": 48685926823,
+  "headSha": "1c6ccc0dd139ff77dcfd4748722db73de20abdb4",
+  "event": "workflow_dispatch",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48685926823",
+  "attempt": 1,
+  "jobs": [
+    {
+      "id": 149648543719,
+      "name": "API and SQL image builds",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48685926823/job/149648543719"
+    },
+    {
+      "id": 149648542874,
+      "name": "Documentation and Git rules",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48685926823/job/149648542874"
+    },
+    {
+      "id": 149648542553,
+      "name": "Restore, build, tests and format",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48685926823/job/149648542553"
+    }
+  ],
+  "tests": {
+    "source": "Actual backend job log of this exact workflow head; preliminary verification before final documentation commit.",
+    "failed": 0,
+    "unit": 274,
+    "passed": 890,
+    "architecture": 55,
+    "skipped": 0,
+    "integration": 561
+  },
+  "audit": {
+    "sourceFailureRejected": true,
+    "moderateHighCritical": 0,
+    "projectsAudited": 7,
+    "low": 0,
+    "directAndTransitive": true
+  }
+}
