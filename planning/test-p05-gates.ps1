@@ -9,7 +9,7 @@ foreach ($path in $paths | Sort-Object -Unique) {
     # Copy the actual worktree; required documentation is still checked below.
     if (-not [IO.File]::Exists((Join-Path $Root $path))) { continue }
     if ($path -eq 'docs/TARGET_SCHEDULE.md') { continue }
-    if ($path.StartsWith('planning/phase-06/')) { continue }
+    if ($path.StartsWith('planning/phase-06/') -or $path.StartsWith('planning/phase-07/')) { continue }
     $destination = Join-Path $fixture $path
     [IO.Directory]::CreateDirectory((Split-Path $destination -Parent)) | Out-Null
     [IO.File]::Copy((Join-Path $Root $path), $destination)

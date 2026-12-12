@@ -1,0 +1,20 @@
+{
+  "pr": {
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/14",
+    "mergeSha": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+    "number": 14,
+    "merged": true,
+    "state": "closed"
+  },
+  "runs": [
+    {
+      "id": 48963084180,
+      "head_sha": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48963084180"
+    }
+  ],
+  "checkedAt": "2026-12-12T15:04:25.6201592+00:00",
+  "main": "311ede1190fcb5d3517bcf98a8697f64408a928b"
+}

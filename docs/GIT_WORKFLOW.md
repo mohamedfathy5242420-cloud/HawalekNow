@@ -1,5 +1,7 @@
 # Git workflow في HawalekNow
 
+D031 يأذن بتنفيذ P07 من main311ede1 على codex/p07-implement-favorites-reports-and-merchant-notifications، مع Commit/Push وDraft PR واحدة وCI الرأس النهائي. لا Ready أوMerge أوP08. الأذونات الأقدم تاريخية. [التصميم](../planning/phase-07/DESIGN.md).
+
 D030 يجيز إغلاق D029 وCommit/Push على نفس فرع PR14 ثم Ready/Squash بعد CI رأس الإغلاق وفحص الحماية والمراجعات والـthreads دون bypass أو force. تحدث main باستخدام ff-only، ويسجل إيصال الدمج بعد CI بحدث push على نفس SHA، على فرع الصيانة المحفوظ فقط. لا Commit مباشر على main أو حذف فروع أو بدء P07. [سجل الإغلاق](maintenance/dotnet10-security/CLOSURE.md). الأذونات الأقدم تاريخية.
 
 D029 —2026-12-10: صيانة أمنية مستقلة من main bd945b5 على codex/security-patch-dotnet10-dependencies-and-runtime؛ Commit/Push وDraft PR منفصلة وانتظار CI الرأس النهائي فقط. لا دمج أوReady أوحذف فروع أوتغيير حماية أوP07. إيصال P06 المنسوخ يحفظ الواقعة التاريخية والنسخ وقتها، ولا يعاد تصنيفه كتحقق للترقيع. [العمل الجاري](maintenance/dotnet10-security/README.md).

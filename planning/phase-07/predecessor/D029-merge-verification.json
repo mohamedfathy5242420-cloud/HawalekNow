@@ -1,0 +1,417 @@
+{
+  "maintenance": "D029",
+  "acceptance": "D030",
+  "mergeMethod": "squash",
+  "closureHead": "b0fb352c9a997698276cf8fb09122826927f9552",
+  "mergeSha": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+  "postMergeVerification": "Passed",
+  "branchRetained": true,
+  "globalHostRemediated": false,
+  "nativeAttemptStatus": "Failed/Aborted",
+  "nativeCounts": {
+    "passed": 758,
+    "failed": 1,
+    "integrationNotRun": 131
+  },
+  "productionCertification": false,
+  "p06Status": "Done/Approved",
+  "p07Handoff": "ReadyHistorical",
+  "p07Status": "NotStarted",
+  "p07Execution": "NotAuthorized",
+  "personalAndTeaching": "Deferred",
+  "humanLearning": "Pending",
+  "pr": {
+    "number": 14,
+    "headBranch": "codex/security-patch-dotnet10-dependencies-and-runtime",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/14",
+    "baseBranch": "main",
+    "mergedAt": "2026-12-12T10:25:45Z",
+    "merged": true,
+    "state": "closed",
+    "headSha": "b0fb352c9a997698276cf8fb09122826927f9552",
+    "mergeCommitSha": "311ede1190fcb5d3517bcf98a8697f64408a928b"
+  },
+  "mainUpdate": {
+    "localMain": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+    "originMain": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+    "treeMatch": true,
+    "mergeTree": "1c16555681b64d625cbd87bbe771aa2058a099e8",
+    "checkedAt": "2026-12-12T12:26:34.5715453+02:00",
+    "remoteMain": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+    "method": "fetch scoped main then merge --ff-only origin/main",
+    "closureTree": "1c16555681b64d625cbd87bbe771aa2058a099e8"
+  },
+  "closureCi": {
+    "id": 48961339229,
+    "headSha": "b0fb352c9a997698276cf8fb09122826927f9552",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48961339229",
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 150591019699,
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48961339229/job/150591019699"
+      },
+      {
+        "id": 150591019689,
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48961339229/job/150591019689"
+      },
+      {
+        "id": 150591019392,
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48961339229/job/150591019392"
+      }
+    ],
+    "tests": {
+      "skipped": 0,
+      "failed": 0,
+      "unit": 274,
+      "integration": 561,
+      "passed": 890,
+      "architecture": 55,
+      "source": "Actual backend job log of this exact-head run"
+    },
+    "audit": {
+      "low": 0,
+      "moderateHighCritical": 0,
+      "directAndTransitive": true,
+      "projectsAudited": 7,
+      "sourceFailureRejected": true
+    },
+    "build": {
+      "warnings": [
+        0
+      ],
+      "errors": [
+        0
+      ],
+      "format": "Passed"
+    }
+  },
+  "mainCi": {
+    "id": 48963084180,
+    "headSha": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48963084180",
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 150596571720,
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48963084180/job/150596571720"
+      },
+      {
+        "id": 150596571464,
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48963084180/job/150596571464"
+      },
+      {
+        "id": 150596571633,
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48963084180/job/150596571633"
+      }
+    ],
+    "tests": {
+      "passed": 890,
+      "integration": 561,
+      "source": "Actual backend job log of this exact-head run",
+      "architecture": 55,
+      "failed": 0,
+      "skipped": 0,
+      "unit": 274
+    },
+    "audit": {
+      "moderateHighCritical": 0,
+      "low": 0,
+      "projectsAudited": 7,
+      "directAndTransitive": true,
+      "sourceFailureRejected": true
+    },
+    "build": {
+      "format": "Passed",
+      "errors": [
+        0
+      ],
+      "warnings": [
+        0
+      ]
+    }
+  },
+  "docker": {
+    "runId": 48963084180,
+    "workflowHead": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+    "event": "push",
+    "jobUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48963084180/job/150596571720",
+    "binding": {
+      "workflowHead": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+      "checkoutHead": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+      "treeMatch": true,
+      "mode": "Exact branch checkout"
+    },
+    "api": {
+      "run": "bbd809e2e1014cbda960c8a82cb6d3c0",
+      "sourceHead": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+      "rulesSha256": "A28238DD7B5C50EDDCFB27D6946D58C7A48D7ED70B9F7D192257528B1BC3A3AF",
+      "status": "Passed",
+      "context": "Passed",
+      "forbidden": [],
+      "missing": [],
+      "unexpected": [],
+      "allowedCount": 671,
+      "forbiddenCount": 82,
+      "image": "hawaleknow/api:p01-ci",
+      "artifacts": "Passed",
+      "runtime": {
+        "image": "mcr.microsoft.com/dotnet/aspnet:10.0.16@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7",
+        "status": "Passed",
+        "publishedSecurityPackages": [
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.16",
+          "Microsoft.Bcl.Cryptography/10.0.16"
+        ],
+        "shared": [
+          "Microsoft.AspNetCore.App 10.0.16 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]",
+          "Microsoft.NETCore.App 10.0.16 [/usr/share/dotnet/shared/Microsoft.NETCore.App]"
+        ]
+      },
+      "imageId": "sha256:65f2cf95106bb3546c4ce90ee86d3061b2b99ed2b26bbedd02c27152a19c8457"
+    },
+    "storage": {
+      "status": "Passed",
+      "sourceHead": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+      "image": "hawaleknow/api:p01-ci",
+      "volume": "hawaleknow_p04_store_files_5fd8ae5275ec492e9774b77aa6254214",
+      "owner": "5fd8ae5275ec492e9774b77aa6254214",
+      "restart": "Passed",
+      "recreate": "Passed",
+      "initialContainerId": "d8cec18e8ee1696b621a0d77b476e1b3048bf2f6084b2072ce4bd3c0e8c5eba4",
+      "recreatedContainerId": "f803386a12771bd85f5e2e5338286404ce09d4a719d3ba21ee43d9792fe12380",
+      "permissions": "Passed: owner modes0700/0600; unrelated UID65534 denied each known logo/display/thumbnail and directory writes.",
+      "hostRestart": "Passed",
+      "volumeCreated": true,
+      "volumePreserved": true,
+      "imageProfiles": [
+        "Logo1x1",
+        "ProductDisplay1600x800",
+        "ProductThumbnail320x160"
+      ]
+    },
+    "smoke": "Passed: actual non-root/read-only API startup, correlation and environment gates",
+    "resourceScope": "Ephemeral isolated GitHub runner; storage volume retained for the lifetime of that runner. Original user host resources are not involved."
+  },
+  "localPostMerge": {
+    "documentation": "Passed",
+    "fullIntegrationScope": "Not repeated in this local partial check. Full890 post-merge proof requires exact-merge main CI; original native Failed/Aborted758/1/131 is unchanged.",
+    "restore": "Forced locked, --force --no-http-cache, HawalekNowAuditGate=true",
+    "closureFixtureRejections": 29,
+    "architecture": {
+      "passed": 55,
+      "failed": 0,
+      "skipped": 0
+    },
+    "closureGate": "Passed",
+    "environment": "Isolated SDK10.0.405 and shared runtimes10.0.16 on Windows; no global install or PATH change",
+    "diff": "Passed",
+    "auditGateFixtures": {
+      "rejected": 10,
+      "accepted": 2
+    },
+    "status": "Passed",
+    "git": "Passed",
+    "sdk": "10.0.405",
+    "unit": {
+      "passed": 274,
+      "failed": 0,
+      "skipped": 0
+    },
+    "sourceHead": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+    "runtimes": [
+      "Microsoft.AspNetCore.App 10.0.16 [D:\\HwalekNow\\tmp\\security-dotnet10\\sdk-10.0.405\\shared\\Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 10.0.16 [D:\\HwalekNow\\tmp\\security-dotnet10\\sdk-10.0.405\\shared\\Microsoft.NETCore.App]",
+      "Microsoft.WindowsDesktop.App 10.0.16 [D:\\HwalekNow\\tmp\\security-dotnet10\\sdk-10.0.405\\shared\\Microsoft.WindowsDesktop.App]"
+    ],
+    "build": "Passed",
+    "audit": "Passed: seven direct/transitive projects, zero findings",
+    "format": "Passed",
+    "requestHandlerLayout": {
+      "source": "Actual exact-merge Architecture.trx",
+      "tests": [
+        "HawalekNow.ArchitectureTests.RequestHandlerLayoutTests.Layout_guard_rejects_combined_nested_http_validator_and_misplaced_sources(path: \"backend/src/HawalekNow.Application/Modules/Catalog\"···, source: \"namespace Wrong; public record SampleQuery : IRequ\"···, expected: \"namespace must be\")",
+        "HawalekNow.ArchitectureTests.RequestHandlerLayoutTests.Layout_guard_rejects_combined_nested_http_validator_and_misplaced_sources(path: \"backend/tests/IntegrationTests/CombinedTests.cs\", source: \"namespace Tests; public class CombinedTests { [Fac\"···, expected: \"top-level\")",
+        "HawalekNow.ArchitectureTests.RequestHandlerLayoutTests.Layout_guard_rejects_combined_nested_http_validator_and_misplaced_sources(path: \"backend/src/HawalekNow.Api/Modules/Catalog/Control\"···, source: \"namespace HawalekNow.Api.Modules.Catalog; public r\"···, expected: \"UploadBody.cs\")",
+        "HawalekNow.ArchitectureTests.RequestHandlerLayoutTests.Requests_handlers_and_validators_across_all_layers_and_tests_have_their_own_named_files",
+        "HawalekNow.ArchitectureTests.RequestHandlerLayoutTests.Layout_guard_rejects_combined_nested_http_validator_and_misplaced_sources(path: \"backend/src/HawalekNow.Infrastructure/Modules/Iden\"···, source: \"namespace HawalekNow.Infrastructure.Modules.Identi\"···, expected: \"SecretCheck.cs\")",
+        "HawalekNow.ArchitectureTests.RequestHandlerLayoutTests.Layout_guard_accepts_separate_use_cases_http_models_and_test_fixtures",
+        "HawalekNow.ArchitectureTests.RequestHandlerLayoutTests.Layout_guard_rejects_combined_nested_http_validator_and_misplaced_sources(path: \"backend/tests/IntegrationTests/Helper.cs\", source: \"namespace Tests; public class Helper {}\", expected: \"Fixtures/<Feature>\")",
+        "HawalekNow.ArchitectureTests.RequestHandlerLayoutTests.Layout_guard_rejects_combined_nested_http_validator_and_misplaced_sources(path: \"backend/src/HawalekNow.Application/Modules/Catalog\"···, source: \"namespace HawalekNow.Application.Modules.Catalog; \"···, expected: \"Features/<Feature>/<UseCase>\")"
+      ],
+      "status": "Passed",
+      "count": 8
+    }
+  },
+  "localPostMergeAudit": {
+    "version": 1,
+    "parameters": "--vulnerable --include-transitive",
+    "sources": [
+      "https://api.nuget.org/v3/index.json"
+    ],
+    "projects": [
+      {
+        "path": "D:/HwalekNow/backend/src/HawalekNow.Api/HawalekNow.Api.csproj",
+        "frameworks": [
+          {
+            "framework": "net10.0",
+            "topLevelPackages": []
+          }
+        ]
+      },
+      {
+        "path": "D:/HwalekNow/backend/src/HawalekNow.Application/HawalekNow.Application.csproj",
+        "frameworks": [
+          {
+            "framework": "net10.0",
+            "topLevelPackages": []
+          }
+        ]
+      },
+      {
+        "path": "D:/HwalekNow/backend/src/HawalekNow.Domain/HawalekNow.Domain.csproj",
+        "frameworks": [
+          {
+            "framework": "net10.0",
+            "topLevelPackages": []
+          }
+        ]
+      },
+      {
+        "path": "D:/HwalekNow/backend/src/HawalekNow.Infrastructure/HawalekNow.Infrastructure.csproj",
+        "frameworks": [
+          {
+            "framework": "net10.0",
+            "topLevelPackages": []
+          }
+        ]
+      },
+      {
+        "path": "D:/HwalekNow/backend/tests/ArchitectureTests/HawalekNow.ArchitectureTests.csproj",
+        "frameworks": [
+          {
+            "framework": "net10.0",
+            "topLevelPackages": []
+          }
+        ]
+      },
+      {
+        "path": "D:/HwalekNow/backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj",
+        "frameworks": [
+          {
+            "framework": "net10.0",
+            "topLevelPackages": []
+          }
+        ]
+      },
+      {
+        "path": "D:/HwalekNow/backend/tests/UnitTests/HawalekNow.UnitTests.csproj",
+        "frameworks": [
+          {
+            "framework": "net10.0",
+            "topLevelPackages": []
+          }
+        ]
+      }
+    ]
+  },
+  "documentation": {
+    "closure": {
+      "workflowHead": "b0fb352c9a997698276cf8fb09122826927f9552",
+      "auditGateRejected": 10,
+      "runId": 48961339229,
+      "smokeContractsRejected": 8,
+      "jobUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48961339229/job/150591019689",
+      "source": "Actual authenticated documentation job log",
+      "event": "pull_request",
+      "phaseAndClosureRejections": 302,
+      "status": "Passed",
+      "auditGateAccepted": 2
+    },
+    "main": {
+      "workflowHead": "311ede1190fcb5d3517bcf98a8697f64408a928b",
+      "auditGateRejected": 10,
+      "runId": 48963084180,
+      "smokeContractsRejected": 8,
+      "jobUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48963084180/job/150596571464",
+      "source": "Actual authenticated documentation job log",
+      "event": "push",
+      "phaseAndClosureRejections": 302,
+      "status": "Passed",
+      "auditGateAccepted": 2
+    }
+  },
+  "retainedRemoteRefsBeforeReceipt": {
+    "refs/heads/codex/p05-implement-products-listings-and-image-storage": "6de8c6e0511d5dda15c013daa3888b93a09f83e9",
+    "refs/heads/codex/p06-implement-local-product-search": "0d847a242f887d58900ec4ba338703f61af52ba3",
+    "refs/heads/codex/security-patch-dotnet10-dependencies-and-runtime": "b0fb352c9a997698276cf8fb09122826927f9552",
+    "refs/heads/main": "311ede1190fcb5d3517bcf98a8697f64408a928b"
+  },
+  "preMergeDirectCheck": {
+    "checkedAt": "2026-12-12T12:25:45.2508971+02:00",
+    "pr": {
+      "state": "open",
+      "id": "PR_kwDOU2zM8s8AAAABWR2M7Q",
+      "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/14",
+      "mergeable": true,
+      "merged": false,
+      "draft": false,
+      "commits": 4,
+      "baseBranch": "main",
+      "headBranch": "codex/security-patch-dotnet10-dependencies-and-runtime",
+      "number": 14,
+      "headSha": "b0fb352c9a997698276cf8fb09122826927f9552",
+      "baseSha": "bd945b583a31a46baaaf9b3e182812df5b546605",
+      "changedFiles": 54,
+      "mergeableState": "clean"
+    },
+    "mainProtected": false,
+    "protectionStatus": 404,
+    "rulesStatus": 200,
+    "rules": null,
+    "repository": {
+      "allowSquash": true,
+      "deleteBranchOnMerge": false
+    }
+  },
+  "preMergeReviews": {
+    "reviewDecision": null,
+    "reviews": [],
+    "threads": {
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": null
+      },
+      "nodes": []
+    },
+    "comments": [],
+    "discussion": []
+  },
+  "verificationEnvironment": "Exact closure-head pull_request CI and exact-merge push CI using patched SDK/runtime on isolated Ubuntu runners. Local isolated SDK restore/audit/build/format and documentation gates passed; no repeated full native Windows attempt.",
+  "receiptMechanism": "Committed after verified squash/main CI on the retained maintenance branch only. No direct main commit or history rewrite.",
+  "resourceScope": "Original user host resources untouched; Docker engine remained unavailable/off. Remote image/storage checks used isolated ephemeral CI runners; original local volume existence was not newly verified.",
+  "preservation": "Word, Seed/licenses, production C# and HTTP/migrations, historical P06 and original D029 evidence, P05/P06/security branches and TARGET_SCHEDULE preserved. No global SDK/PATH/machine configuration change."
+}

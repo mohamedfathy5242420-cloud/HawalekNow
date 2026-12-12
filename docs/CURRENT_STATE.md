@@ -2,26 +2,30 @@
 
 آخر تحديث: 2026-12-12
 
-- Phase: P06
-- Step: P06-S10
-- Status: Done
+الحالة الجارية D031: تنفيذ P07 مأذون حتى Draft PR/InReview فقط. UserApproval/V4 Pending وP08 Draft/NotStarted. النصوص التالية الخاصة بإغلاق P06 والصيانة سجل تاريخي. [تصميم P07](../planning/phase-07/DESIGN.md).
+
+- Phase: P07
+- Step: P07-S01
+- Status: InProgress
 - ExecutionMode: Phase
-- UserApproval: Approved
-- ReviewStatus: Approved
-- V4: Approved
-- AcceptanceDecision: D028
+- UserApproval: Pending
+- ReviewStatus: Pending
+- V4: Pending
+- PredecessorAcceptanceDecision: D028
 - ApprovalDate: 2026-12-08
 - ReviewedHead: 8532bae75b6d862242e280fa8fe986333e7984ce
 - AcceptanceBasis: ExplicitTechnicalEvidence
 - V4Scope: PhaseTechnicalAcceptance
 - HumanLearningReview: Pending
-- ExecutionAuthorization: D027
-- BaseMain: 86fba9366d14586dac956b280168929559603d30
-- ActiveStepFile: planning/phase-06/steps/S10.md
+- ExecutionAuthorization: D031
+- BaseMain: 311ede1190fcb5d3517bcf98a8697f64408a928b
+- ActiveStepFile: planning/phase-07/steps/S01.md
 - UserScalarReview: Deferred
 - UserPostmanReview: Deferred
 - EducationalWalkthrough: Deferred
-- P07Status: NotStarted
+- P07Status: InProgress
+- P08Status: NotStarted
+- P08Handoff: Draft
 - P07Handoff: Ready
 - NextStep: إغلاق D029 وفق D030؛ Ready/Squash بعد CI رأس الإغلاق وفحص الحماية، ثم ff-only وفحوص main وإيصال الواقعة. لا بدء P07.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git

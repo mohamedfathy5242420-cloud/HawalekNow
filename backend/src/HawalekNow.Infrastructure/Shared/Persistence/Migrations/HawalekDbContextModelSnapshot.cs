@@ -18,7 +18,7 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -377,6 +377,24 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
 
                             t.HasCheckConstraint("CK_ProductListings_Price", "[Price] >= 0");
                         });
+                });
+
+            modelBuilder.Entity("HawalekNow.Domain.Modules.Favorites.ProductFavorite", b =>
+                {
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TargetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("SavedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("OwnerId", "TargetId");
+
+                    b.HasIndex("OwnerId", "SavedAt", "TargetId");
+
+                    b.ToTable("Products", "favorites");
                 });
 
             modelBuilder.Entity("HawalekNow.Domain.Modules.Identity.AccountDeletion", b =>

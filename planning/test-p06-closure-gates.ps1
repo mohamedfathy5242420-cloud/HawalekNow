@@ -15,6 +15,9 @@ foreach ($path in $paths | Sort-Object -Unique) {
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     [IO.File]::Copy($source, $target)
 }
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P07\r?$') {
+    Copy-Item (Join-Path $Root 'docs/P06_CLOSED_STATE.md') (Join-Path $fixture 'docs/CURRENT_STATE.md') -Force
+}
 function Check-ClosureFixture { & (Join-Path $fixture 'planning/verify-roadmap.ps1') -Root $fixture | Out-Null }
 $script:rejectedClosure = 0
 function Reject-ClosureFixture($label, $path, [scriptblock]$mutation) {
