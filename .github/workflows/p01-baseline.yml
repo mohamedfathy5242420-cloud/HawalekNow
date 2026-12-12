@@ -31,6 +31,8 @@ jobs:
         run: ./planning/verify-git-workflow.ps1
       - name: Exercise phase gate rejection cases
         run: ./planning/test-phase-gates.ps1
+      - name: Exercise NuGet audit report acceptance and rejection
+        run: ./backend/test-nuget-audit-gate.ps1
       - name: Verify P05 Postman artifacts and mocked CSRF script
         run: node backend/postman/verify-p05.cjs
       - name: Verify P06 Postman artifacts and mocked CSRF script
@@ -64,13 +66,18 @@ jobs:
         with:
           dotnet-version: ${{ steps.sdk.outputs.version }}
       - name: Verify the selected SDK
-        run: test "$(dotnet --version)" = "$(jq -r '.sdk.version' global.json)"
-      - name: Restore the locked dependency graph
+        run: |
+          test "$(dotnet --version)" = "$(jq -r '.sdk.version' global.json)"
+          dotnet --list-runtimes | grep -E '^Microsoft.NETCore.App 10\.0\.16 '
+          dotnet --list-runtimes | grep -E '^Microsoft.AspNetCore.App 10\.0\.16 '
+      - name: Audit the locked direct and transitive dependency graph
         run: |
           while IFS= read -r -d '' project; do
             test -f "${project%/*}/packages.lock.json"
           done < <(find backend/src backend/tests -name '*.csproj' -not -path '*/obj/*' -not -path '*/bin/*' -print0)
-          dotnet restore backend/HawalekNow.slnx --locked-mode
+          dotnet restore backend/HawalekNow.slnx --locked-mode --force --no-http-cache -p:HawalekNowAuditGate=true
+          dotnet package list --project backend/HawalekNow.slnx --vulnerable --include-transitive --no-restore --format json --output-version 1 > "$RUNNER_TEMP/nuget-audit.json"
+          pwsh ./backend/verify-nuget-audit.ps1 -ReportPath "$RUNNER_TEMP/nuget-audit.json"
       - name: Build
         run: dotnet build backend/HawalekNow.slnx --configuration Release --no-restore
       - name: Build the pinned SQL Server Full Text image for search integration tests
@@ -158,12 +165,18 @@ jobs:
           dotnet-version: ${{ steps.storage_sdk.outputs.version }}
       - name: Verify Docker exclusions, build API and inspect embedded seed artifacts
         shell: pwsh
-        run: ./docker/test-api-build-context.ps1 -Image hawaleknow/api:p01-ci -KeepImage
+        run: |
+          $report = Join-Path $env:RUNNER_TEMP 'security-api-image.json'
+          ./docker/test-api-build-context.ps1 -Image hawaleknow/api:p01-ci -KeepImage -ReportPath $report
+          Get-Content -LiteralPath $report -Raw
       - name: Verify application startup and environment gates in Docker
         shell: pwsh
         run: ./docker/smoke-api.ps1 -Image hawaleknow/api:p01-ci
       - name: Verify logo and product variants across real process/container restarts and unrelated-user denial
         shell: pwsh
-        run: ./docker/test-store-files.ps1 -Image hawaleknow/api:p01-ci
+        run: |
+          $report = Join-Path $env:RUNNER_TEMP 'security-storage.json'
+          ./docker/test-store-files.ps1 -Image hawaleknow/api:p01-ci -ReportPath $report
+          Get-Content -LiteralPath $report -Raw
       - name: Build the existing SQL Full Text image
         run: docker build --pull --platform linux/amd64 --tag hawaleknow/sql-fts:p01-ci docker/sql

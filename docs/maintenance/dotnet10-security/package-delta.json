@@ -1,0 +1,1053 @@
+{
+  "baselineHead": "bd945b583a31a46baaaf9b3e182812df5b546605",
+  "beforePairs": 125,
+  "afterPairs": 125,
+  "newPairs": [
+    {
+      "name": "Microsoft.AspNetCore.Cryptography.Internal",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.AspNetCore.Cryptography.Internal/10.0.16"
+    },
+    {
+      "name": "Microsoft.AspNetCore.Cryptography.KeyDerivation",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.AspNetCore.Cryptography.KeyDerivation/10.0.16"
+    },
+    {
+      "name": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.16"
+    },
+    {
+      "name": "Microsoft.Bcl.Cryptography",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Bcl.Cryptography/10.0.16"
+    },
+    {
+      "name": "Microsoft.Data.SqlClient",
+      "version": "6.1.8",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Data.SqlClient/6.1.8"
+    },
+    {
+      "name": "Microsoft.EntityFrameworkCore",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/10.0.16"
+    },
+    {
+      "name": "Microsoft.EntityFrameworkCore.Abstractions",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Abstractions/10.0.16"
+    },
+    {
+      "name": "Microsoft.EntityFrameworkCore.Analyzers",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Analyzers/10.0.16"
+    },
+    {
+      "name": "Microsoft.EntityFrameworkCore.Design",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Design/10.0.16"
+    },
+    {
+      "name": "Microsoft.EntityFrameworkCore.Relational",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Relational/10.0.16"
+    },
+    {
+      "name": "Microsoft.EntityFrameworkCore.SqlServer",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.SqlServer/10.0.16"
+    },
+    {
+      "name": "Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Caching.Abstractions",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Caching.Abstractions/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Caching.Memory",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Caching.Memory/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Configuration/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Abstractions",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Abstractions/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Binder",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Binder/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyInjection",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyModel",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyModel/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Diagnostics",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Diagnostics/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Diagnostics.Abstractions/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Identity.Core",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Identity.Core/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Identity.Stores",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Identity.Stores/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Logging",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Logging/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Options",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Options/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Options.ConfigurationExtensions/10.0.16"
+    },
+    {
+      "name": "Microsoft.Extensions.Primitives",
+      "version": "10.0.16",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Primitives/10.0.16"
+    },
+    {
+      "name": "System.Configuration.ConfigurationManager",
+      "version": "9.0.21",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/System.Configuration.ConfigurationManager/9.0.21"
+    },
+    {
+      "name": "System.Diagnostics.EventLog",
+      "version": "9.0.21",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/System.Diagnostics.EventLog/9.0.21"
+    },
+    {
+      "name": "System.Security.Cryptography.ProtectedData",
+      "version": "9.0.21",
+      "license": "MIT",
+      "licenseType": "expression",
+      "source": "https://www.nuget.org/packages/System.Security.Cryptography.ProtectedData/9.0.21"
+    }
+  ],
+  "changes": [
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "Microsoft.Bcl.Cryptography",
+      "before": "10.0.2",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "Microsoft.Data.SqlClient",
+      "before": "6.1.7",
+      "after": "6.1.8",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Analyzers",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Relational",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.SqlServer",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "Microsoft.Extensions.Logging.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "System.Configuration.ConfigurationManager",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Api/packages.lock.json",
+      "package": "System.Security.Cryptography.ProtectedData",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Application/packages.lock.json",
+      "package": "Microsoft.Extensions.Logging.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Direct"
+    },
+    {
+      "project": "backend/src/HawalekNow.Application/packages.lock.json",
+      "package": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Direct"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.Bcl.Cryptography",
+      "before": "10.0.2",
+      "after": "10.0.16",
+      "type": "Direct"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Design",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Direct"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.SqlServer",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Direct"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Direct"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.Data.SqlClient",
+      "before": "6.1.7",
+      "after": "6.1.8",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Analyzers",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Relational",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.Extensions.DependencyModel",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "Microsoft.Extensions.Logging.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "System.Configuration.ConfigurationManager",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/src/HawalekNow.Infrastructure/packages.lock.json",
+      "package": "System.Security.Cryptography.ProtectedData",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.AspNetCore.Cryptography.Internal",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.AspNetCore.Cryptography.KeyDerivation",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Bcl.Cryptography",
+      "before": "10.0.2",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Data.SqlClient",
+      "before": "6.1.7",
+      "after": "6.1.8",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Analyzers",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Relational",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.SqlServer",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Caching.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Caching.Memory",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Configuration",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Configuration.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Configuration.Binder",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.DependencyInjection",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Diagnostics",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Identity.Core",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Identity.Stores",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Logging",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Logging.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Options",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Primitives",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "System.Configuration.ConfigurationManager",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "System.Diagnostics.EventLog",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/ArchitectureTests/packages.lock.json",
+      "package": "System.Security.Cryptography.ProtectedData",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.AspNetCore.Cryptography.Internal",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.AspNetCore.Cryptography.KeyDerivation",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Bcl.Cryptography",
+      "before": "10.0.2",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Data.SqlClient",
+      "before": "6.1.7",
+      "after": "6.1.8",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Analyzers",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Relational",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.SqlServer",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Caching.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Caching.Memory",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Configuration",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Configuration.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Configuration.Binder",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.DependencyInjection",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Diagnostics",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Identity.Core",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Identity.Stores",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Logging",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Logging.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Options",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Primitives",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "System.Configuration.ConfigurationManager",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/IntegrationTests/packages.lock.json",
+      "package": "System.Security.Cryptography.ProtectedData",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.AspNetCore.Cryptography.Internal",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.AspNetCore.Cryptography.KeyDerivation",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Bcl.Cryptography",
+      "before": "10.0.2",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Data.SqlClient",
+      "before": "6.1.7",
+      "after": "6.1.8",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Analyzers",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.Relational",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.SqlServer",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Caching.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Caching.Memory",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Configuration",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Configuration.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Configuration.Binder",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.DependencyInjection",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Diagnostics",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Identity.Core",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Identity.Stores",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Logging",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Logging.Abstractions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Options",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "Microsoft.Extensions.Primitives",
+      "before": "10.0.14",
+      "after": "10.0.16",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "System.Configuration.ConfigurationManager",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "System.Diagnostics.EventLog",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    },
+    {
+      "project": "backend/tests/UnitTests/packages.lock.json",
+      "package": "System.Security.Cryptography.ProtectedData",
+      "before": "9.0.11",
+      "after": "9.0.21",
+      "type": "Transitive"
+    }
+  ],
+  "directPins": "IdentityEF/EFSQL/EFNTS/EFDesign/LoggingAbstractions16 plus explicit Bcl.Cryptography16; no unrelated direct version upgrade."
+}

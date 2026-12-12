@@ -1,5 +1,7 @@
 # حزم Backend والتوافق والتراخيص
 
+D029 — الصيانة الأمنية الجارية: IdentityEF/EFCore/Logging10.0.16، وoverride صريحBcl.Cryptography10.0.16؛ dotnet-ef10.0.16. SqlClient6.1.8 انتقالية مفروضة منEFSQL16. MediatR12.5.0 وبقية المباشر غير المرتبط محفوظة. [قبل/بعد والسلاسل والتراخيص والمصادر](../docs/maintenance/dotnet10-security/README.md). الفقرات السابقة أدناه تاريخية وتصف نسخ مراحلها، ولا تثبت الترقيع.
+
 ## إضافة P02-S08
 
 لا حزم أو نسخ جديدة. [RemovePasswordAsync](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.identity.usermanager-1.removepasswordasync?view=aspnetcore-10.0) و[AddPasswordAsync](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.identity.usermanager-1.addpasswordasync?view=aspnetcore-10.0) من Identity القائمة؛ روجعت وظائفهما، والحفظان داخل معاملة DbContext نفسها بعد تحقق OTP محدود الغرض. الاختبار يفشل validator بعد removal فعلية ويقرأ NULL hash وconsumed challenge داخل المعاملة ثم يثبت rollback. لا token-provider package أو hashing مخصص أو SDK/MediatR/logging change. جرد119 زوجًا ثابت.

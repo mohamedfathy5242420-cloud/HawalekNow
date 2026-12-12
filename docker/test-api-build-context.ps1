@@ -43,7 +43,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'A reviewed Git source tree is required.' }
     # Archive tracked blobs, not working-tree private settings, ignored files, or host directories.
     $archive = Join-Path $owned 'source.tar'
-    & git -C $Root -c "safe.directory=$Root" archive --format=tar --output=$archive HEAD -- global.json backend/src
+    & git -C $Root -c "safe.directory=$Root" archive --format=tar --output=$archive HEAD -- global.json Directory.Build.props NuGet.Config backend/src
     if ($LASTEXITCODE -ne 0) { throw 'Clean source archive failed.' }
     & tar -xf $archive -C $context
     if ($LASTEXITCODE -ne 0) { throw 'Clean source extraction failed.' }
@@ -57,7 +57,7 @@ try {
         'backend/src/HawalekNow.Infrastructure/Shared/Storage/ThirdParty/Magick.NET-15.1.0.NOTICE.txt')
     $allowed = @(Get-ChildItem -LiteralPath $context -Recurse -File -Force | ForEach-Object {
         $relative = [IO.Path]::GetRelativePath($context, $_.FullName).Replace('\', '/')
-        if ($relative -eq 'global.json' -or $relative -in $seedPaths -or $relative -in $storageNotices -or
+        if ($relative -in @('global.json','Directory.Build.props','NuGet.Config') -or $relative -in $seedPaths -or $relative -in $storageNotices -or
             ($relative -match '^backend/src/.+/(?:[^/]+\.cs|[^/]+\.csproj|packages\.lock\.json|appsettings\.json|appsettings\.Development\.json)$')) { $relative }
     })
     if ($allowed.Count -lt 20 -or @(($seedPaths + $storageNotices) | Where-Object { $_ -notin $allowed }).Count) { throw 'Required canonical build inputs were not staged.' }
@@ -95,6 +95,32 @@ try {
         & docker image inspect $Image 1>$null 2>$null
         if ($LASTEXITCODE -eq 0) { throw 'Refusing to overwrite an existing image tag.' }
         Invoke-DockerChecked @('build', '--progress=plain', '--label', ($label + '=' + $run), '--label', ('io.hawaleknow.source-head=' + $receipt.sourceHead), '--tag', $Image, '--file', (Join-Path $context 'backend/Dockerfile'), $context)
+        $runtimeImage = [regex]::Match([IO.File]::ReadAllText((Join-Path $context 'backend/Dockerfile')),
+            '(?m)^FROM (mcr\.microsoft\.com/dotnet/aspnet:(10\.0\.\d+)@sha256:[0-9a-f]{64}) AS runtime\r?$')
+        if (-not $runtimeImage.Success -or [version]$runtimeImage.Groups[2].Value -lt [version]'10.0.16') {
+            throw 'The API runtime image must include the .NET10 security servicing fix.'
+        }
+        $runtimeVersion = $runtimeImage.Groups[2].Value
+        $runtimes = @(Invoke-DockerChecked @('run', '--rm', '--network', 'none', '--read-only', '--cap-drop', 'ALL',
+            '--security-opt', 'no-new-privileges', '--entrypoint', 'dotnet', $Image, '--list-runtimes'))
+        foreach ($framework in @('Microsoft.NETCore.App','Microsoft.AspNetCore.App')) {
+            if (@($runtimes | Where-Object { $_ -match ('^' + [regex]::Escape($framework + ' ' + $runtimeVersion) + ' ') }).Count -ne 1) {
+                throw 'Actual API shared runtime does not match the patched pinned image.'
+            }
+        }
+        $published = (Invoke-DockerChecked @('run', '--rm', '--network', 'none', '--read-only', '--cap-drop', 'ALL',
+            '--security-opt', 'no-new-privileges', '--entrypoint', 'cat', $Image, '/app/HawalekNow.Api.deps.json')) -join "`n"
+        $libraries = @((ConvertFrom-Json $published).libraries.PSObject.Properties.Name)
+        $securityPackages = @('Microsoft.AspNetCore.Identity.EntityFrameworkCore','Microsoft.Bcl.Cryptography')
+        foreach ($package in $securityPackages) {
+            $found = @($libraries | Where-Object { $_.StartsWith($package + '/', [StringComparison]::Ordinal) })
+            if ($found.Count -ne 1 -or [version]($found[0].Split('/')[1]) -lt [version]'10.0.16') {
+                throw 'The published API dependency manifest must include the corrected security package.'
+            }
+        }
+        $receipt.runtime = @{ status = 'Passed'; image = $runtimeImage.Groups[1].Value; shared = $runtimes;
+            publishedSecurityPackages = @($libraries | Where-Object { $_ -match '^(Microsoft.AspNetCore.Identity.EntityFrameworkCore|Microsoft.Bcl.Cryptography)/' }) }
+        Write-Output 'PASS: actual API .NET/ASP.NET shared runtimes and published Identity/Cryptography packages include the security fixes.'
         [IO.Directory]::CreateDirectory($probe) | Out-Null
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'verification/SeedArtifacts.cs') -Destination (Join-Path $probe 'Program.cs')
         [IO.File]::WriteAllText((Join-Path $probe 'ArtifactProbe.csproj'), '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup></Project>')

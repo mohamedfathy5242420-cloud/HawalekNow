@@ -1,0 +1,120 @@
+{
+  "maintenance": "D029",
+  "acceptance": "D030",
+  "reviewedHead": "3ae396de74e23382b967cd3d5c6a5acdaf5cd230",
+  "acceptanceBasis": "ExplicitTechnicalEvidence",
+  "approvalDate": "2026-12-12",
+  "maintenanceApproval": "Approved",
+  "closureStatus": "PendingExactHeadCI",
+  "mergeStatus": "Pending",
+  "postMergeVerification": "Pending",
+  "globalHostRemediated": false,
+  "productionCertification": false,
+  "nativeAttemptStatus": "Failed/Aborted",
+  "nativeCounts": {
+    "passed": 758,
+    "failed": 1,
+    "integrationNotRun": 131
+  },
+  "p06Status": "Done/Approved",
+  "p07Handoff": "ReadyHistorical",
+  "p07Status": "NotStarted",
+  "p07Execution": "NotAuthorized",
+  "personalAndTeaching": "Deferred",
+  "humanLearning": "Pending",
+  "reviewedHeadCi": {
+    "id": 48955356613,
+    "headSha": "3ae396de74e23382b967cd3d5c6a5acdaf5cd230",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48955356613",
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 150571954762,
+        "name": "API and SQL image builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48955356613/job/150571954762"
+      },
+      {
+        "id": 150571955037,
+        "name": "Documentation and Git rules",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48955356613/job/150571955037"
+      },
+      {
+        "id": 150571955097,
+        "name": "Restore, build, tests and format",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48955356613/job/150571955097"
+      }
+    ],
+    "tests": {
+      "architecture": 55,
+      "skipped": 0,
+      "integration": 561,
+      "source": "Actual final-head backend job log",
+      "failed": 0,
+      "passed": 890,
+      "unit": 274
+    },
+    "audit": {
+      "sourceFailureRejected": true,
+      "moderateHighCritical": 0,
+      "low": 0,
+      "directAndTransitive": true,
+      "projectsAudited": 7
+    }
+  },
+  "localClosureAudit": {
+    "status": "Passed",
+    "source": "forced locked restore --force --no-http-cache -p:HawalekNowAuditGate=true using isolated SDK10.0.405",
+    "projects": 7,
+    "findings": 0,
+    "report": "audit-closure.json",
+    "reportFixturesAccepted": 2,
+    "reportFixturesRejected": 10
+  },
+  "reviewedCriticalSha256": {
+    ".config/dotnet-tools.json": "e66e17feb88c9b6c01e4e863d8497509f6cbf2838428bcf1431afffc41c5f122",
+    ".github/workflows/p01-baseline.yml": "18bccb8e63f6af91563fcfd6bdd21dcf90d4c2882710eb144d9d1559327bc917",
+    "Directory.Build.props": "390fe24b82fc7ef5469f18f66bfd71bc60f604ac72e7775ca333374e0b5e9675",
+    "NuGet.Config": "87ab0a5b9a4a3ce42f575f50e7f4f8dd36f1061002ecc55fef28df826f63f37c",
+    "backend/Directory.Solution.targets": "f438f2fb496f32678b52419838f8b70dfacee503dfd5ee227b631f330a910a2a",
+    "backend/Dockerfile": "9d856e4901882fd11cf05042369d2b965fd0650c95fb476675e184d1338f48b6",
+    "backend/src/HawalekNow.Api/HawalekNow.Api.csproj": "94dc86d4aee36227c738cc5e4ff22543da9373520c322874546d9b658e4b3fb6",
+    "backend/src/HawalekNow.Api/packages.lock.json": "ad8b922bb59b247bdc7194cb10e0302134bb7425103c3b6a8d5e2ba99a8c6dc2",
+    "backend/src/HawalekNow.Application/HawalekNow.Application.csproj": "3c0b43cc47124a4189d364c089f5a014892314be786a0b0cc01b50c936efc354",
+    "backend/src/HawalekNow.Application/packages.lock.json": "eef2bfab894f2f7cfacfa664758867e2ca8823fb2e42fabea8495ecbb781bc27",
+    "backend/src/HawalekNow.Domain/HawalekNow.Domain.csproj": "2c82dae7a6492e5dc0d99b6b5a5d1c89a4702b892f71757981e46302949d6115",
+    "backend/src/HawalekNow.Domain/packages.lock.json": "a29c6aa8cfb81874ff8bb78dc369d7416f28c9b8cc47e99592bfc019b20c41eb",
+    "backend/src/HawalekNow.Infrastructure/HawalekNow.Infrastructure.csproj": "c836a795f2e1832b851e967863d7df67a97d8336e6e0e4d95e1803fe4d0d57d8",
+    "backend/src/HawalekNow.Infrastructure/packages.lock.json": "afa1edf10ec0c2cb9ce3112aca0fbf47315f11255f8c368b8157ea778ed9e860",
+    "backend/test-nuget-audit-gate.ps1": "e96f7b6d59c429610f46a175ed4afe69e0d6579d5ba2ba1b76d98618fa8679c3",
+    "backend/tests/ArchitectureTests/HawalekNow.ArchitectureTests.csproj": "9b1e3a66acad5650e932cca6e21b21092af7cd94940a472a79465cb56d818a6c",
+    "backend/tests/ArchitectureTests/packages.lock.json": "84be524e51234a074531e5f5e0f68fcd7ed85e98284270e215d400ec0ed09130",
+    "backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj": "b3090013828799f1cc73c877573cfc8be0f3ae562d720f2d224da3219fde8035",
+    "backend/tests/IntegrationTests/packages.lock.json": "70647e8a525834be3c3e28f7b64d4d7032bcccf6435d4ddd083e855134855ef6",
+    "backend/tests/UnitTests/HawalekNow.UnitTests.csproj": "79c741c964a07224dcde4775ec46453001dfa6b079db7e0bdd886b584aea99dd",
+    "backend/tests/UnitTests/packages.lock.json": "09096c4fda3bdd461ab2f7d1f8fdf34dab2c86aed897d45019ac0564dfdf9781",
+    "backend/verify-nuget-audit.ps1": "f752838bd180d8a1895f0a44c462aea5a758e64f52876a51921f2d28ee5da9c7",
+    "docker/test-api-build-context.ps1": "ce8dbaf34f45f843e52953168779b335cede6231f7fc533df5555c5f6bbe7f93",
+    "global.json": "9f81305921c21f5a52d6e8fde0c85351658b46af6ce047eacfe8305f37561492"
+  },
+  "frozenEvidenceSha256": {
+    "verification.json": "681e02a81c6b2ff9043abe9bdb1569445e39919aa9ea79ee85d3ab3276de4077",
+    "native-attempt.json": "d85b16f0a861b88d35af1e508105b9a3001a813714a6de8d64675996712186a8",
+    "audit-before.json": "85bce97012b0e8faa53a732f2cc82e680620022b35b80dd83f5be5426a18a262",
+    "audit-after.json": "a763fcdaef9f475a7e0a2dc96f5ae54d6039eb677613fe265dc8b681c62d0a28",
+    "audit-final.json": "a763fcdaef9f475a7e0a2dc96f5ae54d6039eb677613fe265dc8b681c62d0a28",
+    "ci-preliminary.json": "b36c38c7ca57601682e28029c659c6f7e15e41e5cfa04cb7fecc780f4b053c3d",
+    "docker-ci-verification.json": "40cc936a140a5878d17b345247dcd7bd089f3cd7b34fb1e2acfbf701117a327c",
+    "package-delta.json": "1d4a595dacd24294b7001d9cfa37fbc56f481fa01d82d1d77ee185eb021417d6"
+  },
+  "closureCiScope": "New closure-head CI is required after Push. Reviewed-head CI is historical and cannot authorize merging a different head. The authenticated merge gate records exact-head CI and direct GitHub protections/reviews/threads checks separately.",
+  "receiptMechanism": "Actual merge receipt on retained maintenance branch only after exact-merge push CI; main stays at verified squash SHA."
+}

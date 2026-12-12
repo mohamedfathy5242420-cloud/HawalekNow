@@ -1,5 +1,9 @@
 # Git workflow في HawalekNow
 
+D030 يجيز إغلاق D029 وCommit/Push على نفس فرع PR14 ثم Ready/Squash بعد CI رأس الإغلاق وفحص الحماية والمراجعات والـthreads دون bypass أو force. تحدث main باستخدام ff-only، ويسجل إيصال الدمج بعد CI بحدث push على نفس SHA، على فرع الصيانة المحفوظ فقط. لا Commit مباشر على main أو حذف فروع أو بدء P07. [سجل الإغلاق](maintenance/dotnet10-security/CLOSURE.md). الأذونات الأقدم تاريخية.
+
+D029 —2026-12-10: صيانة أمنية مستقلة من main bd945b5 على codex/security-patch-dotnet10-dependencies-and-runtime؛ Commit/Push وDraft PR منفصلة وانتظار CI الرأس النهائي فقط. لا دمج أوReady أوحذف فروع أوتغيير حماية أوP07. إيصال P06 المنسوخ يحفظ الواقعة التاريخية والنسخ وقتها، ولا يعاد تصنيفه كتحقق للترقيع. [العمل الجاري](maintenance/dotnet10-security/README.md).
+
 إغلاق P06 وفق D028 بتاريخ 2026-12-08: قبول تقني بشري صريح للرأس `8532bae`، مع إذن Ready وSquash لـPR13 بعد فحوص الإغلاق وCI رأسها وفحص الحماية دون تجاوز. فحوص main وتسليم P07 كـReady مشروطان ببوابة ما بعد الدمج؛ تنفيذ P07 غير مأذون. التجربة الشخصية والشرح Deferred ومراجعة Learning البشرية Pending. يُحفظ إيصال الواقعة على فرع P06، دون Commit مباشر على main أو إعادة كتابة تاريخها. [سجل الإغلاق](../planning/phase-06/CLOSURE.md). الفقرات الأقدم تاريخية.
 
 Updated: 2026-11-10

@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "0d847a242f887d58900ec4ba338703f61af52ba3",
+  "mode": "Exact byte copies of the already verified receipt metadata; no code merge or historical evidence rewrite.",
+  "sha256": {
+    "README.md": "ed48cce52889e23ec918d61ffc54ce45f90abd26dc8826d24072d06eb9970a47",
+    "docs/CURRENT_STATE.md": "376c69e924978cdab608542e16d0ad5afd1545e41eea74e6b52d53a2a56fffda",
+    "docs/P06_CLOSED_STATE.md": "376c69e924978cdab608542e16d0ad5afd1545e41eea74e6b52d53a2a56fffda",
+    "planning/phase-06/CLOSURE.md": "c7e02a000a706b7d75978f8572eae4ba37c4f1078230ac6b6272ccbc0b3b2bea",
+    "planning/phase-06/COMPLETION_AUDIT.md": "6fef578231e5b1414a9c18cc3b4493a37b193691d2020d40f280cbf0952ac102",
+    "planning/phase-06/DELIVERY_REPORT.md": "9cf12bbf1ab1cc9bd0ac94e9e078b8ff314293cc169776aa8a598ecfbb6a1bf1",
+    "planning/phase-06/MERGE_RECEIPT.md": "9fb30f0d404baa82978c4cd60b15f63f1833501050e7bc2ff8a9c8e59a6c8227",
+    "planning/phase-06/PHASE_REVIEW.md": "1946b1572502f522f28edb85983b641401a18fb5db3d495362d6f2d708f2595d",
+    "planning/phase-06/handoffs/S10-to-P07.md": "1380191be3b17c6387bf500f551261a0ec1e6bb819bd515d02a32426e0ee114c",
+    "planning/phase-06/merge-verification.json": "338821dd190e14351ecec118bcddef376edb55e318c9713b07faa134bd53375d"
+  }
+}

@@ -1,6 +1,10 @@
 # HawalekNow — حوالك ناو
 
-إغلاق P06 وفق D028 بتاريخ 2026-12-08: قبول تقني بشري صريح للرأس `8532bae`، مع إذن Ready وSquash لـPR13 بعد فحوص الإغلاق وCI رأسها وفحص الحماية دون تجاوز. فحوص main وتسليم P07 كـReady مشروطان ببوابة ما بعد الدمج؛ تنفيذ P07 غير مأذون. التجربة الشخصية والشرح Deferred ومراجعة Learning البشرية Pending. يُحفظ إيصال الواقعة على فرع P06، دون Commit مباشر على main أو إعادة كتابة تاريخها. [سجل الإغلاق](planning/phase-06/CLOSURE.md). الفقرات الأقدم تاريخية.
+D030: قبول تقني صريح للصيانة D029 على `3ae396d`، مع إذن Ready/Squash لـPR14 بعد بوابات الإغلاق وCI الرأس الفعلي. [الإغلاق](docs/maintenance/dotnet10-security/CLOSURE.md) يحفظ الحدود؛ لا تثبيت SDK عام أو بدء P07 أو إعادة تصنيف محاولة Windows. الفقرات الأقدم تاريخية.
+
+الصيانة D029 مستقلة عن المراحل وفي InReview: [ترقيع .NET10 الأمني](docs/maintenance/dotnet10-security/README.md)، حتى Draft PR والتحقق، دون دمج أوP07. سجل P06 التالي تاريخي ويحفظ نسخها وقت الإغلاق.
+
+إغلاق P06 الفعلي وفق D028: P06 Done/Approved وPR13 Merged/Closed بـSquash عند `bd945b583a31a46baaaf9b3e182812df5b546605`. تطابقت main محليًا وبعيدًا بعد ff-only ونجحت فحوص ما بعد الدمج وCI على نفس SHA. [إيصال الدمج](planning/phase-06/MERGE_RECEIPT.md) محفوظ على فرع P06؛ يتضمن قيد تحذيرات NuGetAudit الأمنية الحالية غير المعالجة، ولا يمثل اعتمادًا أمنيًا أو إنتاجيًا. تسليم P07 Ready وP07 NotStarted وغير مأذونة للتنفيذ. التجربة الشخصية والشرح Deferred ومراجعة Learning البشرية Pending. الفقرات الأقدم تاريخية.
 
 الحالة الحالية2026-12-07: تنفيذP06 مأذون وفق D027 منmain المتحقق منها86fba9366d14586dac956b280168929559603d30. [التصميم](planning/phase-06/DESIGN.md) و[مرجع بوابةP05](planning/phase-06/PREDECESSOR.md)؛ الأوصاف الأقدم أدناه تاريخية. التسليم المستهدفDraft PR/InReview واعتماد المستخدم وV4 Pending، وP07 Draft/NotStarted، دونReady أوMerge أوP07.
 
@@ -32,7 +36,7 @@
 
 ## متطلبات التطوير
 
-SDK المتاح والمختار .NET **10.0.401**. [global.json](global.json) يستخدم `latestPatch` داخل feature band `10.0.4xx` فقط، و`allowPrerelease: false`. لا انتقال تلقائي إلى band أحدث أو .NET major آخر. يفشل الاختيار عند غياب SDK متوافق؛ تغيير السياسة يحتاج مراجعة.
+SDK المثبتة للمستودع .NET **10.0.405** وفقD029؛ التحقق المحلي يستخدم نسخة معزولة، وSDK الجهاز العامة لم تتغير. [global.json](global.json) يستخدم `latestPatch` داخل feature band `10.0.4xx` فقط، و`allowPrerelease: false`. لا انتقال تلقائي إلى band أحدث أو .NET major آخر. يفشل الاختيار عند غياب SDK متوافق؛ تغيير السياسة يحتاج مراجعة.
 
 Git وPowerShell 7 لفحوص التوثيق، وDocker Linux/amd64 للخدمات والصور. نتائج SQL/FTS/Mailpit والاستمرار التاريخية في S06؛ لا تفترض صحة خدمة متوقفة. [Workflow P01](.github/workflows/p01-baseline.yml) يتحقق على GitHub دون أسرار أو نشر؛ نتائجه الفعلية في مراجعة المرحلة. API بلا ميزات تجارية.
 

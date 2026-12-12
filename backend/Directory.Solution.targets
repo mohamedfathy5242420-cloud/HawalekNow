@@ -1,0 +1,7 @@
+<Project>
+  <Target Name="VerifyNuGetAuditCoverage" AfterTargets="Restore" Condition="'$(HawalekNowAuditGate)' == 'true'">
+    <Error Condition="'$(RestoreProjectCount)' == '' Or '$(RestoreProjectCount)' == '0' Or '$(RestoreProjectsAuditedCount)' != '$(RestoreProjectCount)'"
+           Text="NuGet audit did not cover every restored project. Expected $(RestoreProjectCount); audited $(RestoreProjectsAuditedCount). Use a forced restore with an available audit source." />
+    <Message Importance="high" Text="NuGet audit covered $(RestoreProjectsAuditedCount)/$(RestoreProjectCount) projects." />
+  </Target>
+</Project>

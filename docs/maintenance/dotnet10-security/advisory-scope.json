@@ -1,0 +1,520 @@
+[
+  {
+    "id": "GHSA-47j5-f64q-w7xc",
+    "source": "https://github.com/advisories/GHSA-47j5-f64q-w7xc",
+    "updatedAt": "2026-12-10T01:02:40Z",
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.win-arm64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.win-x64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.win-x86"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-arm"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-arm64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-musl-arm"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-musl-arm64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-x64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.osx-arm64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.osx-x64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.win-arm64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.win-x64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.win-x86"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-arm"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-arm64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-musl-arm"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-musl-arm64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.linux-x64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.osx-arm64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.App.Runtime.osx-x64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.Identity.EntityFrameworkCore"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.AspNetCore.Identity.EntityFrameworkCore"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Extensions.Identity.Core"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Extensions.Identity.Core"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.DotNet.Web.ProjectTemplates.10.0"
+        },
+        "vulnerable_version_range": ">= 10.0.0, < 10.0.16",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.DotNet.Web.ProjectTemplates.11.0"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      }
+    ]
+  },
+  {
+    "id": "GHSA-jhxf-6qff-p2jg",
+    "source": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+    "updatedAt": "2026-12-10T01:42:26Z",
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.win-arm64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.win-x64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.win-x86"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-arm"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-arm64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-musl-arm"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-musl-arm64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-musl-x64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-x64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.osx-arm64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.osx-x64"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.win-arm64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.win-x64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.win-x86"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-arm"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-arm64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-musl-arm"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-musl-arm64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-musl-x64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.linux-x64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.osx-arm64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.NETCore.App.Runtime.osx-x64"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "System.Formats.Cbor"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "System.Formats.Cbor"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "System.Text.Json"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "System.Text.Json"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Bcl.Cryptography"
+        },
+        "vulnerable_version_range": ">= 10.0.0, <= 10.0.15",
+        "first_patched_version": "10.0.16",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Bcl.Cryptography"
+        },
+        "vulnerable_version_range": "= 11.0.0",
+        "first_patched_version": "11.0.1",
+        "vulnerable_functions": []
+      }
+    ]
+  }
+]
