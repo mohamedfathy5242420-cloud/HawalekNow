@@ -104,4 +104,4 @@ if ($AllowAuthorizedP07) {
     Require-P06 ($accepted -and $nextHandoff -eq 'Ready' -and $authorization.Contains('AuthorizedPhase: P07') -and $authorization.Contains('Status: Approved')) 'Explicit P07 authorization and accepted Ready P06 required.'
 }
 Require-P06 ($AllowAuthorizedP07 -or -not (Test-Path -LiteralPath $future) -or @(Get-ChildItem -LiteralPath $future -File -Recurse).Count -eq 0) 'P07 implementation is not authorized.'
-Write-Output "PASS: D027; $current $status; sequential technical gates; human phase approval/V4=$approval; P07 $nextHandoff/NotStarted. Recorded evidence only."
+Write-Output "PASS: historical D027; $current $status; sequential technical gates; human phase approval/V4=$approval; captured P07 $nextHandoff/NotStarted; separate D031 exception=$AllowAuthorizedP07. Recorded evidence only."

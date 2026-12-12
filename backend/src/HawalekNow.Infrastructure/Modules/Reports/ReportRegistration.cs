@@ -8,5 +8,6 @@ public static class ReportRegistration
 {
     public static IServiceCollection AddReports(this IServiceCollection services) => services
         .AddScoped<IReportService, ReportService>()
+        .AddScoped<IReportReviewService, ReportReviewService>()
         .AddScoped<IStoredImageReferences, ReportAttachmentReferences>();
 }

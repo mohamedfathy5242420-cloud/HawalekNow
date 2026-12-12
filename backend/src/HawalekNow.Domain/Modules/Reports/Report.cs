@@ -14,7 +14,29 @@ public sealed class Report
     public ReportStatus Status { get; private set; }
     public DateTimeOffset CreatedAt { get; private set; }
     public byte[] RowVersion { get; private set; } = [];
+    public Guid? ReviewedBy { get; private set; }
+    public string? ReviewReason { get; private set; }
+    public DateTimeOffset? ReviewedAt { get; private set; }
     private Report() { }
+
+    public bool TryReview(ReportStatus next, Guid actorId, string reason, DateTimeOffset now)
+    {
+        if (actorId == Guid.Empty || now == default || !ReportReasonRules.Review(reason))
+            return false;
+        var allowed = Status switch
+        {
+            ReportStatus.Open => next is ReportStatus.UnderReview or ReportStatus.Dismissed,
+            ReportStatus.UnderReview => next is ReportStatus.Resolved or ReportStatus.Dismissed,
+            _ => false
+        };
+        if (!allowed)
+            return false;
+        Status = next;
+        ReviewedBy = actorId;
+        ReviewReason = reason.Trim();
+        ReviewedAt = now.ToUniversalTime();
+        return true;
+    }
 
     public static Report Create(Guid reporterId, Guid targetId, Guid storeId, Guid merchantUserId,
         string reason, string? note, string? imageKey, DateTimeOffset now, ReportTargetKind kind = ReportTargetKind.Product)

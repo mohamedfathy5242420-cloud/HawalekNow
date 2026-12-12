@@ -1,0 +1,24 @@
+using HawalekNow.Application.Modules.Reports.Abstractions;
+using HawalekNow.Application.Modules.Reports.Models;
+using HawalekNow.Application.Shared.Storage;
+using HawalekNow.Infrastructure.Modules.Identity;
+using HawalekNow.Infrastructure.Modules.Reports;
+using HawalekNow.Infrastructure.Shared.Persistence;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace HawalekNow.IntegrationTests.Fixtures.Reports;
+
+public static class ReportReviewTestData
+{
+    public static ReportReviewService Service(HawalekDbContext context, IFileStorage files, TimeProvider? clock = null) =>
+        new(context, new AccountAccess(context, new IdentityStateLock(context)), files, clock ?? TimeProvider.System);
+
+    public static async Task<ReportReceipt> CreateAsync(IdentityApiFactory factory, Guid customerId, Guid productId, byte[]? image = null)
+    {
+        await using var scope = factory.Services.CreateAsyncScope();
+        var result = await scope.ServiceProvider.GetRequiredService<IReportService>().CreateProductAsync(customerId, productId,
+            "WrongPrice", "private-report-note", image is null ? null : new MemoryStream(image), default);
+        Assert.True(result.IsSuccess);
+        return result.Value;
+    }
+}

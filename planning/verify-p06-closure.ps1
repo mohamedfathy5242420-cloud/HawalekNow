@@ -121,4 +121,4 @@ if ($AllowAuthorizedP07) {
     Require-Closure ($gate -eq 'Passed' -and $authorization.Contains('AuthorizedPhase: P07') -and $authorization.Contains('Status: Approved')) 'P07 needs Ready P06 and explicit D031.'
 }
 Require-Closure ($AllowAuthorizedP07 -or -not (Test-Path $future) -or @(Get-ChildItem $future -File -Recurse).Count -eq 0) 'P07 execution remains unauthorized.'
-Write-Output "PASS: D028 explicit technical acceptance; closure status verified as recorded, handoff gate=$gate; personal/teaching Deferred and human Learning Pending; no P07 execution."
+Write-Output "PASS: historical D028 acceptance and P06 closure verified as recorded; handoff gate=$gate; personal/teaching Deferred and human Learning Pending; explicit P07 exception=$AllowAuthorizedP07."

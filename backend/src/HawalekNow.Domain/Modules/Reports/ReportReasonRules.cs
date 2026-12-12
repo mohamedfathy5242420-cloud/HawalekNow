@@ -10,5 +10,6 @@ public static class ReportReasonRules
         ReportTargetKind.PickupPoint => PickupPoint(reason),
         _ => false
     };
+    public static bool Review(string? reason) => !string.IsNullOrWhiteSpace(reason) && reason.Length <= 1000 && !reason.Contains('\0');
     public static bool Note(string? note) => note is null || note.Length <= 2000 && !note.Contains('\0');
 }

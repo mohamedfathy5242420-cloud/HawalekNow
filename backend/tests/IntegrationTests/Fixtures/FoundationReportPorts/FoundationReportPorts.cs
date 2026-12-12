@@ -6,5 +6,5 @@ namespace HawalekNow.IntegrationTests;
 
 public static class FoundationReportPorts
 {
-    public static IServiceCollection AddFoundationReportPorts(this IServiceCollection services) => services.AddScoped<IReportService, UnusedReports>();
+    public static IServiceCollection AddFoundationReportPorts(this IServiceCollection services) => services.AddScoped<IReportService, UnusedReports>().AddScoped<IReportReviewService, UnusedReportReview>();
 }

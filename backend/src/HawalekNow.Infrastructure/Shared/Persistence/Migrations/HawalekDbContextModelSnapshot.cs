@@ -1029,6 +1029,16 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                     b.Property<Guid>("ReporterId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ReviewReason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTimeOffset?>("ReviewedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ReviewedBy")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
                         .IsRequired()
@@ -1057,6 +1067,8 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                     b.ToTable("Reports", "reports", t =>
                         {
                             t.HasCheckConstraint("CK_Reports_Kind", "[Kind] IN (1,2)");
+
+                            t.HasCheckConstraint("CK_Reports_Review", "([Status]=1 AND [ReviewedBy] IS NULL AND [ReviewReason] IS NULL AND [ReviewedAt] IS NULL) OR ([Status] IN (2,3,4) AND [ReviewedBy] IS NOT NULL AND [ReviewedAt] IS NOT NULL AND [ReviewReason] IS NOT NULL AND LEN(LTRIM(RTRIM([ReviewReason]))) BETWEEN 1 AND 1000)");
 
                             t.HasCheckConstraint("CK_Reports_Status", "[Status] IN (1,2,3,4)");
                         });
