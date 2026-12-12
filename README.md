@@ -1,5 +1,7 @@
 # HawalekNow — حوالك ناو
 
+D030: قبول تقني صريح للصيانة D029 على `3ae396d`، مع إذن Ready/Squash لـPR14 بعد بوابات الإغلاق وCI الرأس الفعلي. [الإغلاق](docs/maintenance/dotnet10-security/CLOSURE.md) يحفظ الحدود؛ لا تثبيت SDK عام أو بدء P07 أو إعادة تصنيف محاولة Windows. الفقرات الأقدم تاريخية.
+
 الصيانة D029 مستقلة عن المراحل وفي InReview: [ترقيع .NET10 الأمني](docs/maintenance/dotnet10-security/README.md)، حتى Draft PR والتحقق، دون دمج أوP07. سجل P06 التالي تاريخي ويحفظ نسخها وقت الإغلاق.
 
 إغلاق P06 الفعلي وفق D028: P06 Done/Approved وPR13 Merged/Closed بـSquash عند `bd945b583a31a46baaaf9b3e182812df5b546605`. تطابقت main محليًا وبعيدًا بعد ff-only ونجحت فحوص ما بعد الدمج وCI على نفس SHA. [إيصال الدمج](planning/phase-06/MERGE_RECEIPT.md) محفوظ على فرع P06؛ يتضمن قيد تحذيرات NuGetAudit الأمنية الحالية غير المعالجة، ولا يمثل اعتمادًا أمنيًا أو إنتاجيًا. تسليم P07 Ready وP07 NotStarted وغير مأذونة للتنفيذ. التجربة الشخصية والشرح Deferred ومراجعة Learning البشرية Pending. الفقرات الأقدم تاريخية.

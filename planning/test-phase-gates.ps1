@@ -198,3 +198,6 @@ if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -m
 if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D028\r?$') {
     & (Join-Path $PSScriptRoot 'test-p06-closure-gates.ps1') -Root $Root
 }
+if (Test-Path -LiteralPath (Join-Path $Root 'docs/maintenance/dotnet10-security/closure-verification.json')) {
+    & (Join-Path $PSScriptRoot 'test-d029-closure-gates.ps1') -Root $Root
+}

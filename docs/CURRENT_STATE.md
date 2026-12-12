@@ -23,7 +23,7 @@
 - EducationalWalkthrough: Deferred
 - P07Status: NotStarted
 - P07Handoff: Ready
-- NextStep: مراجعة Draft PR للصيانة D029 بعد تحقق CI على رأسها النهائي؛ لا Merge، وP07 NotStarted وغير مأذونة.
+- NextStep: إغلاق D029 وفق D030؛ Ready/Squash بعد CI رأس الإغلاق وفحص الحماية، ثم ff-only وفحوص main وإيصال الواقعة. لا بدء P07.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
 
 بدأت P06 وفق D027 بعد التحقق الفعلي من إغلاق ودمجP05 وCI main؛ [مرجع البداية](../planning/phase-06/PREDECESSOR.md) و[التصميم](../planning/phase-06/DESIGN.md). [حالةP05 السابقة](P05_CLOSED_STATE.md) تاريخية؛ الإيصال النهائي على فرعها المحفوظ. لا تحتسب اختباراتP05 التاريخية فحوصًا جديدة. التجربة والشرح منفصلان ولاPassed دون تنفيذ.
@@ -45,10 +45,13 @@
 ## العمل المستقل الحالي
 
 Maintenance: D029
-MaintenanceStatus: InReview
-MaintenanceReview: Pending
-MaintenanceMerge: NotAuthorized
+MaintenanceAcceptance: D030
+MaintenanceStatus: Closing
+MaintenanceReview: Approved
+MaintenanceMerge: ConditionalOnClosureGates
 
 [صيانة .NET10 الأمنية](maintenance/dotnet10-security/README.md) مستقلة عن P06 Done/Approved وتسليم P07 Ready التاريخي. أدلة إغلاق P06 أعلاه لا تثبت النسخ المصححة؛ تجمع الصيانة أدلتها الجديدة منفصلة. لا تنفيذ P07.
 
 تحقق D029 الجديد مستقل: CI تمهيدية1c6ccc0 نجحت890 وAudit7/7 وRuntime/Docker16؛ Windows المحليةFailed/Aborted758/1 مع131 غيرمنفذة، لاPassed. [الإيصال الأمني](maintenance/dotnet10-security/verification.json) يحفظالرؤوس والحدود؛ CI الرأسالنهائي تراجعمنDraft PR.
+
+قبول D030 تقني صريح ومحدود للمستودع والصور؛ [إغلاق الصيانة](maintenance/dotnet10-security/CLOSURE.md). الدمج وفحصه التالي لم يسجلا قبل وقوعهما. SDK401/Runtime12 العامتان غير مصححتين، ومحاولة Windows تظل Failed/Aborted: 758 ناجحة، واحدة فاشلة، و131 غير منفذة. التجربة والشرح Deferred ومراجعة Learning البشرية Pending.

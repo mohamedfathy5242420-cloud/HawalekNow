@@ -1,6 +1,28 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-12-10
+آخر تحديث: 2026-12-12
+
+## D030 قبول D029 تقنيًا وإغلاقها ودمج PR14 فقط
+
+Status: Approved
+ApprovalDate: 2026-12-12
+Scope: D029RepositoryAndTestedRuntimeImages
+ReviewedHead: 3ae396de74e23382b967cd3d5c6a5acdaf5cd230
+AcceptanceBasis: ExplicitTechnicalEvidence
+MaintenanceUserApproval: Approved
+ClosureAuthorization: Approved
+MergeAuthorization: Approved
+MergeMethod: Squash
+MachineWideSdkRemediated: False
+NativeAttempt: Failed/Aborted
+ProductionCertification: NotGranted
+P07Execution: NotAuthorized
+
+اعتمد المستخدم الصيانة D029 قبولًا تقنيًا صريحًا للمستودع وصور التشغيل المختبرة، ويشمل الحزم وSDK المستودع وCI وصور Docker وبوابة NuGetAudit. يسمح Commit/Push لوثائق وفاحصات الإغلاق اللازمة فقط على نفس فرع PR14، ثم Ready وSquash بعد نجاح بوابات الإغلاق وCI رأس الإغلاق الفعلي وفحص الحماية والمراجعات والـthreads والتعارضات مباشرة. لا bypass أو force push أو تغيير حماية أو حذف فروع.
+
+تظل SDK401 وRuntime12 العامتان غير مصححتين بهذا العمل. محاولة Windows تظل Failed/Aborted بأعداد 758 ناجحة وواحدة فاشلة و131 غير منفذة وأسبابها المسجلة؛ نجاح 890 من CI المصححة مستقل عنها. لا اعتماد إنتاج شامل. يسمح التحقق عبر CI أو بيئة مصححة معزولة، ولا يشترط إعادة المحاولة على الهوست القديم أو تثبيت SDK عام.
+
+تحدث main باستخدام ff-only إلى SHA الـSquash، ثم فحوص ما بعد الدمج والتدقيق والاختبارات والصور عبر CI main على نفس SHA. يسجل إيصال الواقعة على فرع الصيانة المحفوظ، دون Commit مباشر على main أو إعادة كتابة التاريخ. تحفظ فروع P05/P06 والصيانة وWord وSeed وتراخيصها وBusiness/HTTP/Migrations والبيانات والـvolumes والخدمات، وTARGET_SCHEDULE دون تعديل أو staging. تظل P06 Done/Approved وتسليم P07 Ready تاريخيًا وP07 NotStarted وغير مأذونة. التجربة والشرح Deferred ومراجعة Learning البشرية Pending. [سجل الإغلاق](maintenance/dotnet10-security/CLOSURE.md) يفصل الأدلة الجديدة عن تاريخ P06 والصيانة قبل القبول.
 
 ## D029 صيانة أمنية مستقلة لاعتمادات وRuntime .NET10
 
