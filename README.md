@@ -1,5 +1,7 @@
 # HawalekNow — حوالك ناو
 
+الصيانة D029 Done/Approved وفق D030 وPR14 Merged/Closed عند `311ede1190fcb5d3517bcf98a8697f64408a928b`؛ main متحققة على SHA الدمج. [إيصال الواقعة](docs/maintenance/dotnet10-security/MERGE_RECEIPT.md) على فرع الصيانة المحفوظ. P06 Done/Approved وP07 NotStarted؛ حدود المضيف المحلي والمحاولة الفاشلة محفوظة، ولا اعتماد إنتاج شامل.
+
 D030: قبول تقني صريح للصيانة D029 على `3ae396d`، مع إذن Ready/Squash لـPR14 بعد بوابات الإغلاق وCI الرأس الفعلي. [الإغلاق](docs/maintenance/dotnet10-security/CLOSURE.md) يحفظ الحدود؛ لا تثبيت SDK عام أو بدء P07 أو إعادة تصنيف محاولة Windows. الفقرات الأقدم تاريخية.
 
 الصيانة D029 مستقلة عن المراحل وفي InReview: [ترقيع .NET10 الأمني](docs/maintenance/dotnet10-security/README.md)، حتى Draft PR والتحقق، دون دمج أوP07. سجل P06 التالي تاريخي ويحفظ نسخها وقت الإغلاق.

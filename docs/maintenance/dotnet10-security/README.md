@@ -1,9 +1,9 @@
 # صيانة .NET 10 الأمنية المستقلة
 
 Authorization: D029
-Status: Closing
+Status: Done
 ReviewStatus: Approved
-MergeAuthorization: ConditionalOnClosureGates
+MergeAuthorization: Merged
 BaseMain: bd945b583a31a46baaaf9b3e182812df5b546605
 P06Status: Done
 P06Review: Approved
@@ -13,7 +13,7 @@ P07Execution: NotAuthorized
 AcceptanceDecision: D030
 ReviewedHead: 3ae396de74e23382b967cd3d5c6a5acdaf5cd230
 
-حالة الاعتماد الحالية وفق D030 في [سجل الإغلاق](CLOSURE.md). القبول تقني صريح ومحدود بالمستودع والصور المختبرة؛ الفقرات التالية تحفظ سجل التنفيذ قبل القبول وحدوده، ولا تعيد تصنيف محاولة Windows أو SDK الجهاز.
+حالة الصيانة الحالية: Done/Approved وPR14 Merged/Closed؛ [الإيصال الفعلي](MERGE_RECEIPT.md) و[التحقق من الدمج](merge-verification.json). حالة الاعتماد وفق D030 في [سجل الإغلاق](CLOSURE.md). القبول تقني صريح ومحدود بالمستودع والصور المختبرة؛ الفقرات التالية تحفظ سجل التنفيذ قبل القبول وحدوده، ولا تعيد تصنيف محاولة Windows أو SDK الجهاز.
 
 هذه صيانة مستقلة للتنبيهات المعلنة بعد إغلاق P06، على فرع منفصل وDraft PR للمراجعة. [الإذن D029](../../DECISIONS.md) لا يشمل الدمج أو بدء P07 أو إعادة فتح P06. نُقلت بيانات [إيصال P06 التاريخي](../../../planning/phase-06/MERGE_RECEIPT.md) من commit `0d847a2` مطابقة بالبايت قبل إضافة توثيق الصيانة؛ [بصمات النقل](p06-receipt-import.json) تحفظ المصدر. لا يعاد تصنيف نسخ P06 القديمة ونتائجها وتحذيراتها كدليل للترقيع.
 
