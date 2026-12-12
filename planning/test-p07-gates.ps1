@@ -44,6 +44,44 @@ if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -notmatch '- St
     Reject-P07 'failed CI' 'planning/phase-07/evidence/S01-ci.json' { param($text) $record=$text|ConvertFrom-Json;$record.conclusion='failure';$record|ConvertTo-Json -Depth 20 }
     Reject-P07 'invented counts' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.steps[0].integration+=1;$record|ConvertTo-Json -Depth 20 }
 }
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '- Status: InReview') {
+    Reject-P07 'PR no longer Draft' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.pr.draft=$false;$record|ConvertTo-Json -Depth 20 }
+    Reject-P07 'PR closed' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.pr.state='closed';$record|ConvertTo-Json -Depth 20 }
+    Reject-P07 'PR merged' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.pr.merged=$true;$record|ConvertTo-Json -Depth 20 }
+    Reject-P07 'personal review invented' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.personalReview='Passed';$record|ConvertTo-Json -Depth 20 }
+    Reject-P07 'teaching invented' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.teaching='Passed';$record|ConvertTo-Json -Depth 20 }
+    Reject-P07 'human learning invented' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.humanLearning='Passed';$record|ConvertTo-Json -Depth 20 }
+    Reject-P07 'missing full check' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.checks=@($record.checks|Where-Object name -ne 'FullSolutionTests');$record|ConvertTo-Json -Depth 20 }
+    Reject-P07 'future final head claimed Passed' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.finalHeadVerification.status='Passed';$record|ConvertTo-Json -Depth 20 }
+    Reject-P07 'P08 handoff Ready' 'planning/phase-07/handoffs/S06-to-P08.md' { param($text) $text.Replace('Status: Draft','Status: Ready') }
+    Reject-P07 'P08 handoff starts successor' 'planning/phase-07/handoffs/S06-to-P08.md' { param($text) $text.Replace('P08Status: NotStarted','P08Status: InProgress') }
+    function Reject-P07Full($name, [scriptblock]$change) {
+        $ciPath = Join-Path $fixture 'planning/phase-07/evidence/code-full-ci.json'
+        $recordPath = Join-Path $fixture 'planning/phase-07/verification.json'
+        $ciOriginal = [IO.File]::ReadAllText($ciPath)
+        $recordOriginal = [IO.File]::ReadAllText($recordPath)
+        $ci = $ciOriginal | ConvertFrom-Json
+        & $change $ci
+        $modified = $ci | ConvertTo-Json -Depth 20
+        if ($modified -eq ($ciOriginal | ConvertFrom-Json | ConvertTo-Json -Depth 20)) { throw "Full CI mutation did not apply: $name" }
+        $record = $recordOriginal | ConvertFrom-Json
+        $record.fullCi = $ci
+        [IO.File]::WriteAllText($ciPath,$modified,[Text.UTF8Encoding]::new($false))
+        [IO.File]::WriteAllText($recordPath,($record | ConvertTo-Json -Depth 20),[Text.UTF8Encoding]::new($false))
+        $rejected = $false
+        try { Check-P07Fixture } catch { $rejected = $true }
+        [IO.File]::WriteAllText($ciPath,$ciOriginal,[Text.UTF8Encoding]::new($false))
+        [IO.File]::WriteAllText($recordPath,$recordOriginal,[Text.UTF8Encoding]::new($false))
+        if (-not $rejected) { throw "Invalid full CI claim accepted: $name" }
+        $script:rejections++
+    }
+    Reject-P07Full 'full CI wrong head' { param($ci) $ci.headSha=('1'*40) }
+    Reject-P07Full 'full CI failed' { param($ci) $ci.conclusion='failure' }
+    Reject-P07Full 'missing Docker job' { param($ci) $ci.jobs=@($ci.jobs|Where-Object name -ne 'API and SQL image builds') }
+    Reject-P07Full 'skipped full workflow step' { param($ci) $ci.jobs[0].steps[0].conclusion='skipped' }
+    Reject-P07Full 'filtered Integration replaces full suite' { param($ci) $ci.testLines=@($ci.testLines|ForEach-Object { if($_ -match 'HawalekNow.IntegrationTests.dll'){$_ -replace 'Passed:\s*603','Passed: 116' -replace 'Total:\s*603','Total: 116'}else{$_} }) }
+    Reject-P07Full 'full suite skipped tests' { param($ci) $ci.testLines=@($ci.testLines|ForEach-Object { if($_ -match 'HawalekNow.IntegrationTests.dll'){$_ -replace 'Skipped:\s*0','Skipped: 1'}else{$_} }) }
+}
 [IO.Directory]::CreateDirectory((Join-Path $fixture 'planning/phase-08')) | Out-Null
 $rejected=$false
 try { Check-P07Fixture } catch { $rejected=$true }

@@ -55,5 +55,37 @@ for ($i=1; $i -le 6; $i++) {
         }
     }
 }
+if ($status -eq 'InReview') {
+    Require-P07 ($number -eq 6 -and $record.phaseStatus -eq 'InReview' -and $record.steps.Count -eq 6) 'P07 review requires all six steps.'
+    Require-P07 ($record.personalReview -eq 'Deferred' -and $record.teaching -eq 'Deferred' -and $record.humanLearning -eq 'Pending') 'Human reviews cannot be invented.'
+    Require-P07 ($record.pr.state -eq 'open' -and $record.pr.draft -and -not $record.pr.merged -and $record.pr.base -eq 'main' -and $record.pr.number -gt 0 -and $record.pr.url -match '^https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/\d+$') 'P07 delivery requires an actual open Draft PR.'
+    $head = $record.deliverySourceHead
+    Require-P07 ($head -match '^[0-9a-f]{40}$' -and $record.pr.sourceHead -eq $head -and $record.steps[5].sourceHead -eq $head) 'P07 delivery source must match S06 and the PR snapshot.'
+    $full = Read-P07 'planning/phase-07/evidence/code-full-ci.json' | ConvertFrom-Json
+    Require-P07 (($record.fullCi | ConvertTo-Json -Depth 20 -Compress) -eq ($full | ConvertTo-Json -Depth 20 -Compress)) 'P07 full CI snapshots differ.'
+    Require-P07 ($full.headSha -eq $head -and $full.status -eq 'completed' -and $full.conclusion -eq 'success' -and $full.jobs.Count -eq 3) 'P07 full CI must succeed on the exact delivery source.'
+    foreach ($name in @('Restore, build, tests and format','Documentation and Git rules','API and SQL image builds')) {
+        $jobs = @($full.jobs | Where-Object name -eq $name)
+        Require-P07 ($jobs.Count -eq 1 -and $jobs[0].status -eq 'completed' -and $jobs[0].conclusion -eq 'success') 'P07 full workflow job missing or unsuccessful.'
+        Require-P07 (@($jobs[0].steps | Where-Object { $_.status -ne 'completed' -or $_.conclusion -ne 'success' }).Count -eq 0) 'P07 full workflow contains an unverified step.'
+    }
+    $expected = @{Architecture=55;Unit=343;Integration=603}
+    foreach ($kind in $expected.Keys) {
+        $lines = @($full.testLines | Where-Object { $_ -match ('HawalekNow\.' + $kind + 'Tests\.dll') })
+        Require-P07 ($lines.Count -eq 1) 'P07 full suite summary missing.'
+        $match = [regex]::Match($lines[0], 'Failed:\s*(\d+), Passed:\s*(\d+), Skipped:\s*(\d+), Total:\s*(\d+)')
+        Require-P07 ($match.Success -and [int]$match.Groups[1].Value -eq 0 -and [int]$match.Groups[3].Value -eq 0 -and [int]$match.Groups[2].Value -eq $expected[$kind] -and [int]$match.Groups[4].Value -eq $expected[$kind] -and $record.tests.($kind.ToLowerInvariant()) -eq $expected[$kind]) 'P07 full counts cannot be replaced with filtered or skipped tests.'
+    }
+    Require-P07 ($record.tests.passed -eq 1001 -and $record.tests.failed -eq 0 -and $record.tests.skipped -eq 0) 'P07 full totals differ.'
+    foreach ($name in @('ForcedLockedRestoreAudit','ReleaseBuild','Format','FullSolutionTests','Architecture','Documentation','GitRules','PhaseGates','AuditGateFixtures','Postman','DockerSmokeContracts','DockerRuntimeStorage','Whitespace')) {
+        $checks = @($record.checks | Where-Object name -eq $name)
+        Require-P07 ($checks.Count -eq 1 -and $checks[0].status -eq 'Passed' -and $checks[0].sourceHead -eq $head -and $checks[0].evidence -match '^https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/\d+$') 'P07 required source check lacks actual evidence.'
+    }
+    Require-P07 ($record.finalHeadVerification.status -eq 'RequiredAfterDocumentationCommit' -and $record.finalHeadVerification.evidence -eq ($record.pr.url + '/checks')) 'P07 must distinguish the source snapshot from final-head verification.'
+    $handoff = Read-P07 'planning/phase-07/handoffs/S06-to-P08.md'
+    foreach ($pair in @(@('Status','Draft'),@('P08Status','NotStarted'),@('P08Authorization','NotAuthorized'),@('TransitionGate','Pending'),@('UserApproval','Pending'),@('V4','Pending'),@('EducationalWalkthrough','Deferred'),@('HumanLearningReview','Pending'))) {
+        Require-P07 ((Field-P07 $handoff $pair[0]) -eq $pair[1]) 'P07-to-P08 handoff cannot claim unauthorized progress.'
+    }
+}
 Require-P07 (-not (Test-Path (Join-Path $Root 'planning/phase-08'))) 'P08 execution remains unauthorized.'
 Write-Output "PASS: D031 P07 $step $status; prior steps verified; user approval/V4 Pending; P08 Draft/NotStarted. Recorded evidence only."
