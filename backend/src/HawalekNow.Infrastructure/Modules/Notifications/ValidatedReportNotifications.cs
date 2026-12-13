@@ -25,7 +25,7 @@ public sealed class ValidatedReportNotifications(HawalekDbContext context, Outbo
             return;
         }
         var messageId = writer.Add(ValidatedReportHandler.MessageKind,
-            protection.Protect(ValidatedReportHandler.MessageKind, new ValidatedReportPayload(reportId)), merchantUserId);
+            protection.Protect(ValidatedReportHandler.MessageKind, new ValidatedReportPayload(reportId)), merchantUserId, reportId);
         context.Add(ReportNotification.Create(reportId, merchantUserId, targetId, targetKind, messageId, clock.GetUtcNow()));
     }
 }
