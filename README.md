@@ -1,5 +1,7 @@
 # HawalekNow — حوالك ناو
 
+أغلقت P07 فعليًا وفق D032: Done/Approved وPR15 Merged/Closed بـSquash عند `3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22`، و[CI main](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49089461966) ناجحة على نفس SHA. [الإيصال](planning/phase-07/MERGE_RECEIPT.md) على فرع P07 المحفوظ؛ تسليم P08 Ready وP08 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending، وحدود البريد والاحتفاظ محفوظة. الفقرات الأقدم تاريخية.
+
 P07 **Done/Approved تقنيًا وفق D032**؛ [الإغلاق](planning/phase-07/CLOSURE.md) نجح على الرأس المراجع وينتظر CI Commit الإغلاق وReady/Squash لـPR15. الدمج وما بعده Pending، وتسليم P08 Draft حتى بوابته وP08 NotStarted وغير مأذونة. الفقرات الأقدم تاريخية.
 
 قبول D032 بتاريخ 2026-12-13: P07 Approved تقنيًا عند `5e3adfb3203368379a61f22e9f6c10629fddc329`؛ إغلاقها وReady/Squash لـPR15 مأذونان بعد فحوص الإغلاق وCI رأسها. تسليم P08 Draft حتى نجاح بوابة ما بعد الدمج، وP08 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ البريد Mailpit للتطوير فقط، لا exactly-once، والاحتفاظ النهائي قرار مستقل. الإيصال الفعلي يسجل على فرع P07 المحفوظ دون Commit مباشر على main. الفقرات الأقدم تاريخية. [سجل الإغلاق](planning/phase-07/CLOSURE.md).

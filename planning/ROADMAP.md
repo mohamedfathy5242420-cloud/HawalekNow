@@ -761,7 +761,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S01 Domain Events
 
-- Status: NotStarted؛ تسليم P07 Draft؛ لا إذن تنفيذ P08.
+- Status: NotStarted؛ تسليم P07 Ready؛ لا إذن تنفيذ P08.
 
 - الاعتمادات السابقة: [P07-S06](#p07-s06) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: أحداث داخلية واضحة دون ربط Domain بالخدمات الخارجية.

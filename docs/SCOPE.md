@@ -62,3 +62,7 @@ P06-S01–S10 فقط وفق إذن2026-12-07، حتىDraft PR/InReview وCI ال
 P07-S01–S06 كاملة حتى Draft PR/InReview وCI الرأس النهائي، مع UserApproval/V4 Pending وتسليم P08 Draft/NotStarted. يظل عقد Validation الحالي ثابتًا. [التصميم](../planning/phase-07/DESIGN.md) يحدد المفضلة والبلاغات والمرفق الخاص والمراجعة اليدوية وOutbox/Hangfire وإشعار البريد دون هوية المبلغ. لا Ready أوMerge أوP08؛ تحفظ بقية حدود الملفات والموارد والتجربة والشرح المستقلين. الأذونات الأقدم تاريخية.
 
 P07 InReview بعد تنفيذ S01–S06؛ [التقرير](../planning/phase-07/DELIVERY_REPORT.md). اعتماد المستخدم وV4 Pending وتسليم P08 Draft/NotStarted. لا اعتماد أو دمج ضمن D031.
+
+## نطاق الإغلاق الحالي D032
+
+P07 Done/Approved تقنيًا وPR15 Merged/Closed بـSquash عند `3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22` بعد نجاح بوابات الإغلاق وCI الرأس نفسه. نجحت بوابة main على SHA الدمج؛ [الإيصال](../planning/phase-07/MERGE_RECEIPT.md) محفوظ على فرع P07. تسليم P08 Ready وP08 NotStarted وغير مأذونة؛ لا ملفات تنفيذ لها. التجربة والشرح Deferred وLearning البشرية Pending، والبريد Mailpit للتطوير فقط والإنتاج غير متحقق، ولا exactly-once، والاحتفاظ النهائي قرار مستقل. عبارات D031 وما قبلها أعلاه تاريخية في نطاق إذنها؛ D032 لا يغير نطاق Business أو عقود HTTP/Validation/ProblemDetails.

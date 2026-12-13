@@ -8,9 +8,9 @@ ClosureAuthorization: Approved
 MergeAuthorization: Approved
 MergeMethod: Squash
 ClosureStatus: Verified
-MergeStatus: Pending
-PostMergeVerification: Pending
-P08Handoff: Draft
+MergeStatus: Merged
+PostMergeVerification: Passed
+P08Handoff: Ready
 P08Execution: NotAuthorized
 UserScalarReview: Deferred
 UserPostmanReview: Deferred
@@ -49,3 +49,5 @@ Word وSeed وتراخيصها والبيانات والـvolumes والخدما
 نجح فاحصا التوثيق وGit وwhitespace على حزمة الإغلاق، وحُفظت الـ302 حالة التاريخية والـ39 حالة لمراجعة P07 دون إسقاط. نجح الفاحص الجديد في52 حالة رفض، مع قبول الحالة الفعلية Done/Approved وfixtures دمج معزولة، بإجمالي393 حالة عبر مجموعات البوابات. تشمل الحالات رفض Ready بلا إيصال صالح، وCI برأس مختلف أو فاشلة، والتدقيق الناقص أو غير الحديث، وruntime قديمة وفشل التخزين، واختلاق التجربة الشخصية أو الإنتاج أو exactly-once أو سياسة الاحتفاظ. هذه اختبارات للبوابات داخل tmp فقط، ولا تسجل واقعة دمج حقيقية. [ملفات الإغلاق المختارة](CLOSURE_FILES.md) لا تشمل Business أو الحزم أو SDK أو Migrations أو الجدول.
 
 بوابة whitespace للملفات المضافة أوقفت أول محاولة Commit بسبب سطر فارغ زائد في نهاية فاحص الإغلاق الجديد. أزيل السطر فقط قبل إعادة الفحص؛ لم ينشأ Commit من المحاولة المرفوضة.
+
+[إيصال الدمج الفعلي](MERGE_RECEIPT.md) و[أدلة ما بعده](merge-verification.json) يوثقان النتيجة. لقطة closure-verification.json تبقى Pending للدمج كما كانت قبل حدوثه؛ لا تُعاد كتابة الأدلة السابقة.

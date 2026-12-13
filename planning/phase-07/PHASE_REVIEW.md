@@ -15,7 +15,7 @@ UserScalarReview: Deferred
 UserPostmanReview: Deferred
 EducationalWalkthrough: Deferred
 HumanLearningReview: Pending
-P08Handoff: Draft
+P08Handoff: Ready
 P08Status: NotStarted
 
 اعتمد المستخدم P07 تقنيًا بناءً على التنفيذ وأدلة التحقق عند الرأس المراجع. القبول يشمل مفضلة المنتجات والمتاجر، وبلاغ المنتج ونقطة الاستلام، والمرفقات الخاصة، ومراجعة الإدارة، وإشعار التاجر عبر Outbox. V4 Approved هنا قبول للمرحلة بالأدلة؛ لا يعني تنفيذ تجربة شخصية أو شرح أو Learning بشرية أو اعتماد إنتاج شامل.
@@ -29,3 +29,5 @@ P08Status: NotStarted
 ## الإغلاق المأذون
 
 [D032](../../docs/DECISIONS.md) يسمح بفحوص إغلاق جديدة وCommit/Push لوثائق وفاحصات الإغلاق على فرع PR15 نفسه، ثم Ready وSquash بعد نجاح البوابات وCI رأس الإغلاق وفحص الحماية والمراجعات والـthreads والتعارضات مباشرة. [سجل الإغلاق](CLOSURE.md) يحفظ النتائج الفعلية دون ادعاء دمج أو تحقق بعده مقدمًا. P08 Draft/NotStarted حتى بوابة ما بعد الدمج؛ تنفيذها غير مأذون.
+
+النتيجة الحالية بعد الواقعة: PR15 Merged/Closed عند `3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22` و[CI main](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49089461966) ناجحة؛ [الإيصال](MERGE_RECEIPT.md). P07 Done/Approved وتسليم P08 Ready، دون تنفيذها. فقرات انتظار الدمج أعلاه تاريخية.
