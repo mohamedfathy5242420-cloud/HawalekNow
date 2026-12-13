@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using HawalekNow.Application.Modules.Notifications.Contracts;
+using HawalekNow.Application.Modules.Reports.Features.Review.ReportValidated;
 using HawalekNow.Application.Modules.Identity.Contracts;
 using HawalekNow.Application.Modules.Reports.Abstractions;
 using HawalekNow.Application.Modules.Reports.Models;
@@ -78,11 +79,12 @@ public sealed class ReportReviewService(HawalekDbContext context, IAccountAccess
             var now = clock.GetUtcNow();
             if (!report.TryReview(next, actorId, reason, now))
                 return Fail<AdminReportDto>(ErrorKind.Conflict);
-            if (next == ReportStatus.Resolved)
-                await notifications.AddInsideTransactionAsync(report.Id, report.MerchantUserId, report.TargetId, report.Kind.ToString(), cancellationToken);
+            if (report.ValidatedEvent is { } validated)
+                await new ReportValidatedHandler(notifications).HandleAsync(validated, cancellationToken);
             context.Add(AuditEntry.Record(actorId, "Report.Review", "Report", id, reason, now, previous.ToString(), next.ToString()));
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
+            report.AcceptEvents();
             return Result<AdminReportDto>.Success(Dto(report));
         }
         catch (DbUpdateException)

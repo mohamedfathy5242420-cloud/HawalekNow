@@ -15,6 +15,7 @@ public sealed class ReportConfiguration : IEntityTypeConfiguration<Report>
             table.HasCheckConstraint("CK_Reports_Review", "([Status]=1 AND [ReviewedBy] IS NULL AND [ReviewReason] IS NULL AND [ReviewedAt] IS NULL) OR ([Status] IN (2,3,4) AND [ReviewedBy] IS NOT NULL AND [ReviewedAt] IS NOT NULL AND [ReviewReason] IS NOT NULL AND LEN(LTRIM(RTRIM([ReviewReason]))) BETWEEN 1 AND 1000)");
         });
         builder.HasKey(value => value.Id);
+        builder.Ignore(value => value.ValidatedEvent);
         builder.Property(value => value.Reason).HasMaxLength(40).IsRequired();
         builder.Property(value => value.Note).HasMaxLength(2000);
         builder.Property(value => value.ImageKey).HasMaxLength(32).IsUnicode(false);
