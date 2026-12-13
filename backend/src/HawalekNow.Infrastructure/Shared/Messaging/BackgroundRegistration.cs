@@ -15,6 +15,7 @@ public static class BackgroundRegistration
     {
         services.TryAddSingleton<PayloadProtection>();
         services.TryAddScoped<OutboxWriter>();
+        services.TryAddScoped<HawalekNow.Application.Shared.Messaging.IOutboxRecovery, OutboxRecovery>();
         return services;
     }
 

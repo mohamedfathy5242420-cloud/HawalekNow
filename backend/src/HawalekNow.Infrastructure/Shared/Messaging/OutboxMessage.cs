@@ -24,6 +24,7 @@ public sealed class OutboxMessage
     public Guid? LeaseId { get; set; }
     public DateTimeOffset? LeaseUntil { get; set; }
     public int Attempts { get; set; }
+    public int RecoveryAttempts { get; set; }
     public string? LastFailureCode { get; set; }
     public byte[] RowVersion { get; set; } = [];
 }

@@ -21,6 +21,17 @@ public sealed class EmailOtpHandler(
         string protectedPayload,
         CancellationToken cancellationToken)
     {
+        if (!await CanRetryAsync(messageId, protectedPayload, cancellationToken))
+            return OutboxHandlingResult.Suppressed;
+        var payload = protection.Unprotect<EmailOtpPayload>(Kind, protectedPayload);
+        await transport.SendAsync(
+            new(payload.Email, "HawalekNow verification code",
+                $"Purpose: {payload.Purpose}\nCode: {payload.Code}\nExpires in ten minutes.\n", messageId), cancellationToken);
+        return OutboxHandlingResult.Completed;
+    }
+
+    public async Task<bool> CanRetryAsync(Guid messageId, string protectedPayload, CancellationToken cancellationToken)
+    {
         var payload = protection.Unprotect<EmailOtpPayload>(Kind, protectedPayload);
         var now = clock.GetUtcNow();
         var valid = await context.Set<OtpChallenge>().AsNoTracking().AnyAsync(
@@ -37,20 +48,13 @@ public sealed class EmailOtpHandler(
             && value.RestoredAt == null
             && value.PurgeAt > now,
             cancellationToken))
-            return OutboxHandlingResult.Suppressed;
+            return false;
         if (!valid || !await context.Set<ApplicationUser>().AnyAsync(
             value => value.Id == payload.UserId
             && (recovery ? value.AccessStatus == AccountAccessStatus.Deleted
             && value.AccountType != AccountType.Admin : value.AccessStatus == AccountAccessStatus.Active),
             cancellationToken))
-            return OutboxHandlingResult.Suppressed;
-        await transport.SendAsync(
-            new(
-                payload.Email,
-                "HawalekNow verification code",
-                $"Purpose: {payload.Purpose}\nCode: {payload.Code}\nExpires in ten minutes.\n",
-                messageId),
-            cancellationToken);
-        return OutboxHandlingResult.Completed;
+            return false;
+        return true;
     }
 }

@@ -64,6 +64,24 @@ public sealed class OtpOutboxTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Expired_OTP_dead_letter_cannot_be_reactivated_by_recovery()
+    {
+        await RegisterAsync();
+        clock.Advance(TimeSpan.FromMinutes(11));
+        await using var scope = factory.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<HawalekDbContext>();
+        var message = await context.Set<OutboxMessage>().SingleAsync(value => value.Kind == EmailOtpHandler.MessageKind);
+        message.State = OutboxState.Failed;
+        message.Attempts = 10;
+        await context.SaveChangesAsync();
+        await using var transaction = await context.BeginAsync();
+        var result = await scope.ServiceProvider.GetRequiredService<HawalekNow.Application.Shared.Messaging.IOutboxRecovery>()
+            .RetryInsideTransactionAsync(Guid.NewGuid(), message.Id, Convert.ToBase64String(message.RowVersion), "expired message", default);
+        Assert.Equal(HawalekNow.Application.Shared.Results.ErrorKind.Conflict, result.Error!.Kind);
+        Assert.Equal(OutboxState.Failed, message.State);
+    }
+
+    [Fact]
     public async Task Concurrent_HTTP_verification_consumes_once_and_never_approves_the_merchant()
     {
         await RegisterAsync("merchants");
