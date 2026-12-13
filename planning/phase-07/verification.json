@@ -593,5 +593,16 @@
     "status": "RequiredAfterDocumentationCommit",
     "evidence": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15/checks",
     "note": "Final exact-head CI is observed after the documentation commit and recorded in the PR description and delivery response. This source snapshot does not claim a future result."
+  },
+  "currentAcceptance": {
+    "decision": "D032",
+    "reviewedHead": "5e3adfb3203368379a61f22e9f6c10629fddc329",
+    "basis": "ExplicitTechnicalEvidence",
+    "userApproval": "Approved",
+    "v4": "Approved",
+    "personalReview": "Deferred",
+    "teaching": "Deferred",
+    "humanLearning": "Pending",
+    "note": "Original delivery snapshot fields above remain historical; closure and merge results are separate records."
   }
 }

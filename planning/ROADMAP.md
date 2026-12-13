@@ -697,7 +697,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 - AcceptanceDecision: D028؛ قبول تقني صريح، والتجربة والشرح Deferred وLearning البشرية Pending؛ تسليم P07 مشروط بالبوابة، وتنفيذها غير مأذون.
 ### P07-S01 مفضلة المنتجات
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [السجل](phase-07/steps/S01.md).
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [السجل](phase-07/steps/S01.md).
 
 - الاعتمادات السابقة: [P06-S10](#p06-s10) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: حفظ وإلغاء حفظ idempotent للمستخدم المؤكد.
@@ -707,7 +707,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P07-S02 مفضلة المتاجر
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [السجل](phase-07/steps/S02.md).
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [السجل](phase-07/steps/S02.md).
 
 - الاعتمادات السابقة: [P07-S01](#p07-s01).
 - المخرج المطلوب: قائمة مستقلة للمتاجر مع Pagination.
@@ -717,7 +717,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P07-S03 بلاغ المنتج
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [السجل](phase-07/steps/S03.md).
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [السجل](phase-07/steps/S03.md).
 
 - الاعتمادات السابقة: [P07-S02](#p07-s02).
 - المخرج المطلوب: سبب إلزامي وملاحظة وصورة اختيارية وهوية مخفية.
@@ -727,7 +727,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P07-S04 بلاغ نقطة الاستلام
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [السجل](phase-07/steps/S04.md).
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [السجل](phase-07/steps/S04.md).
 
 - الاعتمادات السابقة: [P07-S03](#p07-s03).
 - المخرج المطلوب: أسباب خاصة بالموقع ونفس قواعد الخصوصية.
@@ -737,7 +737,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P07-S05 مراجعة البلاغ للـAdmin
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [السجل](phase-07/steps/S05.md).
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [السجل](phase-07/steps/S05.md).
 
 - الاعتمادات السابقة: [P07-S04](#p07-s04).
 - المخرج المطلوب: Open وUnderReview وResolved وDismissed دون Auto Hide.
@@ -747,7 +747,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P07-S06 إشعار التاجر
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ V4: Pending؛ [السجل](phase-07/steps/S06.md).
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ V4: Approved؛ [السجل](phase-07/steps/S06.md).
 
 - الاعتمادات السابقة: [P07-S05](#p07-s05).
 - المخرج المطلوب: Outbox event وإشعار لكل بلاغ صحيح.

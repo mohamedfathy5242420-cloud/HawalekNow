@@ -8,6 +8,17 @@ foreach ($path in $paths) {
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     Copy-Item -LiteralPath (Join-Path $Root $path) -Destination $target
 }
+# Preserve all 39 original rejection cases against the actual pre-acceptance
+# snapshot. D032 is exercised separately by the closure fixture suite.
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D032\r?$') {
+    foreach ($pair in @(@('state','docs/CURRENT_STATE.md'),@('handoff','planning/phase-07/handoffs/S06-to-P08.md'))) {
+        $snapshot = Join-Path $Root ('planning/phase-07/pre-acceptance/' + $pair[0] + '.txt')
+        Copy-Item -LiteralPath $snapshot -Destination (Join-Path $fixture $pair[1])
+    }
+    for ($i=1; $i -le 6; $i++) {
+        Copy-Item -LiteralPath (Join-Path $Root ('planning/phase-07/pre-acceptance/S{0:d2}.txt' -f $i)) -Destination (Join-Path $fixture ('planning/phase-07/steps/S{0:d2}.md' -f $i))
+    }
+}
 function Check-P07Fixture { & (Join-Path $PSScriptRoot 'verify-p07.ps1') -Root $fixture | Out-Null }
 $script:rejections = 0
 function Reject-P07($name, $path, [scriptblock]$change) {
@@ -44,7 +55,7 @@ if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -notmatch '- St
     Reject-P07 'failed CI' 'planning/phase-07/evidence/S01-ci.json' { param($text) $record=$text|ConvertFrom-Json;$record.conclusion='failure';$record|ConvertTo-Json -Depth 20 }
     Reject-P07 'invented counts' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.steps[0].integration+=1;$record|ConvertTo-Json -Depth 20 }
 }
-if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '- Status: InReview') {
+if ((Get-Content (Join-Path $fixture 'docs/CURRENT_STATE.md') -Raw) -match '- Status: InReview') {
     Reject-P07 'PR no longer Draft' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.pr.draft=$false;$record|ConvertTo-Json -Depth 20 }
     Reject-P07 'PR closed' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.pr.state='closed';$record|ConvertTo-Json -Depth 20 }
     Reject-P07 'PR merged' 'planning/phase-07/verification.json' { param($text) $record=$text|ConvertFrom-Json;$record.pr.merged=$true;$record|ConvertTo-Json -Depth 20 }

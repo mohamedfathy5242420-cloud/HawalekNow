@@ -1,10 +1,10 @@
 # تقرير تسليم P07
 
-Status: InReview
+Status: Done
 ExecutionAuthorization: D031
-UserApproval: Pending
-ReviewStatus: Pending
-V4: Pending
+UserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
 DeliverySourceHead: fcb63d88daf8eaa89d82bc5b969904ad576336d4
 PR: https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15
 P08Handoff: Draft
@@ -13,7 +13,7 @@ EducationalWalkthrough: Deferred
 UserPersonalTrial: Deferred
 HumanLearningReview: Pending
 
-اتنفذت P07 كاملة من S01 إلى S06، وبتتسلّم في Draft PR واحدة للمراجعة. اعتماد المستخدم وV4 لسه Pending؛ لا Ready أو Merge أو بدء P08. [فهرس الملفات](FILES.md) و[مراجعة المرحلة](PHASE_REVIEW.md) و[دليل التجربة](../../backend/P07_OPERATIONS.md) و[الأدلة](verification.json).
+اتنفذت P07 كاملة من S01 إلى S06، واعتمدها المستخدم قبولًا تقنيًا صريحًا وفق D032 على الرأس `5e3adfb3203368379a61f22e9f6c10629fddc329`. اعتماد المستخدم وV4 Approved، وإغلاق PR15 وReady/Squash مأذونان بعد بواباتهما؛ P08 غير مأذونة للتنفيذ. [فهرس الملفات](FILES.md) و[مراجعة المرحلة](PHASE_REVIEW.md) و[دليل التجربة](../../backend/P07_OPERATIONS.md) و[الأدلة](verification.json).
 
 ## اللي اتنفذ
 
@@ -64,10 +64,14 @@ Migrations اتطبقت على قواعد SQL اختبار عشوائية ممل
 - [دليل Docker](evidence/code-docker.json): image/context وSeed وpublish وstartup non-root/read-only وRuntime 10.0.16 نجحت. التخزين بصلاحيات 0700/0600، ورفض UID65534، وحفظ volume والملفات بعد إعادة تشغيل العملية والحاوية وإعادة إنشائها نجحت على CI. مرفق البلاغ نفسه اختُبر في SQL/التخزين مع إعادة إنشاء LocalFileStorage وتعويض الفشل وفقد إقرار Commit وحماية المرجع الحي.
 - محليًا: SDK/Runtime المعزولتان، Restore/Audit/Build/Format، و55 Architecture و69 Unit متأثرة و73 اختبار تأسيس، وبوابات التوثيق وGit. الحل الكامل وDocker مثبتان من CI. Docker المحلي **Unavailable** ولا يُحسب Passed.
 
-الأرقام أعلاه لقطة لرأس التنفيذ `fcb63d88daf8eaa89d82bc5b969904ad576336d4`. بعد commit التوثيق ينتظر التسليم [CI الرأس الفعلي](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15/checks)، ويعلن SHA وروابط النجاح في وصف PR ورد التسليم. [المحاولات الفاشلة](ATTEMPTS.md) مستقلة ولا يعاد تصنيفها نجاحًا.
+الأرقام أعلاه لقطة لرأس التنفيذ `fcb63d88daf8eaa89d82bc5b969904ad576336d4`. نجحت [CI الرأس المراجع](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49001587388) عند `5e3adfb3203368379a61f22e9f6c10629fddc329` بعد التوثيق، بالأعداد نفسها؛ [اللقطة الدائمة](evidence/reviewed-head-ci.json). الإغلاق الحالي له فحوص جديدة ورأس مستقل وفق [السجل](CLOSURE.md). [المحاولات الفاشلة](ATTEMPTS.md) مستقلة ولا يعاد تصنيفها نجاحًا.
 
 ## طريقة التجربة والمتبقي
 
 استورد Postman واضبط حساب Customer مؤكدًا وAdmin وهدفًا عامًا على قاعدة اختبار مستقلة. احفظ وألغ مرتين؛ أنشئ بلاغًا بصورة اختيارية؛ ادخل كـAdmin واقرأ RowVersion ثم انقل إلى UnderReview ثم Resolved بالنسخة الجديدة. إعادة فتح الحالة النهائية ترجع 409. الصورة للإدارة فقط، والتاجر لا يرى هوية المبلّغ. [الدليل](../../backend/P07_OPERATIONS.md) يشرح الحقول والأسباب والتجهيز والنتائج المتوقعة.
 
-القناة المثبتة SMTP/Mailpit للتطوير وloopback. ربط Brevo الإنتاجي وتسليم البريد لمستلمين حقيقيين غير متحققين. الاحتفاظ النهائي بعد حذف الهدف يحتاج قرارًا مستقلًا. اعتماد P07 وV4 وLearning البشرية Pending؛ التجربة الشخصية والشرح Deferred في مهمتين منفصلتين. [تسليم P08](handoffs/S06-to-P08.md) Draft وP08 NotStarted.
+القناة المثبتة SMTP/Mailpit للتطوير وloopback. ربط Brevo الإنتاجي وتسليم البريد لمستلمين حقيقيين غير متحققين. الاحتفاظ النهائي بعد حذف الهدف يحتاج قرارًا مستقلًا. اعتماد P07 وV4 Approved تقنيًا وفق D032، وLearning البشرية Pending؛ التجربة الشخصية والشرح Deferred في مهمتين منفصلتين. [تسليم P08](handoffs/S06-to-P08.md) Draft وP08 NotStarted.
+
+القبول الحالي: D032 بتاريخ 2026-12-13 قبول تقني صريح على `5e3adfb3203368379a61f22e9f6c10629fddc329`، مع UserApproval/ReviewStatus/V4 Approved. عبارات Pending ومنع Ready/Merge في نص التسليم الأقدم تاريخية؛ إذن الإغلاق الحالي مشروط ببواباته في [سجل الإغلاق](CLOSURE.md). التجربة الشخصية والشرح Deferred وLearning البشرية Pending، وليست أعمالًا منفذة. P08 غير مأذونة للتنفيذ.
+
+أُغلقت المرحلة توثيقيًا بعد نجاح [فحوص الإغلاق الجديدة](evidence/preclose-ci.json) على الرأس المراجع: 1001/0/0. Commit وثائق الإغلاق نفسه ينتظر CI مستقلة قبل Ready/Squash؛ الدمج وما بعده Pending وتسليم P08 Draft.

@@ -1,5 +1,9 @@
 # HawalekNow — حوالك ناو
 
+P07 **Done/Approved تقنيًا وفق D032**؛ [الإغلاق](planning/phase-07/CLOSURE.md) نجح على الرأس المراجع وينتظر CI Commit الإغلاق وReady/Squash لـPR15. الدمج وما بعده Pending، وتسليم P08 Draft حتى بوابته وP08 NotStarted وغير مأذونة. الفقرات الأقدم تاريخية.
+
+قبول D032 بتاريخ 2026-12-13: P07 Approved تقنيًا عند `5e3adfb3203368379a61f22e9f6c10629fddc329`؛ إغلاقها وReady/Squash لـPR15 مأذونان بعد فحوص الإغلاق وCI رأسها. تسليم P08 Draft حتى نجاح بوابة ما بعد الدمج، وP08 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ البريد Mailpit للتطوير فقط، لا exactly-once، والاحتفاظ النهائي قرار مستقل. الإيصال الفعلي يسجل على فرع P07 المحفوظ دون Commit مباشر على main. الفقرات الأقدم تاريخية. [سجل الإغلاق](planning/phase-07/CLOSURE.md).
+
 الحالة الحالية **P07 InReview** وفق D031 في [Draft PR #15](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15) واحدة. S01–S06 Verified تقنيًا، واعتماد المستخدم وV4 Pending، وتسليم P08 Draft/NotStarted. [التقرير](planning/phase-07/DELIVERY_REPORT.md) و[التشغيل](backend/P07_OPERATIONS.md) و[الأدلة](planning/phase-07/verification.json). الشرح والتجربة الشخصية Deferred وLearning البشرية Pending. لا Ready أو Merge أو بدء P08. الفقرات الأقدم أدناه تاريخية.
 
 D030: قبول تقني صريح للصيانة D029 على `3ae396d`، مع إذن Ready/Squash لـPR14 بعد بوابات الإغلاق وCI الرأس الفعلي. [الإغلاق](docs/maintenance/dotnet10-security/CLOSURE.md) يحفظ الحدود؛ لا تثبيت SDK عام أو بدء P07 أو إعادة تصنيف محاولة Windows. الفقرات الأقدم تاريخية.

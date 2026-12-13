@@ -212,3 +212,5 @@ Status: InReview
 | [planning/verify-p07.ps1](../../planning/verify-p07.ps1) | توثيق أو دليل أو بوابة تحقق |
 | [planning/verify-phase.ps1](../../planning/verify-phase.ps1) | توثيق أو دليل أو بوابة تحقق |
 | [planning/verify-roadmap.ps1](../../planning/verify-roadmap.ps1) | توثيق أو دليل أو بوابة تحقق |
+
+إضافات D032 للقبول والإغلاق منفصلة في [فهرس الإغلاق](CLOSURE_FILES.md)؛ قائمة205 ملفًا أعلاه تخص تنفيذ المرحلة قبل الإغلاق.

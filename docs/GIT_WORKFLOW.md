@@ -116,3 +116,7 @@ git push -u origin chore/p00-s04-setup-git-workflow
 ## تسليم P07 وفق D031
 
 [Draft PR #15](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15) واحدة على `codex/p07-implement-favorites-reports-and-merchant-notifications`. رأس التنفيذ `fcb63d88daf8eaa89d82bc5b969904ad576336d4` وCI الكاملة ناجحة. CI آخر commit تُنتظر قبل التسليم. UserApproval/V4 Pending وتسليم P08 Draft/NotStarted. الفروع والجدول محفوظة؛ لا Ready أو Merge أو force أو prune أو تغيير حماية.
+
+## إغلاق P07 المأذون D032
+
+قبول D032 بتاريخ 2026-12-13: P07 Approved تقنيًا عند `5e3adfb3203368379a61f22e9f6c10629fddc329`؛ إغلاقها وReady/Squash لـPR15 مأذونان بعد فحوص الإغلاق وCI رأسها. تسليم P08 Draft حتى نجاح بوابة ما بعد الدمج، وP08 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ البريد Mailpit للتطوير فقط، لا exactly-once، والاحتفاظ النهائي قرار مستقل. الإيصال الفعلي يسجل على فرع P07 المحفوظ دون Commit مباشر على main. الفقرات الأقدم تاريخية. [سجل الإغلاق](../planning/phase-07/CLOSURE.md).

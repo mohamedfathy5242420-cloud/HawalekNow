@@ -1,0 +1,19 @@
+# تسليم P07 إلى مراجعة المرحلة ثم P08
+
+From: P07-S06
+To: P08-S01
+Status: Draft
+UserApproval: Pending
+ReviewStatus: Pending
+V4: Pending
+P08Status: NotStarted
+P08Authorization: NotAuthorized
+TransitionGate: Pending
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+HumanLearningReview: Pending
+
+P07 S01–S06 منفذة تقنيًا وتُسلّم InReview في [Draft PR](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15) واحدة وفق D031. [التقرير](../DELIVERY_REPORT.md) و[المراجعة](../PHASE_REVIEW.md) و[الأدلة](../verification.json). هذا التسليم لا يسمح ببدء P08 أو إغلاق P07؛ تبقى مراجعة المستخدم وV4 وأذونات الإغلاق والدمج والمرحلة التالية مطلوبة.
+
+Favorites تملك المفضلة، وReports تملك البلاغ ومرفقه ومراجعته، وNotifications تملك نية الإشعار وتسليمه. أي استفادة لاحقة من هذه البيانات تكون بعقود صريحة؛ لم تنفذ Analytics أو إحصاءات P08 أو إعادة تصميم عامة للأحداث. حدود البريد والاحتفاظ والاستضافة في [دليل التشغيل](../../../backend/P07_OPERATIONS.md).

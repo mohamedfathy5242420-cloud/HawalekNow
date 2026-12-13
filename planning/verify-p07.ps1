@@ -9,7 +9,11 @@ function Field-P07($text, $name, $prefix = '') {
     $values[0].Groups[1].Value
 }
 $state = Read-P07 'docs/CURRENT_STATE.md'
-foreach ($pair in @(@('Phase','P07'),@('ExecutionAuthorization','D031'),@('ExecutionMode','Phase'),@('BaseMain','311ede1190fcb5d3517bcf98a8697f64408a928b'),@('UserApproval','Pending'),@('ReviewStatus','Pending'),@('V4','Pending'),@('P08Status','NotStarted'),@('P08Handoff','Draft'))) {
+$accepted = $state -match '(?m)^- AcceptanceDecision: D032\r?$'
+$approval = if ($accepted) { 'Approved' } else { 'Pending' }
+$handoffStatus = if ($accepted) { Field-P07 $state 'P08Handoff' '- ' } else { 'Draft' }
+Require-P07 ($handoffStatus -in @('Draft','Ready')) 'Invalid P08 handoff.'
+foreach ($pair in @(@('Phase','P07'),@('ExecutionAuthorization','D031'),@('ExecutionMode','Phase'),@('BaseMain','311ede1190fcb5d3517bcf98a8697f64408a928b'),@('UserApproval',$approval),@('ReviewStatus',$approval),@('V4',$approval),@('P08Status','NotStarted'),@('P08Handoff',$handoffStatus))) {
     Require-P07 ((Field-P07 $state $pair[0] '- ') -eq $pair[1]) ('Invalid P07 state: ' + $pair[0])
 }
 $decision = [regex]::Match((Read-P07 'docs/DECISIONS.md'), '(?ms)^## D031 .*?(?=^## |\z)').Value
@@ -17,7 +21,7 @@ foreach ($field in @('Status: Approved','AuthorizedPhase: P07','MergeAuthorizati
 $step = Field-P07 $state 'Step' '- '
 Require-P07 ($step -match '^P07-S0[1-6]$') 'Unauthorized P07 step.'
 $status = Field-P07 $state 'Status' '- '
-Require-P07 ($status -in @('InProgress','InReview')) 'P07 cannot close without human acceptance.'
+Require-P07 ($status -in @('InProgress','InReview') -or ($accepted -and $status -eq 'Done')) 'P07 cannot close without human acceptance.'
 $number = [int]$step.Substring(5)
 Require-P07 ((Field-P07 $state 'ActiveStepFile' '- ') -eq ('planning/phase-07/steps/S{0:d2}.md' -f $number)) 'P07 active file mismatch.'
 $record = Read-P07 'planning/phase-07/verification.json' | ConvertFrom-Json
@@ -37,8 +41,8 @@ for ($i=1; $i -le 6; $i++) {
     $path = 'planning/phase-07/steps/S{0:d2}.md' -f $i
     if ($i -gt $number) { Require-P07 (-not (Test-Path (Join-Path $Root $path))) 'Future P07 step started early.'; continue }
     $text = Read-P07 $path
-    foreach ($field in @('Phase: P07','Authorization: D031','UserApproval: Pending','ReviewStatus: Pending','V4: Pending')) { Require-P07 ($text.Contains($field)) ('Invalid step: '+$field) }
-    if ($i -lt $number -or $status -eq 'InReview') {
+    foreach ($field in @('Phase: P07','Authorization: D031',('UserApproval: '+$approval),('ReviewStatus: '+$approval),('V4: '+$approval))) { Require-P07 ($text.Contains($field)) ('Invalid step: '+$field) }
+    if ($i -lt $number -or $status -eq 'InReview' -or $accepted) {
         Require-P07 ((Field-P07 $text 'ExecutionStatus') -eq 'Verified' -and (Field-P07 $text 'VerificationStatus') -eq 'Passed') 'P07 predecessor must be technically verified.'
         $id = 'S{0:d2}' -f $i
         $entries = @($record.steps | Where-Object id -eq $id)
@@ -55,7 +59,7 @@ for ($i=1; $i -le 6; $i++) {
         }
     }
 }
-if ($status -eq 'InReview') {
+if ($status -eq 'InReview' -or $accepted) {
     Require-P07 ($number -eq 6 -and $record.phaseStatus -eq 'InReview' -and $record.steps.Count -eq 6) 'P07 review requires all six steps.'
     Require-P07 ($record.personalReview -eq 'Deferred' -and $record.teaching -eq 'Deferred' -and $record.humanLearning -eq 'Pending') 'Human reviews cannot be invented.'
     Require-P07 ($record.pr.state -eq 'open' -and $record.pr.draft -and -not $record.pr.merged -and $record.pr.base -eq 'main' -and $record.pr.number -gt 0 -and $record.pr.url -match '^https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/\d+$') 'P07 delivery requires an actual open Draft PR.'
@@ -83,9 +87,11 @@ if ($status -eq 'InReview') {
     }
     Require-P07 ($record.finalHeadVerification.status -eq 'RequiredAfterDocumentationCommit' -and $record.finalHeadVerification.evidence -eq ($record.pr.url + '/checks')) 'P07 must distinguish the source snapshot from final-head verification.'
     $handoff = Read-P07 'planning/phase-07/handoffs/S06-to-P08.md'
-    foreach ($pair in @(@('Status','Draft'),@('P08Status','NotStarted'),@('P08Authorization','NotAuthorized'),@('TransitionGate','Pending'),@('UserApproval','Pending'),@('V4','Pending'),@('EducationalWalkthrough','Deferred'),@('HumanLearningReview','Pending'))) {
+    $transition = if ($accepted -and $handoffStatus -eq 'Ready') { 'Passed' } else { 'Pending' }
+    foreach ($pair in @(@('Status',$handoffStatus),@('P08Status','NotStarted'),@('P08Authorization','NotAuthorized'),@('TransitionGate',$transition),@('UserApproval',$approval),@('V4',$approval),@('EducationalWalkthrough','Deferred'),@('HumanLearningReview','Pending'))) {
         Require-P07 ((Field-P07 $handoff $pair[0]) -eq $pair[1]) 'P07-to-P08 handoff cannot claim unauthorized progress.'
     }
 }
+if ($accepted) { & (Join-Path $PSScriptRoot 'verify-p07-closure.ps1') -Root $Root }
 Require-P07 (-not (Test-Path (Join-Path $Root 'planning/phase-08'))) 'P08 execution remains unauthorized.'
-Write-Output "PASS: D031 P07 $step $status; prior steps verified; user approval/V4 Pending; P08 Draft/NotStarted. Recorded evidence only."
+Write-Output "PASS: D031 P07 $step $status; prior steps verified; user approval/V4 $approval; P08 $handoffStatus/NotStarted. Recorded evidence only."
