@@ -67,6 +67,8 @@ public static class IdentityAuthentication
     public static void WriteCookies(HttpResponse response, SessionCredentials credentials)
     {
         response.Headers.CacheControl = "no-store";
+        if (response.HttpContext.Request.Cookies.ContainsKey(HawalekNow.Api.Shared.Security.BrowserSecurity.AnalyticsCookie))
+            response.Cookies.Delete(HawalekNow.Api.Shared.Security.BrowserSecurity.AnalyticsCookie, Options(null));
         response.Cookies.Append(AccessCookie, credentials.AccessToken, Options(credentials.AccessExpiresAt));
         response.Cookies.Append(RefreshCookie, credentials.RefreshToken, Options(credentials.RefreshExpiresAt));
     }

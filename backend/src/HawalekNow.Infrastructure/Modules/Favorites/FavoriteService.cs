@@ -4,6 +4,7 @@ using HawalekNow.Application.Modules.Catalog.Contracts;
 using HawalekNow.Application.Modules.Favorites.Abstractions;
 using HawalekNow.Application.Modules.Favorites.Models;
 using HawalekNow.Application.Modules.Identity.Contracts;
+using HawalekNow.Application.Modules.Analytics.Contracts;
 using HawalekNow.Application.Shared.Results;
 using HawalekNow.Domain.Modules.Favorites;
 using HawalekNow.Infrastructure.Shared.Persistence;
@@ -12,7 +13,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HawalekNow.Infrastructure.Modules.Favorites;
 
-public sealed class FavoriteService(HawalekDbContext context, IAccountAccess accounts, IProductInteractions products, IStoreInteractions stores, TimeProvider clock) : IFavoriteService
+public sealed class FavoriteService(HawalekDbContext context, IAccountAccess accounts, IProductInteractions products, IStoreInteractions stores,
+    TimeProvider clock, IAnalyticsFavoriteCapture analytics) : IFavoriteService
 {
     public async Task<Result> SetProductAsync(Guid actorId, Guid targetId, bool saved, CancellationToken cancellationToken)
     {
@@ -27,9 +29,11 @@ public sealed class FavoriteService(HawalekDbContext context, IAccountAccess acc
             var existing = await context.Set<ProductFavorite>().SingleOrDefaultAsync(value => value.OwnerId == actorId && value.TargetId == targetId, cancellationToken);
             if (saved && existing is null)
             {
-                if (await products.PublicAsync(targetId, cancellationToken) is null)
+                var target = await products.PublicAsync(targetId, cancellationToken);
+                if (target is null)
                     return Result.Failure(new(ErrorKind.NotFound));
                 context.Add(ProductFavorite.Create(actorId, targetId, clock.GetUtcNow()));
+                await analytics.SaveInsideTransactionAsync(actorId, targetId, "Product", target.StoreId, cancellationToken);
             }
             else if (!saved && existing is not null)
                 context.Remove(existing);
@@ -80,9 +84,11 @@ public sealed class FavoriteService(HawalekDbContext context, IAccountAccess acc
             var existing = await context.Set<StoreFavorite>().SingleOrDefaultAsync(value => value.OwnerId == actorId && value.TargetId == targetId, cancellationToken);
             if (saved && existing is null)
             {
-                if (await stores.PublicAsync(targetId, cancellationToken) is null)
+                var target = await stores.PublicAsync(targetId, cancellationToken);
+                if (target is null)
                     return Result.Failure(new(ErrorKind.NotFound));
                 context.Add(StoreFavorite.Create(actorId, targetId, clock.GetUtcNow()));
+                await analytics.SaveInsideTransactionAsync(actorId, targetId, "Store", target.StoreId, cancellationToken);
             }
             else if (!saved && existing is not null)
                 context.Remove(existing);

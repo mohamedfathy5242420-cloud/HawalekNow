@@ -34,7 +34,7 @@ function Reject-P07($name, $path, [scriptblock]$change) {
     $script:rejections++
 }
 Check-P07Fixture
-foreach ($pair in @(@('UserApproval: Pending','UserApproval: Approved'),@('ReviewStatus: Pending','ReviewStatus: Approved'),@('V4: Pending','V4: Approved'),@('P08Status: NotStarted','P08Status: InProgress'),@('P08Handoff: Draft','P08Handoff: Ready'),@('ExecutionAuthorization: D031','ExecutionAuthorization: D030'),@('Phase: P0[78]','Phase: P08'))) {
+foreach ($pair in @(@('UserApproval: Pending','UserApproval: Approved'),@('ReviewStatus: Pending','ReviewStatus: Approved'),@('V4: Pending','V4: Approved'),@('P08Status: NotStarted','P08Status: InProgress'),@('P08Handoff: Draft','P08Handoff: Ready'),@('ExecutionAuthorization: D031','ExecutionAuthorization: D030'),@('Phase: P07','Phase: P08'))) {
     $before=$pair[0];$after=$pair[1]
     Reject-P07 $before 'docs/CURRENT_STATE.md' { param($text) $text.Replace('- '+$before,'- '+$after) }
 }

@@ -23,6 +23,60 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("HawalekNow.Domain.Modules.Analytics.AnalyticsEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ActorKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(64)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.Property<bool>("Anonymous")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Counted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("OccurredAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TargetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("TargetKind")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorKey", "RequestId")
+                        .IsUnique();
+
+                    b.HasIndex("ActorKey", "TargetKind", "TargetId", "Kind", "OccurredAt");
+
+                    b.HasIndex("StoreId", "TargetKind", "TargetId", "Kind", "Counted");
+
+                    b.ToTable("Events", "analytics", t =>
+                        {
+                            t.HasCheckConstraint("CK_Analytics_Kind", "[Kind] BETWEEN 1 AND 7");
+
+                            t.HasCheckConstraint("CK_Analytics_Target", "([TargetKind]=1 AND [Kind] IN (1,2,4,5,6)) OR ([TargetKind]=2 AND [Kind] IN (3,4,5,7))");
+                        });
+                });
+
             modelBuilder.Entity("HawalekNow.Domain.Modules.Catalog.Activity", b =>
                 {
                     b.Property<Guid>("Id")

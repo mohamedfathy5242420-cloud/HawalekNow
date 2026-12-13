@@ -1,5 +1,7 @@
 # Git workflow في HawalekNow
 
+يجري تنفيذ P08 كاملة وفق D033 على codex/p08-implement-analytics-audit-and-processing-reliability من main المتحقق منها3ee2bae. التسليم المستهدف Draft PR واحدة/InReview مع UserApproval وReviewStatus وV4 Pending وتسليم P09 Draft/NotStarted. [التصميم](../planning/phase-08/DESIGN.md). لا اعتماد أوReady أوMerge أوP09؛ الأذونات الأقدم أدناه تاريخية في نطاقها.
+
 D031 يأذن بتنفيذ P07 من main311ede1 على codex/p07-implement-favorites-reports-and-merchant-notifications، مع Commit/Push وDraft PR واحدة وCI الرأس النهائي. لا Ready أوMerge أوP08. الأذونات الأقدم تاريخية. [التصميم](../planning/phase-07/DESIGN.md).
 
 D030 يجيز إغلاق D029 وCommit/Push على نفس فرع PR14 ثم Ready/Squash بعد CI رأس الإغلاق وفحص الحماية والمراجعات والـthreads دون bypass أو force. تحدث main باستخدام ff-only، ويسجل إيصال الدمج بعد CI بحدث push على نفس SHA، على فرع الصيانة المحفوظ فقط. لا Commit مباشر على main أو حذف فروع أو بدء P07. [سجل الإغلاق](maintenance/dotnet10-security/CLOSURE.md). الأذونات الأقدم تاريخية.

@@ -1,5 +1,7 @@
 # HawalekNow — حوالك ناو
 
+يجري تنفيذ P08 كاملة وفق D033 على codex/p08-implement-analytics-audit-and-processing-reliability من main المتحقق منها3ee2bae. التسليم المستهدف Draft PR واحدة/InReview مع UserApproval وReviewStatus وV4 Pending وتسليم P09 Draft/NotStarted. [التصميم](planning/phase-08/DESIGN.md). لا اعتماد أوReady أوMerge أوP09؛ الأذونات الأقدم أدناه تاريخية في نطاقها.
+
 P07 **Done/Approved تقنيًا وفق D032**؛ [الإغلاق](planning/phase-07/CLOSURE.md) نجح على الرأس المراجع وينتظر CI Commit الإغلاق وReady/Squash لـPR15. الدمج وما بعده Pending، وتسليم P08 Draft حتى بوابته وP08 NotStarted وغير مأذونة. الفقرات الأقدم تاريخية.
 
 قبول D032 بتاريخ 2026-12-13: P07 Approved تقنيًا عند `5e3adfb3203368379a61f22e9f6c10629fddc329`؛ إغلاقها وReady/Squash لـPR15 مأذونان بعد فحوص الإغلاق وCI رأسها. تسليم P08 Draft حتى نجاح بوابة ما بعد الدمج، وP08 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ البريد Mailpit للتطوير فقط، لا exactly-once، والاحتفاظ النهائي قرار مستقل. الإيصال الفعلي يسجل على فرع P07 المحفوظ دون Commit مباشر على main. الفقرات الأقدم تاريخية. [سجل الإغلاق](planning/phase-07/CLOSURE.md).
