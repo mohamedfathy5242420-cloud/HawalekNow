@@ -142,7 +142,7 @@ public sealed class MerchantReviewService(HawalekDbContext context, IAccountAcce
             return Failure<MerchantPage<MerchantAuditDto>>(ErrorKind.Forbidden);
         if (id == Guid.Empty || !MerchantReviewInput.Page(page, pageSize))
             return Failure<MerchantPage<MerchantAuditDto>>(ErrorKind.Validation);
-        var rows = await context.Set<AuditEntry>().AsNoTracking().Where(item => item.TargetKind == "MerchantAccount" && item.TargetId == id).OrderByDescending(item => item.OccurredAt).ThenBy(item => item.Id).Skip((page - 1) * pageSize).Take(pageSize + 1).Select(item => new MerchantAuditDto(item.Id, item.ActorId, item.Operation, item.TargetId, item.Reason, item.OccurredAt, item.PreviousState, item.CurrentState)).ToListAsync(cancellationToken);
+        var rows = await context.Set<AuditEntry>().AsNoTracking().Where(item => item.TargetKind == "MerchantAccount" && item.TargetId == id).OrderByDescending(item => item.OccurredAt).ThenBy(item => item.Id).Skip((page - 1) * pageSize).Take(pageSize + 1).Select(item => new MerchantAuditDto(item.Id, item.ActorId, item.Operation, item.TargetId, item.Reason, item.OccurredAt, item.PreviousState, item.CurrentState, HawalekNow.Infrastructure.Shared.Auditing.AuditService.ReadValues(item.PreviousValues), HawalekNow.Infrastructure.Shared.Auditing.AuditService.ReadValues(item.CurrentValues))).ToListAsync(cancellationToken);
         return Result<MerchantPage<MerchantAuditDto>>.Success(new(rows.Take(pageSize).ToImmutableArray(), page, pageSize, rows.Count > pageSize));
     }
 

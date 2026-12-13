@@ -13,6 +13,7 @@ public static class LocationRegistration
         services.AddScoped<LocationStateLock>();
         services.AddScoped<ILocationSearchSource, LocationSearchSource>();
         services.AddScoped<ILocationAdministration, LocationAdministration>();
+        services.AddSingleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, LocationAuditChanges>();
         services.AddScoped<LocationQueries>();
         services.AddScoped<ILocationQueries, CachedLocationQueries>();
         services.AddReferenceOptionsCache();

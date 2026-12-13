@@ -761,7 +761,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S01 Domain Events
 
-- Status: NotStarted؛ تسليم P07 Draft؛ لا إذن تنفيذ P08.
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
+
 
 - الاعتمادات السابقة: [P07-S06](#p07-s06) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: أحداث داخلية واضحة دون ربط Domain بالخدمات الخارجية.
@@ -773,6 +774,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S02 Transactional Outbox
 
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
+
 - الاعتمادات السابقة: [P08-S01](#p08-s01).
 - المخرج المطلوب: OutboxMessages محفوظة مع نفس Transaction.
 - بوابة التحقق: V3 rollback وduplicate processing.
@@ -783,6 +786,9 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S03 Hangfire processing
 
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
+
+
 - الاعتمادات السابقة: [P08-S02](#p08-s02).
 - المخرج المطلوب: Worker idempotent وRetry وDead-letter handling عملي.
 - بوابة التحقق: V3 restart وfailure recovery.
@@ -792,6 +798,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p08-s04"></a>
 
 ### P08-S04 Audit Service وInterceptor
+
+- Status: InProgress؛ ExecutionStatus: Implemented؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
 
 - الاعتمادات السابقة: [P08-S03](#p08-s03).
 - المخرج المطلوب: سجل معنى العملية والقيم قبل وبعد دون أسرار.

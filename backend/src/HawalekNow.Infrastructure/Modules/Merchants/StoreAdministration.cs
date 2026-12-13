@@ -103,7 +103,7 @@ public sealed class StoreAdministration(HawalekDbContext context, MerchantStoreA
         if (id == Guid.Empty || !MerchantReviewInput.Page(page, pageSize))
             return Fail<MerchantPage<MerchantAuditDto>>(ErrorKind.Validation);
         var kind = branch ? "MerchantBranch" : "Store";
-        var rows = await context.Set<AuditEntry>().AsNoTracking().Where(value => value.TargetKind == kind && value.TargetId == id).OrderByDescending(value => value.OccurredAt).ThenBy(value => value.Id).Skip((page - 1) * pageSize).Take(pageSize + 1).Select(value => new MerchantAuditDto(value.Id, value.ActorId, value.Operation, value.TargetId, value.Reason, value.OccurredAt, value.PreviousState, value.CurrentState)).ToArrayAsync(cancellationToken);
+        var rows = await context.Set<AuditEntry>().AsNoTracking().Where(value => value.TargetKind == kind && value.TargetId == id).OrderByDescending(value => value.OccurredAt).ThenBy(value => value.Id).Skip((page - 1) * pageSize).Take(pageSize + 1).Select(value => new MerchantAuditDto(value.Id, value.ActorId, value.Operation, value.TargetId, value.Reason, value.OccurredAt, value.PreviousState, value.CurrentState, HawalekNow.Infrastructure.Shared.Auditing.AuditService.ReadValues(value.PreviousValues), HawalekNow.Infrastructure.Shared.Auditing.AuditService.ReadValues(value.CurrentValues))).ToArrayAsync(cancellationToken);
         return Result<MerchantPage<MerchantAuditDto>>.Success(new(rows.Take(pageSize).ToImmutableArray(), page, pageSize, rows.Length > pageSize));
     }
 

@@ -10,7 +10,7 @@ foreach ($path in $paths) {
 }
 # Preserve all 39 original rejection cases against the actual pre-acceptance
 # snapshot. D032 is exercised separately by the closure fixture suite.
-if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D032\r?$') {
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- (AcceptanceDecision: D032|Phase: P08)\r?$') {
     foreach ($pair in @(@('state','docs/CURRENT_STATE.md'),@('handoff','planning/phase-07/handoffs/S06-to-P08.md'))) {
         $snapshot = Join-Path $Root ('planning/phase-07/pre-acceptance/' + $pair[0] + '.txt')
         Copy-Item -LiteralPath $snapshot -Destination (Join-Path $fixture $pair[1])
@@ -34,7 +34,7 @@ function Reject-P07($name, $path, [scriptblock]$change) {
     $script:rejections++
 }
 Check-P07Fixture
-foreach ($pair in @(@('UserApproval: Pending','UserApproval: Approved'),@('ReviewStatus: Pending','ReviewStatus: Approved'),@('V4: Pending','V4: Approved'),@('P08Status: NotStarted','P08Status: InProgress'),@('P08Handoff: Draft','P08Handoff: Ready'),@('ExecutionAuthorization: D031','ExecutionAuthorization: D030'),@('Phase: P07','Phase: P08'))) {
+foreach ($pair in @(@('UserApproval: Pending','UserApproval: Approved'),@('ReviewStatus: Pending','ReviewStatus: Approved'),@('V4: Pending','V4: Approved'),@('P08Status: NotStarted','P08Status: InProgress'),@('P08Handoff: Draft','P08Handoff: Ready'),@('ExecutionAuthorization: D031','ExecutionAuthorization: D030'),@('Phase: P0[78]','Phase: P08'))) {
     $before=$pair[0];$after=$pair[1]
     Reject-P07 $before 'docs/CURRENT_STATE.md' { param($text) $text.Replace('- '+$before,'- '+$after) }
 }

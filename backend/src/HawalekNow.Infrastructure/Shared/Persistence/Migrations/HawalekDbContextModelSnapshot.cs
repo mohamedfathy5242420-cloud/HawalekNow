@@ -1259,6 +1259,9 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                         .HasMaxLength(40)
                         .HasColumnType("nvarchar(40)");
 
+                    b.Property<string>("CurrentValues")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTimeOffset>("OccurredAt")
                         .HasColumnType("datetimeoffset");
 
@@ -1270,6 +1273,9 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                     b.Property<string>("PreviousState")
                         .HasMaxLength(40)
                         .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("PreviousValues")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Reason")
                         .HasMaxLength(1000)

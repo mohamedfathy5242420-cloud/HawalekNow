@@ -12,8 +12,16 @@ public sealed class AuditEntry
     public DateTimeOffset OccurredAt { get; private set; }
     public string? PreviousState { get; private set; }
     public string? CurrentState { get; private set; }
+    public string? PreviousValues { get; private set; }
+    public string? CurrentValues { get; private set; }
 
     private AuditEntry() { }
+
+    public void AttachApprovedValues(string previousValues, string currentValues)
+    {
+        PreviousValues = previousValues;
+        CurrentValues = currentValues;
+    }
 
     public static AuditEntry Record(Guid actorId, string operation, string targetKind, Guid targetId, string? reason,
         DateTimeOffset occurredAt, string? previousState = null, string? currentState = null)

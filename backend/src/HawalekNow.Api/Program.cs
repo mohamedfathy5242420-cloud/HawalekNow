@@ -96,6 +96,12 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.Use(async (context, next) =>
 {
+    if (context.User.IsInRole("Admin") && Guid.TryParseExact(context.User.FindFirst("sub")?.Value, "N", out var actor))
+        context.RequestServices.GetRequiredService<HawalekNow.Application.Shared.Auditing.AuditContext>().InitializeAdmin(actor);
+    await next(context);
+});
+app.Use(async (context, next) =>
+{
     if (context.Request.Path.StartsWithSegments("/api/v1/identity") || context.User.Identity?.IsAuthenticated == true)
         context.Response.Headers.CacheControl = "no-store";
     await next(context);

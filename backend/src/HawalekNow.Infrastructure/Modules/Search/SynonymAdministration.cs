@@ -42,6 +42,7 @@ public static class SearchRegistration
     public static IServiceCollection AddSearchReferenceData(this IServiceCollection services)
     {
         services.AddScoped<ISynonymAdministration, SynonymAdministration>();
+        services.AddSingleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, SearchAuditChanges>();
         services.AddScoped<SearchProjection>();
         services.AddScoped<SearchMatcher>();
         services.AddScoped<ISearchService, SearchService>();

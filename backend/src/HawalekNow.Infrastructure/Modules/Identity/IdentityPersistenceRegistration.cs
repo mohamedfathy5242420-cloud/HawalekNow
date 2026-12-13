@@ -14,6 +14,7 @@ public static class IdentityPersistenceRegistration
     public static IServiceCollection AddIdentityPersistence(this IServiceCollection services)
     {
         services.AddScoped<IAccountSearchAccess, AccountSearchAccess>();
+        services.AddSingleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, AccountAuditChanges>();
         services.AddSingleton<HawalekNow.Infrastructure.Shared.Messaging.IOutboxChangeSource, AccountSearchChanges>();
         services.AddIdentityCore<ApplicationUser>(options =>
         {

@@ -52,6 +52,7 @@ public static class MerchantRegistration
 {
     public static IServiceCollection AddMerchantAccounts(this IServiceCollection services) => services.AddOutboxPersistence()
         .AddScoped<IMerchantAccounts>(provider => new MerchantAccounts(provider.GetRequiredService<HawalekDbContext>(), () => provider.GetRequiredService<LogoDeletionIntents>(), () => provider.GetRequiredService<IProductAccountFiles>()))
+        .AddSingleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, MerchantAuditChanges>()
         .AddScoped<LogoDeletionIntents>()
         .AddScoped<IMerchantReviewService, MerchantReviewService>();
 

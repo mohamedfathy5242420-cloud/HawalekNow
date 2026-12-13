@@ -7,6 +7,11 @@
 Status: Approved
 ApprovalDate: 2026-12-13
 ExecutionMode: Phase
+AuthorizedPhase: P08
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P09Execution: NotAuthorized
+BaseMain: 3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22
 
 إذن مستقل لتنفيذ P08-S01–S09 بالتتابع بعد التحقق التقني وفق D012، مع الكود والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظار CI رأسها النهائي. لا اعتماد مخرجات P08 أوReady أوMerge أوتنفيذ P09. UserApproval وReviewStatus وV4 Pending؛ P09 Draft/NotStarted. الشرح والتجربة الشخصية Deferred وLearning البشرية Pending. [التصميم](../planning/phase-08/DESIGN.md) يحفظ العقود والمعاملات والقياس والخصوصية والتعافي. المنع في D032 وما قبلها تاريخي قبل هذا الإذن. تحفظ حدود البريد والاحتفاظ وملفات المستخدم والجدول والفروع دون تغيير.
 ## D032 قبول P07 تقنيًا وإغلاقها ودمج PR15 فقط

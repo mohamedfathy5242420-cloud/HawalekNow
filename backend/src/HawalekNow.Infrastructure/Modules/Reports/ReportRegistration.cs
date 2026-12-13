@@ -7,6 +7,7 @@ namespace HawalekNow.Infrastructure.Modules.Reports;
 public static class ReportRegistration
 {
     public static IServiceCollection AddReports(this IServiceCollection services) => services
+        .AddSingleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, ReportAuditChanges>()
         .AddScoped<IReportService, ReportService>()
         .AddScoped<IReportReviewService, ReportReviewService>()
         .AddScoped<IStoredImageReferences, ReportAttachmentReferences>();
