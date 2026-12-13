@@ -1,4 +1,4 @@
-param([string]$Root = (Split-Path $PSScriptRoot -Parent), [string]$StatePath = 'docs/CURRENT_STATE.md')
+param([string]$Root = (Split-Path $PSScriptRoot -Parent), [string]$StatePath = 'docs/CURRENT_STATE.md', [switch]$AllowAuthorizedP07)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 function Read-Closure($path) { Get-Content -LiteralPath (Join-Path $Root $path) -Raw }
@@ -116,5 +116,9 @@ if ($gate -eq 'Passed') {
     Successful-ClosureDocker $merge $merge.mergeSha
 } else { Expect-Closure $handoff 'Status' 'Draft' }
 $future = Join-Path $Root 'planning/phase-07'
-Require-Closure (-not (Test-Path $future) -or @(Get-ChildItem $future -File -Recurse).Count -eq 0) 'P07 execution remains unauthorized.'
-Write-Output "PASS: D028 explicit technical acceptance; closure status verified as recorded, handoff gate=$gate; personal/teaching Deferred and human Learning Pending; no P07 execution."
+if ($AllowAuthorizedP07) {
+    $authorization = [regex]::Match((Read-Closure 'docs/DECISIONS.md'), '(?ms)^## D031 .*?(?=^## |\z)').Value
+    Require-Closure ($gate -eq 'Passed' -and $authorization.Contains('AuthorizedPhase: P07') -and $authorization.Contains('Status: Approved')) 'P07 needs Ready P06 and explicit D031.'
+}
+Require-Closure ($AllowAuthorizedP07 -or -not (Test-Path $future) -or @(Get-ChildItem $future -File -Recurse).Count -eq 0) 'P07 execution remains unauthorized.'
+Write-Output "PASS: historical D028 acceptance and P06 closure verified as recorded; handoff gate=$gate; personal/teaching Deferred and human Learning Pending; explicit P07 exception=$AllowAuthorizedP07."

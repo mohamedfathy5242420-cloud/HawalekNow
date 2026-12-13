@@ -2,6 +2,52 @@
 
 آخر تحديث: 2026-12-12
 
+## D032 قبول P07 تقنيًا وإغلاقها ودمج PR15 فقط
+
+Status: Approved
+ApprovalDate: 2026-12-13
+ReviewedHead: 5e3adfb3203368379a61f22e9f6c10629fddc329
+AcceptanceBasis: ExplicitTechnicalEvidence
+PhaseUserApproval: Approved
+ClosureAuthorization: Approved
+MergeAuthorization: Approved
+MergeMethod: Squash
+P08Execution: NotAuthorized
+P08Handoff: ConditionalOnPostMergeGate
+ProductionCertification: NotGranted
+MailVerification: DevelopmentMailpitOnly
+ProductionMail: NotVerified
+ExternalEmailGuarantee: NotExactlyOnce
+ReportRetentionPolicy: SeparateDecisionPending
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+HumanLearningReview: Pending
+
+اعتمد المستخدم P07 قبولًا تقنيًا صريحًا بناءً على التنفيذ وأدلة التحقق عند الرأس أعلاه، ويشمل مفضلة المنتجات والمتاجر، وبلاغ المنتج ونقطة الاستلام، والمرفق الخاص، ومراجعة الإدارة، وإشعار التاجر عبر Outbox. V4 Approved هنا قبول المرحلة بالأدلة، وليس تنفيذ التجربة الشخصية أو الشرح أو مراجعة Learning البشرية أو اعتماد إنتاج شامل.
+
+يسمح الإذن بفحوص إغلاق جديدة وCommit/Push لوثائق وفاحصات الإغلاق اللازمة فقط على فرع PR15 نفسه، ثم Ready وSquash Merge بعد نجاح CI على رأس الإغلاق وفحص الحماية والمراجعات والـthreads والتعارضات وقابلية الدمج مباشرة. لا admin bypass أو force push أو تغيير Branch Protection، ولا تعديل Business أو الحزم أو SDK أو Migrations أو HTTP/Validation/ProblemDetails أو assertions/timeouts لتجاوز فشل.
+
+تحدث main باستخدام fast-forward فقط إلى SHA الدمج، وتُثبت فحوص ما بعد الدمج وCI main على SHA نفسها. يصبح تسليم P08 Ready بعد نجاح بوابة ما بعد الدمج فقط؛ P08 NotStarted وغير مأذونة ولا تنشأ ملفات تنفيذها. يسجل إيصال الواقعة على فرع P07 المحفوظ بعد التحقق، دون Commit مباشر على main أو إعادة كتابة التاريخ. [سجل الإغلاق](../planning/phase-07/CLOSURE.md) يفصل القبول عن الدمج المستقبلي، ويحفظ [المراجعة السابقة](../planning/phase-07/REVIEW_BEFORE_D032.md) والأدلة والمحاولات الفاشلة.
+
+البريد متحقق على Mailpit للتطوير فقط؛ ربط الإنتاج غير متحقق. احتمال تكرار البريد الخارجي عند فقد الإقرار قائم، دون exactly-once. الاحتفاظ النهائي بالبلاغات بعد حذف الهدف قرار مستقل. التجربة والشرح Deferred وLearning البشرية Pending، ولا تسجل أي منها كعمل منفذ. تحفظ Word وSeed وتراخيصها والبيانات والـvolumes والخدمات والفروع والجدول دون تعديل أو staging؛ لا ترحيل لقاعدة التطبيق الأصلية أو تثبيت SDK عام أو تغيير PATH أو إعدادات الجهاز.
+
+## D031 إذن تنفيذ P07 كاملة حتى Draft PR
+
+Status: Approved
+ApprovalDate: 2026-12-12
+ExecutionMode: Phase
+AuthorizedPhase: P07
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P08Execution: NotAuthorized
+BaseMain: 311ede1190fcb5d3517bcf98a8697f64408a928b
+PredecessorAcceptance: D028,D030
+
+أذن المستخدم بتنفيذ S01–S06 بالتتابع بعد نجاح التحقق التقني وفق D012، مع الكود والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظار CI الرأس النهائي. عقد Validation وProblemDetails الحالي محفوظ. المفضلة للعميل المؤكد وبلاغ المنتج ونقطة الاستلام والمراجعة اليدوية والصورة الخاصة وإشعار التاجر عبر Outbox/Hangfire داخل حدود الوحدات؛ لا إخفاء تلقائي أوAdmin Module أوP08.
+
+قرئت الإيصالات على الفروع المحفوظة قبل الانتقال. أكد GitHub PR14 Merged/Closed وmain311ede1 وCI push48963084180 Success. [التصميم](../planning/phase-07/DESIGN.md) يسجل ملكية البيانات والصلاحيات والخصوصية والمعاملات والحذف وحدود تسليم البريد. الإذن مستقل؛ عبارات منع P07 في القرارات الأقدم تاريخية. النهاية P07 InReview واعتماد المستخدم وV4 Pending وتسليم P08 Draft/NotStarted، دونReady أوMerge. التجربة الشخصية والشرح التعليمي Deferred وLearning البشرية Pending؛ تحفظ الفروع وWord وSeed والتراخيص والخدمات والـvolumes والبيانات وTARGET_SCHEDULE دون تعديل أوstaging. تستخدم SDK405 وRuntime16 معزولتين أوCI؛ قواعد اختبار فقط ولا تغييرPATH العام.
+
 ## D030 قبول D029 تقنيًا وإغلاقها ودمج PR14 فقط
 
 Status: Approved

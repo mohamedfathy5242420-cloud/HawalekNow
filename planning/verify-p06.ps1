@@ -1,4 +1,4 @@
-param([string]$Root = (Split-Path $PSScriptRoot -Parent))
+param([string]$Root = (Split-Path $PSScriptRoot -Parent), [string]$StatePath = 'docs/CURRENT_STATE.md', [switch]$AllowAuthorizedP07)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 function Read-P06([string]$path) { Get-Content -LiteralPath (Join-Path $Root $path) -Raw }
@@ -10,7 +10,7 @@ function Field-P06([string]$text, [string]$name, [string]$prefix = '') {
 }
 function Expect-P06($text, $name, $expected, $prefix = '') { Require-P06 ((Field-P06 $text $name $prefix) -eq $expected) "Invalid P06 $name" }
 & (Join-Path $PSScriptRoot 'verify-p06-predecessor.ps1') -Root $Root
-$state = Read-P06 'docs/CURRENT_STATE.md'
+$state = Read-P06 $StatePath
 $accepted = $state -match '(?m)^- AcceptanceDecision: D028\r?$'
 $approval = if ($accepted) { 'Approved' } else { 'Pending' }
 $nextHandoff = if ($accepted) { Field-P06 $state 'P07Handoff' '- ' } else { 'Draft' }
@@ -97,7 +97,11 @@ if ($status -in @('InReview','Done')) {
         foreach ($entry in @(@('Status', $status), @('UserApproval', $approval), @('ReviewStatus', $approval), @('V4', $approval))) { Expect-P06 $review $entry[0] $entry[1] }
     }
 }
-if ($accepted) { & (Join-Path $PSScriptRoot 'verify-p06-closure.ps1') -Root $Root }
+if ($accepted) { & (Join-Path $PSScriptRoot 'verify-p06-closure.ps1') -Root $Root -StatePath $StatePath -AllowAuthorizedP07:$AllowAuthorizedP07 }
 $future = Join-Path $Root 'planning/phase-07'
-Require-P06 (-not (Test-Path -LiteralPath $future) -or @(Get-ChildItem -LiteralPath $future -File -Recurse).Count -eq 0) 'P07 implementation is not authorized.'
-Write-Output "PASS: D027; $current $status; sequential technical gates; human phase approval/V4=$approval; P07 $nextHandoff/NotStarted. Recorded evidence only."
+if ($AllowAuthorizedP07) {
+    $authorization = [regex]::Match((Read-P06 'docs/DECISIONS.md'), '(?ms)^## D031 .*?(?=^## |\z)').Value
+    Require-P06 ($accepted -and $nextHandoff -eq 'Ready' -and $authorization.Contains('AuthorizedPhase: P07') -and $authorization.Contains('Status: Approved')) 'Explicit P07 authorization and accepted Ready P06 required.'
+}
+Require-P06 ($AllowAuthorizedP07 -or -not (Test-Path -LiteralPath $future) -or @(Get-ChildItem -LiteralPath $future -File -Recurse).Count -eq 0) 'P07 implementation is not authorized.'
+Write-Output "PASS: historical D027; $current $status; sequential technical gates; human phase approval/V4=$approval; captured P07 $nextHandoff/NotStarted; separate D031 exception=$AllowAuthorizedP07. Recorded evidence only."

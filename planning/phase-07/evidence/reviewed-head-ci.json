@@ -1,0 +1,365 @@
+{
+  "headSha": "5e3adfb3203368379a61f22e9f6c10629fddc329",
+  "id": 49001587388,
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49001587388",
+  "attempt": 1,
+  "jobs": [
+    {
+      "id": 150719455550,
+      "name": "Restore, build, tests and format",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49001587388/job/150719455550",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T17:06:09Z",
+          "completed_at": "2026-12-12T17:06:11Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T17:06:11Z",
+          "completed_at": "2026-12-12T17:06:16Z"
+        },
+        {
+          "name": "Read the pinned SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T17:06:16Z",
+          "completed_at": "2026-12-12T17:06:17Z"
+        },
+        {
+          "name": "Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T17:06:17Z",
+          "completed_at": "2026-12-12T17:06:23Z"
+        },
+        {
+          "name": "Verify the selected SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T17:06:23Z",
+          "completed_at": "2026-12-12T17:06:23Z"
+        },
+        {
+          "name": "Audit the locked direct and transitive dependency graph",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T17:06:24Z",
+          "completed_at": "2026-12-12T17:06:40Z"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T17:06:40Z",
+          "completed_at": "2026-12-12T17:07:00Z"
+        },
+        {
+          "name": "Build the pinned SQL Server Full Text image for search integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T17:07:00Z",
+          "completed_at": "2026-12-12T17:08:19Z"
+        },
+        {
+          "name": "Start isolated SQL Server for actual migrations and transaction tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T17:08:19Z",
+          "completed_at": "2026-12-12T17:08:28Z"
+        },
+        {
+          "name": "Start isolated local Mailpit for SMTP acceptance and lost-ACK tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-12T17:08:28Z",
+          "completed_at": "2026-12-12T17:08:29Z"
+        },
+        {
+          "name": "Test with the normal parallelization settings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-12T17:08:29Z",
+          "completed_at": "2026-12-12T17:23:03Z"
+        },
+        {
+          "name": "Verify format without modifying files",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-12T17:23:03Z",
+          "completed_at": "2026-12-12T17:23:35Z"
+        },
+        {
+          "name": "Remove only this run's SQL container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-12T17:23:35Z",
+          "completed_at": "2026-12-12T17:23:35Z"
+        },
+        {
+          "name": "Remove only this run's Mailpit container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-12T17:23:35Z",
+          "completed_at": "2026-12-12T17:23:35Z"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-12T17:23:35Z",
+          "completed_at": "2026-12-12T17:23:35Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-12T17:23:35Z",
+          "completed_at": "2026-12-12T17:23:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-12T17:23:35Z",
+          "completed_at": "2026-12-12T17:23:35Z"
+        }
+      ]
+    },
+    {
+      "id": 150719455849,
+      "name": "API and SQL image builds",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49001587388/job/150719455849",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T17:06:08Z",
+          "completed_at": "2026-12-12T17:06:09Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T17:06:09Z",
+          "completed_at": "2026-12-12T17:06:11Z"
+        },
+        {
+          "name": "Read the existing pinned SDK for the standalone storage verifier",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T17:06:11Z",
+          "completed_at": "2026-12-12T17:06:11Z"
+        },
+        {
+          "name": "Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T17:06:11Z",
+          "completed_at": "2026-12-12T17:06:20Z"
+        },
+        {
+          "name": "Verify Docker exclusions, build API and inspect embedded seed artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T17:06:20Z",
+          "completed_at": "2026-12-12T17:07:17Z"
+        },
+        {
+          "name": "Verify application startup and environment gates in Docker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T17:07:17Z",
+          "completed_at": "2026-12-12T17:07:19Z"
+        },
+        {
+          "name": "Verify logo and product variants across real process/container restarts and unrelated-user denial",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T17:07:19Z",
+          "completed_at": "2026-12-12T17:07:46Z"
+        },
+        {
+          "name": "Build the existing SQL Full Text image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T17:07:46Z",
+          "completed_at": "2026-12-12T17:09:19Z"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-12T17:09:19Z",
+          "completed_at": "2026-12-12T17:09:19Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-12T17:09:19Z",
+          "completed_at": "2026-12-12T17:09:19Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-12T17:09:19Z",
+          "completed_at": "2026-12-12T17:09:19Z"
+        }
+      ]
+    },
+    {
+      "id": 150719455898,
+      "name": "Documentation and Git rules",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49001587388/job/150719455898",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T17:06:09Z",
+          "completed_at": "2026-12-12T17:06:09Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T17:06:09Z",
+          "completed_at": "2026-12-12T17:06:11Z"
+        },
+        {
+          "name": "Verify roadmap and phase gates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T17:06:11Z",
+          "completed_at": "2026-12-12T17:06:14Z"
+        },
+        {
+          "name": "Verify Git rules",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T17:06:14Z",
+          "completed_at": "2026-12-12T17:06:23Z"
+        },
+        {
+          "name": "Exercise phase gate rejection cases",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T17:06:23Z",
+          "completed_at": "2026-12-12T17:07:44Z"
+        },
+        {
+          "name": "Exercise NuGet audit report acceptance and rejection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T17:07:44Z",
+          "completed_at": "2026-12-12T17:07:45Z"
+        },
+        {
+          "name": "Verify P05 Postman artifacts and mocked CSRF script",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T17:07:45Z",
+          "completed_at": "2026-12-12T17:07:45Z"
+        },
+        {
+          "name": "Verify P06 Postman artifacts and mocked CSRF script",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T17:07:45Z",
+          "completed_at": "2026-12-12T17:07:45Z"
+        },
+        {
+          "name": "Verify Docker smoke response parsing and rejection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T17:07:45Z",
+          "completed_at": "2026-12-12T17:07:46Z"
+        },
+        {
+          "name": "Check whitespace in the commit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-12T17:07:46Z",
+          "completed_at": "2026-12-12T17:07:46Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T17:07:46Z",
+          "completed_at": "2026-12-12T17:07:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T17:07:46Z",
+          "completed_at": "2026-12-12T17:07:46Z"
+        }
+      ]
+    }
+  ],
+  "testLines": [
+    "2026-12-12T17:06:30.3691314Z   NuGet audit covered 7/7 projects.",
+    "2026-12-12T17:06:39.9036718Z PASS: audit report covers all 7 projects, direct/transitive; no moderate/high/critical findings or source problems; low findings=0. Fresh forced restore/source availability must also pass.",
+    "2026-12-12T17:08:32.2656892Z Passed!  - Failed:     0, Passed:   343, Skipped:     0, Total:   343, Duration: 448 ms - HawalekNow.UnitTests.dll (net10.0)",
+    "2026-12-12T17:08:54.4051541Z Passed!  - Failed:     0, Passed:    55, Skipped:     0, Total:    55, Duration: 22 s - HawalekNow.ArchitectureTests.dll (net10.0)",
+    "2026-12-12T17:23:03.3077812Z Passed!  - Failed:     0, Passed:   603, Skipped:     0, Total:   603, Duration: 14 m 31 s - HawalekNow.IntegrationTests.dll (net10.0)"
+  ]
+}

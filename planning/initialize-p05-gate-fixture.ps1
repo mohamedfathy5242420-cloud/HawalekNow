@@ -1,6 +1,6 @@
 param([Parameter(Mandatory)][string]$Root, [Parameter(Mandatory)][string]$Fixture)
 $ErrorActionPreference = 'Stop'
-if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -notmatch '(?m)^- Phase: P06\r?$') { return }
+if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -notmatch '(?m)^- Phase: P0[67]\r?$') { return }
 $resolvedRoot = [IO.Path]::GetFullPath($Root)
 $resolvedFixture = (Resolve-Path -LiteralPath $Fixture).Path
 $relativeFixture = [IO.Path]::GetRelativePath($resolvedRoot, $resolvedFixture).Replace('\', '/')
@@ -17,6 +17,6 @@ foreach ($entry in @(
 }
 foreach ($document in Get-ChildItem -LiteralPath $resolvedFixture -Filter '*.md' -Recurse -File) {
     $text = [IO.File]::ReadAllText($document.FullName)
-    $text = [regex]::Replace($text, '\[([^\]\r\n]+)\]\([^)\r\n]*phase-06[^)\r\n]*\)', '$1')
+    $text = [regex]::Replace($text, '\[([^\]\r\n]+)\]\([^)\r\n]*phase-0[67][^)\r\n]*\)', '$1')
     [IO.File]::WriteAllText($document.FullName, $text, [Text.UTF8Encoding]::new($false))
 }

@@ -1,0 +1,594 @@
+{
+  "info": {
+    "name": "HawalekNow P07 — Favorites and private reports",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Use an isolated test database and a local HTTPS host. Refresh CSRF with the current cookie jar before mutations. Personal execution and teaching remain Deferred."
+  },
+  "event": [
+    {
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const method = pm.request.method.toUpperCase();",
+          "if (!['GET','HEAD','OPTIONS','TRACE'].includes(method)) {",
+          "  const base = pm.environment.get('baseUrl');",
+          "  if (!/^https:\\/\\/(localhost|127\\.0\\.0\\.1)(:\\d+)?$/.test(base || '')) throw new Error('Configure a trusted local HTTPS baseUrl.');",
+          "  pm.sendRequest({ url: base + '/api/v1/identity/csrf', method: 'GET' }, (error, response) => {",
+          "    if (error || response.code !== 200) throw new Error('CSRF bootstrap failed.');",
+          "    const csrf = response.json();",
+          "    pm.request.headers.upsert({ key: csrf.headerName, value: csrf.requestToken });",
+          "  });",
+          "}"
+        ]
+      },
+      "listen": "prerequest"
+    }
+  ],
+  "item": [
+    {
+      "name": "Product favorites",
+      "item": [
+        {
+          "name": "Login confirmed customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/identity/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountType\": \"Customer\", \"identifier\": \"{{customerEmail}}\", \"password\": \"{{customerPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Save product",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/products/{{productId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Repeat product save",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/products/{{productId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Own product favorites page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/products?page=1&pageSize=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/products/{{productId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Repeat product removal",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/products/{{productId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Store favorites",
+      "item": [
+        {
+          "name": "Save store",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/stores/{{storeId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Repeat store save",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/stores/{{storeId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Own store favorites page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/stores?page=1&pageSize=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove store",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/stores/{{storeId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Repeat store removal",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/stores/{{storeId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Product reports — confirmed customer",
+      "item": [
+        {
+          "name": "Create product report without image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/products/{{productId}}",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "reason",
+                  "value": "WrongPrice",
+                  "type": "text"
+                },
+                {
+                  "key": "note",
+                  "value": "ملاحظة اختبار خاصة",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Report receipt\", () => pm.response.to.have.status(200));",
+                  "const receipt = pm.response.json();",
+                  "pm.environment.set(\"reportId\", receipt.id);",
+                  "pm.test(\"Private fields omitted\", () => { for (const field of [\"reporterId\",\"merchantUserId\",\"imageKey\",\"note\"]) pm.expect(receipt).not.to.have.property(field); });",
+                  "pm.environment.set(\"reportHasAttachment\", String(receipt.hasAttachment));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create product report with selected local private image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/products/{{productId}}",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "reason",
+                  "value": "WrongPrice",
+                  "type": "text"
+                },
+                {
+                  "key": "note",
+                  "value": "ملاحظة اختبار خاصة",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Report receipt\", () => pm.response.to.have.status(200));",
+                  "const receipt = pm.response.json();",
+                  "pm.environment.set(\"reportId\", receipt.id);",
+                  "pm.test(\"Private fields omitted\", () => { for (const field of [\"reporterId\",\"merchantUserId\",\"imageKey\",\"note\"]) pm.expect(receipt).not.to.have.property(field); });",
+                  "pm.environment.set(\"reportHasAttachment\", String(receipt.hasAttachment));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pickup point report",
+      "item": [
+        {
+          "name": "Create pickup point report",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/pickup-points/{{pickupPointId}}",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "reason",
+                  "value": "WrongLocation",
+                  "type": "text"
+                },
+                {
+                  "key": "note",
+                  "value": "ملاحظة اختبار خاصة",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Report receipt\", () => pm.response.to.have.status(200));",
+                  "const receipt = pm.response.json();",
+                  "pm.environment.set(\"pickupReportId\", receipt.id);",
+                  "pm.test(\"Private fields omitted\", () => { for (const field of [\"reporterId\",\"merchantUserId\",\"imageKey\",\"note\"]) pm.expect(receipt).not.to.have.property(field); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin manual review — decision does not prove email delivery",
+      "item": [
+        {
+          "name": "Login confirmed Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/identity/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountType\": \"Admin\", \"identifier\": \"{{adminEmail}}\", \"password\": \"{{adminPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin report queue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/reports?page=1&pageSize=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read report and capture version",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+                  "const report = pm.response.json();",
+                  "pm.environment.set(\"reportRowVersion\", report.rowVersion);",
+                  "pm.test(\"Private identity and decision details omitted\", () => { for (const field of [\"reporterId\",\"merchantUserId\",\"imageKey\",\"reviewedBy\",\"reviewReason\"]) pm.expect(report).not.to.have.property(field); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read private attachment when present",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}/attachment"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = pm.environment.get(\"reportHasAttachment\") === \"true\" ? 200 : 404;",
+                  "pm.test(\"Private attachment or no attachment\", () => pm.response.to.have.status(expected));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Start manual review",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}/review",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"UnderReview\", \"rowVersion\": \"{{reportRowVersion}}\", \"reason\": \"بدء المراجعة اليدوية\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+                  "const report = pm.response.json();",
+                  "pm.environment.set(\"reportRowVersion\", report.rowVersion);",
+                  "pm.test(\"Private identity and decision details omitted\", () => { for (const field of [\"reporterId\",\"merchantUserId\",\"imageKey\",\"reviewedBy\",\"reviewReason\"]) pm.expect(report).not.to.have.property(field); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resolve a valid report",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}/review",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"Resolved\", \"rowVersion\": \"{{reportRowVersion}}\", \"reason\": \"اعتماد صحة البلاغ بعد المراجعة\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+                  "const report = pm.response.json();",
+                  "pm.environment.set(\"reportRowVersion\", report.rowVersion);",
+                  "pm.test(\"Private identity and decision details omitted\", () => { for (const field of [\"reporterId\",\"merchantUserId\",\"imageKey\",\"reviewedBy\",\"reviewReason\"]) pm.expect(report).not.to.have.property(field); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Terminal decision cannot reopen",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}/review",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"UnderReview\", \"rowVersion\": \"{{reportRowVersion}}\", \"reason\": \"اختبار حماية الحالة النهائية\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

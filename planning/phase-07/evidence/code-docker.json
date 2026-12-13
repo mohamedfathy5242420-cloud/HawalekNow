@@ -1,0 +1,61 @@
+{
+  "runId": 48999131496,
+  "workflowHead": "fcb63d88daf8eaa89d82bc5b969904ad576336d4",
+  "event": "workflow_dispatch",
+  "jobUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/48999131496/job/150711366654",
+  "binding": {
+    "workflowHead": "fcb63d88daf8eaa89d82bc5b969904ad576336d4",
+    "checkoutHead": "fcb63d88daf8eaa89d82bc5b969904ad576336d4",
+    "treeMatch": true,
+    "mode": "Exact branch checkout"
+  },
+  "api": {
+    "run": "e4b7b0da8a77417cb8c1df9c639ab6cb",
+    "sourceHead": "fcb63d88daf8eaa89d82bc5b969904ad576336d4",
+    "rulesSha256": "A28238DD7B5C50EDDCFB27D6946D58C7A48D7ED70B9F7D192257528B1BC3A3AF",
+    "status": "Passed",
+    "context": "Passed",
+    "forbidden": [],
+    "missing": [],
+    "unexpected": [],
+    "allowedCount": 762,
+    "forbiddenCount": 82,
+    "image": "hawaleknow/api:p01-ci",
+    "artifacts": "Passed",
+    "runtime": {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0.16@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7",
+      "status": "Passed",
+      "publishedSecurityPackages": [
+        "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.16",
+        "Microsoft.Bcl.Cryptography/10.0.16"
+      ],
+      "shared": [
+        "Microsoft.AspNetCore.App 10.0.16 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]",
+        "Microsoft.NETCore.App 10.0.16 [/usr/share/dotnet/shared/Microsoft.NETCore.App]"
+      ]
+    },
+    "imageId": "sha256:bb0c27ba4a424485cd6687bd9f229f8341313d7d5efc3d5c487e522321a80d43"
+  },
+  "storage": {
+    "status": "Passed",
+    "sourceHead": "fcb63d88daf8eaa89d82bc5b969904ad576336d4",
+    "image": "hawaleknow/api:p01-ci",
+    "volume": "hawaleknow_p04_store_files_53b9b3231a664f4ea9d3349cef8cb041",
+    "owner": "53b9b3231a664f4ea9d3349cef8cb041",
+    "restart": "Passed",
+    "recreate": "Passed",
+    "initialContainerId": "860398ca7aebbf24dd04ebad63bb9831a9992bb1a694378f161d57f6dd034ce5",
+    "recreatedContainerId": "f4f4f168173b9ba8d9dad5f4aee9e196a073f8bfa8e0b29ae9b17a3b914f9a15",
+    "permissions": "Passed: owner modes0700/0600; unrelated UID65534 denied each known logo/display/thumbnail and directory writes.",
+    "hostRestart": "Passed",
+    "volumeCreated": true,
+    "volumePreserved": true,
+    "imageProfiles": [
+      "Logo1x1",
+      "ProductDisplay1600x800",
+      "ProductThumbnail320x160"
+    ]
+  },
+  "smoke": "Passed: actual non-root/read-only API startup, correlation and environment gates",
+  "resourceScope": "Ephemeral isolated GitHub runner; storage volume retained for the lifetime of that runner. Original user host resources are not involved."
+}

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "parameters": "--vulnerable --include-transitive",
+  "sources": [
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "projects": [
+    {
+      "path": "D:/HwalekNow/backend/src/HawalekNow.Api/HawalekNow.Api.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "topLevelPackages": []
+        }
+      ]
+    },
+    {
+      "path": "D:/HwalekNow/backend/src/HawalekNow.Application/HawalekNow.Application.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "topLevelPackages": []
+        }
+      ]
+    },
+    {
+      "path": "D:/HwalekNow/backend/src/HawalekNow.Domain/HawalekNow.Domain.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "topLevelPackages": []
+        }
+      ]
+    },
+    {
+      "path": "D:/HwalekNow/backend/src/HawalekNow.Infrastructure/HawalekNow.Infrastructure.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "topLevelPackages": []
+        }
+      ]
+    },
+    {
+      "path": "D:/HwalekNow/backend/tests/ArchitectureTests/HawalekNow.ArchitectureTests.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "topLevelPackages": []
+        }
+      ]
+    },
+    {
+      "path": "D:/HwalekNow/backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "topLevelPackages": []
+        }
+      ]
+    },
+    {
+      "path": "D:/HwalekNow/backend/tests/UnitTests/HawalekNow.UnitTests.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "topLevelPackages": []
+        }
+      ]
+    }
+  ]
+}

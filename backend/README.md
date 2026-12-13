@@ -1,5 +1,7 @@
 # Backend
 
+P07 InReview وفق D031: المفضلة وبلاغ المنتج ونقطة الاستلام والمراجعة اليدوية وإشعار التاجر. [التشغيل](P07_OPERATIONS.md) و[التقرير](../planning/phase-07/DELIVERY_REPORT.md) و[Draft PR](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15). اعتماد المستخدم وV4 Pending؛ تسليم P08 Draft/NotStarted. الفقرات الأقدم تاريخية.
+
 D029 — SDK المستودع10.0.405 ضمن10.0.4xx وRuntime.NET/ASP.NET10.0.16. [الصيانة المستقلة والأدلة](../docs/maintenance/dotnet10-security/README.md) هي المرجع الحالي للنسخ؛ أرقام المراحل في الشرح الأقدم تاريخية. للتشغيل المحلي يلزمSDK405؛ لم يتغيرPATH أوSDK الجهاز العام.
 
 P06 وفق D027: البحث العام المحلي وإعداد غير المتوفر موثقان في [SEARCH_OPERATIONS](SEARCH_OPERATIONS.md)، مع [Postman P06](postman/HawalekNow.P06.postman_collection.json) وOpenAPI/Scalar. التسليم Draft PR/InReview واعتماد المستخدم وV4 Pending؛ التجربة الشخصية والشرح Deferred وP07 NotStarted. الفقرات الأقدم أدناه تاريخية في نطاقها.

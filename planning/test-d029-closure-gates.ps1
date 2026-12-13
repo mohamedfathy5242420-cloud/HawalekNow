@@ -15,6 +15,9 @@ foreach ($file in @($files | Sort-Object -Unique)) {
 foreach ($file in @('merge-verification.json','MERGE_RECEIPT.md')) {
     if (Test-Path (Join-Path $Root ($relative + $file))) { Copy-Item (Join-Path $Root ($relative + $file)) (Join-Path $fixture ($relative + $file)) }
 }
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P07\r?$') {
+    Copy-Item (Join-Path $Root 'planning/phase-07/predecessor/base-state.txt') (Join-Path $fixture 'docs/CURRENT_STATE.md') -Force
+}
 function Check-D029 { & (Join-Path $PSScriptRoot 'verify-d029-closure.ps1') -Root $fixture | Out-Null }
 function Write-D029($Path, $Text) { [IO.File]::WriteAllText((Join-Path $fixture $Path), $Text, [Text.UTF8Encoding]::new($false)) }
 $rejected = 0

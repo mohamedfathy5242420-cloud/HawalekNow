@@ -12,6 +12,7 @@ public static class CatalogRegistration
     public static IServiceCollection AddCatalogReferenceData(this IServiceCollection services)
     {
         services.AddScoped<CatalogTreeLock>();
+        services.AddScoped<IProductInteractions, ProductInteractions>();
         services.AddScoped<ICatalogSearchSource, CatalogSearchSource>();
         services.AddSingleton<HawalekNow.Infrastructure.Shared.Messaging.IOutboxChangeSource, CatalogSearchChanges>();
         services.AddScoped<ICatalogAdministration, CatalogAdministration>();

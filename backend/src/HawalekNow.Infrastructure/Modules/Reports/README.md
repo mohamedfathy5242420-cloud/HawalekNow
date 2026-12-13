@@ -3,8 +3,4 @@
 Namespace: HawalekNow.Infrastructure.Modules.Reports
 Owner: Reports
 
-بلاغات المنتجات ونقاط الاستلام والمراجعة وخصوصية المبلغ؛ D011.
-تنفيذ عقود الوحدة والتكاملات عند الحاجة؛ لا يغير ملكية المجال.
-
-قواعد الملكية والتواصل والمصادر في [حدود الوحدات](../../../../MODULES.md).
-هذا مجلد تأسيس؛ لا كود Business أو أنواع compiled أو عقود افتراضية في S03.
+تنفيذ P07 وفق D031 في الطبقة والوحدة المالكتين. [حدود الوحدات](../../../../MODULES.md) و[تشغيل P07](../../../../P07_OPERATIONS.md). كل Request وHandler وValidator في ملف مطابق؛ use cases في Application تحت Features. التواصل بين الوحدات عبر Contracts صريحة دون Entities أو Infrastructure عابرة. لا Admin Module أو Analytics/P08. التسليم InReview واعتماد المستخدم Pending؛ وصف التأسيس P01 لا يمثل غياب التنفيذ الحالي.

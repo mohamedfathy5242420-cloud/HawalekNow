@@ -7,7 +7,10 @@ foreach ($path in @('docs/CURRENT_STATE.md', 'docs/DECISIONS.md', 'planning/ROAD
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     [IO.File]::Copy((Join-Path $Root $path),$target)
 }
-if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D028\r?$') {
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P07\r?$') {
+    Copy-Item (Join-Path $Root 'docs/P06_CLOSED_STATE.md') (Join-Path $fixture 'docs/CURRENT_STATE.md') -Force
+}
+if ((Get-Content (Join-Path $fixture 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D028\r?$') {
     [IO.File]::Copy((Join-Path $Root 'docs/P06_REVIEWED_STATE.md'), (Join-Path $fixture 'docs/CURRENT_STATE.md'), $true)
     [IO.File]::Copy((Join-Path $Root 'planning/phase-06/REVIEW_BEFORE_D028.md'), (Join-Path $fixture 'planning/phase-06/PHASE_REVIEW.md'), $true)
     [IO.File]::Copy((Join-Path $Root 'planning/phase-06/HANDOFF_BEFORE_D028.md'), (Join-Path $fixture 'planning/phase-06/handoffs/S10-to-P07.md'), $true)
