@@ -46,6 +46,7 @@ public static class IdentityPersistenceRegistration
         services.AddScoped<IIdentityAccountQueries, IdentityAccountQueries>();
         services.AddScoped<IdentityStateLock>();
         services.AddScoped<IAccountAccess, AccountAccess>();
+        services.AddScoped<IAdminOperations, AdminOperations>();
         services.AddScoped<EmailConfirmationService>();
         services.AddScoped<IEmailConfirmation>(provider => provider.GetRequiredService<EmailConfirmationService>());
         services.AddScoped<IIdentityEmailTransport, MailpitEmailTransport>();

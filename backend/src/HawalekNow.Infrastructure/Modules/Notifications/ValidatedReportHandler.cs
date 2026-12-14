@@ -18,9 +18,9 @@ public sealed class ValidatedReportHandler(HawalekDbContext context, PayloadProt
         var payload = protection.Unprotect<ValidatedReportPayload>(Kind, protectedPayload);
         var notification = await context.Set<ReportNotification>().AsNoTracking()
             .SingleOrDefaultAsync(value => value.ReportId == payload.ReportId && value.MessageId == messageId, cancellationToken);
+        var merchant = notification is null ? null : await accounts.FindAsync(notification.MerchantUserId, cancellationToken);
         return notification is { SuppressedAt: null, SmtpAcceptedAt: null } &&
-            await accounts.FindAsync(notification.MerchantUserId, cancellationToken) is
-            { AccountType: "Merchant", EmailConfirmed: true, IsActive: true, Email: not null };
+            merchant is { AccountType: "Merchant", EmailConfirmed: true, IsActive: true } && !string.IsNullOrWhiteSpace(merchant.Email);
     }
     public async Task<OutboxHandlingResult> HandleAsync(Guid messageId, string protectedPayload, CancellationToken cancellationToken)
     {

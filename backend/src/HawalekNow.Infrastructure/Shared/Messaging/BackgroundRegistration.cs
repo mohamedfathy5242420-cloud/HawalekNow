@@ -16,6 +16,9 @@ public static class BackgroundRegistration
         services.TryAddSingleton<PayloadProtection>();
         services.TryAddScoped<OutboxWriter>();
         services.TryAddScoped<HawalekNow.Application.Shared.Messaging.IOutboxRecovery, OutboxRecovery>();
+        services.TryAddScoped<HawalekNow.Application.Shared.Operations.IOutboxOperations, HawalekNow.Infrastructure.Shared.Operations.OutboxOperations>();
+        services.TryAddScoped<HawalekNow.Application.Shared.Operations.IJobOperations, HawalekNow.Infrastructure.Shared.Operations.JobOperations>();
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, HawalekNow.Infrastructure.Shared.Operations.OutboxAuditChanges>());
         return services;
     }
 

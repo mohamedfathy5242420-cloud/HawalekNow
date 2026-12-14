@@ -39,6 +39,7 @@ public sealed class EmailOtpHandler(
             && value.Purpose == payload.Purpose
             && value.Generation == payload.Generation
             && value.ConsumedAt == null
+            && (value.LockedUntil == null || value.LockedUntil <= now)
             && value.ExpiresAt > now,
             cancellationToken);
         var recovery = payload.Purpose == OtpPurpose.AccountRecovery;

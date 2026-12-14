@@ -9,6 +9,7 @@ using UnusedQueries = HawalekNow.IntegrationTests.Fixtures.FoundationIdentityPor
 using UnusedSessions = HawalekNow.IntegrationTests.Fixtures.FoundationIdentityPorts.UnusedSessions;
 using UnusedEmail = HawalekNow.IntegrationTests.Fixtures.FoundationIdentityPorts.UnusedEmail;
 using UnusedRegistration = HawalekNow.IntegrationTests.Fixtures.FoundationIdentityPorts.UnusedRegistration;
+using UnusedAdminOperations = HawalekNow.IntegrationTests.Fixtures.FoundationIdentityPorts.UnusedAdminOperations;
 
 namespace HawalekNow.IntegrationTests;
 // The original isolated pipeline/error hosts validate all handler registrations without running business use cases.
@@ -23,6 +24,7 @@ public static class FoundationIdentityPorts
         .AddScoped<IPasswordRecovery, UnusedPasswordRecovery>()
         .AddScoped<IAccountSessionManagement, UnusedSessionManagement>()
         .AddScoped<IAccountLifecycle, UnusedLifecycle>()
+        .AddScoped<IAdminOperations, UnusedAdminOperations>()
         .AddFoundationCatalogPorts()
         .AddFoundationLocationPorts()
         .AddFoundationSearchPorts()

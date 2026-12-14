@@ -1,4 +1,5 @@
 using HawalekNow.Application.Modules.Reports.Abstractions;
+using HawalekNow.Application.Modules.Reports.Contracts;
 using HawalekNow.Application.Shared.Storage;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -10,5 +11,6 @@ public static class ReportRegistration
         .AddSingleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, ReportAuditChanges>()
         .AddScoped<IReportService, ReportService>()
         .AddScoped<IReportReviewService, ReportReviewService>()
+        .AddScoped<IReportOperations, ReportOperations>()
         .AddScoped<IStoredImageReferences, ReportAttachmentReferences>();
 }
