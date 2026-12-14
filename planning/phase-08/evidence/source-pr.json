@@ -1,0 +1,13 @@
+{
+  "number": 16,
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16",
+  "head": "26c7fca5291c48185774a0d0cb732b42e673ee13",
+  "headRef": "codex/p08-implement-analytics-audit-and-processing-reliability",
+  "base": "main",
+  "baseSha": "3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22",
+  "mergeable": true,
+  "mergeable_state": "clean"
+}

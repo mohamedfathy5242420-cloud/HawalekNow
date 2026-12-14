@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "baseHead": "2459b63398b7fe93b0464c725e3732d3cee3e77e",
+  "workingTreeChanges": true,
+  "scope": "Uncommitted S09 source before extending the exact route assertion; not CI evidence for a commit.",
+  "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj --configuration Release --no-build --no-restore --filter FullyQualifiedName~OutboxLoggingTests|FullyQualifiedName~PipelineTests|FullyQualifiedName~LoggerIsolationTests|FullyQualifiedName~ApiFoundationTests",
+  "status": "Failed",
+  "passed": 49,
+  "failed": 1,
+  "skipped": 0,
+  "total": 50,
+  "cause": "Exact OpenAPI route assertion still listed108 prior routes;7 new P08 routes were absent.",
+  "correction": "Retained every prior route and exact-set assertion, added exactly7 named routes; corrected local run passed all50 with no skips."
+}

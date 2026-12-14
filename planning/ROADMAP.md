@@ -853,7 +853,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S09 Serilog وCorrelation
 
-- Status: InProgress؛ ExecutionStatus: Implemented؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
 
 - الاعتمادات السابقة: [P08-S08](#p08-s08).
 - المخرج المطلوب: Structured logs وPerformanceBehavior وسياسة Redaction.

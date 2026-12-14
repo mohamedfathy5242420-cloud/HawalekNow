@@ -1,6 +1,6 @@
 # نطاق HawalekNow
 
-يجري تنفيذ P08 كاملة وفق D033 على codex/p08-implement-analytics-audit-and-processing-reliability من main المتحقق منها3ee2bae. التسليم المستهدف Draft PR واحدة/InReview مع UserApproval وReviewStatus وV4 Pending وتسليم P09 Draft/NotStarted. [التصميم](../planning/phase-08/DESIGN.md). لا اعتماد أوReady أوMerge أوP09؛ الأذونات الأقدم أدناه تاريخية في نطاقها.
+P08 S01–S09 InReview وفقD033 في [Draft PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) واحدة. UserApproval وReviewStatus وV4 Pending، وتسليمP09 Draft وP09 NotStarted. [التقرير](../planning/phase-08/DELIVERY_REPORT.md) يثبت1077اختبارًا ناجحًا علىرأسالكود26c7fca، ويفصلCI رأسالتسليم النهائي فيPRChecks. لاReady أوMerge أوتنفيذP09؛ الأذونات الأقدم أدناه تاريخية.
 
 آخر تحديث: 2026-11-25
 

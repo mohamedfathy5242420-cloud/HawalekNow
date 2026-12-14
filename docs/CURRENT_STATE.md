@@ -4,11 +4,11 @@
 
 - Phase: P08
 - Step: P08-S09
-- Status: InProgress
+- Status: InReview
 - ExecutionMode: Phase
 - ExecutionAuthorization: D033
-- ExecutionStatus: Implemented
-- VerificationStatus: Pending
+- ExecutionStatus: Verified
+- VerificationStatus: Passed
 - UserApproval: Pending
 - ReviewStatus: Pending
 - V4: Pending
@@ -18,13 +18,13 @@
 - UserScalarReview: Deferred
 - UserPostmanReview: Deferred
 - EducationalWalkthrough: Deferred
-- P08Status: InProgress
+- P08Status: InReview
 - P09Status: NotStarted
 - P09Handoff: Draft
-- NextStep: استكمال S09 ثم فحوص الحل الكاملة والتوثيق وDraft PR وCI الرأس النهائي وفق D012؛ لا اعتماد أوReady أوMerge أوP09.
+- NextStep: مراجعة مخرجات P08 فيDraft PR16؛ اعتماد المستخدم وReviewStatus وV4 Pending. لاReady أوMerge أوP09؛ راجعCI رأسالتسليم النهائي فيPRChecks.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
 
-D033 إذن مستقل لتنفيذ P08 كاملة مع الكود والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظار CI الرأس النهائي. [التصميم](../planning/phase-08/DESIGN.md) و[حقائق البداية](../planning/phase-08/PREDECESSOR.md) و[المحاولات](../planning/phase-08/ATTEMPTS.md). S01–S08 Verified تقنيًا على رؤوسها الفعلية؛ S09 قيد التنفيذ والتحقق والتسليم. اعتماد المرحلة وV4 Pending، والشرح والتجربة الشخصية مهمتان منفصلتان Deferred، ومراجعة Learning البشرية Pending.
+D033 إذن مستقل لتنفيذ P08 كاملة مع الكود والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظار CI الرأس النهائي. [التصميم](../planning/phase-08/DESIGN.md) و[حقائق البداية](../planning/phase-08/PREDECESSOR.md) و[المحاولات](../planning/phase-08/ATTEMPTS.md). S01–S09 Verified تقنيًا على رؤوسها الفعلية؛ فحوص الكود الكاملة على26c7fca نجحت بـ1077 اختبارًا. [تقرير التسليم](../planning/phase-08/DELIVERY_REPORT.md) و[الأدلة](../planning/phase-08/verification.json) فيDraft PR16 واحدة؛ CI رأسالتوثيق والبوابات النهائي تُراجع مستقلة بعدPush. اعتماد المرحلة وV4 Pending، والشرح والتجربة الشخصية مهمتان منفصلتان Deferred، ومراجعة Learning البشرية Pending.
 
 P07 Done/Approved وفق D032 وPR15 Merged/Closed عند main3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22، وCI49089461966 Success على نفس SHA. إيصال P07 c081aee محفوظ على فرعها، والصيانة D029 عند56b755b على فرعها. [اللقطات المحفوظة](../planning/phase-08/predecessor/P07-MERGE_RECEIPT.txt) توثق Ready السابق لبدء P08 دون إعادة دمج الكود أوكتابة التاريخ. فقرات منع P08 في الأذونات السابقة تاريخية قبل D033.
 

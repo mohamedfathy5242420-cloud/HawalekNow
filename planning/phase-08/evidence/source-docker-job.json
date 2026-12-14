@@ -1,0 +1,20 @@
+{
+  "sourceHead": "26c7fca5291c48185774a0d0cb732b42e673ee13",
+  "jobId": 151554423201,
+  "runId": 49260927949,
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49260927949",
+  "passLines": [
+    "2026-12-14T10:04:37.9755657Z PASS: Docker COPY received all 854 allowed inputs and none of 82 forbidden fixture files; no extra files.",
+    "2026-12-14T10:05:06.0326862Z PASS: actual API .NET/ASP.NET shared runtimes and published Identity/Cryptography packages include the security fixes.",
+    "2026-12-14T10:05:09.7033028Z #11 2.933 PASS: image assembly has three exact seed resources; SOURCE.md/LICENSE.txt unchanged; 113 published files contain no forbidden names or test markers.",
+    "2026-12-14T10:05:12.2009363Z PASS: isolated non-root/read-only Docker API; liveness, correlation, safe 404 and Production documentation gate. SQL/mail readiness and persistence not tested.",
+    "2026-12-14T10:05:30.9697755Z PASS: isolated logo and two product variants write; private permissions, dimensions and normalized PNG verified.",
+    "2026-12-14T10:05:31.0733705Z PASS: isolated logo and two product variants read; private permissions, dimensions and normalized PNG verified.",
+    "2026-12-14T10:05:31.5802877Z PASS: isolated logo and two product variants write; private permissions, dimensions and normalized PNG verified.",
+    "2026-12-14T10:05:31.8000325Z PASS: isolated logo and two product variants read; private permissions, dimensions and normalized PNG verified.",
+    "2026-12-14T10:05:32.4252038Z PASS: isolated logo and two product variants read; private permissions, dimensions and normalized PNG verified.",
+    "2026-12-14T10:05:32.7703839Z PASS: host process restart, real Docker restart and container recreation preserve logo and product display/thumbnail; unrelated Linux UID denied all three; owned volume retained."
+  ]
+}

@@ -61,9 +61,61 @@ for ($index=1; $index -le 9; $index++) {
 if ($status -eq 'InReview') {
     Require-P08 ($number -eq 9 -and (Field-P08 (Read-P08 'planning/phase-08/steps/S09.md') 'ExecutionStatus') -eq 'Verified') 'P08 review requires all nine verified steps.'
     $delivery = Read-P08 'planning/phase-08/verification.json' | ConvertFrom-Json
-    Require-P08 ($delivery.phase -eq 'P08' -and $delivery.authorization -eq 'D033' -and $delivery.userApproval -eq 'Pending' -and $delivery.v4 -eq 'Pending') 'P08 delivery identity/approval mismatch.'
-    Require-P08 ($delivery.fullCi.headSha -eq $delivery.deliverySourceHead -and $delivery.fullCi.status -eq 'completed' -and $delivery.fullCi.conclusion -eq 'success' -and $delivery.fullCi.jobs.Count -eq 3) 'P08 requires complete CI on its delivery source.'
-    Require-P08 ($delivery.pr.state -eq 'open' -and $delivery.pr.draft -and -not $delivery.pr.merged -and $delivery.pr.base -eq 'main') 'P08 delivery requires one actual open Draft PR.'
+    Require-P08 ($delivery.phase -eq 'P08' -and $delivery.authorization -eq 'D033' -and $delivery.baseMain -eq $main -and
+        $delivery.userApproval -eq 'Pending' -and $delivery.reviewStatus -eq 'Pending' -and $delivery.v4 -eq 'Pending' -and
+        $delivery.p09Status -eq 'NotStarted' -and $delivery.p09Handoff -eq 'Draft' -and
+        $delivery.personalTrial -eq 'Deferred' -and $delivery.educationalWalkthrough -eq 'Deferred' -and $delivery.humanLearningReview -eq 'Pending') 'P08 delivery identity/approval mismatch.'
+    foreach ($pair in @(@('ExecutionStatus','Verified'),@('VerificationStatus','Passed'),@('P08Status','InReview'))) {
+        Require-P08 ((Field-P08 $state $pair[0] '- ') -eq $pair[1]) 'P08 review requires verified current state.'
+    }
+    Require-P08 ($delivery.deliverySourceHead -match '^[a-f0-9]{40}$' -and $delivery.fullCi.headSha -eq $delivery.deliverySourceHead -and
+        $delivery.fullCi.event -eq 'pull_request' -and $delivery.fullCi.status -eq 'completed' -and $delivery.fullCi.conclusion -eq 'success' -and
+        $delivery.fullCi.jobs.Count -eq 3 -and $delivery.fullCi.testLines.Count -eq 3) 'P08 requires complete exact-source PR CI and full test summaries.'
+    foreach ($job in $delivery.fullCi.jobs) {
+        Require-P08 ($job.status -eq 'completed' -and $job.conclusion -eq 'success' -and @($job.steps | Where-Object { $_.status -ne 'completed' -or $_.conclusion -ne 'success' }).Count -eq 0) 'P08 full CI contains failed, incomplete or skipped work.'
+    }
+    $counts = @{}
+    foreach ($line in $delivery.fullCi.testLines) {
+        $summary = [regex]::Match($line, 'Failed:\s*(\d+), Passed:\s*(\d+), Skipped:\s*(\d+), Total:\s*(\d+)')
+        Require-P08 ($summary.Success -and [int]$summary.Groups[1].Value -eq 0 -and [int]$summary.Groups[2].Value -gt 0 -and [int]$summary.Groups[3].Value -eq 0 -and $summary.Groups[2].Value -eq $summary.Groups[4].Value) 'P08 full solution has failures/skips/no matching tests.'
+        foreach ($kind in @('Architecture','Unit','Integration')) {
+            if ($line -match ('HawalekNow\.' + $kind + 'Tests\.dll')) {
+                Require-P08 (-not $counts.ContainsKey($kind)) 'Duplicate full solution project summary.'
+                $counts[$kind] = [int]$summary.Groups[2].Value
+            }
+        }
+    }
+    Require-P08 ($counts.Count -eq 3 -and $counts.Architecture -ge 55 -and $counts.Unit -ge 343 -and $counts.Integration -ge 603 -and
+        $delivery.tests.architecture -eq $counts.Architecture -and $delivery.tests.unit -eq $counts.Unit -and $delivery.tests.integration -eq $counts.Integration -and
+        $delivery.tests.passed -eq ($counts.Architecture + $counts.Unit + $counts.Integration) -and $delivery.tests.failed -eq 0 -and $delivery.tests.skipped -eq 0 -and
+        $delivery.tests.fixtureFailures -eq 0 -and $delivery.tests.command -eq 'dotnet test backend/HawalekNow.slnx --configuration Release --no-build --no-restore') 'P08 requires unfiltered full-solution counts bound to the actual summaries.'
+    Require-P08 ($delivery.audit.sourceHead -eq $delivery.deliverySourceHead -and $delivery.audit.projectsAudited -eq 7 -and
+        $delivery.audit.freshForcedLockedRestore -and $delivery.audit.directAndTransitive -and $delivery.audit.sourceAvailable -and $delivery.audit.sourceFailureRejected -and
+        $delivery.audit.moderateHighCritical -eq 0 -and $delivery.audit.low -eq 0 -and $delivery.audit.sdk -eq '10.0.405' -and $delivery.audit.runtime -eq '10.0.16' -and
+        $delivery.audit.aspNetRuntime -eq '10.0.16' -and -not $delivery.globalHostRemediated) 'P08 patched isolated audit evidence is incomplete.'
+    Require-P08 ($delivery.docker.sourceHead -eq $delivery.deliverySourceHead -and $delivery.docker.images -eq 'Passed' -and
+        $delivery.docker.runtime -eq 'Passed' -and $delivery.docker.storage -eq 'Passed' -and $delivery.docker.nonRoot -and $delivery.docker.restartPersistence -and
+        $delivery.docker.unrelatedUserDenied -and -not $delivery.applicationDatabaseMigrated) 'P08 Docker/runtime/storage evidence or database isolation is incomplete.'
+    Require-P08 ($delivery.preservation.sourceHead -eq $delivery.deliverySourceHead -and $delivery.preservation.criticalSourceUnchanged -and
+        $delivery.preservation.wordSeedLicenseFilesUnchanged -and -not $delivery.preservation.scheduleStaged -and $delivery.preservation.scheduleStatus -eq '?? docs/TARGET_SCHEDULE.md') 'P08 protected artifacts/schedule preservation evidence is incomplete.'
+    foreach ($name in @('LockedRestore','Audit','AuditGateFixtures','ReleaseBuild','FullSolutionTests','Architecture','Format','Roadmap','GitRules','PhaseGateFixtures','PostmanP08','DiffCheck','Docker','DockerRuntime','DockerStorage')) {
+        $checks = @($delivery.checks | Where-Object name -eq $name)
+        Require-P08 ($checks.Count -eq 1 -and $checks[0].status -eq 'Passed' -and $checks[0].exitCode -eq 0 -and $checks[0].command -and
+            $checks[0].sourceHead -eq $delivery.deliverySourceHead -and $checks[0].evidence) "Missing source-bound P08 check: $name"
+    }
+    Require-P08 ($delivery.pr.count -eq 1 -and $delivery.pr.number -gt 0 -and $delivery.pr.head -eq $delivery.deliverySourceHead -and $delivery.pr.state -eq 'open' -and
+        $delivery.pr.draft -and -not $delivery.pr.merged -and $delivery.pr.base -eq 'main') 'P08 delivery requires one actual open Draft PR snapshot.'
+    foreach ($path in @('planning/phase-08/PHASE_REVIEW.md','planning/phase-08/DELIVERY_REPORT.md','planning/phase-08/FILES.md')) {
+        Require-P08 (Test-Path (Join-Path $Root $path)) "Missing P08 delivery document: $path"
+    }
+    $review = Read-P08 'planning/phase-08/PHASE_REVIEW.md'
+    foreach ($pair in @(@('Status','InReview'),@('ExecutionStatus','Verified'),@('VerificationStatus','Passed'),@('Authorization','D033'),@('UserApproval','Pending'),@('ReviewStatus','Pending'),@('V4','Pending'),@('P09Handoff','Draft'),@('P09Status','NotStarted'))) {
+        Require-P08 ((Field-P08 $review $pair[0]) -eq $pair[1]) 'P08 review document cannot approve, close or start P09.'
+    }
+    $handoff = Read-P08 'planning/phase-08/handoffs/S09-to-P09.md'
+    foreach ($pair in @(@('Status','Draft'),@('P09Status','NotStarted'),@('P09Authorization','NotAuthorized'),@('UserApproval','Pending'),@('ReviewStatus','Pending'),@('V4','Pending'))) {
+        Require-P08 ((Field-P08 $handoff $pair[0]) -eq $pair[1]) 'P08 cannot authorize or approve its P09 handoff.'
+    }
 }
 Require-P08 (-not (Test-Path (Join-Path $Root 'planning/phase-09'))) 'P09 implementation remains unauthorized.'
 Write-Output "PASS: D033 P08 $step $status; P07 captured actual merge/main CI/1001-test/audit gate; prior steps verified; UserApproval/ReviewStatus/V4 Pending; P09 Draft/NotStarted. Recorded evidence only."

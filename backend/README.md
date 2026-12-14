@@ -1,6 +1,6 @@
 # Backend
 
-تنفيذ P08 وفق D033 يضيف Domain Events المستهلكة وموثوقية Outbox/التعافي وAudit والتحليلات وأرقام التاجر والتشغيل الإداري وCorrelation. [دليل التشغيل والتجربة](P08_OPERATIONS.md) و[التصميم](../planning/phase-08/DESIGN.md) و[الخطوة الحالية](../planning/phase-08/steps/S09.md). الاعتماد وV4 Pending؛ التسليم المستهدف Draft PR/InReview وتسليمP09 Draft/NotStarted، دونMerge أوبدءP09. السجلات الأقدم أدناه تاريخية.
+P08 S01–S09 في InReview وفق D033 داخل [Draft PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) واحدة. [التقرير](../planning/phase-08/DELIVERY_REPORT.md) و[دليل التشغيل والتجربة](P08_OPERATIONS.md) و[الأدلة](../planning/phase-08/verification.json) يوضحوا الأحداث وOutbox وAudit والتحليلات وأرقام التاجر والتشغيل وCorrelation. فحوص رأس الكود نجحت بـ1077 اختبارًا؛ فحوص رأس التسليم النهائي تُراجع مستقلة في PR Checks. UserApproval وReviewStatus وV4 Pending، وتسليم P09 Draft/NotStarted؛ لاReady أوMerge أوبدء P09. السجلات الأقدم أدناه تاريخية.
 
 P07 InReview وفق D031: المفضلة وبلاغ المنتج ونقطة الاستلام والمراجعة اليدوية وإشعار التاجر. [التشغيل](P07_OPERATIONS.md) و[التقرير](../planning/phase-07/DELIVERY_REPORT.md) و[Draft PR](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15). اعتماد المستخدم وV4 Pending؛ تسليم P08 Draft/NotStarted. الفقرات الأقدم تاريخية.
 
