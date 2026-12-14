@@ -1,13 +1,17 @@
 using Hangfire;
 using HawalekNow.Application.Shared.Messaging;
+using HawalekNow.Application.Shared.Diagnostics;
 using HawalekNow.Infrastructure.Shared.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Diagnostics;
+using Microsoft.Extensions.Logging;
 
 namespace HawalekNow.Infrastructure.Shared.Messaging;
 
-public sealed class OutboxPump(HawalekDbContext context, IEnumerable<IOutboxHandler> handlers, TimeProvider clock)
+public sealed class OutboxPump(HawalekDbContext context, IEnumerable<IOutboxHandler> handlers, TimeProvider clock,
+    ILogger<OutboxPump>? logger = null, CorrelationContext? correlation = null)
 {
     [Queue("identity")]
     [AutomaticRetry(Attempts = 0)]
@@ -20,28 +24,7 @@ public sealed class OutboxPump(HawalekDbContext context, IEnumerable<IOutboxHand
                 var message = await ClaimAsync(cancellationToken);
                 if (message is null)
                     return;
-                try
-                {
-                    var handler = handlers.Single(value => value.Kind == message.Kind);
-                    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(90), clock);
-                    using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeout.Token);
-                    var result = await handler.HandleAsync(message.Id, message.ProtectedPayload, linked.Token);
-                    await context.Set<OutboxMessage>().Where(value => value.Id == message.Id && value.LeaseId == message.LeaseId && value.State == OutboxState.Processing).ExecuteUpdateAsync(setters => setters.SetProperty(value => value.State, result == OutboxHandlingResult.Completed ? OutboxState.Sent : OutboxState.Suppressed).SetProperty(value => value.ProtectedPayload, "").SetProperty(value => value.LeaseId, (Guid?)null).SetProperty(value => value.LeaseUntil, (DateTimeOffset?)null).SetProperty(value => value.LastFailureCode, (string?)null), cancellationToken);
-                }
-                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-                {
-                    throw;
-                }
-                catch (Exception error)
-                {
-                    var invalid = error is CryptographicException or FormatException or JsonException;
-                    var retryAt = clock.GetUtcNow().AddSeconds(Math.Min(300, 5 * Math.Pow(2, Math.Min(message.Attempts, 6))));
-                    await context.Set<OutboxMessage>().Where(value => value.Id == message.Id && value.LeaseId == message.LeaseId && value.State == OutboxState.Processing).ExecuteUpdateAsync(setters => setters.SetProperty(value => value.State, invalid || message.Attempts >= 10 ? OutboxState.Failed : OutboxState.Pending).SetProperty(value => value.NextAttemptAt, retryAt).SetProperty(value => value.LeaseId, (Guid?)null).SetProperty(value => value.LeaseUntil, (DateTimeOffset?)null).SetProperty(value => value.LastFailureCode, invalid ? "message.invalid" : "delivery.failed"), cancellationToken);
-                }
-                finally
-                {
-                    context.ChangeTracker.Clear();
-                }
+                await ProcessAsync(message, cancellationToken);
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -51,6 +34,65 @@ public sealed class OutboxPump(HawalekDbContext context, IEnumerable<IOutboxHand
         catch (Exception)
         {
             throw new InvalidOperationException("Background processing failed.");
+        }
+    }
+
+    private async Task ProcessAsync(OutboxMessage message, CancellationToken cancellationToken)
+    {
+        var trace = correlation ?? new CorrelationContext();
+        var previous = trace.Id;
+        trace.Initialize(message.CorrelationId);
+        using var scope = logger?.BeginScope(new Dictionary<string, object> { ["CorrelationId"] = trace.Id });
+        var start = Stopwatch.GetTimestamp();
+        var outcome = "Failed";
+        var code = "delivery.failed";
+        logger?.LogInformation(OutboxLog.Started, message.Id, message.Attempts);
+        try
+        {
+            var handler = handlers.Single(value => value.Kind == message.Kind);
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(90), clock);
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeout.Token);
+            var result = await handler.HandleAsync(message.Id, message.ProtectedPayload, linked.Token);
+            var acknowledged = await context.Set<OutboxMessage>()
+                .Where(value => value.Id == message.Id && value.LeaseId == message.LeaseId && value.State == OutboxState.Processing)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(value => value.State, result == OutboxHandlingResult.Completed ? OutboxState.Sent : OutboxState.Suppressed)
+                    .SetProperty(value => value.ProtectedPayload, "")
+                    .SetProperty(value => value.LeaseId, (Guid?)null)
+                    .SetProperty(value => value.LeaseUntil, (DateTimeOffset?)null)
+                    .SetProperty(value => value.LastFailureCode, (string?)null), cancellationToken);
+            outcome = acknowledged == 0 ? "LeaseLost" : result == OutboxHandlingResult.Completed ? "Completed" : "Suppressed";
+            code = "none";
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            outcome = "Canceled";
+            code = "none";
+            throw;
+        }
+        catch (Exception error)
+        {
+            var invalid = error is CryptographicException or FormatException or JsonException;
+            var terminal = invalid || message.Attempts >= 10;
+            code = invalid ? "message.invalid" : "delivery.failed";
+            var retryAt = clock.GetUtcNow().AddSeconds(Math.Min(300, 5 * Math.Pow(2, Math.Min(message.Attempts, 6))));
+            var updated = await context.Set<OutboxMessage>()
+                .Where(value => value.Id == message.Id && value.LeaseId == message.LeaseId && value.State == OutboxState.Processing)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(value => value.State, terminal ? OutboxState.Failed : OutboxState.Pending)
+                    .SetProperty(value => value.NextAttemptAt, retryAt)
+                    .SetProperty(value => value.LeaseId, (Guid?)null)
+                    .SetProperty(value => value.LeaseUntil, (DateTimeOffset?)null)
+                    .SetProperty(value => value.LastFailureCode, code), cancellationToken);
+            outcome = updated == 0 ? "LeaseLost" : terminal ? "DeadLetter" : "Retry";
+        }
+        finally
+        {
+            // Fixed schemas only: never log kind/payload/subject/recipient/reason or the exception.
+            logger?.LogInformation(OutboxLog.Finished, message.Id, message.Attempts, outcome, code,
+                Stopwatch.GetElapsedTime(start).TotalMilliseconds);
+            trace.Initialize(previous);
+            context.ChangeTracker.Clear();
         }
     }
 

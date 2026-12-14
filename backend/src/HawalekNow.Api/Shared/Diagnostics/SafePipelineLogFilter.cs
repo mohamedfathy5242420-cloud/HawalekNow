@@ -4,13 +4,15 @@ using Serilog.Events;
 
 namespace HawalekNow.Api.Shared.Diagnostics;
 
-// S04 emits only the three pipeline events. Expanding this policy requires a reviewed schema.
+// Fixed pipeline and outbox schemas only. Never admit arbitrary properties or exceptions.
 public sealed class SafePipelineLogFilter : ILogEventFilter
 {
     public bool IsEnabled(LogEvent logEvent)
     {
         if (logEvent.Exception is not null) return false;
         var template = logEvent.MessageTemplate.Text;
+        if (template is OutboxLog.Started or OutboxLog.Finished)
+            return Outbox(logEvent);
         if (template is not (PipelineLog.Started or PipelineLog.Completed or PipelineLog.Measured)) return false;
         string[] required = template switch
         {
@@ -29,6 +31,25 @@ public sealed class SafePipelineLogFilter : ILogEventFilter
         if (template == PipelineLog.Measured && (!logEvent.Properties.TryGetValue("ElapsedMilliseconds", out var elapsed) ||
             elapsed is not ScalarValue { Value: double milliseconds } || !double.IsFinite(milliseconds) || milliseconds < 0)) return false;
         return true;
+    }
+
+    private static bool Outbox(LogEvent entry)
+    {
+        var finished = entry.MessageTemplate.Text == OutboxLog.Finished;
+        string[] required = finished
+            ? ["SourceContext", "CorrelationId", "MessageId", "Attempt", "Outcome", "FailureCode", "ElapsedMilliseconds"]
+            : ["SourceContext", "CorrelationId", "MessageId", "Attempt"];
+        if (entry.Level != LogEventLevel.Information || !entry.Properties.Keys.Order().SequenceEqual(required.Order()) ||
+            !TryString(entry, "SourceContext", out var source) || source != "HawalekNow.Infrastructure.Shared.Messaging.OutboxPump" ||
+            !TryString(entry, "CorrelationId", out var correlation) || !CorrelationContext.IsValid(correlation) ||
+            !entry.Properties.TryGetValue("MessageId", out var id) || id is not ScalarValue { Value: Guid messageId } || messageId == Guid.Empty ||
+            !entry.Properties.TryGetValue("Attempt", out var attempt) || attempt is not ScalarValue { Value: int number } || number is < 1 or > 10)
+            return false;
+        return !finished || TryString(entry, "Outcome", out var outcome) &&
+            outcome is "Completed" or "Suppressed" or "Retry" or "DeadLetter" or "LeaseLost" or "Canceled" or "Failed" &&
+            TryString(entry, "FailureCode", out var code) && code is "none" or "message.invalid" or "delivery.failed" or "delivery.exhausted" &&
+            entry.Properties.TryGetValue("ElapsedMilliseconds", out var elapsed) &&
+            elapsed is ScalarValue { Value: double milliseconds } && double.IsFinite(milliseconds) && milliseconds >= 0;
     }
 
     private static bool TryString(LogEvent logEvent, string name, out string value)

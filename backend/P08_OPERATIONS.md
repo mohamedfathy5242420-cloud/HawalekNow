@@ -1,6 +1,6 @@
 # تشغيل وتجربة P08
 
-المرحلة تحت التنفيذ والمراجعة وفق D033؛ اعتماد المستخدم وV4 Pending، والتجربة الشخصية والشرح التعليمي Deferred. لا اعتماد إنتاج أوMerge أوتنفيذ P09. حالة كل خطوة ورأس تحققها في [ملفات المرحلة](../planning/phase-08/steps/S06.md)، والمحاولات غير الناجحة في [السجل المنفصل](../planning/phase-08/ATTEMPTS.md).
+المرحلة تحت التنفيذ والمراجعة وفق D033؛ اعتماد المستخدم وV4 Pending، والتجربة الشخصية والشرح التعليمي Deferred. لا اعتماد إنتاج أوMerge أوتنفيذ P09. حالة كل خطوة ورأس تحققها في [ملفات المرحلة](../planning/phase-08/steps/S09.md)، والمحاولات غير الناجحة في [السجل المنفصل](../planning/phase-08/ATTEMPTS.md).
 
 ## تجهيز البيئة
 
@@ -115,4 +115,38 @@ GET `/api/v1/admin/operations/outbox?state=Failed&page=1&pageSize=20` يعرض m
 
 النتائج المتوقعة تشمل rollback بعدSave حقيقية، وحفظ نية واحدة بعد فقد إقرارCommit وإعادة المحاولة المتزامنة، واستئنافlease بعدrestart، واستنفاد poison budget، ورفضOTP منتهية، وحجب البيانات، ومرات حفظ فعلية فقط. هذا تشغيل متأثر ولا يساوي اختبارات الحل الكاملة. فحوص Docker والتخزين تنسب إلىرأس وبيئة تشغيلها؛ غياب engine محلية لا يسجلPassed.
 
-لوحة أرقام التاجر وصلاحيات التشغيل وCorrelation end-to-end تستكمل وتوثق مع بوابات S07–S09 قبل تسليم المرحلة.
+## Correlation والسجلات المنظمة
+
+أرسل `X-Correlation-ID: p08-local-review` بمعرّف آمن من1 إلى64 حرف ASCII أو رقم أو`_` أو`-`، دون أسرار أوبيانات أشخاص. المدخل غيرالصالح يستبدل بمعرّف مولد؛ القيمة الفعلية ترجع فيHeader وProblemDetails. نية Outbox الجديدة تحفظ المعرّف داخل نفس المعاملة، ويستخدمه العامل فيScope مختلفة معMessageId ثابت وAttempt لكل محاولة. النوايا المنشأة منchange interceptor تتبعه أيضًا.
+
+تجربة المسار الفعلي: جهّز بلاغًا UnderReview باتباعP07 ثم راجعه كـAdmin إلىResolved معrowVersion وreason وCSRF وheader أعلاه. قرارHTTP200 لا يعني إرسال البريد. منقراءةmetadata للإدارة خذid الرسالة، وابحث فيConsole JSON عنCorrelationId أوMessageId. اختباراتCI تستخدم Hangfire حقيقية وMailpit، وتُفشل النقل مرة قبلSMTP ثمتعيده بعدتقدمTimeProvider؛ المتوقع Retry بالمحاولة1 ثمCompleted بالمحاولة2، وعلامة قبولSMTP فيSQL وبريد واحد فيتلكالحالة المحددة. اختبارSMTP lost-ACK مستقل يثبت أنالتكرار الخارجي يظل ممكنًا.
+
+الـConsole تصدر JSON لكلحدث، مع schemas مغلقة. مثال آمن لخصائص حدث نهائي:
+
+```json
+{
+  "SourceContext": "HawalekNow.Infrastructure.Shared.Messaging.OutboxPump",
+  "CorrelationId": "p08-local-review",
+  "MessageId": "018f62b0-cf78-7445-8687-52c2ef10d719",
+  "Attempt": 1,
+  "Outcome": "Retry",
+  "FailureCode": "delivery.failed",
+  "ElapsedMilliseconds": 12.5
+}
+```
+
+النتائج محدودة إلىCompleted/Suppressed/Retry/DeadLetter/LeaseLost/Canceled/Failed؛ أكوادالفشل none/message.invalid/delivery.failed/delivery.exhausted. LeaseLost تعني أنACK القديمة لم تعدل المالكالجديد، وليست إعلان نجاح. Canceled تحفظ lease حتىالتعافي وتعيد نفسالإلغاء. Failed قد تعني أنحفظ النتيجة نفسه فشل؛ راجع الحالة منSQL الآمنة. المدة منStopwatch وليست محتوى الطلب أووقته المرسل.
+
+لاKind أوSubjectId أوProtectedPayload أوEmail أوOTP أوToken أوreason أوrequest/response serialization أوexception فيسجلاتالعامل. الحقول الإضافية والمصادر والأنواع والقيم غيرالمسموحة ترفض منsink. PipelineStarted/Measured/Completed تحتفظ بسلوكPerformanceBehavior والإلغاء والأخطاء؛ Logger كلHost مستقلة ولايتغيرLog.Logger العام.
+
+الرسائل القديمة ذاتCorrelationId=null تستخدمfallback آمنة عند المعالجة، ولايعاد ملء تاريخها أوادعاء معرفة طلبها الأصلي. MessageId يظل وسيلة ربط محاولاتها. Retry الإدارية تحافظ علىCorrelation النية الأصلية؛ استخدمMessageId لربط قرار التشغيل وAudit بالمعالجة. لا منصة logs أوsink خارجية جديدة.
+
+## OpenAPI وScalar وPostman
+
+عندDevelopment افتح `/scalar/v1` أو`/openapi/v1.json`. تظهر7مساراتP08 للتحليلات والزائر وأرقامالمالك وتشغيلالإدارة والتعافي، معCSRF وCorrelation وProblemDetails الحالية. لاوثائق عامة فيProduction وفقالبوابة القائمة.
+
+استورد [Collection P08](postman/HawalekNow.P08.postman_collection.json) و[بيئة Local](postman/HawalekNow.P08.Local.postman_environment.json). الـ27 طلبًا أمثلة مقصودة وليست تجربة شخصية منفذة. املأ المعرفات والحسابات الاختبارية الفارغة، واحتفظ بـcookie jar، وشغّل المجلدات بالتسلسل المقصود. سكربت عام يرفضhost غيرlocalhost/127.0.0.1 أوHTTP أوCorrelation غيرآمنة، ويحصل علىCSRF جديدة قبل الكتابة. لاSecrets مشحونة أوconsole logging للرموز.
+
+طلبNew view ينشئEventId جديدة، وReplay يستعمل نفسالمعرفة؛ distinct inside-window يستخدم معرفًا جديدًا ليختبرSuppressedReports. طلبat/after30minutes يتطلب الانتظار فعليًا؛ لاtimestamp عميل للتحايل. التسجيل ثمOTP ثمLogin فينفسjar يثبت فصل التاريخ عندالتجربة، والحفظالمتكرر وإزالته وإعادته يوضحالفارق بينالتراكمي والحالي. مجلدMerchant يحتاج مالكالهدف؛ ومجلدAdmin يتطلبAdmin مستقلة. لاRetry تلقائية لأولصف؛ افحص الرسالة ثماملأmessageId/messageRowVersion عمدًا.
+
+`node backend/postman/verify-p08.cjs` يتحقق منالشكل والسكربتات والحراسة وCSRF المحاكية والـIDs والSecrets الفارغة فقط. الاختبارات الفعلية للـHTTP وSQL وHangfire وSMTP منفصلة ومنسوبة لرؤوسCI. الشرح التعليمي والتجربة الشخصية وLearning البشرية ليستPassed.

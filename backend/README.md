@@ -1,5 +1,7 @@
 # Backend
 
+تنفيذ P08 وفق D033 يضيف Domain Events المستهلكة وموثوقية Outbox/التعافي وAudit والتحليلات وأرقام التاجر والتشغيل الإداري وCorrelation. [دليل التشغيل والتجربة](P08_OPERATIONS.md) و[التصميم](../planning/phase-08/DESIGN.md) و[الخطوة الحالية](../planning/phase-08/steps/S09.md). الاعتماد وV4 Pending؛ التسليم المستهدف Draft PR/InReview وتسليمP09 Draft/NotStarted، دونMerge أوبدءP09. السجلات الأقدم أدناه تاريخية.
+
 P07 InReview وفق D031: المفضلة وبلاغ المنتج ونقطة الاستلام والمراجعة اليدوية وإشعار التاجر. [التشغيل](P07_OPERATIONS.md) و[التقرير](../planning/phase-07/DELIVERY_REPORT.md) و[Draft PR](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15). اعتماد المستخدم وV4 Pending؛ تسليم P08 Draft/NotStarted. الفقرات الأقدم تاريخية.
 
 D029 — SDK المستودع10.0.405 ضمن10.0.4xx وRuntime.NET/ASP.NET10.0.16. [الصيانة المستقلة والأدلة](../docs/maintenance/dotnet10-security/README.md) هي المرجع الحالي للنسخ؛ أرقام المراحل في الشرح الأقدم تاريخية. للتشغيل المحلي يلزمSDK405؛ لم يتغيرPATH أوSDK الجهاز العام.

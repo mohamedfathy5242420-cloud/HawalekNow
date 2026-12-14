@@ -100,6 +100,8 @@ jobs:
         run: dotnet test backend/HawalekNow.slnx --configuration Release --no-build --no-restore --filter "$(cat planning/phase-08/ci-filter.txt)"
       - name: Verify existing P07 Postman contracts and CSRF script
         run: node backend/postman/verify-p07.cjs
+      - name: Verify P08 Postman contracts and safe local scripts
+        run: node backend/postman/verify-p08.cjs
       - name: Verify format without modifying files
         run: dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore
       - name: Remove only this run's SQL container

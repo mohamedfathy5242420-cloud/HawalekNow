@@ -1,8 +1,9 @@
 using HawalekNow.Infrastructure.Shared.Persistence;
+using HawalekNow.Application.Shared.Diagnostics;
 
 namespace HawalekNow.Infrastructure.Shared.Messaging;
 
-public sealed class OutboxWriter(HawalekDbContext context, TimeProvider clock)
+public sealed class OutboxWriter(HawalekDbContext context, TimeProvider clock, CorrelationContext? correlation = null)
 {
     public Guid Add(string kind, string protectedPayload, Guid? subjectId = null, Guid? intentId = null)
     {
@@ -14,6 +15,7 @@ public sealed class OutboxWriter(HawalekDbContext context, TimeProvider clock)
             Kind = kind,
             ProtectedPayload = protectedPayload,
             SubjectId = subjectId,
+            CorrelationId = CorrelationContext.IsValid(correlation?.Id) ? correlation!.Id : null,
             CreatedAt = clock.GetUtcNow(),
             NextAttemptAt = clock.GetUtcNow()
         };

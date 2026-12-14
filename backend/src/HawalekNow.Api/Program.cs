@@ -71,7 +71,8 @@ if (args.Contains("--seed-admin", StringComparer.Ordinal))
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.ClearProviders();
-builder.Services.AddSerilog(configuration => configuration.ConfigureSafePipelineLogging().WriteTo.Console(outputTemplate: "{Timestamp:O} [{Level:u3}] [{CorrelationId}] {Message:lj}{NewLine}"), preserveStaticLogger: true);
+builder.Services.AddSerilog(configuration => configuration.ConfigureSafePipelineLogging()
+    .WriteTo.Console(new Serilog.Formatting.Json.JsonFormatter(renderMessage: true)), preserveStaticLogger: true);
 builder.Services.AddApplication();
 builder.Services.AddIdentityAuthentication();
 builder.Services.AddAccountPolicies();

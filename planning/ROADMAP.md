@@ -843,7 +843,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S08 Admin operational views
 
-- Status: InProgress؛ ExecutionStatus: Implemented؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
 
 - الاعتمادات السابقة: [P08-S07](#p08-s07).
 - المخرج المطلوب: مؤشرات الحسابات والبلاغات والJobs دون كشف أسرار.
@@ -852,6 +852,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p08-s09"></a>
 
 ### P08-S09 Serilog وCorrelation
+
+- Status: InProgress؛ ExecutionStatus: Implemented؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
 
 - الاعتمادات السابقة: [P08-S08](#p08-s08).
 - المخرج المطلوب: Structured logs وPerformanceBehavior وسياسة Redaction.
