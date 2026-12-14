@@ -39,7 +39,15 @@ public sealed class AnalyticsCapture(HawalekDbContext context, IAccountAccess ac
             if (existing is not null)
                 return existing.Kind == kind && existing.TargetKind == targetKind && existing.TargetId == value.TargetId
                     ? Result.Success() : Result.Failure(new(ErrorKind.Conflict));
-            context.Add(AnalyticsEvent.Capture(receipt, actorKey, actor.Anonymous, kind, targetKind, value.TargetId, store.StoreId, clock.GetUtcNow()));
+            DateTimeOffset? previous = null;
+            if (AnalyticsDeduplication.Window(kind) is not null)
+                previous = await context.Set<AnalyticsEvent>().AsNoTracking()
+                    .Where(entry => entry.ActorKey == actorKey && entry.TargetKind == targetKind && entry.TargetId == value.TargetId && entry.Kind == kind && entry.Counted)
+                    .OrderByDescending(entry => entry.OccurredAt)
+                    .Select(entry => (DateTimeOffset?)entry.OccurredAt).FirstOrDefaultAsync(cancellationToken);
+            var now = clock.GetUtcNow();
+            context.Add(AnalyticsEvent.Capture(receipt, actorKey, actor.Anonymous, kind, targetKind, value.TargetId, store.StoreId, now,
+                AnalyticsDeduplication.ShouldCount(kind, previous, now)));
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
             return Result.Success();

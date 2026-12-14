@@ -812,7 +812,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S05 Analytics event capture
 
-- Status: InProgress؛ ExecutionStatus: Implemented؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
+
 
 - الاعتمادات السابقة: [P08-S04](#p08-s04).
 - المخرج المطلوب: Impression وViews وPhone وWhatsApp وFavorites وAnonymous ID.
@@ -821,6 +822,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p08-s06"></a>
 
 ### P08-S06 Deduplication
+
+- Status: InProgress؛ ExecutionStatus: Implemented؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
 
 - الاعتمادات السابقة: [P08-S05](#p08-s05).
 - المخرج المطلوب: منع تضخيم المشاهدات 30 دقيقة والنقرات السريعة.

@@ -65,7 +65,8 @@ namespace HawalekNow.Infrastructure.Shared.Persistence.Migrations
                     b.HasIndex("ActorKey", "RequestId")
                         .IsUnique();
 
-                    b.HasIndex("ActorKey", "TargetKind", "TargetId", "Kind", "OccurredAt");
+                    b.HasIndex("ActorKey", "TargetKind", "TargetId", "Kind", "OccurredAt")
+                        .HasFilter("[Counted] = 1");
 
                     b.HasIndex("StoreId", "TargetKind", "TargetId", "Kind", "Counted");
 

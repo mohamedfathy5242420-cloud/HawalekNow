@@ -16,7 +16,7 @@ public sealed class AnalyticsEventConfiguration : IEntityTypeConfiguration<Analy
         builder.HasKey(value => value.Id);
         builder.Property(value => value.ActorKey).HasMaxLength(64).IsUnicode(false).UseCollation("Latin1_General_100_BIN2").IsRequired();
         builder.HasIndex(value => new { value.ActorKey, value.RequestId }).IsUnique();
-        builder.HasIndex(value => new { value.ActorKey, value.TargetKind, value.TargetId, value.Kind, value.OccurredAt });
+        builder.HasIndex(value => new { value.ActorKey, value.TargetKind, value.TargetId, value.Kind, value.OccurredAt }).HasFilter("[Counted] = 1");
         builder.HasIndex(value => new { value.StoreId, value.TargetKind, value.TargetId, value.Kind, value.Counted });
         // No account/visitor relationship or cross-module cascading foreign keys.
     }
