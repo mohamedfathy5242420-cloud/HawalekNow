@@ -31,7 +31,11 @@ public sealed class VisitorIdentity(IDataProtectionProvider protection, TimeProv
         var payload = Guid.NewGuid().ToString("N") + "." + expires.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture);
         context.Response.Cookies.Append(BrowserSecurity.AnalyticsCookie, protector.Protect(payload), new CookieOptions
         {
-            HttpOnly = true, Secure = true, SameSite = SameSiteMode.Strict, Path = "/", Expires = expires
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Strict,
+            Path = "/",
+            Expires = expires
         });
     }
 }

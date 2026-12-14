@@ -33,6 +33,9 @@ public sealed class AnalyticsInputTests
         Assert.NotEqual(anonymous, account);
         Assert.Equal(64, account.Length);
         Assert.DoesNotContain(id.ToString("N"), account, StringComparison.OrdinalIgnoreCase);
+        var eventId = Guid.NewGuid();
+        Assert.NotEqual(AnalyticsActorKey.CreateReceipt(anonymous, eventId), AnalyticsActorKey.CreateReceipt(account, eventId));
+        Assert.NotEqual(eventId, AnalyticsActorKey.CreateReceipt(account, eventId));
         var record = AnalyticsEvent.Capture(Guid.NewGuid(), account, false, AnalyticsEventKind.ProductView,
             AnalyticsTargetKind.Product, Guid.NewGuid(), Guid.NewGuid(), DateTimeOffset.UtcNow);
         Assert.True(record.Counted);

@@ -8,6 +8,8 @@ using HawalekNow.Domain.Modules.Catalog;
 using HawalekNow.Domain.Modules.Favorites;
 using HawalekNow.Domain.Modules.Identity;
 using HawalekNow.Infrastructure.Modules.Analytics;
+using HawalekNow.Infrastructure.Modules.Identity;
+using HawalekNow.Infrastructure.Shared.Messaging;
 using HawalekNow.Infrastructure.Shared.Persistence;
 using HawalekNow.IntegrationTests.Fixtures.Analytics;
 using Microsoft.EntityFrameworkCore;
@@ -26,7 +28,6 @@ public sealed class AnalyticsCaptureTests : IAsyncLifetime
     {
         await using var factory = new IdentityApiFactory(database);
         var setup = await AnalyticsTestData.ReadyAsync(database, factory);
-        var customer = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer);
         using var client = factory.CreateHttpsClient();
         var input = new AnalyticsWrite(Guid.NewGuid(), "ProductView", "Product", setup.Product.Id);
         using (var absent = await client.PostBrowserJsonAsync("/api/v1/analytics/events", input))
@@ -53,8 +54,28 @@ public sealed class AnalyticsCaptureTests : IAsyncLifetime
             Assert.Equal(HttpStatusCode.OK, publicPage.StatusCode);
         await using (var unchanged = database.CreateContext())
             Assert.Single(await unchanged.Set<AnalyticsEvent>().ToArrayAsync());
-        await MerchantTestAccounts.LoginAsync(client, customer);
-        using (var registered = await client.PostBrowserJsonAsync("/api/v1/analytics/events", input with { EventId = Guid.NewGuid() }))
+        var username = "p08" + Guid.NewGuid().ToString("N");
+        var email = username + "@example.invalid";
+        var password = "Test-only-" + Guid.NewGuid().ToString("N");
+        using (var registration = await client.PostBrowserJsonAsync("/api/v1/identity/customers/register", new { username, email, password, acceptTerms = true }))
+            Assert.Equal(HttpStatusCode.NoContent, registration.StatusCode);
+        Guid customerId;
+        EmailOtpPayload verification;
+        await using (var read = database.CreateContext())
+        {
+            customerId = await read.Set<ApplicationUser>().Where(value => value.Email == email).Select(value => value.Id).SingleAsync();
+            var message = await read.Set<OutboxMessage>().SingleAsync(value => value.Kind == EmailOtpHandler.MessageKind && value.SubjectId == customerId);
+            verification = factory.Services.GetRequiredService<PayloadProtection>().Unprotect<EmailOtpPayload>(EmailOtpHandler.MessageKind, message.ProtectedPayload);
+        }
+        using (var verified = await client.PostBrowserJsonAsync("/api/v1/identity/email/verify", new { accountType = "Customer", email, code = verification.Code }))
+            Assert.Equal(HttpStatusCode.NoContent, verified.StatusCode);
+        using (var login = await client.PostBrowserJsonAsync("/api/v1/identity/login", new { accountType = "Customer", identifier = email, password }))
+        {
+            Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+            Assert.Contains(login.Headers.GetValues("Set-Cookie"), value => value.StartsWith(BrowserSecurity.AnalyticsCookie + "=", StringComparison.Ordinal));
+        }
+        // Even reusing the same untrusted EventId after the principal changes leaves no shared receipt.
+        using (var registered = await client.PostBrowserJsonAsync("/api/v1/analytics/events", input))
             Assert.Equal(HttpStatusCode.NoContent, registered.StatusCode);
         using (var spoofed = await client.PostBrowserJsonAsync("/api/v1/analytics/events", new
         {
@@ -75,8 +96,10 @@ public sealed class AnalyticsCaptureTests : IAsyncLifetime
         var rows = await verify.Set<AnalyticsEvent>().ToArrayAsync();
         Assert.Equal(2, rows.Length);
         Assert.Equal(anonymousKey, Assert.Single(rows, value => value.Anonymous).ActorKey);
-        Assert.Equal(AnalyticsActorKey.Create(new(customer.Id, false)), Assert.Single(rows, value => !value.Anonymous).ActorKey);
+        Assert.Equal(AnalyticsActorKey.Create(new(customerId, false)), Assert.Single(rows, value => !value.Anonymous).ActorKey);
         Assert.NotEqual(anonymousKey, rows.Single(value => !value.Anonymous).ActorKey);
+        Assert.Equal(2, rows.Select(value => value.RequestId).Distinct().Count());
+        Assert.All(rows, value => Assert.NotEqual(input.EventId, value.RequestId));
     }
 
     [Fact]
@@ -152,8 +175,10 @@ public sealed class AnalyticsCaptureTests : IAsyncLifetime
         await using var factory = new IdentityApiFactory(database);
         var setup = await AnalyticsTestData.ReadyAsync(database, factory);
         using var client = factory.CreateHttpsClient();
+        client.DefaultRequestHeaders.TryAddWithoutValidation("Cookie", BrowserSecurity.AnalyticsCookie + "=invalid-protected-cookie");
         using var bootstrap = await client.GetAsync("/api/v1/analytics/visitor");
         Assert.Equal(HttpStatusCode.NoContent, bootstrap.StatusCode);
+        client.DefaultRequestHeaders.Remove("Cookie");
         client.DefaultRequestHeaders.UserAgent.ParseAdd("KnownCrawler/1.0");
         using (var bot = await client.PostBrowserJsonAsync("/api/v1/analytics/events", new AnalyticsWrite(Guid.NewGuid(), "ProductView", "Product", setup.Product.Id)))
             Assert.Equal(HttpStatusCode.NoContent, bot.StatusCode);

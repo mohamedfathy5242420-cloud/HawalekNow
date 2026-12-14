@@ -32,13 +32,14 @@ public sealed class AnalyticsCapture(HawalekDbContext context, IAccountAccess ac
             if (!actor.Anonymous && store.OwnerUserId == actor.Id)
                 return Result.Success();
             var actorKey = AnalyticsActorKey.Create(actor);
+            var receipt = AnalyticsActorKey.CreateReceipt(actorKey, value.EventId);
             await LockAsync(actorKey, targetKind, value.TargetId, kind, cancellationToken);
             var existing = await context.Set<AnalyticsEvent>().AsNoTracking()
-                .SingleOrDefaultAsync(entry => entry.ActorKey == actorKey && entry.RequestId == value.EventId, cancellationToken);
+                .SingleOrDefaultAsync(entry => entry.ActorKey == actorKey && entry.RequestId == receipt, cancellationToken);
             if (existing is not null)
                 return existing.Kind == kind && existing.TargetKind == targetKind && existing.TargetId == value.TargetId
                     ? Result.Success() : Result.Failure(new(ErrorKind.Conflict));
-            context.Add(AnalyticsEvent.Capture(value.EventId, actorKey, actor.Anonymous, kind, targetKind, value.TargetId, store.StoreId, clock.GetUtcNow()));
+            context.Add(AnalyticsEvent.Capture(receipt, actorKey, actor.Anonymous, kind, targetKind, value.TargetId, store.StoreId, clock.GetUtcNow()));
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
             return Result.Success();

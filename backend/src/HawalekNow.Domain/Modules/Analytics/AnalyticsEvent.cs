@@ -3,6 +3,7 @@ namespace HawalekNow.Domain.Modules.Analytics;
 public sealed class AnalyticsEvent
 {
     public Guid Id { get; private set; }
+    // An actor-scoped receipt; the client's original EventId is never persisted.
     public Guid RequestId { get; private set; }
     public string ActorKey { get; private set; } = "";
     public bool Anonymous { get; private set; }
