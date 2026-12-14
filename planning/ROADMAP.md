@@ -823,7 +823,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S06 Deduplication
 
-- Status: InProgress؛ ExecutionStatus: Implemented؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
 
 - الاعتمادات السابقة: [P08-S05](#p08-s05).
 - المخرج المطلوب: منع تضخيم المشاهدات 30 دقيقة والنقرات السريعة.
@@ -832,6 +832,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p08-s07"></a>
 
 ### P08-S07 Merchant analytics queries
+
+- Status: InProgress؛ ExecutionStatus: Implemented؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ D033.
 
 - الاعتمادات السابقة: [P08-S06](#p08-s06).
 - المخرج المطلوب: أرقام مجمعة لحظية أو شبه لحظية دون اتجاهات.

@@ -14,6 +14,7 @@ public static class CatalogRegistration
         services.AddScoped<CatalogTreeLock>();
         services.AddSingleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, CatalogAuditChanges>();
         services.AddScoped<IProductInteractions, ProductInteractions>();
+        services.AddScoped<ICatalogAnalyticsSource, CatalogAnalyticsSource>();
         services.AddScoped<ICatalogSearchSource, CatalogSearchSource>();
         services.AddSingleton<HawalekNow.Infrastructure.Shared.Messaging.IOutboxChangeSource, CatalogSearchChanges>();
         services.AddScoped<ICatalogAdministration, CatalogAdministration>();

@@ -8,6 +8,7 @@ public static class AnalyticsRegistration
 {
     public static IServiceCollection AddAnalytics(this IServiceCollection services) => services
         .AddScoped<AnalyticsCapture>()
+        .AddScoped<IMerchantAnalytics, MerchantAnalytics>()
         .AddScoped<IAnalyticsCapture>(provider => provider.GetRequiredService<AnalyticsCapture>())
         .AddScoped<IAnalyticsFavoriteCapture>(provider => provider.GetRequiredService<AnalyticsCapture>());
 }
