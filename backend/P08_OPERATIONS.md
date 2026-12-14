@@ -82,7 +82,7 @@ Outbox هي الموجودة منذ P02؛ أنواع الرسائل وProtectedP
 
 بحساب Admin مؤكد ونشط، نفذ GET `/api/v1/admin/operations`. المتوقع200 مع أعداد الحسابات حسب النوع والحالة والتأكيد، والبلاغات والرسائل حسب الحالة، وعدادات Hangfire فقط. Jobs.Initialized=false تعني أن schema غير موجودة؛ القراءة لا تنشئها أوترقيها. لو العامل قائم تظهر أعداد Enqueued/Processing/Failed/Scheduled/Succeeded/Servers دون args أوتفاصيل أخطاء أوأسماء خوادم. AsOf وقت إكمال القراءات المباشرة، وليس snapshot موحدة لكل الجداول. لا cache أوDashboard عامة.
 
-GET `/api/v1/admin/operations/outbox?state=Failed&page=1&pageSize=20` يعرض metadata آمنة وRowVersion. الحد50، وState واحدة منPending/Processing/Sent/Suppressed/Failed بالحروف نفسها؛ numeric/unknown400. الأنواع غيرالمسجلة unsupported والأخطاء غيرالمسموحة delivery.unknown. لاSubjectId أوProtectedPayload أوOTP أومرفق أوبيانات مبلّغ فيالرد.
+GET `/api/v1/admin/operations/outbox?state=Failed&page=1&pageSize=20` يعرض metadata آمنة وRowVersion. الحد50، وState واحدة منPending/Processing/Sent/Suppressed/Failed بالحروف نفسها؛ numeric/unknown400. الأنواع غيرالمسجلة unsupported والأخطاء غيرالمسموحة delivery.unknown. لاSubjectId أوProtectedPayload أوOTP أومرفق أوبيانات مبلّغ فيالرد. SupportsRecovery تعني أن نوع الرسالة يدعم التعافي فقط؛ لا تضمن أهلية هذه الرسالة الآن. الأنواع المفعلة هيOTP وإشعار البلاغ وSearch.Refresh، وتظل كلها خاضعة للفحص الحالي. metadata منفصلة عنإنشاءhandler، فلا تنشأاعتماداته أثناءGET أوعندرفضنوعغيرمدعوم.
 
 راجع المشكلة وأهلية الرسالة، واحصل علىCSRF حديث ثمأرسل POST `/api/v1/admin/operations/outbox/{messageId}/retry`:
 
@@ -93,7 +93,7 @@ GET `/api/v1/admin/operations/outbox?state=Failed&page=1&pageSize=20` يعرض m
 }
 ```
 
-المتوقع204 فقط عندFailed مؤهلة ونسخة حالية وباقي ميزانية التعافي. تصيرPending معAttempts=0 وRecoveryAttempts تزيد1 وAudit واحد بالفاعل والهدف والسبب وFailed→Pending والقيم المعتمدة. لا إرسال فيطلبRetry نفسه؛ العامل سيعيد التحقق قبل التنفيذ. احفظ السبب تشغيليًا دون أسرار. نفسالنسخة بعدنجاحها409، والسبب الفارغ/نسخة غيرصالحة400، وغيابCSRF403. العميل أوالتاجر403، والمجهول401؛ سحبصلاحية Admin يمنع الطلب حتىمعجلسةقديمة.
+المتوقع204 فقط عندFailed مؤهلة ونسخة حالية وباقي ميزانية التعافي. تصيرPending معAttempts=0 وRecoveryAttempts تزيد1 وAudit واحد بالفاعل والهدف والسبب وFailed→Pending والقيم المعتمدة. لا إرسال فيطلبRetry نفسه؛ العامل سيعيد التحقق قبل التنفيذ. احفظ السبب تشغيليًا دون أسرار. نفسالنسخة بعدنجاحها409، والسبب الفارغ/نسخة غيرصالحة400، وغيابCSRF400. العميل أوالتاجر403، والمجهول401؛ سحبصلاحية Admin يمنع الطلب حتىمعجلسةقديمة.
 
 لتجربةDead-letter استخدم بيئةاختبار معزولة وعطّل SMTP الخاص بها ثمشغّل العامل؛ الفشل العابر يحاولحتى10، أوحمولةغيرصالحةتصبحFailed بكودmessage.invalid. أصلح العطل ثمراجعالصفحة. لا يمكنإعادةOTP منتهية/ملغاة/مقفولة أوإشعارمقبول، حتىلوكانتFailed. اختباراتSQL الآلية تثبتrollback بعدSave حقيقية ومنافسةنسختين وقبولواحدةفقط. لا تعدّلبياناتالتطبيق الأصلية لافتعالالفشل.
 

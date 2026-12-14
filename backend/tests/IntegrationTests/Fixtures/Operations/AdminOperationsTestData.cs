@@ -14,7 +14,7 @@ public static class AdminOperationsTestData
 {
     public static IdentityApiFactory Factory(SqlDatabase database, RejectRecoveryCommit? failure = null) => new(database, configure: services =>
     {
-        services.AddScoped<IOutboxHandler, RecoverableOutboxHandler>();
+        services.AddOutboxHandler<RecoverableOutboxHandler>("test.recoverable.v1", supportsRecovery: true);
         if (failure is not null)
             services.AddDbContext<HawalekDbContext>(options => options.AddInterceptors(failure));
     });

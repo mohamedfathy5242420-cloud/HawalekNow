@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HawalekNow.Infrastructure.Shared.Operations;
 
-public sealed class OutboxOperations(HawalekDbContext context, IEnumerable<IOutboxHandler> handlers) : IOutboxOperations
+public sealed class OutboxOperations(HawalekDbContext context, IEnumerable<OutboxHandlerRegistration> handlers) : IOutboxOperations
 {
     public async Task<IReadOnlyDictionary<string, long>> CountsAsync(CancellationToken cancellationToken)
     {
@@ -48,11 +48,15 @@ public sealed class OutboxOperations(HawalekDbContext context, IEnumerable<IOutb
                 value.LastFailureCode,
                 value.RowVersion
             }).ToArrayAsync(cancellationToken);
-        var known = handlers.Select(value => value.Kind).ToHashSet(StringComparer.Ordinal);
-        var items = rows.Select(value => new OutboxOperationalDto(value.Id, known.Contains(value.Kind) ? value.Kind : "unsupported",
-            Enum.IsDefined(value.State) ? value.State.ToString() : "Unknown", value.Attempts, value.RecoveryAttempts,
-            value.CreatedAt, value.NextAttemptAt, value.LeaseUntil, SafeFailure(value.LastFailureCode),
-            Convert.ToBase64String(value.RowVersion))).ToArray();
+        var known = handlers.ToDictionary(value => value.Kind, StringComparer.Ordinal);
+        var items = rows.Select(value =>
+        {
+            var registered = known.TryGetValue(value.Kind, out var metadata);
+            return new OutboxOperationalDto(value.Id, registered ? value.Kind : "unsupported",
+                Enum.IsDefined(value.State) ? value.State.ToString() : "Unknown", value.Attempts, value.RecoveryAttempts,
+                value.CreatedAt, value.NextAttemptAt, value.LeaseUntil, SafeFailure(value.LastFailureCode),
+                Convert.ToBase64String(value.RowVersion), metadata?.SupportsRecovery ?? false);
+        }).ToArray();
         return new(items, page, pageSize, total);
     }
 

@@ -3,6 +3,7 @@ using HawalekNow.Application.Modules.Catalog.Contracts;
 using HawalekNow.Application.Shared.Messaging;
 using HawalekNow.Application.Shared.Storage;
 using HawalekNow.Infrastructure.Shared.Caching;
+using HawalekNow.Infrastructure.Shared.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace HawalekNow.Infrastructure.Modules.Catalog;
@@ -28,7 +29,7 @@ public static class CatalogRegistration
         services.AddScoped<ProductImageService>().AddScoped<IProductImageService>(provider => provider.GetRequiredService<ProductImageService>());
         services.AddScoped<ProductLifecycleService>().AddScoped<IProductLifecycleService>(provider => provider.GetRequiredService<ProductLifecycleService>());
         services.AddScoped<IProductAdministration, ProductAdministration>();
-        services.AddScoped<ProductPurgeJob>().AddScoped<IOutboxHandler, ProductDeletionScheduleHandler>();
+        services.AddScoped<ProductPurgeJob>().AddOutboxHandler<ProductDeletionScheduleHandler>(ProductDeletionScheduleHandler.KindName);
         services.AddScoped<IProductAccountFiles, ProductAccountFiles>();
         services.AddScoped<IProductActivityChanges, ProductActivityChanges>();
         return services;

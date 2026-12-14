@@ -62,11 +62,11 @@ public static class MerchantRegistration
         .AddSingleton<HawalekNow.Infrastructure.Shared.Messaging.IOutboxChangeSource, MerchantSearchChanges>()
         .AddLocalFileStorage().AddScoped<StoredFileLock>().AddScoped<MerchantStoreAccess>()
         .AddScoped<StoredImageCleanup>().AddScoped<StoredImageDeletionIntents>()
-        .AddScoped<IStoredImageReferences, StoreImageReferences>().AddScoped<IOutboxHandler, StoredImageDeleteHandler>()
+        .AddScoped<IStoredImageReferences, StoreImageReferences>().AddOutboxHandler<StoredImageDeleteHandler>(StoredImageDeleteHandler.KindName)
         .AddScoped<HawalekNow.Application.Modules.Merchants.Contracts.IStoreContentAccess, StoreContentAccess>()
         .AddScoped<HawalekNow.Application.Modules.Merchants.Contracts.IStoreContentMaintenance, StoreContentMaintenance>()
         .AddScoped<LogoCleanup>().AddScoped<LogoReconciliationJob>()
-        .AddScoped<IOutboxHandler, LogoDeleteHandler>()
+        .AddOutboxHandler<LogoDeleteHandler>(LogoDeleteHandler.KindName)
         .AddScoped<StoreService>().AddScoped<IStoreService>(provider => provider.GetRequiredService<StoreService>())
         .AddScoped<BranchService>().AddScoped<IBranchService>(provider => provider.GetRequiredService<BranchService>())
         .AddScoped<IStoreAdministration, StoreAdministration>().AddScoped<IActivityChangeService, ActivityChangeService>().AddHostedService<MerchantMaintenanceScheduler>();

@@ -8,8 +8,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HawalekNow.Infrastructure.Shared.Messaging;
 
-public sealed class OutboxRecovery(HawalekDbContext context, IEnumerable<IOutboxHandler> handlers, TimeProvider clock) : IOutboxRecovery
+public sealed class OutboxRecovery(HawalekDbContext context, Func<string, IOutboxHandler?> resolveHandler, TimeProvider clock) : IOutboxRecovery
 {
+    public OutboxRecovery(HawalekDbContext context, IEnumerable<IOutboxHandler> handlers, TimeProvider clock)
+        : this(context, kind => handlers.SingleOrDefault(value => value.Kind == kind), clock)
+    {
+    }
+
     public async Task<Result> RetryInsideTransactionAsync(Guid actorId, Guid messageId, string rowVersion, string reason, CancellationToken cancellationToken)
     {
         if (context.Database.CurrentTransaction is null)
@@ -25,7 +30,7 @@ public sealed class OutboxRecovery(HawalekDbContext context, IEnumerable<IOutbox
         if (!message.RowVersion.AsSpan().SequenceEqual(version) || message.State != OutboxState.Failed || message.RecoveryAttempts >= 3 ||
             string.IsNullOrEmpty(message.ProtectedPayload) || message.LeaseId is not null)
             return Result.Failure(new(ErrorKind.Conflict));
-        var handler = handlers.SingleOrDefault(value => value.Kind == message.Kind);
+        var handler = resolveHandler(message.Kind);
         if (handler is null)
             return Result.Failure(new(ErrorKind.Conflict));
         try

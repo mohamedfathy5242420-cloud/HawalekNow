@@ -43,6 +43,8 @@ public sealed class AdminOperationsTests : IAsyncLifetime
         }
         using var client = factory.CreateHttpsClient();
         await MerchantTestAccounts.LoginAsync(client, scenario.Setup.Admin);
+        await using (var before = database.CreateContext())
+            Assert.Equal(0, await before.Database.SqlQueryRaw<int>("SELECT CASE WHEN OBJECT_ID(N'hangfire.Job', N'U') IS NULL THEN 0 ELSE 1 END AS [Value]").SingleAsync());
         using var response = await client.GetAsync("/api/v1/admin/operations");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains("no-store", response.Headers.CacheControl!.ToString());
@@ -63,6 +65,7 @@ public sealed class AdminOperationsTests : IAsyncLifetime
         var metadata = Assert.Single(page.Items);
         Assert.Equal(message.Id, metadata.Id);
         Assert.Equal("unsupported", metadata.Kind);
+        Assert.False(metadata.SupportsRecovery);
         Assert.Equal("delivery.unknown", metadata.FailureCode);
         Assert.Equal(8, Convert.FromBase64String(metadata.RowVersion).Length);
         foreach (var text in new[] { await response.Content.ReadAsStringAsync(), await pageResponse.Content.ReadAsStringAsync() })
@@ -120,7 +123,7 @@ public sealed class AdminOperationsTests : IAsyncLifetime
         using var client = factory.CreateHttpsClient();
         await MerchantTestAccounts.LoginAsync(client, admin);
         var route = $"/api/v1/admin/operations/outbox/{message.Id}/retry";
-        Assert.Equal(HttpStatusCode.Forbidden, (await client.PostAsJsonAsync(route, input)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync(route, input)).StatusCode);
         foreach (var invalid in new[] { input with { Reason = " " }, input with { RowVersion = "invalid" }, input with { Reason = new string('x', 1001) } })
         {
             using var rejected = await client.PostBrowserJsonAsync(route, invalid);
@@ -295,6 +298,17 @@ public sealed class AdminOperationsTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Published_metadata_matches_production_handler_kinds_and_preserves_their_scoped_instances()
+    {
+        await using var factory = AdminOperationsTestData.Factory(database);
+        await using var scope = factory.Services.CreateAsyncScope();
+        var metadata = scope.ServiceProvider.GetServices<OutboxHandlerRegistration>().ToArray();
+        var handlers = scope.ServiceProvider.GetServices<HawalekNow.Application.Shared.Messaging.IOutboxHandler>().ToArray();
+        Assert.Equal(handlers.Select(value => value.Kind).Order(), metadata.Select(value => value.Kind).Order());
+        Assert.All(metadata, value => Assert.Same(handlers.Single(handler => handler.Kind == value.Kind), value.Resolve(scope.ServiceProvider)));
+    }
+
+    [Fact]
     public async Task Operator_pages_are_stable_bounded_and_reject_numeric_or_unknown_state_filters()
     {
         await using var factory = AdminOperationsTestData.Factory(database);
@@ -311,6 +325,8 @@ public sealed class AdminOperationsTests : IAsyncLifetime
         Assert.Equal(first.Items.Select(value => value.Id), repeated.Items.Select(value => value.Id));
         Assert.Equal(3, second.Items.Count);
         Assert.Equal(53, first.Items.Concat(second.Items).Select(value => value.Id).Distinct().Count());
+        Assert.All(first.Items.Concat(second.Items), value => Assert.Equal("test.recoverable.v1", value.Kind));
+        Assert.All(first.Items.Concat(second.Items), value => Assert.True(value.SupportsRecovery));
         foreach (var query in new[] { "state=5", "state=Unknown", "page=0", "pageSize=51", "page=100001" })
             Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync("/api/v1/admin/operations/outbox?" + query)).StatusCode);
     }

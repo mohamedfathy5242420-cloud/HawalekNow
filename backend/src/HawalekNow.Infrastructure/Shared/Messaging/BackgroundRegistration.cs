@@ -15,12 +15,21 @@ public static class BackgroundRegistration
     {
         services.TryAddSingleton<PayloadProtection>();
         services.TryAddScoped<OutboxWriter>();
-        services.TryAddScoped<HawalekNow.Application.Shared.Messaging.IOutboxRecovery, OutboxRecovery>();
+        services.TryAddScoped<HawalekNow.Application.Shared.Messaging.IOutboxRecovery>(provider => new OutboxRecovery(
+            provider.GetRequiredService<HawalekNow.Infrastructure.Shared.Persistence.HawalekDbContext>(),
+            kind => provider.GetServices<OutboxHandlerRegistration>().SingleOrDefault(value => value.Kind == kind && value.SupportsRecovery)?.Resolve(provider),
+            provider.GetRequiredService<TimeProvider>()));
         services.TryAddScoped<HawalekNow.Application.Shared.Operations.IOutboxOperations, HawalekNow.Infrastructure.Shared.Operations.OutboxOperations>();
         services.TryAddScoped<HawalekNow.Application.Shared.Operations.IJobOperations, HawalekNow.Infrastructure.Shared.Operations.JobOperations>();
         services.TryAddEnumerable(ServiceDescriptor.Singleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, HawalekNow.Infrastructure.Shared.Operations.OutboxAuditChanges>());
         return services;
     }
+
+    public static IServiceCollection AddOutboxHandler<T>(this IServiceCollection services, string kind, bool supportsRecovery = false)
+        where T : class, HawalekNow.Application.Shared.Messaging.IOutboxHandler => services
+        .AddScoped<T>()
+        .AddScoped<HawalekNow.Application.Shared.Messaging.IOutboxHandler>(provider => provider.GetRequiredService<T>())
+        .AddSingleton(new OutboxHandlerRegistration(kind, provider => provider.GetRequiredService<T>(), supportsRecovery));
 
     public static IServiceCollection AddBackgroundProcessing(this IServiceCollection services)
     {
