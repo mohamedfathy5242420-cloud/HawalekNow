@@ -1,6 +1,6 @@
 # Analytics — Application
 
-قبول D034 بتاريخ 2026-12-15: P08 Approved تقنيًا عند `efe261bbff0d063aaff51843ed19e97fe2d1ebfe`، وإغلاقها وReady/Squash لـPR16 مأذونان بعد البوابات وCI رأس الإغلاق. الدمج وما بعده Pending، وتسليم P09 Draft حتى بوابته وP09 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ القياس بأحداث الواجهة الصريحة، والبريد Mailpit للتطوير فقط والتكرار الخارجي ممكن، والاحتفاظ النهائي قرار مستقل. [سجل الإغلاق](../../../../../planning/phase-08/CLOSURE.md). الفقرات الأقدم أدناه تاريخية.
+إغلاق P08 الفعلي وفق D034: P08 Done/Approved و[PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) Merged/Closed بـSquash عند 24de586ecc1ac51d88a0c33a640546e672235d16. main المحلية والبعيدة متطابقتان وCI push على نفس SHA ناجحة؛ تسليم P09 Ready وP09 NotStarted وغير مأذونة. التجربة والشرح Deferred وLearning البشرية Pending، وحدود القياس والبريد والاحتفاظ والإنتاج محفوظة. [الإيصال](../../../../../planning/phase-08/MERGE_RECEIPT.md). الفقرات الأقدم أدناه تاريخية.
 
 Namespace: HawalekNow.Application.Modules.Analytics
 Owner: Analytics

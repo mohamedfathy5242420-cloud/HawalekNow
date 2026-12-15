@@ -12,8 +12,12 @@
 - ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe
 - AcceptanceBasis: ExplicitTechnicalEvidence
 - ClosureStatus: Verified
-- MergeStatus: Pending
-- PostMergeVerification: Pending
+- MergeStatus: Merged
+- PostMergeVerification: Passed
+- ClosureHead: 72773c504b32564e2833b0cdcdb2f98ff550edbe
+- MergeSha: 24de586ecc1ac51d88a0c33a640546e672235d16
+- VerifiedMain: 24de586ecc1ac51d88a0c33a640546e672235d16
+- MergedPullRequest: PR16
 - ExecutionStatus: Verified
 - VerificationStatus: Passed
 - UserApproval: Approved
@@ -27,9 +31,11 @@
 - EducationalWalkthrough: Deferred
 - P08Status: Done
 - P09Status: NotStarted
-- P09Handoff: Draft
-- NextStep: إغلاق P08 وفق D034؛ Ready/Squash لـPR16 بعد بوابات الإغلاق وCI رأسها. تسليم P09 Draft حتى بوابة ما بعد الدمج، وP09 NotStarted وغير مأذونة.
+- P09Handoff: Ready
+- NextStep: تسليم P09 Ready بعد تحقق main وCI على SHA الدمج؛ P09 NotStarted وغير مأذونة، ولا يبدأ أي تنفيذ دون إذن مستقل.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
+
+P08 Done/Approved وPR16 Merged/Closed بـSquash عند 24de586ecc1ac51d88a0c33a640546e672235d16؛ تطابقت main المحلية والبعيدة ونجحت CI push على نفس الرأس. [الإيصال الفعلي](../planning/phase-08/MERGE_RECEIPT.md) محفوظ على فرع P08، وتسليم P09 Ready وP09 NotStarted وغير مأذونة. الفقرات التالية تحفظ تسلسل القبول وما قبل الدمج.
 
 D034 قبول تقني صريح للرأس efe261bbff0d063aaff51843ed19e97fe2d1ebfe وإذن إغلاق وReady/Squash مشروط بالبوابات، مع فصل التجربة والشرح Deferred وLearning البشرية Pending. [سجل الإغلاق](../planning/phase-08/CLOSURE.md) و[الحالة قبل القبول](P08_REVIEWED_STATE.md). الدمج وما بعده Pending، وتسليم P09 Draft حتى التحقق الفعلي؛ لا تنفيذ P09. الفقرة التالية تحفظ تاريخ التسليم قبل D034.
 

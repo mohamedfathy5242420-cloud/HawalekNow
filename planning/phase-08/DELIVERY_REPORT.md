@@ -10,7 +10,7 @@ ReviewStatus: Approved
 V4: Approved
 DeliverySourceHead: 26c7fca5291c48185774a0d0cb732b42e673ee13
 
-P08 S01–S09 **Done/Approved تقنيًا وفق D034** عند الرأس المراجع `efe261bbff0d063aaff51843ed19e97fe2d1ebfe`. نجحت [بوابة إغلاق جديدة](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49551994689) بـ1077 اختبارًا وتدقيق وبناء وFormat وDocker؛ [سجل الإغلاق](CLOSURE.md) يفصل مصدر كل دليل. Commit الإغلاق وCI رأسه ثم Ready/Squash لـ[PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) هي الخطوات التالية؛ الدمج وما بعده Pending، وتسليم P09 Draft حتى بوابته وP09 NotStarted وغير مأذونة. التجربة والشرح Deferred وLearning البشرية Pending. بدأ التنفيذ من main3ee2bae وفق D033 بعد دمج P07؛ [حقائق البداية والإيصالات](PREDECESSOR.md) محفوظة، والتفاصيل التالية تحفظ التنفيذ وأدلته التاريخية.
+P08 S01–S09 **Done/Approved تقنيًا وفق D034**، و[PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) **Merged/Closed** بـSquash عند 24de586ecc1ac51d88a0c33a640546e672235d16. نجحت [CI رأس الإغلاق](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49560970155) و[CI main](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49566625164) على رأسيهما الفعليين، كل منهما 1077 اختبارًا بلا فشل أوتخطٍ مع التدقيق والبناء وFormat وDocker والبوابات. [الإيصال الفعلي](MERGE_RECEIPT.md) يحفظ main المتطابقة والفروع والحدود؛ تسليم P09 Ready وP09 NotStarted وغير مأذونة. التجربة والشرح Deferred وLearning البشرية Pending. التفاصيل والأدلة الأقدم التالية محفوظة برؤوسها الأصلية.
 
 ## اللي اتنفذ
 
@@ -113,3 +113,6 @@ Mailpit للتطوير فقط؛ إنتاج البريد غير متحقق، و S
 ## القبول التقني والإغلاق D034
 
 اعتمد المستخدم P08 S01–S09 تقنيًا بتاريخ 2026-12-15 عند efe261bbff0d063aaff51843ed19e97fe2d1ebfe. النص السابق يحفظ مخرجات التسليم والأدلة وحدودها التاريخية؛ [المراجعة قبل القبول](REVIEW_BEFORE_D034.md) و[تقرير التسليم السابق](DELIVERY_BEFORE_D034.md) محفوظان. القبول لا يعني تجربة أو شرحًا أو اعتماد إنتاج. [الإغلاق](CLOSURE.md) يفصل بواباته الجديدة عن الدمج وفحوص ما بعده Pending؛ P09 Draft/NotStarted وغير مأذونة.
+
+
+تم الدمج والتحقق بعده فعليًا؛ [MERGE_RECEIPT](MERGE_RECEIPT.md) و[merge-verification](merge-verification.json) هما مرجع الوقائع اللاحقة، دون نسبة أدلة قديمة لرأس جديد.

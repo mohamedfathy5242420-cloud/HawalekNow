@@ -1,6 +1,6 @@
 # خريطة مراحل HawalekNow واعتماداتها
 
-قبول D034 بتاريخ 2026-12-15: P08 Approved تقنيًا عند `efe261bbff0d063aaff51843ed19e97fe2d1ebfe`، وإغلاقها وReady/Squash لـPR16 مأذونان بعد البوابات وCI رأس الإغلاق. الدمج وما بعده Pending، وتسليم P09 Draft حتى بوابته وP09 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ القياس بأحداث الواجهة الصريحة، والبريد Mailpit للتطوير فقط والتكرار الخارجي ممكن، والاحتفاظ النهائي قرار مستقل. [سجل الإغلاق](phase-08/CLOSURE.md). الفقرات الأقدم أدناه تاريخية.
+إغلاق P08 الفعلي وفق D034: P08 Done/Approved و[PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) Merged/Closed بـSquash عند 24de586ecc1ac51d88a0c33a640546e672235d16. main المحلية والبعيدة متطابقتان وCI push على نفس SHA ناجحة؛ تسليم P09 Ready وP09 NotStarted وغير مأذونة. التجربة والشرح Deferred وLearning البشرية Pending، وحدود القياس والبريد والاحتفاظ والإنتاج محفوظة. [الإيصال](phase-08/MERGE_RECEIPT.md). الفقرات الأقدم أدناه تاريخية.
 
 Updated: 2026-11-10
 Status: Approved
@@ -869,7 +869,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S01 مراجعة أمنية
 
-- Status: NotStarted؛ Handoff P08 Draft حتى نجاح بوابة ما بعد الدمج؛ Execution: NotAuthorized.
+- Status: NotStarted؛ Handoff P08 Ready بعد نجاح بوابة ما بعد الدمج؛ Execution: NotAuthorized.
 
 - الاعتمادات السابقة: [P08-S09](#p08-s09) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: Checklist للأسرار وCookies وCSRF وRate Limits والرفع والصلاحيات.

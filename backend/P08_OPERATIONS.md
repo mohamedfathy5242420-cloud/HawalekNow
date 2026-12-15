@@ -1,6 +1,6 @@
 # تشغيل وتجربة P08
 
-P08 معتمدة تقنيًا وفق D034 عند efe261bbff0d063aaff51843ed19e97fe2d1ebfe؛ الإغلاق وReady/Squash لـPR16 مشروطان بالبوابات، والدمج وما بعده Pending. التجربة والشرح Deferred وLearning البشرية Pending؛ لا اعتماد إنتاج أو تنفيذ P09. [سجل الإغلاق](../planning/phase-08/CLOSURE.md). حالة كل خطوة ورأس تحققها في [ملفات المرحلة](../planning/phase-08/steps/S09.md)، والمحاولات غير الناجحة في [السجل المنفصل](../planning/phase-08/ATTEMPTS.md).
+P08 Done/Approved تقنيًا وفق D034، وPR16 Merged/Closed بعد بوابات الإغلاق وCI main على SHA الدمج 24de586ecc1ac51d88a0c33a640546e672235d16. [الإيصال](../planning/phase-08/MERGE_RECEIPT.md) يحفظ الوقائع، وتسليم P09 Ready وP09 NotStarted وغير مأذونة. التجربة والشرح Deferred وLearning البشرية Pending؛ لا اعتماد إنتاج شامل. حالة كل خطوة ورأس تحققها في [ملفات المرحلة](../planning/phase-08/steps/S09.md)، والمحاولات في [السجل المنفصل](../planning/phase-08/ATTEMPTS.md).
 
 ## تجهيز البيئة
 
