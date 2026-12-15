@@ -1,7 +1,50 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-12-12
+آخر تحديث: 2026-12-15
 
+## D034 قبول P08 تقنيًا وإغلاقها ودمج PR16 فقط
+
+Status: Approved
+ApprovalDate: 2026-12-15
+ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe
+AcceptanceBasis: ExplicitTechnicalEvidence
+PhaseUserApproval: Approved
+ClosureAuthorization: Approved
+MergeAuthorization: Approved
+MergeMethod: Squash
+P09Execution: NotAuthorized
+P09Handoff: ConditionalOnPostMergeGate
+ProductionCertification: NotGranted
+AnalyticsMeasurement: ExplicitClientEventsOnly
+MailVerification: DevelopmentMailpitOnly
+ProductionMail: NotVerified
+ExternalEmailGuarantee: NotExactlyOnce
+ReportRetentionPolicy: SeparateDecisionPending
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+HumanLearningReview: Pending
+
+اعتمد المستخدم P08 قبولًا تقنيًا صريحًا بناءً على التنفيذ وأدلة التحقق عند الرأس أعلاه، ويشمل S01–S09: Domain Events وOutbox والتعافي وAudit وAnalytics ومنع التكرار وأرقام التاجر ومؤشرات الإدارة وLogging وCorrelation. V4 Approved يعني قبول المرحلة بالأدلة، وليس تجربة شخصية أو شرحًا أو مراجعة Learning بشرية أو اعتماد إنتاج شامل.
+
+يسمح الإذن بفحوص إغلاق جديدة وCommit/Push لوثائق وفاحصات الإغلاق اللازمة فقط على نفس فرع PR16، ثم Ready وSquash Merge بعد نجاح CI على رأس الإغلاق وفحص الحماية والمراجعات والـthreads والتعارضات وقابلية الدمج مباشرة. لا admin bypass أو force push أو تغيير Branch Protection، ولا تغيير Business أو الحزم أو SDK أو Migrations أو HTTP/Validation/ProblemDetails أو تخفيف assertions/timeouts أو التدقيق.
+
+تحدث main بـfast-forward فقط إلى SHA الدمج؛ تثبت فحوص ما بعد الدمج وCI main بحدث push على SHA نفسها قبل جعل تسليم P09 Ready. P09 NotStarted وغير مأذونة ولا تنشأ ملفات تنفيذها. يسجل إيصال الدمج الفعلي بعد نجاح البوابة على فرع P08 المحفوظ فقط، دون Commit مباشر على main أو إعادة كتابة التاريخ. [سجل الإغلاق](../planning/phase-08/CLOSURE.md) يفصل القبول عن وقائع الدمج وفحوصه التي لم تحدث بعد.
+
+الظهور والمشاهدات والنقرات تعتمد على أحداث صريحة من الواجهة؛ GET وحدها لا تسجلها. البريد متحقق على Mailpit للتطوير فقط، والإنتاج غير متحقق والتكرار الخارجي ممكن؛ لا exactly-once أو ضمان inbox. الاحتفاظ النهائي بالبلاغات قرار مستقل. التجربة والشرح Deferred وLearning البشرية Pending، ولا تسجل أعمالًا منفذة. تحفظ Word وSeed وتراخيصها والبيانات والـvolumes والخدمات وكل الفروع والجدول دون تعديل أو staging؛ لا ترحيل لقاعدة التطبيق الأصلية أو تثبيت SDK عام أو تغيير PATH أو إعدادات الجهاز.
+
+## D033 إذن تنفيذ P08 كاملة حتى Draft PR
+
+Status: Approved
+ApprovalDate: 2026-12-13
+ExecutionMode: Phase
+AuthorizedPhase: P08
+PhaseUserApproval: Pending
+MergeAuthorization: NotAuthorized
+P09Execution: NotAuthorized
+BaseMain: 3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22
+
+إذن مستقل لتنفيذ P08-S01–S09 بالتتابع بعد التحقق التقني وفق D012، مع الكود والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظار CI رأسها النهائي. لا اعتماد مخرجات P08 أوReady أوMerge أوتنفيذ P09. UserApproval وReviewStatus وV4 Pending؛ P09 Draft/NotStarted. الشرح والتجربة الشخصية Deferred وLearning البشرية Pending. [التصميم](../planning/phase-08/DESIGN.md) يحفظ العقود والمعاملات والقياس والخصوصية والتعافي. المنع في D032 وما قبلها تاريخي قبل هذا الإذن. تحفظ حدود البريد والاحتفاظ وملفات المستخدم والجدول والفروع دون تغيير.
 ## D032 قبول P07 تقنيًا وإغلاقها ودمج PR15 فقط
 
 Status: Approved

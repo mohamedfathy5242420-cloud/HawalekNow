@@ -1,9 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using HawalekNow.Application.Shared.Diagnostics;
 
 namespace HawalekNow.Infrastructure.Shared.Messaging;
 
-public sealed class ChangeOutboxInterceptor(IEnumerable<IOutboxChangeSource> sources, PayloadProtection protection, TimeProvider clock) : SaveChangesInterceptor
+public sealed class ChangeOutboxInterceptor(IEnumerable<IOutboxChangeSource> sources, PayloadProtection protection, TimeProvider clock,
+    CorrelationContext? correlation = null) : SaveChangesInterceptor
 {
     private void Capture(DbContext? context)
     {
@@ -18,7 +20,14 @@ public sealed class ChangeOutboxInterceptor(IEnumerable<IOutboxChangeSource> sou
             if (context.ChangeTracker.Entries<OutboxMessage>().Any(entry => entry.State == EntityState.Added && entry.Entity.Kind == intent.Kind))
                 continue;
             var now = clock.GetUtcNow();
-            context.Add(new OutboxMessage { Kind = intent.Kind, ProtectedPayload = protection.Protect(intent.Kind, intent.Payload), CreatedAt = now, NextAttemptAt = now });
+            context.Add(new OutboxMessage
+            {
+                Kind = intent.Kind,
+                ProtectedPayload = protection.Protect(intent.Kind, intent.Payload),
+                CreatedAt = now,
+                NextAttemptAt = now,
+                CorrelationId = CorrelationContext.IsValid(correlation?.Id) ? correlation!.Id : null
+            });
         }
     }
 

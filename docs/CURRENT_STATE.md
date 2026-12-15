@@ -1,14 +1,15 @@
 # حالة مشروع HawalekNow
 
-آخر تحديث: 2026-12-13
+آخر تحديث: 2026-12-15
 
-- Phase: P07
-- Step: P07-S06
+- Phase: P08
+- Step: P08-S09
 - Status: Done
 - ExecutionMode: Phase
-- ExecutionAuthorization: D031
-- AcceptanceDecision: D032
-- ReviewedHead: 5e3adfb3203368379a61f22e9f6c10629fddc329
+- ExecutionAuthorization: D033
+- AcceptanceDecision: D034
+- ApprovalDate: 2026-12-15
+- ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe
 - AcceptanceBasis: ExplicitTechnicalEvidence
 - ClosureStatus: Verified
 - MergeStatus: Pending
@@ -19,22 +20,21 @@
 - ReviewStatus: Approved
 - V4: Approved
 - HumanLearningReview: Pending
-- BaseMain: 311ede1190fcb5d3517bcf98a8697f64408a928b
-- DeliverySourceHead: fcb63d88daf8eaa89d82bc5b969904ad576336d4
-- ActiveStepFile: planning/phase-07/steps/S06.md
+- BaseMain: 3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22
+- ActiveStepFile: planning/phase-08/steps/S09.md
 - UserScalarReview: Deferred
 - UserPostmanReview: Deferred
 - EducationalWalkthrough: Deferred
-- P07Status: Done
-- P08Status: NotStarted
-- P08Handoff: Draft
-- NextStep: انتظار CI رأس الإغلاق ثم فحص الحماية والمراجعات وReady/Squash لـPR15 وفق D032؛ P08 Draft حتى نجاح بوابة ما بعد الدمج، وNotStarted دون إذن تنفيذ.
+- P08Status: Done
+- P09Status: NotStarted
+- P09Handoff: Draft
+- NextStep: إغلاق P08 وفق D034؛ Ready/Squash لـPR16 بعد بوابات الإغلاق وCI رأسها. تسليم P09 Draft حتى بوابة ما بعد الدمج، وP09 NotStarted وغير مأذونة.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
 
-P07 S01–S06 منفذة ومعتمدة تقنيًا وفق D032، والإغلاق على [PR #15](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15) واحدة. [التقرير](../planning/phase-07/DELIVERY_REPORT.md) و[المراجعة](../planning/phase-07/PHASE_REVIEW.md) و[الأدلة](../planning/phase-07/verification.json) و[التشغيل](../backend/P07_OPERATIONS.md). CI رأس التنفيذ نجحت في 1001 اختبار. CI الرأس المراجع `5e3adfb3203368379a61f22e9f6c10629fddc329` نجحت فعليًا في [التشغيل 49001587388](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49001587388). الإغلاق الحالي ينتظر فحوصه الجديدة وCI رأس الإغلاق مستقلة. لا تُنسب نتيجة رأس سابق لرأس لم يُفحص. Validation وProblemDetails محفوظان.
+D034 قبول تقني صريح للرأس efe261bbff0d063aaff51843ed19e97fe2d1ebfe وإذن إغلاق وReady/Squash مشروط بالبوابات، مع فصل التجربة والشرح Deferred وLearning البشرية Pending. [سجل الإغلاق](../planning/phase-08/CLOSURE.md) و[الحالة قبل القبول](P08_REVIEWED_STATE.md). الدمج وما بعده Pending، وتسليم P09 Draft حتى التحقق الفعلي؛ لا تنفيذ P09. الفقرة التالية تحفظ تاريخ التسليم قبل D034.
 
-## الحالة التاريخية السابقة
+D033 إذن مستقل لتنفيذ P08 كاملة مع الكود والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظار CI الرأس النهائي. [التصميم](../planning/phase-08/DESIGN.md) و[حقائق البداية](../planning/phase-08/PREDECESSOR.md) و[المحاولات](../planning/phase-08/ATTEMPTS.md). S01–S09 Verified تقنيًا على رؤوسها الفعلية؛ فحوص الكود الكاملة على26c7fca نجحت بـ1077 اختبارًا. [تقرير التسليم](../planning/phase-08/DELIVERY_REPORT.md) و[الأدلة](../planning/phase-08/verification.json) فيDraft PR16 واحدة؛ CI رأسالتوثيق والبوابات النهائي تُراجع مستقلة بعدPush. اعتماد المرحلة وV4 Pending، والشرح والتجربة الشخصية مهمتان منفصلتان Deferred، ومراجعة Learning البشرية Pending.
 
-P06 Done/Approved وفق D028، والصيانة D029 Done/Approved وفق D030. PR14 Merged/Closed عند main `311ede1` وCI `48963084180` Success. الإيصالات قرئت قبل إنشاء فرع P07؛ [حقائق البداية](../planning/phase-07/PREDECESSOR.md) و[لقطة الحالة القديمة](../planning/phase-07/predecessor/base-state.txt). إيصال الصيانة محفوظ على فرعها عند `56b755b`، وفرعا P05 وP06 محفوظان. لم يُعد دمج كودها أو كتابة تاريخها. قيود P06 ومحاولة Windows Failed/Aborted تظل تاريخية. المضيف العام SDK401/Runtime12 لم يُرقّع؛ التحقق الجديد يستخدم 405/16 المعزولتين أو CI. التجربة والشرح Deferred وLearning البشرية Pending.
+P07 Done/Approved وفق D032 وPR15 Merged/Closed عند main3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22، وCI49089461966 Success على نفس SHA. إيصال P07 c081aee محفوظ على فرعها، والصيانة D029 عند56b755b على فرعها. [اللقطات المحفوظة](../planning/phase-08/predecessor/P07-MERGE_RECEIPT.txt) توثق Ready السابق لبدء P08 دون إعادة دمج الكود أوكتابة التاريخ. فقرات منع P08 في الأذونات السابقة تاريخية قبل D033.
 
-القبول الحالي D032 تقني صريح على `5e3adfb3203368379a61f22e9f6c10629fddc329`؛ [سجل الإغلاق](../planning/phase-07/CLOSURE.md). فقرات التسليم Pending الأقدم أعلاه تاريخية، ولا تنفي القبول الجديد. لا تسجل واقعة الدمج أو نجاح ما بعده قبل وقوعهما.
+SDK10.0.405 وRuntime10.0.16 المعزولتان أوCI مستخدمتان للتحقق؛ المضيف العام غير مصحح ولم يتغير. SQLExpress المحلية لا تحتوي FTS وDocker Linux engine غير متاحة؛ الفحوص المعتمدة للمعاملات وHangfire وMailpit تنفذ في CI معزولة وتنسب لكل رأس. البريد متحقق للتطوير فقط ولا exactly-once أوإنتاج متحقق؛ الاحتفاظ النهائي بالبلاغات قرار مستقل. Word وSeed والتراخيص والفروع والبيانات والـvolumes وTARGET_SCHEDULE محفوظة دون تعديل أوstaging للجدول.

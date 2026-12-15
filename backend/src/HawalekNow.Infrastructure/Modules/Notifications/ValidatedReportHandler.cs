@@ -13,13 +13,22 @@ public sealed class ValidatedReportHandler(HawalekDbContext context, PayloadProt
 {
     public const string MessageKind = "notifications.report-validated.v1";
     public string Kind => MessageKind;
+    public async Task<bool> CanRetryAsync(Guid messageId, string protectedPayload, CancellationToken cancellationToken)
+    {
+        var payload = protection.Unprotect<ValidatedReportPayload>(Kind, protectedPayload);
+        var notification = await context.Set<ReportNotification>().AsNoTracking()
+            .SingleOrDefaultAsync(value => value.ReportId == payload.ReportId && value.MessageId == messageId, cancellationToken);
+        var merchant = notification is null ? null : await accounts.FindAsync(notification.MerchantUserId, cancellationToken);
+        return notification is { SuppressedAt: null, SmtpAcceptedAt: null } &&
+            merchant is { AccountType: "Merchant", EmailConfirmed: true, IsActive: true } && !string.IsNullOrWhiteSpace(merchant.Email);
+    }
     public async Task<OutboxHandlingResult> HandleAsync(Guid messageId, string protectedPayload, CancellationToken cancellationToken)
     {
         var payload = protection.Unprotect<ValidatedReportPayload>(Kind, protectedPayload);
         await using var transaction = await context.BeginAsync(cancellationToken);
         await notificationLock.AcquireAsync(payload.ReportId, cancellationToken);
         var notification = await context.Set<ReportNotification>().SingleOrDefaultAsync(value => value.ReportId == payload.ReportId, cancellationToken);
-        if (notification is null)
+        if (notification is null || notification.MessageId != messageId)
             return OutboxHandlingResult.Suppressed;
         await context.Entry(notification).ReloadAsync(cancellationToken);
         if (notification.SuppressedAt is not null)

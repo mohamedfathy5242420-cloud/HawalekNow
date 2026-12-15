@@ -1,5 +1,9 @@
 # Backend
 
+قبول D034 بتاريخ 2026-12-15: P08 Approved تقنيًا عند `efe261bbff0d063aaff51843ed19e97fe2d1ebfe`، وإغلاقها وReady/Squash لـPR16 مأذونان بعد البوابات وCI رأس الإغلاق. الدمج وما بعده Pending، وتسليم P09 Draft حتى بوابته وP09 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ القياس بأحداث الواجهة الصريحة، والبريد Mailpit للتطوير فقط والتكرار الخارجي ممكن، والاحتفاظ النهائي قرار مستقل. [سجل الإغلاق](../planning/phase-08/CLOSURE.md). الفقرات الأقدم أدناه تاريخية.
+
+P08 S01–S09 في InReview وفق D033 داخل [Draft PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) واحدة. [التقرير](../planning/phase-08/DELIVERY_REPORT.md) و[دليل التشغيل والتجربة](P08_OPERATIONS.md) و[الأدلة](../planning/phase-08/verification.json) يوضحوا الأحداث وOutbox وAudit والتحليلات وأرقام التاجر والتشغيل وCorrelation. فحوص رأس الكود نجحت بـ1077 اختبارًا؛ فحوص رأس التسليم النهائي تُراجع مستقلة في PR Checks. UserApproval وReviewStatus وV4 Pending، وتسليم P09 Draft/NotStarted؛ لاReady أوMerge أوبدء P09. السجلات الأقدم أدناه تاريخية.
+
 P07 InReview وفق D031: المفضلة وبلاغ المنتج ونقطة الاستلام والمراجعة اليدوية وإشعار التاجر. [التشغيل](P07_OPERATIONS.md) و[التقرير](../planning/phase-07/DELIVERY_REPORT.md) و[Draft PR](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/15). اعتماد المستخدم وV4 Pending؛ تسليم P08 Draft/NotStarted. الفقرات الأقدم تاريخية.
 
 D029 — SDK المستودع10.0.405 ضمن10.0.4xx وRuntime.NET/ASP.NET10.0.16. [الصيانة المستقلة والأدلة](../docs/maintenance/dotnet10-security/README.md) هي المرجع الحالي للنسخ؛ أرقام المراحل في الشرح الأقدم تاريخية. للتشغيل المحلي يلزمSDK405؛ لم يتغيرPATH أوSDK الجهاز العام.

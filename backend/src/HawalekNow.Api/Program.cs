@@ -1,4 +1,6 @@
 using HawalekNow.Infrastructure.Modules.Favorites;
+using HawalekNow.Infrastructure.Modules.Analytics;
+using HawalekNow.Api.Modules.Analytics;
 using HawalekNow.Infrastructure.Modules.Reports;
 using HawalekNow.Infrastructure.Modules.Notifications;
 using HawalekNow.Infrastructure.Modules.Search;
@@ -69,7 +71,8 @@ if (args.Contains("--seed-admin", StringComparer.Ordinal))
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.ClearProviders();
-builder.Services.AddSerilog(configuration => configuration.ConfigureSafePipelineLogging().WriteTo.Console(outputTemplate: "{Timestamp:O} [{Level:u3}] [{CorrelationId}] {Message:lj}{NewLine}"), preserveStaticLogger: true);
+builder.Services.AddSerilog(configuration => configuration.ConfigureSafePipelineLogging()
+    .WriteTo.Console(new Serilog.Formatting.Json.JsonFormatter(renderMessage: true)), preserveStaticLogger: true);
 builder.Services.AddApplication();
 builder.Services.AddIdentityAuthentication();
 builder.Services.AddAccountPolicies();
@@ -81,6 +84,8 @@ builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationSc
 builder.Services.AddPersistence(builder.Configuration).AddIdentityPersistence().AddMerchantAccounts().AddMerchantStores().AddBackgroundProcessing();
 builder.Services.AddCatalogReferenceData();
 builder.Services.AddFavorites();
+builder.Services.AddAnalytics();
+builder.Services.AddScoped<VisitorIdentity>();
 builder.Services.AddReports();
 builder.Services.AddReportNotifications();
 builder.Services.AddLocationsReferenceData();
@@ -94,6 +99,14 @@ app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+app.Use(async (context, next) =>
+{
+    if (context.User.Identity?.IsAuthenticated == true && context.Request.Cookies.ContainsKey(BrowserSecurity.AnalyticsCookie))
+        context.Response.Cookies.Delete(BrowserSecurity.AnalyticsCookie, new CookieOptions { HttpOnly = true, Secure = true, SameSite = SameSiteMode.Strict, Path = "/" });
+    if (context.User.IsInRole("Admin") && Guid.TryParseExact(context.User.FindFirst("sub")?.Value, "N", out var actor))
+        context.RequestServices.GetRequiredService<HawalekNow.Application.Shared.Auditing.AuditContext>().InitializeAdmin(actor);
+    await next(context);
+});
 app.Use(async (context, next) =>
 {
     if (context.Request.Path.StartsWithSegments("/api/v1/identity") || context.User.Identity?.IsAuthenticated == true)

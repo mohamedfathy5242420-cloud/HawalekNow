@@ -1,0 +1,911 @@
+{
+  "info": {
+    "name": "HawalekNow P08 — analytics, operations and reliability",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Use ONLY an isolated local HTTPS API and test data. Keep the cookie jar. Fill blank environment values; no credentials are shipped. Run folders deliberately; window checks require server time to pass. A replay uses the same ID, a distinct interaction uses a fresh ID. Current state setup follows P05/P07. Mailpit is development-only, no exactly-once. Personal trial and teaching Deferred."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const base = pm.environment.get('baseUrl');",
+          "if (typeof base !== 'string' || base.trim() !== base || !/^https:\\/\\/(localhost|127\\.0\\.0\\.1)(:\\d+)?$/.test(base)) throw new Error('Configure a trusted local HTTPS baseUrl.');",
+          "const trace = pm.environment.get('correlationId');",
+          "if (typeof trace !== 'string' || trace.length < 1 || trace.length > 64 || /[^A-Za-z0-9_-]/.test(trace)) throw new Error('Configure a safe correlationId.');",
+          "pm.request.headers.upsert({key: 'X-Correlation-ID', value: trace});",
+          "if (!['GET','HEAD','OPTIONS','TRACE'].includes(pm.request.method.toUpperCase())) {",
+          "  pm.sendRequest({url: base + '/api/v1/identity/csrf', method: 'GET'}, (error, response) => {",
+          "    if (error || !response || response.code !== 200) throw new Error('CSRF bootstrap failed.');",
+          "    const csrf = response.json();",
+          "    if (csrf.headerName !== 'X-CSRF-TOKEN' || !csrf.requestToken) throw new Error('Invalid CSRF response.');",
+          "    pm.request.headers.upsert({key: csrf.headerName, value: csrf.requestToken});",
+          "  });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Anonymous capture and durable windows",
+      "item": [
+        {
+          "name": "Initialize protected visitor cookie",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/analytics/visitor",
+            "description": "Start with a fresh cookie jar and no authenticated session. Required before anonymous events. No identifier is returned in JSON."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New product view",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/events",
+            "description": "Counts one valid public view. No user/merchant/visitor identifier or timestamp is accepted.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{viewEventId}}\",\n  \"eventType\": \"ProductView\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('viewEventId', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replay the identical product view",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/events",
+            "description": "No new row, including after restart or30 minutes.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{viewEventId}}\",\n  \"eventType\": \"ProductView\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Distinct view inside30 minutes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/events",
+            "description": "New receipt; suppressed within30 minutes of last counted view. Does not extend anchor.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{viewEventId}}\",\n  \"eventType\": \"ProductView\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('viewEventId', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Distinct view at or after30 minutes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/events",
+            "description": "Run manually after the server30-minute boundary. Counts again; client timestamp cannot bypass it.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{viewEventId}}\",\n  \"eventType\": \"ProductView\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('viewEventId', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New search exposure",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/events",
+            "description": "Only after the future UI actually shows this product in search. GET search alone never proves exposure.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{impressionEventId}}\",\n  \"eventType\": \"SearchImpression\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('impressionEventId', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replay the same search exposure",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/events",
+            "description": "Same exposure ID does not count twice; a new search exposure uses a new ID.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{impressionEventId}}\",\n  \"eventType\": \"SearchImpression\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New store view",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/events",
+            "description": "Independent store/actor/kind30-minute window.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{storeViewEventId}}\",\n  \"eventType\": \"StoreView\",\n  \"targetType\": \"Store\",\n  \"targetId\": \"{{storeId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('storeViewEventId', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Phone click",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/events",
+            "description": "Rapid distinct clicks on the same target/actor/kind within10 seconds count once.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{phoneEventId}}\",\n  \"eventType\": \"Phone\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('phoneEventId', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rapid distinct Phone click",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/events",
+            "description": "New receipt, suppressed before10 seconds; at the boundary a fresh click counts.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{phoneEventId}}\",\n  \"eventType\": \"Phone\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('phoneEventId', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "WhatsApp store click",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/events",
+            "description": "Separate10-second window; button click is not a completed conversation.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{whatsAppEventId}}\",\n  \"eventType\": \"WhatsApp\",\n  \"targetType\": \"Store\",\n  \"targetId\": \"{{storeId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('whatsAppEventId', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Register after anonymous activity without merging history",
+      "item": [
+        {
+          "name": "Register new Customer in the same jar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/identity/customers/register",
+            "description": "Use a new username/email/password in the isolated database. Registration alone does not log in.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{newUsername}}\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\",\n  \"acceptTerms\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirm Customer using development Mailpit OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/identity/email/verify",
+            "description": "Copy the current OTP privately from local Mailpit. Never paste it in logs or correlation headers.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountType\": \"Customer\",\n  \"email\": \"{{customerEmail}}\",\n  \"code\": \"{{otpCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/identity/login",
+            "description": "Changes the current cookie principal. Refresh CSRF automatically. Anonymous history is never linked.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountType\": \"Customer\",\n  \"identifier\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registered view after login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/events",
+            "description": "Login removes the visitor cookie. Prior anonymous rows remain untouched with no link or merged history.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{accountEventId}}\",\n  \"eventType\": \"ProductView\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('accountEventId', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Save product",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/products/{{productId}}",
+            "description": "Actual addition creates a save event in the same SQL transaction."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Repeat existing save",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/products/{{productId}}",
+            "description": "No state change, no new save event."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove product favorite",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/products/{{productId}}",
+            "description": "Current count decreases; cumulative save count remains."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add again after removal",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/products/{{productId}}",
+            "description": "One new actual addition; cumulative saves increase again."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Save store",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/favorites/stores/{{storeId}}",
+            "description": "Store saves have the same state-change semantics."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Owner aggregates only",
+      "item": [
+        {
+          "name": "Login Merchant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/identity/login",
+            "description": "Changes the current cookie principal. Refresh CSRF automatically. Anonymous history is never linked.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountType\": \"Merchant\",\n  \"identifier\": \"{{merchantEmail}}\",\n  \"password\": \"{{merchantPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Owned store totals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/analytics/stores/{{storeId}}",
+            "description": "Current verified owner only. Counts accepted events; suppressedReports are new receipts excluded by windows, not all HTTP replays. Current favorites differ from cumulative saves. No Directions or individual identity."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Owned product page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/me/analytics/stores/{{storeId}}/products?page=1&pageSize=20",
+            "description": "Stable createdAt/id order, max50. Includes owned draft/hidden/trash, excludes purged products. Reads committed SQL directly; asOf is completion time, not a global snapshot."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin operational counters and reviewed recovery",
+      "item": [
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/identity/login",
+            "description": "Changes the current cookie principal. Refresh CSRF automatically. Anonymous history is never linked.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountType\": \"Admin\",\n  \"identifier\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Operational counts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/operations",
+            "description": "Current active confirmed Admin. Account/report/message/job counts only. Job reads never create/upgrade schema; initialized=false means absent schema."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Inspect failed outbox metadata",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/operations/outbox?state=Failed&page=1&pageSize=20",
+            "description": "No payload, subject identity, OTP, raw exception, job args or private report data. Copy a reviewed row id/rowVersion privately into messageId/messageRowVersion. supportsRecovery is a type capability, not current eligibility."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retry one reviewed eligible message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/operations/outbox/{{messageId}}/retry",
+            "description": "Run only after inspecting a Failed eligible opted-in message. Atomic version/reason/audit; max3 recovery cycles. Stale/ineligible409. Expired/locked/consumed OTP and accepted notification cannot replay. Retry does not send directly.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rowVersion\": \"{{messageRowVersion}}\",\n  \"reason\": \"Reviewed local transient service failure after correction\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

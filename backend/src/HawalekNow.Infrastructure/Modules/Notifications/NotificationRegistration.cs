@@ -12,5 +12,5 @@ public static class NotificationRegistration
         .AddScoped<IValidatedReportNotifications, ValidatedReportNotifications>()
         .AddScoped<ReportNotificationLock>()
         .AddScoped<INotificationEmailTransport, NotificationEmailTransport>()
-        .AddScoped<IOutboxHandler, ValidatedReportHandler>();
+        .AddOutboxHandler<ValidatedReportHandler>(ValidatedReportHandler.MessageKind, supportsRecovery: true);
 }

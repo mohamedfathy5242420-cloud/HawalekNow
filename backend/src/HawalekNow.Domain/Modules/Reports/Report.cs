@@ -17,6 +17,7 @@ public sealed class Report
     public Guid? ReviewedBy { get; private set; }
     public string? ReviewReason { get; private set; }
     public DateTimeOffset? ReviewedAt { get; private set; }
+    public ReportValidated? ValidatedEvent { get; private set; }
     private Report() { }
 
     public bool TryReview(ReportStatus next, Guid actorId, string reason, DateTimeOffset now)
@@ -35,8 +36,12 @@ public sealed class Report
         ReviewedBy = actorId;
         ReviewReason = reason.Trim();
         ReviewedAt = now.ToUniversalTime();
+        if (next == ReportStatus.Resolved)
+            ValidatedEvent = new(Id, MerchantUserId, TargetId, Kind.ToString());
         return true;
     }
+
+    public void AcceptEvents() => ValidatedEvent = null;
 
     public static Report Create(Guid reporterId, Guid targetId, Guid storeId, Guid merchantUserId,
         string reason, string? note, string? imageKey, DateTimeOffset now, ReportTargetKind kind = ReportTargetKind.Product)

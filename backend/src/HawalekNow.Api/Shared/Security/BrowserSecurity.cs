@@ -14,6 +14,7 @@ public static class BrowserSecurity
 {
     public const string CsrfCookie = "__Host-HawalekNow.Csrf";
     public const string CsrfHeader = "X-CSRF-TOKEN";
+    public const string AnalyticsCookie = "__Host-HawalekNow.Analytics";
     public static IServiceCollection AddBrowserSecurity(this IServiceCollection services)
     {
         services.AddDataProtection().SetApplicationName("HawalekNow");

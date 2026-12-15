@@ -68,7 +68,7 @@ public sealed class ProductAdministration(HawalekDbContext context, ProductServi
             return Fail<CatalogPage<ProductAuditDto>>(ErrorKind.Validation);
         if (await identities.FindAsync(actorId, cancellationToken) is not { AccountType: "Admin", IsActive: true, EmailConfirmed: true })
             return Fail<CatalogPage<ProductAuditDto>>(ErrorKind.Forbidden);
-        var rows = await context.Set<AuditEntry>().AsNoTracking().Where(value => value.TargetKind == "Product" && value.TargetId == id).OrderByDescending(value => value.OccurredAt).ThenBy(value => value.Id).Skip((page - 1) * pageSize).Take(pageSize + 1).Select(value => new ProductAuditDto(value.Id, value.ActorId, value.Operation, value.TargetId, value.Reason, value.OccurredAt, value.PreviousState, value.CurrentState)).ToArrayAsync(cancellationToken);
+        var rows = await context.Set<AuditEntry>().AsNoTracking().Where(value => value.TargetKind == "Product" && value.TargetId == id).OrderByDescending(value => value.OccurredAt).ThenBy(value => value.Id).Skip((page - 1) * pageSize).Take(pageSize + 1).Select(value => new ProductAuditDto(value.Id, value.ActorId, value.Operation, value.TargetId, value.Reason, value.OccurredAt, value.PreviousState, value.CurrentState, HawalekNow.Infrastructure.Shared.Auditing.AuditService.ReadValues(value.PreviousValues), HawalekNow.Infrastructure.Shared.Auditing.AuditService.ReadValues(value.CurrentValues))).ToArrayAsync(cancellationToken);
         return Result<CatalogPage<ProductAuditDto>>.Success(new(rows.Take(pageSize).ToImmutableArray(), page, pageSize, rows.Length > pageSize));
     }
 

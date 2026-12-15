@@ -24,7 +24,9 @@ public sealed class OutboxMessage
     public Guid? LeaseId { get; set; }
     public DateTimeOffset? LeaseUntil { get; set; }
     public int Attempts { get; set; }
+    public int RecoveryAttempts { get; set; }
     public string? LastFailureCode { get; set; }
+    public string? CorrelationId { get; set; }
     public byte[] RowVersion { get; set; } = [];
 }
 
@@ -37,6 +39,7 @@ public sealed class OutboxMessageConfiguration : IEntityTypeConfiguration<Outbox
         builder.Property(value => value.Kind).HasMaxLength(100).IsRequired();
         builder.Property(value => value.ProtectedPayload).IsRequired();
         builder.Property(value => value.LastFailureCode).HasMaxLength(40);
+        builder.Property(value => value.CorrelationId).HasMaxLength(64);
         builder.Property(value => value.RowVersion).IsRowVersion();
         builder.HasIndex(value => new { value.State, value.NextAttemptAt });
         builder.HasIndex(value => value.SubjectId);

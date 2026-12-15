@@ -1,6 +1,6 @@
 param([string]$Root = (Split-Path $PSScriptRoot -Parent))
 $ErrorActionPreference = 'Stop'
-if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -notmatch '(?m)^- AcceptanceDecision: D032\r?$') { return }
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -notmatch '(?m)^- (AcceptanceDecision: D032|Phase: P08)\r?$') { return }
 $fixture = Join-Path $Root ('tmp/p07-closure-gates-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($fixture) | Out-Null
 $paths = @('docs/CURRENT_STATE.md','docs/DECISIONS.md') + @(Get-ChildItem (Join-Path $Root 'planning/phase-07') -Recurse -File | ForEach-Object { [IO.Path]::GetRelativePath($Root,$_.FullName) })
@@ -8,6 +8,9 @@ foreach ($path in $paths) {
     $target = Join-Path $fixture $path
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     Copy-Item -LiteralPath (Join-Path $Root $path) -Destination $target
+}
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P08\r?$') {
+    Copy-Item -LiteralPath (Join-Path $Root 'planning/phase-08/predecessor/P07-closure-state.txt') -Destination (Join-Path $fixture 'docs/CURRENT_STATE.md') -Force
 }
 function Check-P07Closure { & (Join-Path $PSScriptRoot 'verify-p07.ps1') -Root $fixture | Out-Null }
 function Write-P07Closure($path,$value) { [IO.File]::WriteAllText((Join-Path $fixture $path),$value,[Text.UTF8Encoding]::new($false)) }

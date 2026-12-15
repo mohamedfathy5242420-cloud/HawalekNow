@@ -9,11 +9,27 @@ using UnusedQueries = HawalekNow.IntegrationTests.Fixtures.FoundationIdentityPor
 using UnusedSessions = HawalekNow.IntegrationTests.Fixtures.FoundationIdentityPorts.UnusedSessions;
 using UnusedEmail = HawalekNow.IntegrationTests.Fixtures.FoundationIdentityPorts.UnusedEmail;
 using UnusedRegistration = HawalekNow.IntegrationTests.Fixtures.FoundationIdentityPorts.UnusedRegistration;
+using UnusedAdminOperations = HawalekNow.IntegrationTests.Fixtures.FoundationIdentityPorts.UnusedAdminOperations;
 
 namespace HawalekNow.IntegrationTests;
 // The original isolated pipeline/error hosts validate all handler registrations without running business use cases.
 // Real identity HTTP tests boot Program with its actual SQL implementations instead.
 public static class FoundationIdentityPorts
 {
-    public static IServiceCollection AddFoundationIdentityPorts(this IServiceCollection services) => services.AddScoped<IAccountRegistration, UnusedRegistration>().AddScoped<IEmailConfirmation, UnusedEmail>().AddScoped<IAccountSessions, UnusedSessions>().AddScoped<IIdentityAccountQueries, UnusedQueries>().AddScoped<IPasswordRecovery, UnusedPasswordRecovery>().AddScoped<IAccountSessionManagement, UnusedSessionManagement>().AddScoped<IAccountLifecycle, UnusedLifecycle>().AddFoundationCatalogPorts().AddFoundationLocationPorts().AddFoundationSearchPorts().AddFoundationMerchantPorts().AddFoundationFavoritePorts().AddFoundationReportPorts();
+    public static IServiceCollection AddFoundationIdentityPorts(this IServiceCollection services) => services
+        .AddScoped<IAccountRegistration, UnusedRegistration>()
+        .AddScoped<IEmailConfirmation, UnusedEmail>()
+        .AddScoped<IAccountSessions, UnusedSessions>()
+        .AddScoped<IIdentityAccountQueries, UnusedQueries>()
+        .AddScoped<IPasswordRecovery, UnusedPasswordRecovery>()
+        .AddScoped<IAccountSessionManagement, UnusedSessionManagement>()
+        .AddScoped<IAccountLifecycle, UnusedLifecycle>()
+        .AddScoped<IAdminOperations, UnusedAdminOperations>()
+        .AddFoundationCatalogPorts()
+        .AddFoundationLocationPorts()
+        .AddFoundationSearchPorts()
+        .AddFoundationMerchantPorts()
+        .AddFoundationFavoritePorts()
+        .AddFoundationReportPorts()
+        .AddFoundationAnalyticsPorts();
 }

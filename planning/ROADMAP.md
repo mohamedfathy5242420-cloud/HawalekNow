@@ -1,5 +1,7 @@
 # خريطة مراحل HawalekNow واعتماداتها
 
+قبول D034 بتاريخ 2026-12-15: P08 Approved تقنيًا عند `efe261bbff0d063aaff51843ed19e97fe2d1ebfe`، وإغلاقها وReady/Squash لـPR16 مأذونان بعد البوابات وCI رأس الإغلاق. الدمج وما بعده Pending، وتسليم P09 Draft حتى بوابته وP09 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ القياس بأحداث الواجهة الصريحة، والبريد Mailpit للتطوير فقط والتكرار الخارجي ممكن، والاحتفاظ النهائي قرار مستقل. [سجل الإغلاق](phase-08/CLOSURE.md). الفقرات الأقدم أدناه تاريخية.
+
 Updated: 2026-11-10
 Status: Approved
 OwnerStep: P00-S03
@@ -761,7 +763,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S01 Domain Events
 
-- Status: NotStarted؛ تسليم P07 Draft؛ لا إذن تنفيذ P08.
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ D034؛ ApprovalDate: 2026-12-15؛ ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe.
+
 
 - الاعتمادات السابقة: [P07-S06](#p07-s06) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: أحداث داخلية واضحة دون ربط Domain بالخدمات الخارجية.
@@ -773,6 +776,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S02 Transactional Outbox
 
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ D034؛ ApprovalDate: 2026-12-15؛ ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe.
+
 - الاعتمادات السابقة: [P08-S01](#p08-s01).
 - المخرج المطلوب: OutboxMessages محفوظة مع نفس Transaction.
 - بوابة التحقق: V3 rollback وduplicate processing.
@@ -782,6 +787,9 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p08-s03"></a>
 
 ### P08-S03 Hangfire processing
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ D034؛ ApprovalDate: 2026-12-15؛ ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe.
+
 
 - الاعتمادات السابقة: [P08-S02](#p08-s02).
 - المخرج المطلوب: Worker idempotent وRetry وDead-letter handling عملي.
@@ -793,6 +801,9 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S04 Audit Service وInterceptor
 
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ D034؛ ApprovalDate: 2026-12-15؛ ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe.
+
+
 - الاعتمادات السابقة: [P08-S03](#p08-s03).
 - المخرج المطلوب: سجل معنى العملية والقيم قبل وبعد دون أسرار.
 - بوابة التحقق: V2 redaction وV3 same-transaction audit.
@@ -803,6 +814,9 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S05 Analytics event capture
 
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ D034؛ ApprovalDate: 2026-12-15؛ ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe.
+
+
 - الاعتمادات السابقة: [P08-S04](#p08-s04).
 - المخرج المطلوب: Impression وViews وPhone وWhatsApp وFavorites وAnonymous ID.
 - بوابة التحقق: V3 registered/anonymous cases.
@@ -810,6 +824,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p08-s06"></a>
 
 ### P08-S06 Deduplication
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ D034؛ ApprovalDate: 2026-12-15؛ ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe.
 
 - الاعتمادات السابقة: [P08-S05](#p08-s05).
 - المخرج المطلوب: منع تضخيم المشاهدات 30 دقيقة والنقرات السريعة.
@@ -819,6 +835,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S07 Merchant analytics queries
 
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ D034؛ ApprovalDate: 2026-12-15؛ ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe.
+
 - الاعتمادات السابقة: [P08-S06](#p08-s06).
 - المخرج المطلوب: أرقام مجمعة لحظية أو شبه لحظية دون اتجاهات.
 - بوابة التحقق: V3 aggregation accuracy وpagination.
@@ -827,6 +845,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P08-S08 Admin operational views
 
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ D034؛ ApprovalDate: 2026-12-15؛ ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe.
+
 - الاعتمادات السابقة: [P08-S07](#p08-s07).
 - المخرج المطلوب: مؤشرات الحسابات والبلاغات والJobs دون كشف أسرار.
 - بوابة التحقق: V3 authorization وdata minimization.
@@ -834,6 +854,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p08-s09"></a>
 
 ### P08-S09 Serilog وCorrelation
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ D034؛ ApprovalDate: 2026-12-15؛ ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe.
 
 - الاعتمادات السابقة: [P08-S08](#p08-s08).
 - المخرج المطلوب: Structured logs وPerformanceBehavior وسياسة Redaction.
@@ -846,6 +868,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p09-s01"></a>
 
 ### P09-S01 مراجعة أمنية
+
+- Status: NotStarted؛ Handoff P08 Draft حتى نجاح بوابة ما بعد الدمج؛ Execution: NotAuthorized.
 
 - الاعتمادات السابقة: [P08-S09](#p08-s09) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: Checklist للأسرار وCookies وCSRF وRate Limits والرفع والصلاحيات.

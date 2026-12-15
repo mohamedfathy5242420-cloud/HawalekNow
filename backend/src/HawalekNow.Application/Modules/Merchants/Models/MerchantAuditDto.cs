@@ -9,4 +9,6 @@ public sealed record MerchantAuditDto(
     string? Reason,
     DateTimeOffset OccurredAt,
     string? PreviousState,
-    string? CurrentState);
+    string? CurrentState,
+    IReadOnlyDictionary<string, string?>? PreviousValues = null,
+    IReadOnlyDictionary<string, string?>? CurrentValues = null);

@@ -2,6 +2,7 @@ using HawalekNow.Application.Modules.Identity.Abstractions;
 using HawalekNow.Application.Modules.Identity.Contracts;
 using HawalekNow.Application.Shared.Messaging;
 using HawalekNow.Infrastructure.Shared.Persistence;
+using HawalekNow.Infrastructure.Shared.Messaging;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,6 +15,7 @@ public static class IdentityPersistenceRegistration
     public static IServiceCollection AddIdentityPersistence(this IServiceCollection services)
     {
         services.AddScoped<IAccountSearchAccess, AccountSearchAccess>();
+        services.AddSingleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, AccountAuditChanges>();
         services.AddSingleton<HawalekNow.Infrastructure.Shared.Messaging.IOutboxChangeSource, AccountSearchChanges>();
         services.AddIdentityCore<ApplicationUser>(options =>
         {
@@ -41,14 +43,15 @@ public static class IdentityPersistenceRegistration
         services.AddScoped<IPasswordRecovery, PasswordRecovery>();
         services.AddScoped<IAccountLifecycle, AccountLifecycle>();
         services.AddScoped<AccountPurgeJob>();
-        services.AddScoped<IOutboxHandler, DeletionScheduleHandler>();
+        services.AddOutboxHandler<DeletionScheduleHandler>(DeletionScheduleHandler.MessageKind);
         services.AddScoped<IIdentityAccountQueries, IdentityAccountQueries>();
         services.AddScoped<IdentityStateLock>();
         services.AddScoped<IAccountAccess, AccountAccess>();
+        services.AddScoped<IAdminOperations, AdminOperations>();
         services.AddScoped<EmailConfirmationService>();
         services.AddScoped<IEmailConfirmation>(provider => provider.GetRequiredService<EmailConfirmationService>());
         services.AddScoped<IIdentityEmailTransport, MailpitEmailTransport>();
-        services.AddScoped<IOutboxHandler, EmailOtpHandler>();
+        services.AddOutboxHandler<EmailOtpHandler>(EmailOtpHandler.MessageKind, supportsRecovery: true);
         services.AddScoped<IAccountRegistration, AccountRegistration>();
         services.TryAddSingleton(TimeProvider.System);
         services.AddHostedService<IdentityConfigurationValidation>();

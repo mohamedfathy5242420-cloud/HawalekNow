@@ -1,0 +1,88 @@
+{
+  "observedAt": "2026-12-15T13:32:08.7535085Z",
+  "scope": "Actual read-only preflight; only PR/branch/check/review/protection metadata is published. Full repository/user objects are omitted.",
+  "pr": {
+    "number": 16,
+    "node_id": "PR_kwDOU2zM8s8AAAABWtZMfQ",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16",
+    "head": {
+      "sha": "efe261bbff0d063aaff51843ed19e97fe2d1ebfe",
+      "ref": "codex/p08-implement-analytics-audit-and-processing-reliability"
+    },
+    "base": {
+      "sha": "3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22",
+      "ref": "main"
+    },
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "merge_commit_sha": "d679824d9823fa2dbf1ab57c7c5fd32574fc140e",
+    "merged_at": null
+  },
+  "branch": {
+    "name": "main",
+    "protected": false
+  },
+  "protection": {
+    "status": "NotConfigured",
+    "httpStatus": 404
+  },
+  "rules": [],
+  "reviewDecision": null,
+  "reviews": [],
+  "reviewThreads": [],
+  "reviewComments": [],
+  "issueComments": [],
+  "checks": {
+    "total_count": 4,
+    "check_runs": [
+      {
+        "id": 151723834417,
+        "name": "Documentation and Git rules",
+        "head_sha": "efe261bbff0d063aaff51843ed19e97fe2d1ebfe",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49309768477/job/151723834417",
+        "started_at": "2026-12-14T14:30:53Z",
+        "completed_at": "2026-12-14T14:33:11Z"
+      },
+      {
+        "id": 151723834216,
+        "name": "API and SQL image builds",
+        "head_sha": "efe261bbff0d063aaff51843ed19e97fe2d1ebfe",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49309768477/job/151723834216",
+        "started_at": "2026-12-14T14:30:53Z",
+        "completed_at": "2026-12-14T14:33:49Z"
+      },
+      {
+        "id": 151723833843,
+        "name": "Restore, build, tests and format",
+        "head_sha": "efe261bbff0d063aaff51843ed19e97fe2d1ebfe",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49309768477/job/151723833843",
+        "started_at": "2026-12-14T14:30:53Z",
+        "completed_at": "2026-12-14T14:54:44Z"
+      },
+      {
+        "id": 151723781039,
+        "name": "Restore, build, tests and format",
+        "head_sha": "efe261bbff0d063aaff51843ed19e97fe2d1ebfe",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49309751107/job/151723781039",
+        "started_at": "2026-12-14T14:30:49Z",
+        "completed_at": "2026-12-14T14:57:18Z"
+      }
+    ]
+  },
+  "combinedStatus": {
+    "state": "pending",
+    "sha": "efe261bbff0d063aaff51843ed19e97fe2d1ebfe",
+    "statuses": []
+  }
+}

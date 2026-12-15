@@ -3,6 +3,7 @@ using HawalekNow.Application.Modules.Catalog.Contracts;
 using HawalekNow.Application.Shared.Messaging;
 using HawalekNow.Application.Shared.Storage;
 using HawalekNow.Infrastructure.Shared.Caching;
+using HawalekNow.Infrastructure.Shared.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace HawalekNow.Infrastructure.Modules.Catalog;
@@ -12,7 +13,9 @@ public static class CatalogRegistration
     public static IServiceCollection AddCatalogReferenceData(this IServiceCollection services)
     {
         services.AddScoped<CatalogTreeLock>();
+        services.AddSingleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, CatalogAuditChanges>();
         services.AddScoped<IProductInteractions, ProductInteractions>();
+        services.AddScoped<ICatalogAnalyticsSource, CatalogAnalyticsSource>();
         services.AddScoped<ICatalogSearchSource, CatalogSearchSource>();
         services.AddSingleton<HawalekNow.Infrastructure.Shared.Messaging.IOutboxChangeSource, CatalogSearchChanges>();
         services.AddScoped<ICatalogAdministration, CatalogAdministration>();
@@ -26,7 +29,7 @@ public static class CatalogRegistration
         services.AddScoped<ProductImageService>().AddScoped<IProductImageService>(provider => provider.GetRequiredService<ProductImageService>());
         services.AddScoped<ProductLifecycleService>().AddScoped<IProductLifecycleService>(provider => provider.GetRequiredService<ProductLifecycleService>());
         services.AddScoped<IProductAdministration, ProductAdministration>();
-        services.AddScoped<ProductPurgeJob>().AddScoped<IOutboxHandler, ProductDeletionScheduleHandler>();
+        services.AddScoped<ProductPurgeJob>().AddOutboxHandler<ProductDeletionScheduleHandler>(ProductDeletionScheduleHandler.KindName);
         services.AddScoped<IProductAccountFiles, ProductAccountFiles>();
         services.AddScoped<IProductActivityChanges, ProductActivityChanges>();
         return services;

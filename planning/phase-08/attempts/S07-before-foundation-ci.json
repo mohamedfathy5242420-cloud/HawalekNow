@@ -1,0 +1,169 @@
+{
+  "runId": 49245660358,
+  "event": "push",
+  "conclusion": "success",
+  "status": "completed",
+  "headSha": "b986418b2edfbb03349aa49e2e503f202650b4fb",
+  "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49245660358",
+  "jobs": [
+    {
+      "id": 151502796401,
+      "name": "Restore, build, tests and format",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49245660358/job/151502796401",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-14T08:36:04Z",
+          "completed_at": "2026-12-14T08:36:07Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-14T08:36:07Z",
+          "completed_at": "2026-12-14T08:36:13Z"
+        },
+        {
+          "name": "Read the pinned SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-14T08:36:13Z",
+          "completed_at": "2026-12-14T08:36:14Z"
+        },
+        {
+          "name": "Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-14T08:36:14Z",
+          "completed_at": "2026-12-14T08:36:23Z"
+        },
+        {
+          "name": "Verify the selected SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-14T08:36:23Z",
+          "completed_at": "2026-12-14T08:36:23Z"
+        },
+        {
+          "name": "Audit the locked direct and transitive dependency graph",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-14T08:36:23Z",
+          "completed_at": "2026-12-14T08:36:39Z"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-14T08:36:39Z",
+          "completed_at": "2026-12-14T08:37:00Z"
+        },
+        {
+          "name": "Build the pinned SQL Server Full Text image for search integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-14T08:37:00Z",
+          "completed_at": "2026-12-14T08:38:19Z"
+        },
+        {
+          "name": "Start isolated SQL Server for actual migrations and transaction tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-14T08:38:19Z",
+          "completed_at": "2026-12-14T08:38:27Z"
+        },
+        {
+          "name": "Start isolated local Mailpit for SMTP acceptance and lost-ACK tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-14T08:38:27Z",
+          "completed_at": "2026-12-14T08:38:29Z"
+        },
+        {
+          "name": "Test the current P08 step and every architecture rule",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-14T08:38:29Z",
+          "completed_at": "2026-12-14T08:40:21Z"
+        },
+        {
+          "name": "Verify existing P07 Postman contracts and CSRF script",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-14T08:40:21Z",
+          "completed_at": "2026-12-14T08:40:23Z"
+        },
+        {
+          "name": "Verify format without modifying files",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-14T08:40:23Z",
+          "completed_at": "2026-12-14T08:40:55Z"
+        },
+        {
+          "name": "Remove only this run's SQL container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-14T08:40:55Z",
+          "completed_at": "2026-12-14T08:40:55Z"
+        },
+        {
+          "name": "Remove only this run's Mailpit container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-14T08:40:55Z",
+          "completed_at": "2026-12-14T08:40:56Z"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-14T08:40:56Z",
+          "completed_at": "2026-12-14T08:40:56Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-14T08:40:56Z",
+          "completed_at": "2026-12-14T08:40:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-14T08:40:56Z",
+          "completed_at": "2026-12-14T08:40:56Z"
+        }
+      ]
+    }
+  ],
+  "testLines": [
+    "2026-12-14T08:38:31.8640042Z Passed!  - Failed:     0, Passed:    28, Skipped:     0, Total:    28, Duration: 109 ms - HawalekNow.UnitTests.dll (net10.0)",
+    "2026-12-14T08:38:55.0065517Z Passed!  - Failed:     0, Passed:    55, Skipped:     0, Total:    55, Duration: 23 s - HawalekNow.ArchitectureTests.dll (net10.0)",
+    "2026-12-14T08:40:20.9910973Z Passed!  - Failed:     0, Passed:    34, Skipped:     0, Total:    34, Duration: 1 m 49 s - HawalekNow.IntegrationTests.dll (net10.0)"
+  ],
+  "limitation": "Focused SQL/analytics CI only; local full-foundation regression on this source failed and required fixture registrations. S07 is not verified until corrected expanded CI passes."
+}

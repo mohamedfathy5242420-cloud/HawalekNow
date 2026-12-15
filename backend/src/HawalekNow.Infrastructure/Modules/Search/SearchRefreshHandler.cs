@@ -7,6 +7,11 @@ namespace HawalekNow.Infrastructure.Modules.Search;
 public sealed class SearchRefreshHandler(SearchProjection projection, PayloadProtection protection) : IOutboxHandler
 {
     public string Kind => SearchRefreshMessage.Kind;
+    public Task<bool> CanRetryAsync(Guid messageId, string protectedPayload, CancellationToken cancellationToken)
+    {
+        protection.Unprotect<SearchRefreshMessage>(Kind, protectedPayload);
+        return Task.FromResult(true);
+    }
 
     public async Task<OutboxHandlingResult> HandleAsync(Guid messageId, string protectedPayload, CancellationToken cancellationToken)
     {

@@ -1,0 +1,53 @@
+# P08-S09 Serilog و Correlation
+
+Status: InReview
+Updated: 2026-12-14
+Phase: P08
+Authorization: D033
+PreviousStep: P08-S08
+NextStep: P09-Draft
+ExecutionMode: Phase
+ExecutionStatus: Verified
+VerificationStatus: Passed
+UserApproval: Pending
+ReviewStatus: Pending
+V4: Pending
+SourceHead: 26c7fca5291c48185774a0d0cb732b42e673ee13
+
+## الهدف والسبب
+
+إثبات تتبع HTTP والعمل الخلفي الفعلي بمعرفات محدودة، مع Structured logs و PerformanceBehavior وحجب البيانات وعزل كل Host.
+
+## مصادر واعتمادات
+
+[التصميم](../DESIGN.md) و[بوابة S08 المصححة](../evidence/S08-ci.json) على 2459b63: Unit32 و Architecture55 و Integration94 ناجحة. المحاولة السابقة Failed مستقلة ولا تنسب لرأس التصحيح.
+
+## Scope
+
+توسعة schema السجلات الحالية و Outbox القائمة فقط؛ Migration تضيف CorrelationId nullable64 دون backfill أوتغيير Payload أوهوية الرسائل. لا منصة logs خارجية أوحزمة جديدة أو P09.
+
+## الشرح قبل التنفيذ
+
+Correlation تربط نية العمل بطلبها، و MessageId تربط محاولاتها. الرسالة القديمة بلا Correlation لا يمكن استنتاج طلبها التاريخي؛ يستخدم العامل fallback آمنة. لا تعني Completed تسليم البريد للمستلم أو exactly-once. الشرح والتجربة الشخصية Deferred.
+
+## تسلسل التنفيذ
+
+OutboxWriter و change interceptor تلتقطان Correlation الموثوقة مننطاقالطلب. العامل يهيئ نطاق الرسالة من القيمةالصحيحة أو fallback، ويستعيد النطاق السابق دائمًا. emits Started/Finished مع MessageId و Attempt والنتيجة وكودآمن و ElapsedMilliseconds فقط. Completed/Suppressed/Retry/DeadLetter/LeaseLost/Canceled/Failed قيم محدودة؛ ACK قديمة لا تسجل Completed. الإلغاء الخارجي يعاد رميه نفسه وتبقى lease قابلة للتعافي.
+
+القائمة المغلقة ترفض exceptions وأيخصائص إضافية أومصدر غيرمطابق أوقيم أوأنواع غيرصالحة. لا Kind أو SubjectId أو Payload أو recipient أو reason أو headers/body فيسجلات العامل. Pipeline schemas و PerformanceBehavior والإلغاء والأخطاء القائمة محفوظة. Console تصدر JSON منظمة، و Logger كل Host مستقل دوناستبدال Log.Logger.
+
+## التحقق
+
+اختبار HTTP→مراجعةبلاغ→حدث مجال→Outbox→Hangfire حقيقية يفشل النقل مرة ثمينجح عبر Mailpit، ويثبت Correlation/MessageId ومحاولتي Retry/Completed وحجبالأسرار. SQL تختبر payload سامةقديمة بلا Correlation، انتقال search intention من ال interceptor، استعادةالنطاق، إلغاءنفسالاستثناء مع lease، و ACK مرفوضة لمالكجديد مع LeaseLost. اختبار schema يرفضخصائصوقيمواستثناءاتغيرمسموحة. تعاد Pipeline/LoggerIsolation والمعمارية، ثم OpenAPI/Scalar/Postman وفحوص الحل الكاملة قبل التسليم؛ نجحت CI49260374025 على 26c7fca: Unit32 و Architecture55 و Integration127 دون فشل أوتخطٍ، مع Audit/Build/Format و Postman27. [الدليل](../evidence/S09-ci.json). ونجحت [فحوص الحل الكاملة](../evidence/source-full-ci.json): 1077 اختبارًا دون فشل أوتخطٍ مع Docker/runtime/storage؛ فحوص رأس التسليم النهائي تُراجع مستقلة في PR16.
+
+## Definition of Done
+
+نجاح التتبع الفعلي والحجب والإلغاء وعزل Hosts، والتوثيق والفحوص الكاملة و Draft PR واحدة و CI رأسها النهائي. P08 InReview واعتماد المستخدم و V4 Pending؛ تسليم P09 Draft و P09 NotStarted.
+
+## سجل التنفيذ والمراجعة
+
+لا طلب لتطبيق migrations علىقاعدة التطبيق الأصلية. تحقق SQL فيقواعداختبار معزولة فقط. ملفات التسليم النهائية تُستكمل بعد التحقق، ولايسجلشرح أوتجربةشخصية Passed.
+
+## Handoff
+
+تسليم P09 Draft فقط؛ التنفيذ غير مأذون.

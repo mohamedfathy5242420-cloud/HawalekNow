@@ -1,10 +1,12 @@
 using System.Collections.Immutable;
 using HawalekNow.Application.Modules.Search.Abstractions;
+using HawalekNow.Application.Modules.Search.Contracts;
 using HawalekNow.Application.Modules.Search.Models;
 using HawalekNow.Application.Modules.Search.Validation;
 using HawalekNow.Application.Shared.Results;
 using HawalekNow.Domain.Modules.Search;
 using HawalekNow.Infrastructure.Shared.Persistence;
+using HawalekNow.Infrastructure.Shared.Messaging;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -42,12 +44,13 @@ public static class SearchRegistration
     public static IServiceCollection AddSearchReferenceData(this IServiceCollection services)
     {
         services.AddScoped<ISynonymAdministration, SynonymAdministration>();
+        services.AddSingleton<HawalekNow.Infrastructure.Shared.Auditing.IAuditChangeSource, SearchAuditChanges>();
         services.AddScoped<SearchProjection>();
         services.AddScoped<SearchMatcher>();
         services.AddScoped<ISearchService, SearchService>();
         services.AddScoped<ISearchSettingsService, SearchSettingsService>();
         services.AddHostedService<SearchMaintenanceScheduler>();
-        services.AddScoped<HawalekNow.Application.Shared.Messaging.IOutboxHandler, SearchRefreshHandler>();
+        services.AddOutboxHandler<SearchRefreshHandler>(SearchRefreshMessage.Kind, supportsRecovery: true);
         services.AddScoped<HawalekNow.Infrastructure.Shared.Messaging.ChangeOutboxInterceptor>();
         return services;
     }

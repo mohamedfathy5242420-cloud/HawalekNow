@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "sourceHead": "b986418b2edfbb03349aa49e2e503f202650b4fb",
+  "environment": "Windows isolated SDK10.0.405 / runtime10.0.16; non-SQL foundation hosts",
+  "command": "dotnet test backend/tests/IntegrationTests/HawalekNow.IntegrationTests.csproj --configuration Release --no-build --no-restore --filter FullyQualifiedName~PipelineTests|FullyQualifiedName~LoggerIsolationTests",
+  "status": "Failed",
+  "passed": 1,
+  "failed": 21,
+  "skipped": 0,
+  "total": 22,
+  "cause": "Foundation-only service registrations omitted the new IAnalyticsCapture and IMerchantAnalytics ports, so ValidateOnBuild rejected the new handlers.",
+  "correction": "Add isolated unused Analytics ports beside existing foundation fixtures; retain all pipeline/logger assertions and include these tests in the sequential CI filter. Actual SQL analytics hosts continue to use production implementations.",
+  "correctedVerification": "Local corrected Release Build0/0; all22 pipeline/logger tests passed without skips. Exact corrected-head CI remains Pending."
+}
