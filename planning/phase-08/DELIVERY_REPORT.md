@@ -1,13 +1,16 @@
 # تقرير تسليم P08
 
-Status: InReview
+Status: Done
 Authorization: D033
-UserApproval: Pending
-ReviewStatus: Pending
-V4: Pending
+AcceptanceDecision: D034
+ApprovalDate: 2026-12-15
+ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe
+UserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
 DeliverySourceHead: 26c7fca5291c48185774a0d0cb732b42e673ee13
 
-P08 اتنفذت كاملة من S01 لحد S09 على فرع `codex/p08-implement-analytics-audit-and-processing-reliability`، في [Draft PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) واحدة. بدأنا من main المتحقق منها`3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22` بعد دمج P07 واعتمادها وفق D032؛ [حقائق البداية والإيصالات](PREDECESSOR.md) محفوظة من فروعها من غير إعادة دمج أو إعادة كتابة التاريخ. إذن التنفيذ الجديد هو D033، واعتماد مخرجات المرحلة لسه Pending.
+P08 S01–S09 **Done/Approved تقنيًا وفق D034** عند الرأس المراجع `efe261bbff0d063aaff51843ed19e97fe2d1ebfe`. نجحت [بوابة إغلاق جديدة](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49551994689) بـ1077 اختبارًا وتدقيق وبناء وFormat وDocker؛ [سجل الإغلاق](CLOSURE.md) يفصل مصدر كل دليل. Commit الإغلاق وCI رأسه ثم Ready/Squash لـ[PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) هي الخطوات التالية؛ الدمج وما بعده Pending، وتسليم P09 Draft حتى بوابته وP09 NotStarted وغير مأذونة. التجربة والشرح Deferred وLearning البشرية Pending. بدأ التنفيذ من main3ee2bae وفق D033 بعد دمج P07؛ [حقائق البداية والإيصالات](PREDECESSOR.md) محفوظة، والتفاصيل التالية تحفظ التنفيذ وأدلته التاريخية.
 
 ## اللي اتنفذ
 
@@ -105,3 +108,8 @@ Docker المحلية Unavailable في فحص قراءة فقط بتاريخ 202
 [دليل التشغيل](../../backend/P08_OPERATIONS.md) فيه الإعداد والمعرفات الاختبارية والخطوات والنتائج المتوقعة: زائر ثم تسجيل/OTP/Login بلا دمج، إعادة نفس ID ونافذتا 30 دقيقة/10 ثوانٍ، الحفظ الحالي والتراكمي، أرقام المالك وصلاحيات الإدارة، rollback وإعادة العامل و Dead-letter و Correlation. OpenAPI/Scalar و[Postman](../../backend/postman/HawalekNow.P08.postman_collection.json) محدثة.
 
 Mailpit للتطوير فقط؛ إنتاج البريد غير متحقق، و SMTP و SQL مش معاملة واحدة، فالتكرار الخارجي ممكن ولا exactly-once أو ضمان inbox. لا Frontend/Maps/Redis/Elasticsearch أو تكاملات مدفوعة أو كود P09. سياسة الاحتفاظ النهائية بالبلاغات قرار مستقل لم يتغير. الشرح التعليمي والتجربة الشخصية مهمتان منفصلتان Deferred، و Learning البشرية Pending؛ مش Passed.
+
+
+## القبول التقني والإغلاق D034
+
+اعتمد المستخدم P08 S01–S09 تقنيًا بتاريخ 2026-12-15 عند efe261bbff0d063aaff51843ed19e97fe2d1ebfe. النص السابق يحفظ مخرجات التسليم والأدلة وحدودها التاريخية؛ [المراجعة قبل القبول](REVIEW_BEFORE_D034.md) و[تقرير التسليم السابق](DELIVERY_BEFORE_D034.md) محفوظان. القبول لا يعني تجربة أو شرحًا أو اعتماد إنتاج. [الإغلاق](CLOSURE.md) يفصل بواباته الجديدة عن الدمج وفحوص ما بعده Pending؛ P09 Draft/NotStarted وغير مأذونة.

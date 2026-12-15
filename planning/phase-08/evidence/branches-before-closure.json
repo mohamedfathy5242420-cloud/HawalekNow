@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-12-15T13:48:25.0476270Z",
+  "local": [
+    "chore/p00-s04-setup-git-workflow 95810eb82debb9d02e4773899e832eaf47441f6c",
+    "chore/p01-s01-create-monorepo-and-solution b91dde829232ba7014763418d4b8ce78f035e3f4",
+    "chore/p01-s02-create-clean-architecture-projects 380c1e852c4b08c5edd3fd5252f7facc1f6f658f",
+    "codex/p01-s03-establish-module-boundaries 475de1362de297da654899c919056ede7cd0e332",
+    "codex/p01-s04-establish-cqrs-pipeline e2e158e8c17c61f6e2f6abb3578b7feba852c0c9",
+    "codex/p01-s05-standardize-results-and-api-errors d143d2b36e767c97a7319ef954723f5da42f885c",
+    "codex/p01-s06-configure-local-docker-services 7ee4b3954ef7e2cb34977336d0139d135d32a2d4",
+    "codex/p01-s07-document-and-version-api fd7174b70cb3c17a9c65763bb00dc63230d41b61",
+    "codex/p02-implement-identity-and-account-security f8f8d659c62ec8b02a4b5d30560f4c9c62996d98",
+    "codex/p03-implement-reference-data-and-locations e15ee40971a384dd364094308d80499854e89907",
+    "codex/p04-implement-merchants-stores-and-branches 9dae84a91263e378667431229506c7ac8667d565",
+    "codex/p05-implement-products-listings-and-image-storage 6de8c6e0511d5dda15c013daa3888b93a09f83e9",
+    "codex/p06-implement-local-product-search 0d847a242f887d58900ec4ba338703f61af52ba3",
+    "codex/p07-implement-favorites-reports-and-merchant-notifications c081aee89554725bef9809830d6e1dbc0b5c8441",
+    "codex/p08-implement-analytics-audit-and-processing-reliability efe261bbff0d063aaff51843ed19e97fe2d1ebfe",
+    "codex/security-patch-dotnet10-dependencies-and-runtime 56b755b6facc6ed99cf9a241bdf233d8c3ccd184",
+    "main 3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22"
+  ],
+  "remote": [
+    "95810eb82debb9d02e4773899e832eaf47441f6c\trefs/heads/chore/p00-s04-setup-git-workflow",
+    "b91dde829232ba7014763418d4b8ce78f035e3f4\trefs/heads/chore/p01-s01-create-monorepo-and-solution",
+    "380c1e852c4b08c5edd3fd5252f7facc1f6f658f\trefs/heads/chore/p01-s02-create-clean-architecture-projects",
+    "475de1362de297da654899c919056ede7cd0e332\trefs/heads/codex/p01-s03-establish-module-boundaries",
+    "e2e158e8c17c61f6e2f6abb3578b7feba852c0c9\trefs/heads/codex/p01-s04-establish-cqrs-pipeline",
+    "d143d2b36e767c97a7319ef954723f5da42f885c\trefs/heads/codex/p01-s05-standardize-results-and-api-errors",
+    "7ee4b3954ef7e2cb34977336d0139d135d32a2d4\trefs/heads/codex/p01-s06-configure-local-docker-services",
+    "fd7174b70cb3c17a9c65763bb00dc63230d41b61\trefs/heads/codex/p01-s07-document-and-version-api",
+    "f8f8d659c62ec8b02a4b5d30560f4c9c62996d98\trefs/heads/codex/p02-implement-identity-and-account-security",
+    "e15ee40971a384dd364094308d80499854e89907\trefs/heads/codex/p03-implement-reference-data-and-locations",
+    "9dae84a91263e378667431229506c7ac8667d565\trefs/heads/codex/p04-implement-merchants-stores-and-branches",
+    "6de8c6e0511d5dda15c013daa3888b93a09f83e9\trefs/heads/codex/p05-implement-products-listings-and-image-storage",
+    "0d847a242f887d58900ec4ba338703f61af52ba3\trefs/heads/codex/p06-implement-local-product-search",
+    "c081aee89554725bef9809830d6e1dbc0b5c8441\trefs/heads/codex/p07-implement-favorites-reports-and-merchant-notifications",
+    "efe261bbff0d063aaff51843ed19e97fe2d1ebfe\trefs/heads/codex/p08-implement-analytics-audit-and-processing-reliability",
+    "56b755b6facc6ed99cf9a241bdf233d8c3ccd184\trefs/heads/codex/security-patch-dotnet10-dependencies-and-runtime",
+    "3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22\trefs/heads/main"
+  ]
+}

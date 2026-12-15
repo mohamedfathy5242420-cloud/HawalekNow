@@ -208,4 +208,5 @@ if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -m
 
 if ((Get-Content -LiteralPath (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P08\r?$') {
     & (Join-Path $PSScriptRoot 'test-p08-gates.ps1') -Root $Root
+    & (Join-Path $PSScriptRoot 'test-p08-closure-gates.ps1') -Root $Root
 }

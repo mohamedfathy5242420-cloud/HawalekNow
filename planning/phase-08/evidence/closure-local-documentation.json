@@ -1,0 +1,53 @@
+{
+  "observedAt": "2026-12-15T14:14:25.2803755Z",
+  "workingTreeDiffBase": "efe261bbff0d063aaff51843ed19e97fe2d1ebfe",
+  "scope": "Actual local closure working tree before its commit; final-head CI is independently required after push.",
+  "phaseGateCommand": "./planning/test-phase-gates.ps1",
+  "phaseGateExitCode": 0,
+  "phaseGateLines": [
+    "PASS: actual state, unapproved review and approved closure baselines accepted; 46 invalid transitions/evidence claims rejected. Original 24 review rejections retained; source files and user schedule untouched.",
+    "PASS: actual P02 baseline accepted; 27 unauthorized phase/approval/evidence mutations rejected.",
+    "PASS: actual P03 baseline accepted; 43 invalid predecessor/source/approval/phase claims rejected.",
+    "PASS: actual P04 state accepted; 37 unauthorized predecessor/phase/approval/evidence states rejected.",
+    "PASS: actual P05 state accepted; 27 unauthorized approval/predecessor/evidence states rejected.",
+    "PASS: P05 closure positive states accepted; 30 invalid acceptance/closure/main-CI/P06 transitions rejected. Synthetic receipts stay inside the fixture.",
+    "PASS: P06 actual state and synthetic final review baseline; 30 invalid authorization/evidence/delivery transitions rejected. No source files or schedule changed.",
+    "PASS: P06 closure positive states accepted; 33 invalid acceptance/closure/main-CI/P07 transitions rejected. Synthetic receipts stay inside the fixture.",
+    "PASS: actual D029 state plus closing and synthetic merged baselines accepted; 29 invalid acceptance/history/audit/head/runtime/storage/merge/P07 claims rejected. Fixtures remain isolated in tmp.",
+    "PASS: P07 actual baseline accepted; 39 unauthorized approval/phase/CI/evidence claims rejected. Isolated fixtures retained.",
+    "PASS: D032 actual acceptance/closure and synthetic post-merge states checked; 52 invalid approval/audit/head/runtime/storage/merge/P08 claims rejected. Original39 review cases stay separate; synthetic facts remain isolated.",
+    "PASS: actual P08 state and synthetic final-review fixture accepted; 49 invalid predecessor/approval/audit/CI/source/no-match/P09 claims rejected. Synthetic facts stay in tmp; source files and user schedule untouched.",
+    "PASS: D034 actual acceptance/closure and synthetic post-merge baselines; 63 invalid acceptance/source/audit/runtime/storage/merge/P09 claims rejected. Original 49 review cases remain separate; synthetic facts stay in tmp."
+  ],
+  "roadmapCommand": "./planning/verify-roadmap.ps1",
+  "roadmapStatus": "Passed",
+  "gitRulesCommand": "./planning/verify-git-workflow.ps1",
+  "gitRulesStatus": "Passed",
+  "postmanCommand": "node backend/postman/verify-p08.cjs",
+  "postmanScope": "Structural/mock verification only, not personal trial",
+  "dockerSmokeContracts": "./docker/test-smoke-contracts.ps1",
+  "scripts": [
+    {
+      "sha256": "01722ACBAF5FE4086F23D251DBB624B4398130E1230385AE7A638EDBF27A1C22",
+      "path": "planning/verify-p08.ps1"
+    },
+    {
+      "sha256": "863B031D37983BDAE10E4E3097D974A93C7623CCEC3E102D3F02F885E0F43574",
+      "path": "planning/verify-p08-closure.ps1"
+    },
+    {
+      "sha256": "536B34120F70FD7586E5C5389A93C50BCCBB7FA04557F614620C1EA9814C20F0",
+      "path": "planning/test-p08-gates.ps1"
+    },
+    {
+      "sha256": "3120D7CD0E38C806092FCD7D14F34E72F5F6E2FDB0287F9D06B34FBBD3FCE119",
+      "path": "planning/test-p08-closure-gates.ps1"
+    },
+    {
+      "sha256": "D351913B34E3983DD1FBDDE5BFF8DDF7675F45CC2886730F64AEAC6538DDF664",
+      "path": "planning/test-phase-gates.ps1"
+    }
+  ],
+  "phaseGateRejections": 505,
+  "finalClosureGateAfterWhitespaceFix": "PASS: D034 actual acceptance/closure and synthetic post-merge baselines; 63 invalid acceptance/source/audit/runtime/storage/merge/P09 claims rejected. Original 49 review cases remain separate; synthetic facts stay in tmp."
+}

@@ -9,6 +9,10 @@ function Field-P08($text, $name, $prefix = '') {
     $matches[0].Groups[1].Value
 }
 $state = Read-P08 'docs/CURRENT_STATE.md'
+$accepted = $state -match '(?m)^- AcceptanceDecision: D034\r?$'
+$approval = if ($accepted) { 'Approved' } else { 'Pending' }
+$handoffStatus = if ($accepted) { Field-P08 $state 'P09Handoff' '- ' } else { 'Draft' }
+Require-P08 ($handoffStatus -in @('Draft','Ready')) 'Invalid P09 handoff.'
 $decision = [regex]::Match((Read-P08 'docs/DECISIONS.md'), '(?ms)^## D033 .*?(?=^## |\z)').Value
 foreach ($field in @('Status: Approved','AuthorizedPhase: P08','ExecutionMode: Phase','PhaseUserApproval: Pending','MergeAuthorization: NotAuthorized','P09Execution: NotAuthorized','BaseMain: 3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22')) {
     Require-P08 ($decision -match ('(?m)^' + [regex]::Escape($field) + '\r?$')) "Missing D033 permission: $field"
@@ -30,19 +34,19 @@ foreach ($name in @('LockedRestore','Audit','AuditGateFixtures','ReleaseBuild','
     $checks = @($predecessor.checks | Where-Object name -eq $name)
     Require-P08 ($checks.Count -eq 1 -and $checks[0].status -eq 'Passed' -and $checks[0].exitCode -eq 0 -and $checks[0].command) "Missing actual P07 check: $name"
 }
-foreach ($pair in @(@('Phase','P08'),@('ExecutionMode','Phase'),@('ExecutionAuthorization','D033'),@('BaseMain',$main),@('UserApproval','Pending'),@('ReviewStatus','Pending'),@('V4','Pending'),@('P09Status','NotStarted'),@('P09Handoff','Draft'))) {
+foreach ($pair in @(@('Phase','P08'),@('ExecutionMode','Phase'),@('ExecutionAuthorization','D033'),@('BaseMain',$main),@('UserApproval',$approval),@('ReviewStatus',$approval),@('V4',$approval),@('P09Status','NotStarted'),@('P09Handoff',$handoffStatus))) {
     Require-P08 ((Field-P08 $state $pair[0] '- ') -eq $pair[1]) ('Invalid P08 state: ' + $pair[0])
 }
 $step = Field-P08 $state 'Step' '- '
 $status = Field-P08 $state 'Status' '- '
-Require-P08 ($step -match '^P08-S0[1-9]$' -and $status -in @('InProgress','InReview')) 'P08 cannot close or start an unauthorized step.'
+Require-P08 ($step -match '^P08-S0[1-9]$' -and ($status -in @('InProgress','InReview') -or ($accepted -and $status -eq 'Done'))) 'P08 cannot close or start an unauthorized step.'
 $number = [int]$step.Substring(5)
 Require-P08 ((Field-P08 $state 'ActiveStepFile' '- ') -eq ('planning/phase-08/steps/S{0:d2}.md' -f $number)) 'P08 active file mismatch.'
 for ($index=1; $index -le 9; $index++) {
     $path = 'planning/phase-08/steps/S{0:d2}.md' -f $index
     if ($index -gt $number) { Require-P08 (-not (Test-Path (Join-Path $Root $path))) 'Future P08 step started before its predecessor gate.'; continue }
     $record = Read-P08 $path
-    foreach ($pair in @(@('Phase','P08'),@('Authorization','D033'),@('ExecutionMode','Phase'),@('UserApproval','Pending'),@('ReviewStatus','Pending'),@('V4','Pending'))) {
+    foreach ($pair in @(@('Phase','P08'),@('Authorization','D033'),@('ExecutionMode','Phase'),@('UserApproval',$approval),@('ReviewStatus',$approval),@('V4',$approval))) {
         Require-P08 ((Field-P08 $record $pair[0]) -eq $pair[1]) "P08 step $index review/authorization mismatch."
     }
     if ($index -lt $number -or (Field-P08 $record 'ExecutionStatus') -eq 'Verified') {
@@ -58,14 +62,14 @@ for ($index=1; $index -le 9; $index++) {
         }
     }
 }
-if ($status -eq 'InReview') {
+if ($status -eq 'InReview' -or $accepted) {
     Require-P08 ($number -eq 9 -and (Field-P08 (Read-P08 'planning/phase-08/steps/S09.md') 'ExecutionStatus') -eq 'Verified') 'P08 review requires all nine verified steps.'
     $delivery = Read-P08 'planning/phase-08/verification.json' | ConvertFrom-Json
     Require-P08 ($delivery.phase -eq 'P08' -and $delivery.authorization -eq 'D033' -and $delivery.baseMain -eq $main -and
         $delivery.userApproval -eq 'Pending' -and $delivery.reviewStatus -eq 'Pending' -and $delivery.v4 -eq 'Pending' -and
         $delivery.p09Status -eq 'NotStarted' -and $delivery.p09Handoff -eq 'Draft' -and
         $delivery.personalTrial -eq 'Deferred' -and $delivery.educationalWalkthrough -eq 'Deferred' -and $delivery.humanLearningReview -eq 'Pending') 'P08 delivery identity/approval mismatch.'
-    foreach ($pair in @(@('ExecutionStatus','Verified'),@('VerificationStatus','Passed'),@('P08Status','InReview'))) {
+    foreach ($pair in @(@('ExecutionStatus','Verified'),@('VerificationStatus','Passed'),@('P08Status',$status))) {
         Require-P08 ((Field-P08 $state $pair[0] '- ') -eq $pair[1]) 'P08 review requires verified current state.'
     }
     Require-P08 ($delivery.deliverySourceHead -match '^[a-f0-9]{40}$' -and $delivery.fullCi.headSha -eq $delivery.deliverySourceHead -and
@@ -109,13 +113,14 @@ if ($status -eq 'InReview') {
         Require-P08 (Test-Path (Join-Path $Root $path)) "Missing P08 delivery document: $path"
     }
     $review = Read-P08 'planning/phase-08/PHASE_REVIEW.md'
-    foreach ($pair in @(@('Status','InReview'),@('ExecutionStatus','Verified'),@('VerificationStatus','Passed'),@('Authorization','D033'),@('UserApproval','Pending'),@('ReviewStatus','Pending'),@('V4','Pending'),@('P09Handoff','Draft'),@('P09Status','NotStarted'))) {
+    foreach ($pair in @(@('Status',$status),@('ExecutionStatus','Verified'),@('VerificationStatus','Passed'),@('Authorization','D033'),@('UserApproval',$approval),@('ReviewStatus',$approval),@('V4',$approval),@('P09Handoff',$handoffStatus),@('P09Status','NotStarted'))) {
         Require-P08 ((Field-P08 $review $pair[0]) -eq $pair[1]) 'P08 review document cannot approve, close or start P09.'
     }
     $handoff = Read-P08 'planning/phase-08/handoffs/S09-to-P09.md'
-    foreach ($pair in @(@('Status','Draft'),@('P09Status','NotStarted'),@('P09Authorization','NotAuthorized'),@('UserApproval','Pending'),@('ReviewStatus','Pending'),@('V4','Pending'))) {
+    foreach ($pair in @(@('Status',$handoffStatus),@('P09Status','NotStarted'),@('P09Authorization','NotAuthorized'),@('UserApproval',$approval),@('ReviewStatus',$approval),@('V4',$approval))) {
         Require-P08 ((Field-P08 $handoff $pair[0]) -eq $pair[1]) 'P08 cannot authorize or approve its P09 handoff.'
     }
 }
+if ($accepted) { & (Join-Path $PSScriptRoot 'verify-p08-closure.ps1') -Root $Root }
 Require-P08 (-not (Test-Path (Join-Path $Root 'planning/phase-09'))) 'P09 implementation remains unauthorized.'
-Write-Output "PASS: D033 P08 $step $status; P07 captured actual merge/main CI/1001-test/audit gate; prior steps verified; UserApproval/ReviewStatus/V4 Pending; P09 Draft/NotStarted. Recorded evidence only."
+Write-Output "PASS: D033 P08 $step $status; P07 captured actual merge/main CI/1001-test/audit gate; prior steps verified; UserApproval/ReviewStatus/V4 $approval; P09 $handoffStatus/NotStarted. Recorded evidence only."

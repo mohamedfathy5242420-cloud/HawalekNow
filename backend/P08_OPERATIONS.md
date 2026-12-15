@@ -1,6 +1,6 @@
 # تشغيل وتجربة P08
 
-المرحلة InReview في Draft PR16 وفق D033؛ اعتماد المستخدم و V4 Pending، والتجربة الشخصية والشرح التعليمي Deferred. لا اعتماد إنتاج أو Merge أو تنفيذ P09. حالة كل خطوة ورأس تحققها في [ملفات المرحلة](../planning/phase-08/steps/S09.md)، والمحاولات غير الناجحة في [السجل المنفصل](../planning/phase-08/ATTEMPTS.md).
+P08 معتمدة تقنيًا وفق D034 عند efe261bbff0d063aaff51843ed19e97fe2d1ebfe؛ الإغلاق وReady/Squash لـPR16 مشروطان بالبوابات، والدمج وما بعده Pending. التجربة والشرح Deferred وLearning البشرية Pending؛ لا اعتماد إنتاج أو تنفيذ P09. [سجل الإغلاق](../planning/phase-08/CLOSURE.md). حالة كل خطوة ورأس تحققها في [ملفات المرحلة](../planning/phase-08/steps/S09.md)، والمحاولات غير الناجحة في [السجل المنفصل](../planning/phase-08/ATTEMPTS.md).
 
 ## تجهيز البيئة
 

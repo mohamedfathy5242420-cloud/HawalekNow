@@ -8,6 +8,16 @@ foreach ($path in $paths) {
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     [IO.File]::Copy((Join-Path $Root $path), $target)
 }
+# Replay every original rejection against the reviewed pre-acceptance snapshot.
+# D034 acceptance and closure are tested separately; no original assertion is removed.
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D034\r?$') {
+    foreach ($pair in @(@('state','docs/CURRENT_STATE.md'),@('review','planning/phase-08/PHASE_REVIEW.md'),@('handoff','planning/phase-08/handoffs/S09-to-P09.md'))) {
+        Copy-Item -LiteralPath (Join-Path $Root ('planning/phase-08/pre-acceptance/' + $pair[0] + '.txt')) -Destination (Join-Path $fixture $pair[1]) -Force
+    }
+    for ($index=1; $index -le 9; $index++) {
+        Copy-Item -LiteralPath (Join-Path $Root ('planning/phase-08/pre-acceptance/S{0:d2}.txt' -f $index)) -Destination (Join-Path $fixture ('planning/phase-08/steps/S{0:d2}.md' -f $index)) -Force
+    }
+}
 function Check-P08Fixture { & (Join-Path $PSScriptRoot 'verify-p08.ps1') -Root $fixture | Out-Null }
 $script:rejections = 0
 function Reject-P08($name, $path, [scriptblock]$mutate) {

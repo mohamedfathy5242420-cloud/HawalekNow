@@ -1,28 +1,37 @@
 # حالة مشروع HawalekNow
 
-آخر تحديث: 2026-12-14
+آخر تحديث: 2026-12-15
 
 - Phase: P08
 - Step: P08-S09
-- Status: InReview
+- Status: Done
 - ExecutionMode: Phase
 - ExecutionAuthorization: D033
+- AcceptanceDecision: D034
+- ApprovalDate: 2026-12-15
+- ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe
+- AcceptanceBasis: ExplicitTechnicalEvidence
+- ClosureStatus: Verified
+- MergeStatus: Pending
+- PostMergeVerification: Pending
 - ExecutionStatus: Verified
 - VerificationStatus: Passed
-- UserApproval: Pending
-- ReviewStatus: Pending
-- V4: Pending
+- UserApproval: Approved
+- ReviewStatus: Approved
+- V4: Approved
 - HumanLearningReview: Pending
 - BaseMain: 3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22
 - ActiveStepFile: planning/phase-08/steps/S09.md
 - UserScalarReview: Deferred
 - UserPostmanReview: Deferred
 - EducationalWalkthrough: Deferred
-- P08Status: InReview
+- P08Status: Done
 - P09Status: NotStarted
 - P09Handoff: Draft
-- NextStep: مراجعة مخرجات P08 فيDraft PR16؛ اعتماد المستخدم وReviewStatus وV4 Pending. لاReady أوMerge أوP09؛ راجعCI رأسالتسليم النهائي فيPRChecks.
+- NextStep: إغلاق P08 وفق D034؛ Ready/Squash لـPR16 بعد بوابات الإغلاق وCI رأسها. تسليم P09 Draft حتى بوابة ما بعد الدمج، وP09 NotStarted وغير مأذونة.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
+
+D034 قبول تقني صريح للرأس efe261bbff0d063aaff51843ed19e97fe2d1ebfe وإذن إغلاق وReady/Squash مشروط بالبوابات، مع فصل التجربة والشرح Deferred وLearning البشرية Pending. [سجل الإغلاق](../planning/phase-08/CLOSURE.md) و[الحالة قبل القبول](P08_REVIEWED_STATE.md). الدمج وما بعده Pending، وتسليم P09 Draft حتى التحقق الفعلي؛ لا تنفيذ P09. الفقرة التالية تحفظ تاريخ التسليم قبل D034.
 
 D033 إذن مستقل لتنفيذ P08 كاملة مع الكود والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظار CI الرأس النهائي. [التصميم](../planning/phase-08/DESIGN.md) و[حقائق البداية](../planning/phase-08/PREDECESSOR.md) و[المحاولات](../planning/phase-08/ATTEMPTS.md). S01–S09 Verified تقنيًا على رؤوسها الفعلية؛ فحوص الكود الكاملة على26c7fca نجحت بـ1077 اختبارًا. [تقرير التسليم](../planning/phase-08/DELIVERY_REPORT.md) و[الأدلة](../planning/phase-08/verification.json) فيDraft PR16 واحدة؛ CI رأسالتوثيق والبوابات النهائي تُراجع مستقلة بعدPush. اعتماد المرحلة وV4 Pending، والشرح والتجربة الشخصية مهمتان منفصلتان Deferred، ومراجعة Learning البشرية Pending.
 

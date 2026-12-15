@@ -1,6 +1,6 @@
 # Git workflow في HawalekNow
 
-P08 S01–S09 InReview وفقD033 في [Draft PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) واحدة. UserApproval وReviewStatus وV4 Pending، وتسليمP09 Draft وP09 NotStarted. [التقرير](../planning/phase-08/DELIVERY_REPORT.md) يثبت1077اختبارًا ناجحًا علىرأسالكود26c7fca، ويفصلCI رأسالتسليم النهائي فيPRChecks. لاReady أوMerge أوتنفيذP09؛ الأذونات الأقدم أدناه تاريخية.
+قبول D034 بتاريخ 2026-12-15: P08 Approved تقنيًا عند `efe261bbff0d063aaff51843ed19e97fe2d1ebfe`، وإغلاقها وReady/Squash لـPR16 مأذونان بعد البوابات وCI رأس الإغلاق. الدمج وما بعده Pending، وتسليم P09 Draft حتى بوابته وP09 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ القياس بأحداث الواجهة الصريحة، والبريد Mailpit للتطوير فقط والتكرار الخارجي ممكن، والاحتفاظ النهائي قرار مستقل. [سجل الإغلاق](../planning/phase-08/CLOSURE.md). الأوصاف الأقدم تاريخية.
 
 D031 يأذن بتنفيذ P07 من main311ede1 على codex/p07-implement-favorites-reports-and-merchant-notifications، مع Commit/Push وDraft PR واحدة وCI الرأس النهائي. لا Ready أوMerge أوP08. الأذونات الأقدم تاريخية. [التصميم](../planning/phase-07/DESIGN.md).
 
@@ -122,3 +122,9 @@ git push -u origin chore/p00-s04-setup-git-workflow
 ## إغلاق P07 المأذون D032
 
 قبول D032 بتاريخ 2026-12-13: P07 Approved تقنيًا عند `5e3adfb3203368379a61f22e9f6c10629fddc329`؛ إغلاقها وReady/Squash لـPR15 مأذونان بعد فحوص الإغلاق وCI رأسها. تسليم P08 Draft حتى نجاح بوابة ما بعد الدمج، وP08 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ البريد Mailpit للتطوير فقط، لا exactly-once، والاحتفاظ النهائي قرار مستقل. الإيصال الفعلي يسجل على فرع P07 المحفوظ دون Commit مباشر على main. الفقرات الأقدم تاريخية. [سجل الإغلاق](../planning/phase-07/CLOSURE.md).
+
+## إغلاق P08 المأذون D034
+
+قبول المستخدم التقني الصريح بتاريخ 2026-12-15 يخص الرأس `efe261bbff0d063aaff51843ed19e97fe2d1ebfe` وS01–S09. يسمح بوثائق وفاحصات الإغلاق فقط على نفس فرع PR16، ثم Ready وSquash بعد نجاح بوابات الإغلاق وCI رأس Commit الإغلاق، وفحص الحماية والمراجعات والـthreads والتعارضات وقابلية الدمج مباشرة. لا bypass أو force push أو تغيير حماية أو حذف فروع.
+
+تحدث main بـfast-forward فقط إلى SHA الـSquash؛ فحوص ما بعد الدمج وCI بحدث push على نفس SHA تسبق تسليم P09 Ready. يسجل إيصال الواقعة بعد التحقق على فرع P08 المحفوظ، دون Commit مباشر على main أو إعادة كتابة التاريخ لنقله. تبقى P09 NotStarted وغير مأذونة ولا تنشأ ملفات تنفيذها. التجربة والشرح Deferred وLearning البشرية Pending، والقياس والبريد والاحتفاظ والإنتاج يحتفظون بحدود D034. [سجل الإغلاق](../planning/phase-08/CLOSURE.md).

@@ -1,0 +1,53 @@
+# P08-S04 Audit Service و Interceptor
+
+Status: InReview
+Updated: 2026-12-13
+Phase: P08
+Authorization: D033
+SourceHead: 89c59ec80c8f0451eb5087f50983b138fc566da4
+PreviousStep: P08-S03
+NextStep: P08-S05
+ExecutionMode: Phase
+ExecutionStatus: Verified
+VerificationStatus: Passed
+UserApproval: Pending
+ReviewStatus: Pending
+V4: Pending
+
+## الهدف والسبب
+
+حفظ معنى العملية والفاعل والهدف والسبب والوقت والقيم المسموح بها قبل وبعد، داخل نفس معاملة التغيير ودون نسخ الطلب أوالـ Entity.
+
+## مصادر واعتمادات
+
+D004 و Q003-03 و[التصميم](../DESIGN.md). نجحت [بوابة S03](../evidence/S03-ci.json) على 34e478d قبل تنفيذ الخطوة.
+
+## Scope
+
+مصادر منفصلة داخل Catalog و Merchants و Identity و Locations و Reports و Search؛ AuditService و AuditInterceptor تقنيان في Shared. حقول إضافية nullable للسجلات السابقة وقارئات Audit الحالية؛ لا نظام Audit موازٍ.
+
+## الشرح قبل التنفيذ
+
+السجل الصريح يحدد معنى العملية والفاعل والسبب. الـ interceptor يُثريه بالقيم المعتمدة بدل إنشاء سجل مكرر. عمليات Admin المرجعية التي لم يكن لها سجل تحصل على سجل من سياق الفاعل الموثوق بعد Authorization. الشرح والتجربة الشخصية Deferred.
+
+## تسلسل التنفيذ
+
+قوائم سماح صريحة لأسماء المراجع وحالتها وعلاقاتها، واسم وتفاصيل المنتج وحالته وتصنيفه وصوره العامة وسعر وتوافر listing، وحالة التاجر والمتجر واتصالاته وعنوان الفرع وموقعه ومواعيده. لا مفاتيح صور؛ HasLogo قيمة منطقية فقط. Identity تلتقط نوع الحساب وحالته وتأكيده فقط؛ Reports تلتقط Status فقط. لا password أو OTP أو Token أو payload أومبلغ أو note أومرفق خاص. أسباب العمليات الصريحة القائمة تبقى في سجلها الخاص المصرح للإدارة. لا قيم للحقول المستبعدة أوتسلسل كائن كامل.
+
+SavingChanges تجمع القيم قبل المعاملة الضمنية أوداخل المعاملة الخارجية؛ الفشل يرجع التغيير والسجل معًا. المصادر المكررة في DI تزال حسب النوع، وإعادة Save بعد الفشل تثري السجل Added نفسه. RowVersion يحمي التغيير وسجله في سباق التعديل. لا مسار API لتعديل Audit.
+
+## التحقق
+
+اختبارا حجب البيانات ومنع التسجيل المكرر ناجحان محليًا. SQL يغطي rollback والقيم canonical وتعارض نسختين وتسجيل DI الحقيقي وقارئ Audit القائم. اختبارات الإدارة والبلاغات و SearchSettings والمعمارية تعاد على رأس S04 في CI؛ نجحت فعليًا في CI49120828379 على الرأس 89c59ec80c8f0451eb5087f50983b138fc566da4.
+
+## Definition of Done
+
+نجاح SQL والخصوصية والتزامن وتوافق قارئات Audit والرسائل القائمة. UserApproval و ReviewStatus و V4 Pending.
+
+## سجل التنفيذ والمراجعة
+
+[المحاولات](../ATTEMPTS.md) تحفظ البناء الأول وتصحيحه منفصلين. Migration مولدة فقط؛ لا ترحيل لقاعدة التطبيق أوتغيير حزم.
+
+## Handoff
+
+S05 InternalReady بعد نجاح بوابة S04 الفعلية.

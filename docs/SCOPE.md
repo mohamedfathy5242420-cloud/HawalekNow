@@ -1,6 +1,6 @@
 # نطاق HawalekNow
 
-P08 S01–S09 InReview وفقD033 في [Draft PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) واحدة. UserApproval وReviewStatus وV4 Pending، وتسليمP09 Draft وP09 NotStarted. [التقرير](../planning/phase-08/DELIVERY_REPORT.md) يثبت1077اختبارًا ناجحًا علىرأسالكود26c7fca، ويفصلCI رأسالتسليم النهائي فيPRChecks. لاReady أوMerge أوتنفيذP09؛ الأذونات الأقدم أدناه تاريخية.
+قبول D034 بتاريخ 2026-12-15: P08 Approved تقنيًا عند `efe261bbff0d063aaff51843ed19e97fe2d1ebfe`، وإغلاقها وReady/Squash لـPR16 مأذونان بعد البوابات وCI رأس الإغلاق. الدمج وما بعده Pending، وتسليم P09 Draft حتى بوابته وP09 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ القياس بأحداث الواجهة الصريحة، والبريد Mailpit للتطوير فقط والتكرار الخارجي ممكن، والاحتفاظ النهائي قرار مستقل. [سجل الإغلاق](../planning/phase-08/CLOSURE.md). الأوصاف الأقدم تاريخية.
 
 آخر تحديث: 2026-11-25
 
