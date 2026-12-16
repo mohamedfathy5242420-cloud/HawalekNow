@@ -8,9 +8,11 @@ using HawalekNow.Domain.Modules.Notifications;
 using HawalekNow.Domain.Shared.Auditing;
 using HawalekNow.Infrastructure.Modules.Notifications;
 using HawalekNow.Infrastructure.Shared.Messaging;
+using HawalekNow.Infrastructure.Shared.Persistence;
 using HawalekNow.IntegrationTests.Fixtures.DatabaseRecovery;
 using HawalekNow.IntegrationTests.Fixtures.Notifications;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.DependencyInjection;
@@ -150,6 +152,11 @@ public sealed class DatabaseRecoveryTests
                 ["Security:KeyRingPath"] = files.RestoredKeys
             }, ephemeralProtection: false))
             {
+                await using (var configured = restored.Factory.Services.CreateAsyncScope())
+                {
+                    var actualDatabase = configured.ServiceProvider.GetRequiredService<HawalekDbContext>().Database.GetDbConnection().Database;
+                    Assert.Equal(new SqlConnectionStringBuilder(recovery.ConnectionString).InitialCatalog, actualDatabase);
+                }
                 using var admin = restored.CreateClient(adminCookies);
                 using (var privateImage = await admin.GetAsync($"/api/v1/admin/reports/{scenario.Report.Id}/attachment"))
                 {
@@ -169,7 +176,7 @@ public sealed class DatabaseRecoveryTests
                     var pending = await verify.Set<OutboxMessage>().AsNoTracking().SingleAsync(value => value.Id == messageId);
                     Assert.Equal(SHA256.HashData(Encoding.UTF8.GetBytes(encrypted)), SHA256.HashData(Encoding.UTF8.GetBytes(pending.ProtectedPayload)));
                     var wrongProtection = new PayloadProtection(TestIdentityConfiguration.Create(recovery.ConnectionString, TestIdentityConfiguration.NewKey()));
-                    Assert.Throws<CryptographicException>(() => wrongProtection.Unprotect<JsonElement>(pending.Kind, pending.ProtectedPayload));
+                    Assert.Throws<AuthenticationTagMismatchException>(() => wrongProtection.Unprotect<JsonElement>(pending.Kind, pending.ProtectedPayload));
                 }
                 for (var batch = 0; batch < 4; batch++)
                     await NotificationTestData.PumpAsync(restored.Factory);

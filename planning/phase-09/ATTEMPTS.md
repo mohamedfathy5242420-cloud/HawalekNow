@@ -16,3 +16,11 @@
 - CI49773577743 نجحت علىf12741a:370Unit و55Architecture و296Integration، وكل مجموعاتالأمان26 لهاحالاتناجحة. إخراجconsole بتفصيلnormal استخدم ملخصVSTest الأصلي بدلصيغةPassed! المختصرة؛ حُفظت كتلTest Run Successful/Total/Passed الأصلية وطوبقت مععددأسطرالحالات المؤهلة بالكامل لكلassembly. بوابةالدليل ترفضعدم التطابق والتخطي والعددصفر، ولم تتغيرassertions أوtimeouts.
 - CI49773801869 attempt1 علىالرأسنفسه Failed إجمالًا: وظيفةbackend نجحت بـ1077اختبارًا دون فشل أوتخطٍ، ووظيفةالتوثيق نجحت. وظيفةالصور فشلت عندapt-get بسبب403 منpackages.microsoft.com لمصدريprod وmssql-server-2025. لم يتجاوز التوقيع أوالتدقيق أوتثبيتالحزم؛ Docker build الفاشلة لا تسجلPassed. تشغيلS01 المستقل نجح فيبناءSQL/FTS علىالرأسنفسه. بوابةDocker النهائية مازالت مطلوبة علىرأسالتسليم.
 - أولBuild لـS02 نجحت بتجميع الاختبارات الجديدة معتحذيرxUnit2009 واحد لاستخدامAssert.True معStartsWith. استبدل التأكيد بـAssert.StartsWith معالحفاظ علىشرطالتوقيع؛ لا يسجلBuild الأولى كنجاحبلاwarnings.
+
+## S02 — محاولة CI الأولى على b8c7ce7
+
+[CI49780720650](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49780720650) Failed:370Unit و55Architecture ناجحة، وIntegration38ناجحة وواحدةفاشلة من39؛ المجموع463ناجحة و1فاشلة دونتخطٍ. [الدليل](evidence/S02-ci-attempt1.json) يحفظالحالة وملخصاتVSTest الأصلية والنتائج الجزئية.
+
+نجحت السلسلة الكاملة33migration: empty→latest→0→latest، مع24FK و40check constraints و102index و20rowVersion، دونقيودمعطلة أوغيرموثوقة وcatalogFTS واحدة. نجح اختبارP07-shaped Outbox/Audit وترقيةP08 والرجوع وإعادةالتطبيق معv1 ciphertext محفوظة.
+
+اختبارالاستعادة نفذbackup وVERIFYONLY وrestore إلىقاعدةمستقلة وCHECKDB ومطابقةكلأعدادالجداول، ثم استعادةالملفات/key ring وفحوصTLS/session/PNG/visitor. فشل فيassertion للمفتاحالخاطئ قبلتشغيلSMTP: xUnit Assert.Throws يشترطتطابقالنوعبالضبط؛ توقعCryptographicException بينماAesGcm.Decrypt في.NET10 أعادAuthenticationTagMismatchException. [توثيقMicrosoft](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.aesgcm.decrypt?view=net-10.0) يحددهذاالنوعمن.NET8 فصاعدًا عندتعذرتحققtag. التصحيح يطلبالنوعالدقيقAuthenticationTagMismatchException، معبقاءرفضالمفتاحالخاطئ وكلفحوصالاستعادة والتسليم الأخرى. لا يُسجلSMTP أوالاختبارالكاملPassed فيالمحاولةالأولى؛ لا تغييرلإنتاج أوحزمة أوtimeout أوتوسيعنوعالاستثناءالمقبول.
