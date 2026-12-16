@@ -88,6 +88,7 @@ for ($index = 1; $index -le 7; $index++) {
             $journey = $proof.journey
             $postman = $journey.postman
             Require-P09 ($journey.sourceHead -eq $head -and $journey.status -eq 'Passed' -and
+                $journey.kind -eq 'Actual Postman v2.1 run' -and $journey.runtime -eq '10.0.16' -and
                 $journey.migrationCount -eq 33 -and $journey.tlsCertificateValidation -and
                 $journey.ownedContainersRemoved -and $journey.personalTrial -eq 'Deferred' -and
                 $journey.teaching -eq 'Deferred') 'S03 needs actual same-head HTTPS/SQL/Mailpit execution and owned cleanup, separate from human review.'
@@ -111,7 +112,8 @@ for ($index = 1; $index -le 7; $index++) {
                 'Publish eligible product','Search by area after real worker projection','Precise location search distances',
                 'Other merchant cannot read product','Missing CSRF logout denied','Stale product write conflicts',
                 'Visitor product view','Same event identifier after login has separate history',
-                'Repeat product favorite is idempotent','Create product report with private attachment','Admin downloads private PNG',
+                'Repeat product favorite is idempotent','Repeated report creates an independent receipt',
+                'Create product report with private attachment','Admin downloads private PNG',
                 'Resolve reviewed report and enqueue merchant notice','Read private-safe report notification',
                 'Merchant aggregate counts prove history separation and favorite idempotency','Merchant private report denied')) {
                 Require-P09 ($name -in $names) "S03 is missing its actual request: $name"

@@ -171,8 +171,9 @@ request('Customer product favorite list', 'GET', '/me/favorites/products', 200, 
   "pm.test('One favorite despite retry', () => pm.expect(pm.response.json().items.length).to.eql(1));");
 request('Create product report with private attachment', 'POST', '/reports/products/{{productId}}', 200,
   { Reason: 'WrongPrice', Note: 'p09-private-note', File: '{{fixturePath}}' }, read('report') + "\npm.test('Private attachment accepted', () => pm.expect(pm.response.json().hasAttachment).to.eql(true));", { form: true });
-request('Duplicate active report conflicts', 'POST', '/reports/products/{{productId}}', 409,
-  { Reason: 'WrongPrice', Note: 'duplicate' }, '', { form: true });
+request('Repeated report creates an independent receipt', 'POST', '/reports/products/{{productId}}', 200,
+  { Reason: 'WrongPrice', Note: 'repeat submission' },
+  "pm.test('Existing report multiplicity contract retained', () => { const r = pm.response.json(); pm.expect(r.id).not.to.eql(pm.environment.get('reportId')); pm.expect(r.targetId).to.eql(pm.environment.get('productId')); pm.expect(r.status).to.eql('Open'); pm.expect(r.hasAttachment).to.eql(false); });", { form: true });
 request('Customer cannot fetch Admin attachment', 'GET', '/admin/reports/{{reportId}}/attachment', 403);
 request('Guessed public attachment route is absent', 'GET', '/reports/{{reportId}}/attachment', 404);
 login('admin');

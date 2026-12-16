@@ -2429,7 +2429,7 @@
       ]
     },
     {
-      "name": "Duplicate active report conflicts",
+      "name": "Repeated report creates an independent receipt",
       "request": {
         "method": "POST",
         "header": [
@@ -2450,7 +2450,7 @@
             {
               "key": "Note",
               "type": "text",
-              "value": "duplicate"
+              "value": "repeat submission"
             }
           ]
         }
@@ -2461,10 +2461,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('Expected HTTP 409', () => pm.response.to.have.status(409));",
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
               "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
-              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(409); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
-              ""
+              "pm.test('Existing report multiplicity contract retained', () => { const r = pm.response.json(); pm.expect(r.id).not.to.eql(pm.environment.get('reportId')); pm.expect(r.targetId).to.eql(pm.environment.get('productId')); pm.expect(r.status).to.eql('Open'); pm.expect(r.hasAttachment).to.eql(false); });"
             ]
           }
         }

@@ -40,3 +40,9 @@ Newman6.2.3 لم يعتمد: npm install/audit لشجرة الأداة فقط ك
 استخرجتتسجيلاتCLI نفسها إلىدالتين فيProgram (composition root) دونتغييرها، وأضيفاختبارانلتكوينHost فيDevelopment. كلاهمافشل قبلأياتصالSQL بسببValidateOnBuild: seedالبياناتيسجلProductService/Purge ذاتاعتماداتتجاريةغيرموجودة؛ seedAdmin يسجلدورةالهوية/التجاروWorkers كاملةباعتماداتخارجنطاقأمره. [فشلالتراجع](evidence/S03-bootstrap-regression-before.json). لميُعطلValidateOnBuild/Scopes أوتُبدلEnvironment للتحايلعلىالفشل.
 
 الإصلاح يحصرتسجيلكلCLI فيخدماتهالمالكة: أقفال/مصدر/مستوردالبياناتوالـcache/Audit، أوUserStore/AdminSeeder وIdentifierDigests. تكوينIdentity للـHTTP وللـAdmin يتشارك الآننفسPassword/User validators وخياراتالقفلوطولكلمةالمروردونتغيير. تسجيلHTTP الكامل باقٍ؛ لاWorker أوHTTP endpoint جديد، ولاحزمة أوMigration أومصدرSeed أوترخيصتغير. أضيفتفواصلstage فيharness لتحديدالأمرالفاشلبدونكشفconfig أواستثناءخام.
+
+## S03 — CI الثانية: العقد الحالي يسمح بتعدد البلاغات
+
+[CI49792629746](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49792629746) علىf873b04 Failed عندتوقعغيرصحيحفيCollection. نجحت531اختبارًا (370Unit/55Architecture/106Integration)، وأوامرSeed المصححة وبدءProgram/HTTPS والتسجيل وOTP وإعدادPending والموافقة والنشر وFTS والمفضلة. بدأتPostman فعلًا:148تنفيذًا بينهاpolling، و72اسمطلبمن88؛273assertion منها271ناجحة و2فاشلة دونskip. توقفتالمجموعة قبلالمراجعةوالإشعاروالأرقامالنهائية، فلاتسجلرحلةكاملةPassed. [الدليل](evidence/S03-ci-attempt2.json).
+
+الاختبارتوقع409 للبلاغالثانيعننفسالمنتج، لكنReportService.CreateAsync والعقدالقائم ينشئانبلاغًاجديدًا بإيصال200 مستقل، ولايوجدمنعBusiness للتكرار النشط. تصحيحCollection يتطلب200 بالضبط ومعرفًاجديدًا مختلفًا وTargetId نفسه وOpen ودونمرفق؛ لايقبلبدائلstatus ولاأضيفمنعتكرارإلىBackend. التكرارالمحمييظل مثبتًا فيFavorite PUT، وقراراتالمراجعةالنهائيةوالنسخالقديمةيتوقع409 وفقعقدها. لاassertion أوtimeout إنتاجيةتغيرت.
