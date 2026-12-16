@@ -1,0 +1,52 @@
+{
+  "observedAt": "2026-12-15T14:43:25.1282051Z",
+  "scope": "Actual pre-merge snapshot; repository/user objects omitted.",
+  "head": "72773c504b32564e2833b0cdcdb2f98ff550edbe",
+  "base": "3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22",
+  "state": "open",
+  "draft": false,
+  "merged": false,
+  "mergeable": true,
+  "mergeableState": "clean",
+  "protected": false,
+  "rules": [],
+  "reviewDecision": null,
+  "reviews": [],
+  "unresolvedThreads": 0,
+  "reviewComments": 0,
+  "issueComments": 0,
+  "checks": [
+    {
+      "id": 152600251399,
+      "name": "Documentation and Git rules",
+      "head_sha": "72773c504b32564e2833b0cdcdb2f98ff550edbe",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49560970155/job/152600251399"
+    },
+    {
+      "id": 152600251365,
+      "name": "Restore, build, tests and format",
+      "head_sha": "72773c504b32564e2833b0cdcdb2f98ff550edbe",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49560970155/job/152600251365"
+    },
+    {
+      "id": 152600251015,
+      "name": "API and SQL image builds",
+      "head_sha": "72773c504b32564e2833b0cdcdb2f98ff550edbe",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49560970155/job/152600251015"
+    },
+    {
+      "id": 152600218701,
+      "name": "Restore, build, tests and format",
+      "head_sha": "72773c504b32564e2833b0cdcdb2f98ff550edbe",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49560959911/job/152600218701"
+    }
+  ]
+}

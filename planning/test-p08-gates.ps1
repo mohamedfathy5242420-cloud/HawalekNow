@@ -1,5 +1,7 @@
 param([string]$Root = (Split-Path $PSScriptRoot -Parent))
 $ErrorActionPreference = 'Stop'
+$sourceState = Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw
+if ($sourceState -match '(?m)^- Phase: P09\r?$') { $sourceState = Get-Content (Join-Path $Root 'docs/P08_CLOSED_STATE.md') -Raw }
 $fixture = Join-Path $Root ('tmp/p08-gates-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($fixture) | Out-Null
 $paths = @('docs/CURRENT_STATE.md','docs/DECISIONS.md') + @(Get-ChildItem -LiteralPath (Join-Path $Root 'planning/phase-08') -File -Recurse | ForEach-Object { [IO.Path]::GetRelativePath($Root, $_.FullName) })
@@ -8,9 +10,10 @@ foreach ($path in $paths) {
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     [IO.File]::Copy((Join-Path $Root $path), $target)
 }
+[IO.File]::WriteAllText((Join-Path $fixture 'docs/CURRENT_STATE.md'), $sourceState)
 # Replay every original rejection against the reviewed pre-acceptance snapshot.
 # D034 acceptance and closure are tested separately; no original assertion is removed.
-if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D034\r?$') {
+if ($sourceState -match '(?m)^- AcceptanceDecision: D034\r?$') {
     foreach ($pair in @(@('state','docs/CURRENT_STATE.md'),@('review','planning/phase-08/PHASE_REVIEW.md'),@('handoff','planning/phase-08/handoffs/S09-to-P09.md'))) {
         Copy-Item -LiteralPath (Join-Path $Root ('planning/phase-08/pre-acceptance/' + $pair[0] + '.txt')) -Destination (Join-Path $fixture $pair[1]) -Force
     }

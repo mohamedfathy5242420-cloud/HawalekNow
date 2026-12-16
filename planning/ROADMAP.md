@@ -1,5 +1,7 @@
 # خريطة مراحل HawalekNow واعتماداتها
 
+D035 —2026-12-16: بدأ تنفيذ P09-S01–S07 من main24de586ecc1ac51d88a0c33a640546e672235d16 بعد التحقق منPR16 وCI49566625164 وإيصالP08 المحفوظ. [خطة التحقق](phase-09/PLAN.md)؛ النهاية Draft PR/InReview واعتمادالمستخدم وV4 Pending والتجربةوالشرح Deferred. لاReady أوMerge أوإنتاج. فقرات منعP09 الأقدم تاريخية قبل هذا الإذن.
+
 قبول D034 بتاريخ 2026-12-15: P08 Approved تقنيًا عند `efe261bbff0d063aaff51843ed19e97fe2d1ebfe`، وإغلاقها وReady/Squash لـPR16 مأذونان بعد البوابات وCI رأس الإغلاق. الدمج وما بعده Pending، وتسليم P09 Draft حتى بوابته وP09 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ القياس بأحداث الواجهة الصريحة، والبريد Mailpit للتطوير فقط والتكرار الخارجي ممكن، والاحتفاظ النهائي قرار مستقل. [سجل الإغلاق](phase-08/CLOSURE.md). الفقرات الأقدم أدناه تاريخية.
 
 Updated: 2026-11-10
@@ -869,7 +871,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S01 مراجعة أمنية
 
-- Status: NotStarted؛ Handoff P08 Draft حتى نجاح بوابة ما بعد الدمج؛ Execution: NotAuthorized.
+- Status: InProgress؛ ExecutionStatus: InProgress؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
 
 - الاعتمادات السابقة: [P08-S09](#p08-s09) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: Checklist للأسرار وCookies وCSRF وRate Limits والرفع والصلاحيات.

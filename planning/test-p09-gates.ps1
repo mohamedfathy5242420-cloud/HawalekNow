@@ -1,0 +1,57 @@
+param([string]$Root = (Split-Path $PSScriptRoot -Parent))
+$ErrorActionPreference = 'Stop'
+$fixture = Join-Path $Root ('tmp/p09-gates-' + [guid]::NewGuid().ToString('N'))
+[IO.Directory]::CreateDirectory($fixture) | Out-Null
+$paths = @('docs/CURRENT_STATE.md','docs/DECISIONS.md','planning/phase-08/merge-verification.json') +
+    @(Get-ChildItem (Join-Path $Root 'planning/phase-09') -Recurse -File | ForEach-Object { [IO.Path]::GetRelativePath($Root, $_.FullName) })
+foreach ($path in $paths) {
+    $target = Join-Path $fixture $path
+    [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
+    Copy-Item -LiteralPath (Join-Path $Root $path) -Destination $target
+}
+function Check-P09Fixture { & (Join-Path $PSScriptRoot 'verify-p09.ps1') -Root $fixture | Out-Null }
+$script:p09Rejections = 0
+function Reject-P09([string]$name, [string]$path, [scriptblock]$mutate) {
+    $target = Join-Path $fixture $path
+    $original = [IO.File]::ReadAllText($target)
+    try {
+        $modified = & $mutate $original
+        if ($modified -eq $original) { throw "P09 mutation did not apply: $name" }
+        [IO.File]::WriteAllText($target, $modified)
+        $rejected = $false
+        try { Check-P09Fixture } catch { $rejected = $true }
+        if (-not $rejected) { throw "Invalid P09 state accepted: $name" }
+        $script:p09Rejections++
+    } finally { [IO.File]::WriteAllText($target, $original) }
+}
+Check-P09Fixture
+foreach ($field in @('UserApproval','ReviewStatus','V4')) {
+    $script:p09Field = $field
+    Reject-P09 "invented $field" 'docs/CURRENT_STATE.md' { param($text) $text.Replace('- ' + $script:p09Field + ': Pending', '- ' + $script:p09Field + ': Approved') }
+}
+foreach ($field in @('UserScalarReview','UserPostmanReview','EducationalWalkthrough')) {
+    $script:p09Field = $field
+    Reject-P09 "invented $field" 'docs/CURRENT_STATE.md' { param($text) $text.Replace('- ' + $script:p09Field + ': Deferred', '- ' + $script:p09Field + ': Passed') }
+}
+Reject-P09 'production certification' 'docs/CURRENT_STATE.md' { param($text) $text.Replace('- ProductionReady: NotGranted','- ProductionReady: Granted') }
+Reject-P09 'self closure' 'docs/CURRENT_STATE.md' { param($text) [regex]::Replace($text, '(?m)^- Status: \w+', '- Status: Done') }
+Reject-P09 'wrong baseline' 'docs/CURRENT_STATE.md' { param($text) $text.Replace('- BaseMain: 24de586ecc1ac51d88a0c33a640546e672235d16','- BaseMain: ' + ('a' * 40)) }
+Reject-P09 'authorization absent' 'docs/DECISIONS.md' { param($text) $text.Replace('## D035 ', '## D099 ') }
+Reject-P09 'invented merge permission' 'docs/DECISIONS.md' { param($text) [regex]::Replace($text, '(?ms)(^## D035 .*?MergeAuthorization:) NotAuthorized', '$1 Approved') }
+$receipt = 'planning/phase-09/predecessor/P08-merge-verification.json'
+Reject-P09 'unmerged predecessor' $receipt { param($text) $record = $text | ConvertFrom-Json; $record.pr.merged = $false; $record | ConvertTo-Json -Depth 50 }
+Reject-P09 'wrong predecessor CI head' $receipt { param($text) $record = $text | ConvertFrom-Json; $record.ci.headSha = ('a' * 40); $record | ConvertTo-Json -Depth 50 }
+Reject-P09 'predecessor CI failure' $receipt { param($text) $record = $text | ConvertFrom-Json; $record.ci.conclusion = 'failure'; $record | ConvertTo-Json -Depth 50 }
+Reject-P09 'skipped predecessor step' $receipt { param($text) $record = $text | ConvertFrom-Json; $record.ci.jobs[0].steps[0].conclusion = 'skipped'; $record | ConvertTo-Json -Depth 50 }
+Reject-P09 'incomplete predecessor tests' $receipt { param($text) $record = $text | ConvertFrom-Json; $record.tests.passed = 1076; $record | ConvertTo-Json -Depth 50 }
+Reject-P09 'audit source unavailable' $receipt { param($text) $record = $text | ConvertFrom-Json; $record.audit.sourceFailureRejected = $false; $record | ConvertTo-Json -Depth 50 }
+Reject-P09 'audit vulnerability' $receipt { param($text) $record = $text | ConvertFrom-Json; $record.audit.moderateHighCritical = 1; $record | ConvertTo-Json -Depth 50 }
+Reject-P09 'branch removed' $receipt { param($text) $record = $text | ConvertFrom-Json; $record.featureBranchRetained = $false; $record | ConvertTo-Json -Depth 50 }
+Reject-P09 'schedule staged' $receipt { param($text) $record = $text | ConvertFrom-Json; $record.scheduleStaged = $true; $record | ConvertTo-Json -Depth 50 }
+Reject-P09 'inconsistent canonical receipt' 'planning/phase-08/merge-verification.json' { param($text) $text.Replace('49566625164','49566625165') }
+Reject-P09 'inconsistent verification' 'planning/phase-09/steps/S01.md' { param($text)
+    if ($text.Contains('ExecutionStatus: Verified')) { $text.Replace('VerificationStatus: Passed','VerificationStatus: Pending') }
+    else { $text.Replace('VerificationStatus: Pending','VerificationStatus: Passed') }
+}
+Check-P09Fixture
+Write-Output "PASS: P09 execution baseline; $script:p09Rejections invalid authorization/approval/production/predecessor/audit/preservation/evidence claims rejected. No runtime or user approval inferred."

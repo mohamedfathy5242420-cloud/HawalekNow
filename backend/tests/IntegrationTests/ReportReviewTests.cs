@@ -148,6 +148,16 @@ public sealed class ReportReviewTests(SqlDatabase database) : IClassFixture<SqlD
         await MerchantTestAccounts.LoginAsync(reporterClient, customer);
         using var ownDenied = await reporterClient.GetAsync($"/api/v1/admin/reports/{receipt.Id}/attachment");
         Assert.Equal(HttpStatusCode.Forbidden, ownDenied.StatusCode);
+        using var anonymous = factory.CreateHttpsClient();
+        foreach (var path in new[] { $"/{key}.png", $"/files/{key}.png", $"/App_Data/StoreFiles/{key}.png", $"/api/v1/reports/{receipt.Id}/attachment" })
+        {
+            using var direct = await anonymous.GetAsync(path);
+            Assert.Equal(HttpStatusCode.NotFound, direct.StatusCode);
+            Assert.Equal("application/problem+json", direct.Content.Headers.ContentType?.MediaType);
+            var body = await direct.Content.ReadAsStringAsync();
+            Assert.DoesNotContain(key, body);
+            Assert.DoesNotContain(root, body);
+        }
         var otherCustomer = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer);
         using var otherClient = factory.CreateHttpsClient();
         await MerchantTestAccounts.LoginAsync(otherClient, otherCustomer);

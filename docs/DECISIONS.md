@@ -1,6 +1,32 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-12-15
+آخر تحديث: 2026-12-16
+
+## D035 إذن تنفيذ P09 كاملة حتى Draft PR
+
+Status: Approved
+ApprovalDate: 2026-12-16
+ExecutionMode: Phase
+AuthorizedPhase: P09
+PhaseUserApproval: Pending
+ReviewStatus: Pending
+V4: Pending
+MergeAuthorization: NotAuthorized
+ProductionReady: NotGranted
+BaseMain: 24de586ecc1ac51d88a0c33a640546e672235d16
+PredecessorAcceptance: D034
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+HumanLearningReview: Pending
+
+أذن المستخدم بتنفيذ S01–S07 بالتتابع وفق D012 بعد نجاح التحقق التقني: مراجعة أمن وقاعدة بيانات وrestore حقيقية ورحلاتPostman فعلية وأداء وclone/Docker clean-room وتوثيق وحزمةBackend RC. يشمل الإصلاحات المثبتة داخل نطاق التقوية والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظارCI الرأس النهائي؛ لا اعتماد مخرجات P09 أوReady أوMerge أوإنتاج أوRelease عامة أوRegistry خارجية أوتغييرحمايةالفروع. النهاية P09 InReview مع UserApproval/ReviewStatus/V4 Pending؛ التجربة والشرح Deferred ولا تسجلPassed.
+
+تحققت البداية من GitHub: PR16 closed/merged وmain24de586ecc1ac51d88a0c33a640546e672235d16 وCIpush49566625164 completed/success. قرئ إيصال6b9a4ebc13dcf2faf65db3544198e2d60db9ab22 قبل الانتقال من فرعP08، وحفظت مراجعها دون إعادةدمج أوكتابةتاريخ. عبارات منعP09 فيD034 وماقبلها تاريخية قبل هذا الإذن. [خطة التحقق](../planning/phase-09/PLAN.md) تربط المخرجات بالأدلة والبيئات.
+
+تحفظ Clean Architecture وContracts وAGENTS.md وRequestHandlerLayoutTests وعقودHTTP/Validation/ProblemDetails وBusiness. SDK10.0.405 وRuntime10.0.16 معزولتان أوCI دونPATH عام، ولا تحديثحزم إلا لإصلاحمثبت موثق رسميًا. لا تخفيفassertions/timeouts/audit أوUnavailable→Passed. مواردSQL/Mailpit/Docker جديدة معزولة ومعلومةالملكية فقط؛ لاMigration أوBackup/Restore أوحذف على قاعدةالتطبيقالأصلية، ولاreset/prune/حذفجماعي. Word وSeed وتراخيصها والفروع وworktree والبيانات والخدمات والvolumes والجدول محفوظة، وTARGET_SCHEDULE دون تعديل أوstaging.
+
+القياس بأحداثالواجهة الصريحة وGET وحدها لاتسجل. Mailpit للتطوير فقط والإنتاجغيرمتحقق والتكرارالخارجي ممكن. الاحتفاظالنهائيبالبلاغات قرارهالمستقلPending ولايخترع. لاFrontend أوMaps أوتكاملاتمدفوعة أوأسرارإنتاج أوحملعلىخدمةحقيقية. المراجعة الأمنية محدودة وليستشهادةشاملة؛ نسخSQL وحدها لاتثبتاستعادةالملفاتوالمفاتيح. يستمرالعملالمستقلعندوجودمانعمعالتصريحبه، دونتزييفبوابةالانتقال.
 
 ## D034 قبول P08 تقنيًا وإغلاقها ودمج PR16 فقط
 

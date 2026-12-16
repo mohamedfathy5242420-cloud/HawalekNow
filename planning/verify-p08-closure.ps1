@@ -1,4 +1,4 @@
-param([string]$Root = (Split-Path $PSScriptRoot -Parent))
+param([string]$Root = (Split-Path $PSScriptRoot -Parent), [string]$StatePath = 'docs/CURRENT_STATE.md', [switch]$AllowAuthorizedP09)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 function Read-P08Closure($path) { Get-Content -LiteralPath (Join-Path $Root $path) -Raw }
@@ -62,7 +62,8 @@ function Successful-P08ClosureDocker($record, $head) {
         $record.storage.initialContainerId -ne $record.storage.recreatedContainerId) 'Actual host/container restart, recreation, unrelated-user denial and volume retention proof required.'
 }
 $reviewed = 'efe261bbff0d063aaff51843ed19e97fe2d1ebfe'
-$state = Read-P08Closure 'docs/CURRENT_STATE.md'
+$state = Read-P08Closure $StatePath
+if ($AllowAuthorizedP09) { & (Join-Path $PSScriptRoot 'verify-p09-predecessor.ps1') -Root $Root }
 $decision = [regex]::Match((Read-P08Closure 'docs/DECISIONS.md'), '(?ms)^## D034 .*?(?=^## |\z)').Value
 foreach ($pair in @(@('Status','Approved'),@('ReviewedHead',$reviewed),@('AcceptanceBasis','ExplicitTechnicalEvidence'),@('PhaseUserApproval','Approved'),
     @('ClosureAuthorization','Approved'),@('MergeAuthorization','Approved'),@('MergeMethod','Squash'),@('P09Execution','NotAuthorized'),@('P09Handoff','ConditionalOnPostMergeGate'))) {
@@ -140,5 +141,5 @@ if ($gate -eq 'Passed') {
     Expect-P08Closure $state 'MergeStatus' 'Pending' '- '
     Expect-P08Closure $state 'PostMergeVerification' 'Pending' '- '
 }
-Require-P08Closure (-not (Test-Path (Join-Path $Root 'planning/phase-09'))) 'P09 execution remains unauthorized.'
-Write-Output "PASS: D034 technical acceptance and P08 closure; post-merge handoff gate=$gate; personal/teaching Deferred and human Learning Pending; no P09 execution."
+Require-P08Closure ($AllowAuthorizedP09 -or -not (Test-Path (Join-Path $Root 'planning/phase-09'))) 'P09 execution remains unauthorized.'
+Write-Output "PASS: captured D034 technical acceptance and P08 closure; post-merge handoff gate=$gate; personal/teaching Deferred and human Learning Pending; separately authorized P09=$AllowAuthorizedP09."

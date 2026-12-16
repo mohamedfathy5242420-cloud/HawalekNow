@@ -1,5 +1,7 @@
 # إغلاق P08 وفق D034
 
+هذه لقطة بوابة ما قبل الدمج، وحقول MergeStatus/PostMerge فيها محفوظة كما كانت وقتها. وقائع الدمج والتحقق اللاحقة في [الإيصال الفعلي](MERGE_RECEIPT.md).
+
 AcceptanceDecision: D034
 ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe
 AcceptanceBasis: ExplicitTechnicalEvidence

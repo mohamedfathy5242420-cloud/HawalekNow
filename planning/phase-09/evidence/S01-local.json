@@ -1,0 +1,66 @@
+{
+  "phase": "P09",
+  "step": "S01",
+  "status": "InProgress",
+  "baseHead": "24de586ecc1ac51d88a0c33a640546e672235d16",
+  "source": "Working tree before first P09 commit; exact-head CI required before verification",
+  "environment": "Windows, isolated SDK 10.0.405 and .NET/ASP.NET 10.0.16",
+  "checks": [
+    {
+      "command": "isolated dotnet restore backend/HawalekNow.slnx --locked-mode --force --no-http-cache -p:HawalekNowAuditGate=true",
+      "status": "Passed",
+      "name": "ForcedLockedRestore",
+      "exitCode": 0
+    },
+    {
+      "projects": 7,
+      "name": "NuGetAudit",
+      "directAndTransitive": true,
+      "exitCode": 0,
+      "command": "isolated dotnet package list --project backend/HawalekNow.slnx --vulnerable --include-transitive --no-restore --format json --output-version 1; verify-nuget-audit.ps1",
+      "findings": 0,
+      "status": "Passed"
+    },
+    {
+      "name": "AuditGateFixtures",
+      "exitCode": 0,
+      "command": "backend/test-nuget-audit-gate.ps1",
+      "rejected": 10,
+      "accepted": 2,
+      "status": "Passed"
+    },
+    {
+      "name": "ReleaseBuildAnalyzers",
+      "warnings": 0,
+      "exitCode": 0,
+      "command": "isolated dotnet build backend/HawalekNow.slnx --configuration Release --no-restore --disable-build-servers -m:1 -p:RunAnalyzers=true -p:EnableNETAnalyzers=true",
+      "status": "Passed",
+      "errors": 0
+    },
+    {
+      "command": "isolated dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore",
+      "status": "Passed",
+      "name": "Format",
+      "exitCode": 0
+    },
+    {
+      "exitCode": 0,
+      "unit": 370,
+      "architecture": 55,
+      "name": "LocalAffectedTests",
+      "command": "isolated dotnet test backend/HawalekNow.slnx --configuration Release --no-build --no-restore --disable-build-servers -m:1 --filter FullyQualifiedName~UnitTests|FullyQualifiedName~ArchitectureTests|FullyQualifiedName~ApiErrorTests|FullyQualifiedName~ApiFoundationTests",
+      "failed": 0,
+      "status": "Passed",
+      "skipped": 0,
+      "integration": 51
+    },
+    {
+      "reason": "desktop-linux engine pipe absent; actual CI required",
+      "command": "docker version",
+      "status": "Unavailable",
+      "name": "DockerLocal",
+      "exitCode": 1
+    }
+  ],
+  "modifiedTestSha256": "A8DABBB59FC857CF950D88A086EE693ACA1B1E8B8BFF5CE23D6848617AD5CC4C"
+}
