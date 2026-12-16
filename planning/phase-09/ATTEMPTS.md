@@ -24,3 +24,9 @@
 نجحت السلسلة الكاملة33migration: empty→latest→0→latest، مع24FK و40check constraints و102index و20rowVersion، دونقيودمعطلة أوغيرموثوقة وcatalogFTS واحدة. نجح اختبارP07-shaped Outbox/Audit وترقيةP08 والرجوع وإعادةالتطبيق معv1 ciphertext محفوظة.
 
 اختبارالاستعادة نفذbackup وVERIFYONLY وrestore إلىقاعدةمستقلة وCHECKDB ومطابقةكلأعدادالجداول، ثم استعادةالملفات/key ring وفحوصTLS/session/PNG/visitor. فشل فيassertion للمفتاحالخاطئ قبلتشغيلSMTP: xUnit Assert.Throws يشترطتطابقالنوعبالضبط؛ توقعCryptographicException بينماAesGcm.Decrypt في.NET10 أعادAuthenticationTagMismatchException. [توثيقMicrosoft](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.aesgcm.decrypt?view=net-10.0) يحددهذاالنوعمن.NET8 فصاعدًا عندتعذرتحققtag. التصحيح يطلبالنوعالدقيقAuthenticationTagMismatchException، معبقاءرفضالمفتاحالخاطئ وكلفحوصالاستعادة والتسليم الأخرى. لا يُسجلSMTP أوالاختبارالكاملPassed فيالمحاولةالأولى؛ لا تغييرلإنتاج أوحزمة أوtimeout أوتوسيعنوعالاستثناءالمقبول.
+
+## S03 — اختيار أداة Postman وفحوص ما قبل CI
+
+Newman6.2.3 لم يعتمد: npm install/audit لشجرة الأداة فقط كشف20مشكلة (1Critical/12High/7Moderate). استبدل قبلcommit بـPostman CLI1.99.0 المدعومة منالمورد، وبـlockfile جديد وignore-scripts؛ التثبيت المحلي نجح وaudit للـpackage graph الظاهر أعاد0finding. لا تعديللحزم.NET أوتجاوزبوابتها، ولاادعاءبفحصداخلي شاملللـbinary. تقاريرالاختيارالأولمحفوظةمحليًا تحتtmp/p09/newman-audit-attempt1.json؛ لايوجدسرأوبياناتتشغيلفيها.
+
+فحص compilation لسكربتCollection التقط escaping خاطئًا فيregex لـlocalhost قبلتشغيلHTTP؛ أصلحباستخدامString.raw، وكلالسكربتاتتجمعالآن. مراجعةالعقدصححتتوقعPending publish إلى403 (CanPublish)، وProblemDetails إلىcorrelationId/code، وأيامالفرعإلى7أيام وفقHoursInput؛ لاإنتاجتغيرولاإضعافلعقدالخادم. smoke محليمنفصلللـCLI أثبتصيغةJSON الجديدة run.summary/run.executions، وصححمحللالتقرير؛ ليسدليلSQL أوE2E.

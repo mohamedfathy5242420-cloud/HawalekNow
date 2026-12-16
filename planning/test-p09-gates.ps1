@@ -68,4 +68,16 @@ if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S01-ci.json')) {
     Reject-P09 'skipped native tests' $ciPath { param($text) $record=$text|ConvertFrom-Json; $record.testResults[0].skipped=1; $record|ConvertTo-Json -Depth 50 }
 }
 Check-P09Fixture
+if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S02-ci.json')) {
+    $restorePath = 'planning/phase-09/evidence/S02-ci.json'
+    Reject-P09 'restore case not executed' $restorePath { param($text) $record=$text|ConvertFrom-Json; $record.recoveryPassedCases=2; $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'missing real restore summary' $restorePath { param($text) $record=$text|ConvertFrom-Json; $record.recoveryDrillLines=@($record.recoveryDrillLines|Where-Object {$_ -notmatch 'P09 restore drill:'}); $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'schema inspection substituted for restore' $restorePath { param($text) $record=$text|ConvertFrom-Json; $record.recoveryDrillLines=@($record.recoveryDrillLines|ForEach-Object {$_.Replace('new independent restore','schema inspection only')}); $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'empty restored data' $restorePath { param($text) $record=$text|ConvertFrom-Json; $record.recoveryDrillLines=@($record.recoveryDrillLines|ForEach-Object {[regex]::Replace($_,'tables=\d+, rows=\d+','tables=0, rows=0')}); $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'wrong recovery source' $restorePath { param($text) $record=$text|ConvertFrom-Json; $record.headSha=('a'*40); $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'failed recovery CI' $restorePath { param($text) $record=$text|ConvertFrom-Json; $record.conclusion='failure'; $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'recovery tests skipped' $restorePath { param($text) $record=$text|ConvertFrom-Json; $record.testResults[1].skipped=1; $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'no matching recovery tests' $restorePath { param($text) $record=$text|ConvertFrom-Json; $record.testLines[1]='No test matches'; $record|ConvertTo-Json -Depth 50 }
+}
+Check-P09Fixture
 Write-Output "PASS: P09 execution baseline; $script:p09Rejections invalid authorization/approval/production/predecessor/audit/preservation/evidence claims rejected. No runtime or user approval inferred."

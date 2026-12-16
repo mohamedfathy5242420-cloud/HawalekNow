@@ -1,0 +1,9 @@
+{
+  "name": "hawaleknow-p09-verification",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated Postman v2.1 collection runner; never a production dependency",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=24.15.0" },
+  "dependencies": { "postman-cli": "1.99.0" }
+}

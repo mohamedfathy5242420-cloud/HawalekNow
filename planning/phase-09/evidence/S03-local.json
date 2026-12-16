@@ -1,0 +1,38 @@
+{
+  "step": "S03",
+  "status": "InProgress",
+  "source": "Working tree before S03 commit",
+  "environment": "Windows isolated SDK10.0.405/runtime10.0.16; Node24.24.0; no local Docker engine",
+  "architecture": {
+    "skipped": 0,
+    "failed": 0,
+    "command": "isolated dotnet test ArchitectureTests --configuration Release --no-build --no-restore --disable-build-servers -m:1",
+    "passed": 55
+  },
+  "planning": {
+    "gitWorkflow": "Passed",
+    "p09Gate": "Passed",
+    "roadmap": "Passed 76rows/75edges/2697links",
+    "negativeCases": 40
+  },
+  "postmanArtifacts": {
+    "deterministicGenerator": "Passed",
+    "runtime": "Pending actual Linux CI",
+    "teaching": "Deferred",
+    "environment": "All values blank",
+    "requests": 88,
+    "scriptsCompile": "Passed",
+    "personalTrial": "Deferred"
+  },
+  "tool": {
+    "version": "1.99.0",
+    "installHooks": "Disabled",
+    "binaryComponentsAudit": "Not independently established",
+    "name": "Postman CLI",
+    "globalInstall": false,
+    "visibleNpmGraphFindings": 0
+  },
+  "nugetPackages": "Unchanged",
+  "migrations": "Unchanged",
+  "format": "Passed with isolated dotnet format --verify-no-changes --no-restore"
+}

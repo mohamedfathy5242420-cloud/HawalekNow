@@ -1,14 +1,17 @@
 # P09-S02 — Database and recovery review
 
-Status: InProgress
+Status: InReview
 Authorization: D035
 UserApproval: Pending
 ReviewStatus: Pending
 V4: Pending
+ExecutionStatus: Verified
+VerificationStatus: Passed
+SourceHead: 505407bbc57c8e2decb9756c8ad12f0b90152c11
 
 ## Review boundary
 
-The review covers the existing module-owned EF configurations, primitive cross-schema constraints in migrations, the complete migration chain, and transaction/concurrency tests. No production schema, package or business change has been identified as necessary. Actual migration and restore results remain Pending until the isolated CI drill succeeds; compiling these tests is not execution evidence.
+The review covers the existing module-owned EF configurations, primitive cross-schema constraints in migrations, the complete migration chain, and transaction/concurrency tests. No production schema, package or business change was required. Actual execution is bound to the successful exact-head CI below; compilation is recorded separately.
 
 | Area | Reviewed invariant and implementation | Evidence |
 | --- | --- | --- |
@@ -57,6 +60,12 @@ Local Windows Docker Linux is Unavailable. The SQL drills are not recorded as lo
 
 Analytics actor/receipt hashing has no additional configured secret; continuity of an existing anonymous browser depends on the protected cookie/key ring. Never merge anonymous history into a newly authenticated account. A successful development Mailpit delivery is not proof of production mail or an exactly-once guarantee. Final report retention remains a separate pending decision.
 
-## Pending evidence
+## Actual execution evidence
 
-Actual CI head, migration count, table/row counts, CHECKDB/restore results and HTTPS/SMTP assertions will be linked after execution. No whole-system recovery certification or production approval is granted by these tests.
+[CI49783341809](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49783341809) succeeded on the SourceHead above:370Unit +55Architecture +39Integration =464 passed, zero failures/skips. All three recovery cases passed. [The evidence](evidence/S02-ci.json) preserves original native summaries cross-checked against fully qualified passed-case lines, the actual runtime drill summaries, audit and job steps.
+
+The empty roundtrip exercised33 migrations and one full-text catalog with no disabled/untrusted constraints or disabled indexes. SQL inventory:24foreign keys,40check constraints,102indexes and20rowVersion columns. The independent restore matched all37user tables and58rows before application mutations; the source database counts also remained unchanged. CHECKDB and VERIFYONLY completed, the new API's resolved connection explicitly named the restored database, and TLS/session/private-image SHA256/visitor-receipt continuity plus real encrypted SMTP delivery passed. A wrong Outbox key was rejected with the documented AuthenticationTagMismatchException.
+
+Test-only identifier/JWT/OTP/Outbox configuration was retained in the fixture process; the file store and Data Protection key ring were copied to independent owned directories. This verifies the required material's use, not external secret-store backup/recovery or production wrapping/TLS infrastructure. No whole-system recovery certification or production approval is granted.
+
+[Attempt1](evidence/S02-ci-attempt1.json) remains Failed: its migrations/compatibility passed, while the restore case stopped at an incorrectly specified exact exception type before SMTP. The correction requires the narrower documented type; timeouts and all other restore assertions remain intact. See [ATTEMPTS](ATTEMPTS.md).

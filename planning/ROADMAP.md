@@ -881,7 +881,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S02 مراجعة قاعدة البيانات
 
-- Status: InProgress؛ ExecutionStatus: InProgress؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
 
 - الاعتمادات السابقة: [P09-S01](#p09-s01).
 - المخرج المطلوب: فهارس وقيود وMigrations من الصفر وBackup/restore محلي.
@@ -890,6 +890,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p09-s03"></a>
 
 ### P09-S03 اختبارات الرحلات الكاملة
+
+- Status: InProgress؛ ExecutionStatus: InProgress؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
 
 - الاعتمادات السابقة: [P09-S02](#p09-s02).
 - المخرج المطلوب: Postman Collection لحسابات وتاجر ومنتج وبحث وبلاغ.

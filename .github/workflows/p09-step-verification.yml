@@ -98,6 +98,21 @@ jobs:
           test "$p02_mailpit_ready" = true
       - name: Test the current P09 step and every architecture rule
         run: dotnet test backend/HawalekNow.slnx --configuration Release --no-build --no-restore --filter "$(cat planning/phase-09/ci-filter.txt)" --logger 'console;verbosity=normal'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Install and audit the pinned isolated Postman CLI without installation hooks
+        run: |
+          node --version
+          npm --version
+          npm ci --prefix backend/p09 --ignore-scripts --no-fund
+          npm audit --prefix backend/p09 --audit-level=low
+          test "$(node backend/p09/node_modules/postman-cli/bin/postman.js --version)" = '1.99.0'
+      - name: Run actual P09 Postman journeys on new owned services and standalone HTTPS API
+        run: |
+          node backend/p09/build-collection.cjs --check
+          python3 backend/p09/run-isolated.py --output "$RUNNER_TEMP/p09-journey.json"
       - name: Verify existing P07 Postman contracts and CSRF script
         run: node backend/postman/verify-p07.cjs
       - name: Verify P08 Postman contracts and safe local scripts
