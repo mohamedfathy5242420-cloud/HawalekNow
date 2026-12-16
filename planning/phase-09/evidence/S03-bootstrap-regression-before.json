@@ -1,0 +1,27 @@
+{
+  "step": "S03",
+  "source": "Working tree after extracting existing CLI registrations into Program methods, before fixing registrations",
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "status": "Passed"
+  },
+  "regression": {
+    "diagnostic": "Dependency type names only; no generated keys, identities or connection values in tracked evidence",
+    "skipped": 0,
+    "status": "Failed",
+    "adminRootCause": "Full Identity/Merchants/background registration includes unrelated commercial and worker dependencies",
+    "evidence": "Both Development Host.Build calls fail dependency validation before SQL",
+    "referenceRootCause": "ProductService needs IStoreContentAccess; ProductPurgeJob needs IStoreContentMaintenance; neither belongs in the reference-data seed host",
+    "database": "Never opened; fixture uses unreachable loopback test address",
+    "total": 2,
+    "failed": 2,
+    "passed": 0,
+    "missingDependencyTypes": [
+      "HawalekNow.Application.Modules.Merchants.Contracts.IStoreContentAccess",
+      "HawalekNow.Application.Modules.Merchants.Contracts.IStoreContentMaintenance",
+      "HawalekNow.Application.Modules.Reports.Contracts.IReportOperations",
+      "HawalekNow.Infrastructure.Shared.Storage.StoredImageDeletionIntents"
+    ]
+  }
+}

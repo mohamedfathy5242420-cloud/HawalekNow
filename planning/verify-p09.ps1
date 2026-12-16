@@ -84,6 +84,44 @@ for ($index = 1; $index -le 7; $index++) {
             $restore = @($proof.recoveryDrillLines | Where-Object { $_ -match 'P09 restore drill: COPY_ONLY/CHECKSUM backup \+ VERIFYONLY \+ new independent restore \+ CHECKDB; tables=([1-9][0-9]*), rows=([1-9][0-9]*); counts unchanged; TLS session, private PNG SHA256, protected visitor receipt and encrypted SMTP delivery recovered; wrong Outbox key rejected' })
             Require-P09 ($migration.Count -eq 1 -and $compatibility.Count -eq 1 -and $restore.Count -eq 1) 'S02 cannot substitute schema inspection, mocks or an unexecuted restore for its real drills.'
         }
+        if ($index -eq 3) {
+            $journey = $proof.journey
+            $postman = $journey.postman
+            Require-P09 ($journey.sourceHead -eq $head -and $journey.status -eq 'Passed' -and
+                $journey.migrationCount -eq 33 -and $journey.tlsCertificateValidation -and
+                $journey.ownedContainersRemoved -and $journey.personalTrial -eq 'Deferred' -and
+                $journey.teaching -eq 'Deferred') 'S03 needs actual same-head HTTPS/SQL/Mailpit execution and owned cleanup, separate from human review.'
+            Require-P09 ($postman.status -eq 'Passed' -and $postman.runner -eq 'Postman CLI 1.99.0' -and
+                $postman.cliExitCode -eq 0 -and $postman.allRequestsExecuted -and
+                $postman.expectedRequests -eq 88 -and $postman.distinctRequests -eq 88 -and
+                $postman.requests.executed -ge 88 -and $postman.requests.errors -eq 0 -and
+                $postman.assertions.executed -gt 150 -and $postman.assertions.failed -eq 0 -and
+                $postman.assertions.skipped -eq 0 -and $postman.assertions.passed -eq $postman.assertions.executed -and
+                $postman.prerequestScripts.errors -eq 0 -and $postman.testScripts.errors -eq 0 -and
+                $postman.failures.Count -eq 0) 'S03 cannot substitute collection shape, mock execution, skipped requests or partial assertions for the complete real journey.'
+            $names = @($postman.samples.name | Sort-Object -Unique)
+            Require-P09 ($names.Count -eq 88) 'S03 must execute all distinct collection requests, not just repeated polls.'
+            foreach ($sample in $postman.samples) {
+                Require-P09 ($sample.status -gt 0 -and $sample.executionErrors -eq 0 -and
+                    $sample.assertions.Count -gt 0 -and
+                    @($sample.assertions | Where-Object { -not $_.passed -or $_.skipped }).Count -eq 0) 'S03 request evidence contains a transport/script/assertion failure or skip.'
+            }
+            foreach ($name in @('Confirm customer email','Confirm merchant email','Unconfirmed merchant setup denied',
+                'Create Pending store privately','Create Pending branch 2','Upload product image','Approve prepared merchant',
+                'Publish eligible product','Search by area after real worker projection','Precise location search distances',
+                'Other merchant cannot read product','Missing CSRF logout denied','Stale product write conflicts',
+                'Visitor product view','Same event identifier after login has separate history',
+                'Repeat product favorite is idempotent','Create product report with private attachment','Admin downloads private PNG',
+                'Resolve reviewed report and enqueue merchant notice','Read private-safe report notification',
+                'Merchant aggregate counts prove history separation and favorite idempotency','Merchant private report denied')) {
+                Require-P09 ($name -in $names) "S03 is missing its actual request: $name"
+            }
+            Require-P09 ($proof.timeBoundaryCoverage.Count -eq 4) 'S03 requires its separate SQL/TimeProvider boundary groups.'
+            foreach ($class in @('AnalyticsDeduplicationTests','AccountLifecycleTests','ProductTrashPersistenceTests','OtpOutboxTests')) {
+                $cases = @($proof.timeBoundaryCoverage | Where-Object testClass -eq $class)
+                Require-P09 ($cases.Count -eq 1 -and $cases[0].passedCases -gt 0) "S03 has no actual SQL/time-boundary cases for $class"
+            }
+        }
     }
 }
 $active = Get-Content (Join-Path $Root ('planning/phase-09/steps/S{0:d2}.md' -f $number)) -Raw

@@ -30,3 +30,13 @@
 Newman6.2.3 لم يعتمد: npm install/audit لشجرة الأداة فقط كشف20مشكلة (1Critical/12High/7Moderate). استبدل قبلcommit بـPostman CLI1.99.0 المدعومة منالمورد، وبـlockfile جديد وignore-scripts؛ التثبيت المحلي نجح وaudit للـpackage graph الظاهر أعاد0finding. لا تعديللحزم.NET أوتجاوزبوابتها، ولاادعاءبفحصداخلي شاملللـbinary. تقاريرالاختيارالأولمحفوظةمحليًا تحتtmp/p09/newman-audit-attempt1.json؛ لايوجدسرأوبياناتتشغيلفيها.
 
 فحص compilation لسكربتCollection التقط escaping خاطئًا فيregex لـlocalhost قبلتشغيلHTTP؛ أصلحباستخدامString.raw، وكلالسكربتاتتجمعالآن. مراجعةالعقدصححتتوقعPending publish إلى403 (CanPublish)، وProblemDetails إلىcorrelationId/code، وأيامالفرعإلى7أيام وفقHoursInput؛ لاإنتاجتغيرولاإضعافلعقدالخادم. smoke محليمنفصلللـCLI أثبتصيغةJSON الجديدة run.summary/run.executions، وصححمحللالتقرير؛ ليسدليلSQL أوE2E.
+
+مراجعة لاحقة قبلترقيةS03 إلىVerified أضافتشرطظهوركلأسماءالطلباتالمستقلة؛ كشفالفحصالمحلي أنثلاثةطلباتLogin لـAdmin تحملنفسالاسم رغمأنهاطلباتمنفصلة فيالمجموعة. أضيفترتيبثابتلأسماءLogin وتأكيدفيالمولد يمنعتكرارالأسماء، معفحصcompilation لكلالسكربتات. لايتغيرعدد88طلبًا أوعقدHTTP أوassertions؛ مصدر436cd06 يظل محاولةوظيفية أولى، والدليلالنهائي يتطلبالرأسالمصحح والطلباتالمميزةكلها.
+
+## S03 — CI الأولى: تجهيز CLI، ثم عيب مثبت وإصلاحه
+
+[CI49789664988](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49789664988) على436cd06 Failed. نجحت370Unit و55Architecture و88Integration =513اختبارًا، ومنها4AnalyticsDeduplication و17AccountLifecycle و3ProductTrashPersistence و8OtpOutbox. Restore/audit/build نجحت؛ Postman لمتبدأ. طبقت33migration فعلية فيقاعدةجديدة ثمفشلأمرSeed؛ حذفتالحاوياتالمملوكةبنجاح. Format والخطواتاللاحقةSkipped بعدالفشل، فلاتسجلPassed. [الدليلالأصلي](evidence/S03-ci-attempt1.json).
+
+استخرجتتسجيلاتCLI نفسها إلىدالتين فيProgram (composition root) دونتغييرها، وأضيفاختبارانلتكوينHost فيDevelopment. كلاهمافشل قبلأياتصالSQL بسببValidateOnBuild: seedالبياناتيسجلProductService/Purge ذاتاعتماداتتجاريةغيرموجودة؛ seedAdmin يسجلدورةالهوية/التجاروWorkers كاملةباعتماداتخارجنطاقأمره. [فشلالتراجع](evidence/S03-bootstrap-regression-before.json). لميُعطلValidateOnBuild/Scopes أوتُبدلEnvironment للتحايلعلىالفشل.
+
+الإصلاح يحصرتسجيلكلCLI فيخدماتهالمالكة: أقفال/مصدر/مستوردالبياناتوالـcache/Audit، أوUserStore/AdminSeeder وIdentifierDigests. تكوينIdentity للـHTTP وللـAdmin يتشارك الآننفسPassword/User validators وخياراتالقفلوطولكلمةالمروردونتغيير. تسجيلHTTP الكامل باقٍ؛ لاWorker أوHTTP endpoint جديد، ولاحزمة أوMigration أومصدرSeed أوترخيصتغير. أضيفتفواصلstage فيharness لتحديدالأمرالفاشلبدونكشفconfig أواستثناءخام.

@@ -1,0 +1,36 @@
+{
+  "step": "S03",
+  "source": "Working tree with narrow CLI bootstrap fix, before corrected S03 commit",
+  "environment": "Windows isolated SDK10.0.405, .NET/ASP.NET10.0.16",
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "status": "Passed"
+  },
+  "tests": {
+    "total": 427,
+    "unit": 370,
+    "bootstrapComposition": 2,
+    "architecture": 55,
+    "skipped": 0,
+    "failed": 0,
+    "bootstrapSqlExecution": "Not attempted: Development DI validation/resolution only, no SQL opened"
+  },
+  "format": {
+    "status": "Passed",
+    "command": "isolated dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore"
+  },
+  "postman": {
+    "actualRuntime": "Pending corrected Linux CI",
+    "generator": "Passed deterministic check and script compilation",
+    "teaching": "Deferred",
+    "personal": "Deferred",
+    "distinctSequentialRequests": 88
+  },
+  "changes": {
+    "seed": "Unchanged",
+    "packages": "Unchanged",
+    "production": "Narrow CLI seed registrations; shared unchanged Identity store rules; HTTP full registrations retained",
+    "migrations": "Unchanged"
+  }
+}

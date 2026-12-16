@@ -47,8 +47,14 @@ Outbox يحتفظ بجدوله الحقيقي كل دقيقة. حددت ميزا
 
 الأداة البديلة Postman CLI1.99.0، مثبتة محليًا في [package.json](../../backend/p09/package.json) و[lockfile](../../backend/p09/package-lock.json) منregistry.npmjs.org معintegrity لكل package ومنصتها. `--ignore-scripts` مهم: hook المثبت قد يعدل تعليمات أدوات البرمجة عند تثبيت عام، ولا نحتاجه لتشغيل binary الاختبار. لا تثبيت عام أو تغيير AGENTS.md. [المصدر الرسمي](https://learning.postman.com/docs/postman-cli/postman-cli-overview/)، [تشغيل Collection وTLS وتعطيل report-events](https://learning.postman.com/docs/postman-cli/postman-cli-collections/postman-collection-run/)، [شروط المورد](https://www.postman.com/legal/terms/) و[إشعارات الطرف الثالث](https://www.postman.com/legal/third-party-software/). الأداة موزعة بواسطة المورد دون SPDX license فيmanifest؛ ليست مكتبة Open Source نعيد ترخيصها أو dependency إنتاج. npm audit يغطي package graph الظاهر فقط، ولا يعد فحصًا شاملًا لكل مكونات binary المورد.
 
-التثبيت المحلي المصحح نجح وnpm audit سجل0finding فيgraph الظاهر. فحص CLI صغير غير سري أثبت JSON reporter وexit code محليًا فقط؛ لا يُحسب رحلة Backend أوSQL. لا تغييرات في حزم.NET السبعة أوSDK أوMigrations أوProduction API ضمن S03 حتى الآن.
+التثبيت المحلي المصحح نجح وnpm audit سجل0finding فيgraph الظاهر. فحص CLI صغير غير سري أثبت JSON reporter وexit code محليًا فقط؛ لا يُحسب رحلة Backend أوSQL. لا تغييرات في حزم.NET السبعة أوSDK أوMigrations أوعقود HTTP ضمن S03.
+
+## إصلاح أوامر التجهيز
+
+أول CI على436cd06 طبقت33migration ثم فشلت قبل بدء HTTPS/Postman: التسجيل العام لخدمات Catalog/Identity داخل أوامر Seed أدخل اعتمادات تجارية وWorkers لا يوفرها host الأمر. اختباراBootstrapComposition أثبتا الفشل نفسه فيDevelopment قبل أي اتصال SQL؛ لم يُعطل ValidateOnBuild أوScopes ولم تُبدلEnvironment لتجاوزه.
+
+Program، باعتبارهcomposition root، يستخدم الآن تسجيلات مخصصة للبيانات المرجعية وأولAdmin داخل الوحدات المالكة. يحتفظ الاستيراد بنفس المصدر والبصمات والأقفال والمعاملة والـcache وAudit؛ يحتفظAdmin بنفسUserStore وخياراتIdentity والمدققات الحالية، المشتركة معHTTP دون تكرار قواعدها. التسجيل الكامل لخادمHTTP باقٍ. لا يعملHostedService فيhost أوامرSeed، ولا أضيفHTTP endpoint. [المحاولة الفاشلة](evidence/S03-ci-attempt1.json) و[اختبار التراجع قبل الإصلاح](evidence/S03-bootstrap-regression-before.json) منفصلان؛ نجاح الاختبارين محليًا لا يعوض تشغيلCLI الفعلية علىSQL فيCI المصححة.
 
 ## نتائج التشغيل
 
-Pending للرأس الذي سيحمل التنفيذ. توثَّق المحاولات الفاشلة وأدلة CI الفعلية منفصلة. نجاح S02 الكامل على505407b موثق أيضًا في[baseline CI](evidence/S02-baseline-ci.json):1080اختبارًا دون فشل أوتخطٍ، معDocker؛ هذه نتيجة S02 وليست إثبات S03.
+Pending للرأس المصحح الذي سيحمل التنفيذ. المحاولة الأولىFailed ولم تبدأCollection؛513اختبارًا نجحت منفصلة، والخطوات اللاحقة للفشل لمتنفذ. نجاح S02 الكامل على505407b موثق أيضًا في[baseline CI](evidence/S02-baseline-ci.json):1080اختبارًا دون فشل أوتخطٍ، معDocker؛ هذه نتيجة S02 وليست إثبات S03.

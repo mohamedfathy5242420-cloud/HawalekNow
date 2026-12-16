@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const event = (listen, source) => ({ listen, script: { type: 'text/javascript', exec: source.split('\n') } });
 const items = [];
+const logins = new Map();
 const read = name => `pm.environment.set('${name}Id', pm.response.json().id);`;
 const version = name => `pm.environment.set('${name}Version', pm.response.json().rowVersion);`;
 function request(name, method, route, status, body, script = '', options = {}) {
@@ -21,11 +22,12 @@ function request(name, method, route, status, body, script = '', options = {}) {
   if (!options.mail) test += `\npm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));`;
   if (status >= 400) test += `\npm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(${status}); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });`;
   const value = { name, request: req, event: [event('test', test + '\n' + script)] };
-  if (options.noCsrf) value.event.unshift(event('prerequest', "pm.variables.set('omitCsrf', true);"));
   items.push(value);
 }
 function login(role, label = role) {
-  request('Login ' + label, 'POST', '/identity/login', 204,
+  const ordinal = (logins.get(role) || 0) + 1;
+  logins.set(role, ordinal);
+  request('Login ' + label + ' (' + ordinal + ')', 'POST', '/identity/login', 204,
     { accountType: role === 'admin' ? 'Admin' : role === 'customer' ? 'Customer' : 'Merchant',
       identifier: role === 'admin' ? '{{adminEmail}}' : `${role}-{{runId}}@p09.example`,
       password: role === 'admin' ? '{{adminPassword}}' : '{{testPassword}}' },
@@ -214,6 +216,8 @@ const collection = { info: { name: 'HawalekNow P09 repeatable real journeys',
   description: 'Run only against newly owned test SQL/FTS, standalone HTTPS API and local Mailpit. The protected bootstrap creates a new database, seeds references/Admin explicitly, and generates credentials, image and TLS trust. Full collection is sequential. Runtime environment/cookies/mail must never be exported or committed. Real workers retain their minute schedule; mail and projection polls have a declared 120-second budget. Personal user trial and teaching remain Deferred. No production test-clock/backdoor.' },
   event: [event('prerequest', prerequest)], item: items };
 const target = path.join(__dirname, '../postman/HawalekNow.P09.postman_collection.json');
+if (new Set(items.map(i => i.name)).size !== items.length) throw new Error('Every sequential request needs a distinct evidence name.');
+for (const value of [...collection.event, ...items.flatMap(i => i.event || [])]) new Function(value.script.exec.join('\n'));
 const serialized = JSON.stringify(collection, null, 2) + '\n';
 if (process.argv.includes('--check')) {
   if (fs.readFileSync(target, 'utf8') !== serialized) throw new Error('Regenerate the importable collection.');

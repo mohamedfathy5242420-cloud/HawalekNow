@@ -31,7 +31,7 @@ if (args.Contains("--seed-reference-data", StringComparer.Ordinal))
             throw new InvalidOperationException("Choose one explicit bootstrap command.");
         var bootstrap = Host.CreateApplicationBuilder(args.Where(argument => argument != "--seed-reference-data").ToArray());
         bootstrap.Logging.ClearProviders();
-        bootstrap.Services.AddPersistence(bootstrap.Configuration).AddCatalogReferenceData().AddLocationsReferenceData();
+        Program.AddReferenceSeedBootstrap(bootstrap.Services, bootstrap.Configuration);
         using var bootstrapHost = bootstrap.Build();
         await using var scope = bootstrapHost.Services.CreateAsyncScope();
         var result = await scope.ServiceProvider.GetRequiredService<IReferenceDataSeeder>().SeedAsync();
@@ -52,8 +52,7 @@ if (args.Contains("--seed-admin", StringComparer.Ordinal))
     {
         var bootstrap = Host.CreateApplicationBuilder(args.Where(argument => argument != "--seed-admin").ToArray());
         bootstrap.Logging.ClearProviders();
-        var connection = bootstrap.Configuration.GetConnectionString("Application") ?? throw new InvalidOperationException("Configure the application database before explicit bootstrap.");
-        bootstrap.Services.AddPersistence(connection).AddIdentityPersistence().AddMerchantAccounts().AddBackgroundProcessing();
+        Program.AddAdminSeedBootstrap(bootstrap.Services, bootstrap.Configuration);
         using var bootstrapHost = bootstrap.Build();
         await using var scope = bootstrapHost.Services.CreateAsyncScope();
         await scope.ServiceProvider.GetRequiredService<AdminSeeder>().SeedAsync(AdminSeedSettings.Read(bootstrap.Configuration));
@@ -123,4 +122,15 @@ if (app.Environment.IsDevelopment())
 app.MapControllers();
 app.Run();
 // WebApplicationFactory boots this production entry point, including its registrations and environment gates.
-public partial class Program;
+public partial class Program
+{
+    public static IServiceCollection AddReferenceSeedBootstrap(IServiceCollection services, IConfiguration configuration) =>
+        services.AddPersistence(configuration).AddCatalogSeedData().AddLocationsSeedData();
+
+    public static IServiceCollection AddAdminSeedBootstrap(IServiceCollection services, IConfiguration configuration)
+    {
+        var connection = configuration.GetConnectionString("Application")
+            ?? throw new InvalidOperationException("Configure the application database before explicit bootstrap.");
+        return services.AddPersistence(connection).AddAdminSeed();
+    }
+}

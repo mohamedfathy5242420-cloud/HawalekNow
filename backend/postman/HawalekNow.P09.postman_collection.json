@@ -212,7 +212,7 @@
       ]
     },
     {
-      "name": "Login unconfirmed merchant",
+      "name": "Login unconfirmed merchant (1)",
       "request": {
         "method": "POST",
         "header": [
@@ -626,7 +626,7 @@
       ]
     },
     {
-      "name": "Login admin",
+      "name": "Login admin (1)",
       "request": {
         "method": "POST",
         "header": [
@@ -847,7 +847,7 @@
       ]
     },
     {
-      "name": "Login merchant",
+      "name": "Login merchant (2)",
       "request": {
         "method": "POST",
         "header": [
@@ -1418,7 +1418,7 @@
       ]
     },
     {
-      "name": "Login other",
+      "name": "Login other (1)",
       "request": {
         "method": "POST",
         "header": [
@@ -1511,7 +1511,7 @@
       ]
     },
     {
-      "name": "Login admin",
+      "name": "Login admin (2)",
       "request": {
         "method": "POST",
         "header": [
@@ -1589,7 +1589,7 @@
       ]
     },
     {
-      "name": "Login approved merchant",
+      "name": "Login approved merchant (3)",
       "request": {
         "method": "POST",
         "header": [
@@ -1988,7 +1988,7 @@
       ]
     },
     {
-      "name": "Login customer",
+      "name": "Login customer (1)",
       "request": {
         "method": "POST",
         "header": [
@@ -2525,7 +2525,7 @@
       ]
     },
     {
-      "name": "Login admin",
+      "name": "Login admin (3)",
       "request": {
         "method": "POST",
         "header": [
@@ -2865,7 +2865,7 @@
       ]
     },
     {
-      "name": "Login merchant checks final counts",
+      "name": "Login merchant checks final counts (4)",
       "request": {
         "method": "POST",
         "header": [

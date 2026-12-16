@@ -1,0 +1,365 @@
+{
+  "id": 49789664988,
+  "headSha": "436cd06d65864b5fa7d2cbe91254e8890baaf0ae",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "failure",
+  "attempt": 1,
+  "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49789664988",
+  "observedAt": "2026-12-16T13:57:42.0241749+02:00",
+  "jobs": [
+    {
+      "id": 153393695954,
+      "name": "Restore, build, tests and format",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49789664988/job/153393695954",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T11:49:31Z",
+          "completed_at": "2026-12-16T11:49:33Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T11:49:33Z",
+          "completed_at": "2026-12-16T11:49:34Z"
+        },
+        {
+          "name": "Read the pinned SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T11:49:34Z",
+          "completed_at": "2026-12-16T11:49:34Z"
+        },
+        {
+          "name": "Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T11:49:34Z",
+          "completed_at": "2026-12-16T11:49:43Z"
+        },
+        {
+          "name": "Verify the selected SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T11:49:43Z",
+          "completed_at": "2026-12-16T11:49:43Z"
+        },
+        {
+          "name": "Audit the locked direct and transitive dependency graph",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T11:49:43Z",
+          "completed_at": "2026-12-16T11:49:56Z"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T11:49:56Z",
+          "completed_at": "2026-12-16T11:50:27Z"
+        },
+        {
+          "name": "Build the pinned SQL Server Full Text image for search integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T11:50:27Z",
+          "completed_at": "2026-12-16T11:51:48Z"
+        },
+        {
+          "name": "Start isolated SQL Server for actual migrations and transaction tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T11:51:48Z",
+          "completed_at": "2026-12-16T11:51:56Z"
+        },
+        {
+          "name": "Start isolated local Mailpit for SMTP acceptance and lost-ACK tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-16T11:51:56Z",
+          "completed_at": "2026-12-16T11:51:57Z"
+        },
+        {
+          "name": "Test the current P09 step and every architecture rule",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-16T11:51:57Z",
+          "completed_at": "2026-12-16T11:56:51Z"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-16T11:56:51Z",
+          "completed_at": "2026-12-16T11:56:55Z"
+        },
+        {
+          "name": "Install and audit the pinned isolated Postman CLI without installation hooks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-16T11:56:55Z",
+          "completed_at": "2026-12-16T11:57:05Z"
+        },
+        {
+          "name": "Run actual P09 Postman journeys on new owned services and standalone HTTPS API",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 14,
+          "started_at": "2026-12-16T11:57:05Z",
+          "completed_at": "2026-12-16T11:57:22Z"
+        },
+        {
+          "name": "Verify existing P07 Postman contracts and CSRF script",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-12-16T11:57:22Z",
+          "completed_at": "2026-12-16T11:57:22Z"
+        },
+        {
+          "name": "Verify P08 Postman contracts and safe local scripts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16,
+          "started_at": "2026-12-16T11:57:22Z",
+          "completed_at": "2026-12-16T11:57:22Z"
+        },
+        {
+          "name": "Verify format without modifying files",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17,
+          "started_at": "2026-12-16T11:57:22Z",
+          "completed_at": "2026-12-16T11:57:22Z"
+        },
+        {
+          "name": "Remove only this run's SQL container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-16T11:57:22Z",
+          "completed_at": "2026-12-16T11:57:23Z"
+        },
+        {
+          "name": "Remove only this run's Mailpit container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-16T11:57:23Z",
+          "completed_at": "2026-12-16T11:57:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 36,
+          "started_at": "2026-12-16T11:57:23Z",
+          "completed_at": "2026-12-16T11:57:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 37,
+          "started_at": "2026-12-16T11:57:23Z",
+          "completed_at": "2026-12-16T11:57:23Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-16T11:57:23Z",
+          "completed_at": "2026-12-16T11:57:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-16T11:57:23Z",
+          "completed_at": "2026-12-16T11:57:23Z"
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "projectsAudited": 7,
+    "low": 0,
+    "moderateHighCritical": 0,
+    "freshForcedLockedRestore": true,
+    "directAndTransitive": true,
+    "sourceFailureRejected": true
+  },
+  "securityCoverage": [
+    {
+      "passedCases": 0,
+      "testClass": "BrowserSecurityTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AuthorizationTests"
+    },
+    {
+      "passedCases": 17,
+      "testClass": "SessionTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AccountSecurityTests"
+    },
+    {
+      "passedCases": 8,
+      "testClass": "OtpOutboxTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "LocalFileStorageTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ProductImageStorageTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ProductImageHttpTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ProductAdministrationSecurityTests"
+    },
+    {
+      "passedCases": 9,
+      "testClass": "ProductReportTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "PickupPointReportTests"
+    },
+    {
+      "passedCases": 8,
+      "testClass": "ReportReviewTests"
+    },
+    {
+      "passedCases": 7,
+      "testClass": "ReportNotificationTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AnalyticsCaptureTests"
+    },
+    {
+      "passedCases": 4,
+      "testClass": "AnalyticsDeduplicationTests"
+    },
+    {
+      "passedCases": 6,
+      "testClass": "MerchantAnalyticsTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AdminOperationsTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OutboxRecoveryTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OutboxAtomicityTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AuditInterceptorTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ApiErrorTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ApiFoundationTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "PipelineTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OutboxTraceTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OutboxLoggingTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "LoggerIsolationTests"
+    }
+  ],
+  "recoveryDrillLines": [],
+  "recoveryPassedCases": 0,
+  "journey": {
+    "schema": 1,
+    "kind": "Actual Postman v2.1 run",
+    "status": "Failed",
+    "sourceHead": "436cd06d65864b5fa7d2cbe91254e8890baaf0ae",
+    "environment": "Linux Docker SQL/FTS + Mailpit, standalone Program/Kestrel HTTPS; generated test secrets",
+    "runtime": "10.0.16",
+    "personalTrial": "Deferred",
+    "teaching": "Deferred",
+    "migrationCount": 33,
+    "commandFailure": {
+      "program": "dotnet",
+      "exitCode": 1
+    },
+    "failedStage": "migrations and explicit CLI seed",
+    "errorType": "RuntimeError",
+    "ownedContainersRemoved": true
+  },
+  "timeBoundaryCoverage": [
+    {
+      "passedCases": 4,
+      "testClass": "AnalyticsDeduplicationTests"
+    },
+    {
+      "passedCases": 17,
+      "testClass": "AccountLifecycleTests"
+    },
+    {
+      "passedCases": 3,
+      "testClass": "ProductTrashPersistenceTests"
+    },
+    {
+      "passedCases": 8,
+      "testClass": "OtpOutboxTests"
+    }
+  ],
+  "backendLogSha256": "B96FC44013C1359530F9A811CB66908D54848AA14943A0EF6FDB5CDC83886DF9",
+  "testLines": [],
+  "observedNativeSummaries": [
+    "2026-12-16T11:52:03.8045626Z Test Run Successful.\n2026-12-16T11:52:03.8057577Z Total tests: 370\n2026-12-16T11:52:03.8077608Z      Passed: 370\n2026-12-16T11:52:03.8083981Z  Total time: 4.1036 Seconds",
+    "2026-12-16T11:52:36.8496369Z Test Run Successful.\n2026-12-16T11:52:36.8501699Z Total tests: 55\n2026-12-16T11:52:36.8534565Z      Passed: 55\n2026-12-16T11:52:36.8544645Z  Total time: 37.5176 Seconds",
+    "2026-12-16T11:56:51.1219660Z Test Run Successful.\n2026-12-16T11:56:51.1220147Z Total tests: 88\n2026-12-16T11:56:51.1220524Z      Passed: 88\n2026-12-16T11:56:51.1221002Z  Total time: 4.8565 Minutes"
+  ],
+  "attemptedResult": "Failed before HTTPS startup/Postman requests;33 migrations applied; explicit seed command exited1; isolated owned containers removed. Unit370/Architecture55/Integration88 passed; format and later artifact steps were skipped after bootstrap failure, not Passed."
+}

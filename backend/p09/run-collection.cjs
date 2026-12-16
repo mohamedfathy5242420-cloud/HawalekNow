@@ -23,14 +23,17 @@ const samples = (run.executions || []).map(e => ({ name: e.requestExecuted?.name
   assertions: (e.tests || []).map(a => ({ name: a.name, passed: a.status === 'passed', skipped: a.status === 'skipped' })),
   executionErrors: (e.errors || []).length }));
 const failures = samples.flatMap(s => s.assertions.filter(a => !a.passed).map(a => ({ request: s.name, assertion: a.name })));
-const expected = require('../postman/HawalekNow.P09.postman_collection.json').item.length;
+const expectedNames = require('../postman/HawalekNow.P09.postman_collection.json').item.map(i => i.name);
+const expected = expectedNames.length;
+const allRequestsExecuted = expectedNames.every(name => samples.some(s => s.name === name));
 const passed = execution.status === 0 && !run.runError && failures.length === 0 &&
   stats.executedRequests?.executed >= expected && stats.executedRequests?.errors === 0 &&
   stats.prerequestScripts?.errors === 0 && stats.postresponseScripts?.errors === 0 &&
   stats.tests?.executed > 150 && stats.tests?.failed === 0 && stats.tests?.skipped === 0 &&
-  samples.length >= expected && samples.every(s => s.executionErrors === 0 && s.assertions.every(a => a.passed && !a.skipped));
+  allRequestsExecuted && samples.length >= expected && samples.every(s => s.executionErrors === 0 && s.assertions.length > 0 && s.assertions.every(a => a.passed && !a.skipped));
 const result = { status: passed ? 'Passed' : 'Failed', runner: 'Postman CLI 1.99.0',
-  cliExitCode: execution.status, requests: stats.executedRequests || {}, assertions: stats.tests || {},
+  cliExitCode: execution.status, allRequestsExecuted, distinctRequests: new Set(samples.map(s => s.name)).size,
+  expectedRequests: expected, requests: stats.executedRequests || {}, assertions: stats.tests || {},
   prerequestScripts: stats.prerequestScripts || {}, testScripts: stats.postresponseScripts || {}, failures, samples,
   durationMs: run.meta?.duration ?? null };
 fs.writeFileSync(output, JSON.stringify(result, null, 2) + '\n', { mode: 0o600 });

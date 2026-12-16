@@ -134,7 +134,9 @@ def main():
             raise RuntimeError('The complete expected migration history was not applied.')
         proof['migrationCount'] = int(migration_count)
         dll = str(ROOT / 'backend/src/HawalekNow.Api/bin/Release/net10.0/HawalekNow.Api.dll')
+        stage = 'explicit reference-data CLI seed'
         command(['dotnet', dll, '--seed-reference-data'], env)
+        stage = 'explicit Admin CLI seed'
         command(['dotnet', dll, '--seed-admin'], env)
         stage = 'trusted HTTPS API startup'
         cert = temporary / 'ca.pem'
