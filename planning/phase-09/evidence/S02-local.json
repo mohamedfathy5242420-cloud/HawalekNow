@@ -1,0 +1,57 @@
+{
+  "phase": "P09",
+  "step": "S02",
+  "status": "InProgress",
+  "source": "Working tree before S02 commit; actual SQL/restore execution pending isolated CI",
+  "environment": "Windows with isolated SDK 10.0.405 and .NET/ASP.NET 10.0.16",
+  "checks": [
+    {
+      "errors": 0,
+      "command": "isolated dotnet build backend/HawalekNow.slnx --configuration Release --no-restore --disable-build-servers -m:1",
+      "exitCode": 0,
+      "warnings": 0,
+      "status": "Passed",
+      "name": "ReleaseBuild"
+    },
+    {
+      "exitCode": 0,
+      "name": "Format",
+      "status": "Passed",
+      "command": "isolated dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore"
+    },
+    {
+      "exitCode": 0,
+      "failed": 0,
+      "name": "UnitArchitectureTests",
+      "integration": "NotSelected",
+      "unit": 370,
+      "architecture": 55,
+      "status": "Passed",
+      "limit": "The IntegrationTests assembly reported no matching tests for this intentionally local-only filter. It is not recorded Passed and does not verify the restore drill.",
+      "command": "isolated dotnet test backend/HawalekNow.slnx --configuration Release --no-build --no-restore --disable-build-servers -m:1 --filter FullyQualifiedName~ArchitectureTests|FullyQualifiedName~UnitTests",
+      "skipped": 0
+    },
+    {
+      "exitCode": 0,
+      "name": "Roadmap",
+      "status": "Passed",
+      "command": "planning/verify-roadmap.ps1"
+    },
+    {
+      "rejected": 32,
+      "exitCode": 0,
+      "name": "P09GateRejections",
+      "status": "Passed",
+      "command": "planning/test-p09-gates.ps1"
+    },
+    {
+      "exitCode": null,
+      "name": "MigrationRestoreSql",
+      "status": "Pending",
+      "command": "CI will execute DatabaseRecoveryTests with SQL/FTS/Mailpit and real Kestrel HTTPS"
+    }
+  ],
+  "migrationsAuthored": 0,
+  "packagesChanged": 0,
+  "productionSourceChanged": 0
+}

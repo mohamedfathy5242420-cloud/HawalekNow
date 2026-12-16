@@ -871,7 +871,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S01 مراجعة أمنية
 
-- Status: InProgress؛ ExecutionStatus: InProgress؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
 
 - الاعتمادات السابقة: [P08-S09](#p08-s09) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: Checklist للأسرار وCookies وCSRF وRate Limits والرفع والصلاحيات.
@@ -880,6 +880,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p09-s02"></a>
 
 ### P09-S02 مراجعة قاعدة البيانات
+
+- Status: InProgress؛ ExecutionStatus: InProgress؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
 
 - الاعتمادات السابقة: [P09-S01](#p09-s01).
 - المخرج المطلوب: فهارس وقيود وMigrations من الصفر وBackup/restore محلي.

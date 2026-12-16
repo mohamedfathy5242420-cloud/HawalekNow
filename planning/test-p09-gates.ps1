@@ -54,4 +54,18 @@ Reject-P09 'inconsistent verification' 'planning/phase-09/steps/S01.md' { param(
     else { $text.Replace('VerificationStatus: Pending','VerificationStatus: Passed') }
 }
 Check-P09Fixture
+if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S01-ci.json')) {
+    $ciPath = 'planning/phase-09/evidence/S01-ci.json'
+    Reject-P09 'wrong source head' $ciPath { param($text) $record=$text|ConvertFrom-Json; $record.headSha=('a'*40); $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'failed CI' $ciPath { param($text) $record=$text|ConvertFrom-Json; $record.conclusion='failure'; $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'skipped CI step' $ciPath { param($text) $record=$text|ConvertFrom-Json; $record.jobs[0].steps[0].conclusion='skipped'; $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'no matching tests' $ciPath { param($text) $record=$text|ConvertFrom-Json; $record.testLines[0]='No test matches the given filter'; $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'missing assembly' $ciPath { param($text) $record=$text|ConvertFrom-Json; $record.testLines=@($record.testLines|Select-Object -First 2); $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'unavailable fresh audit' $ciPath { param($text) $record=$text|ConvertFrom-Json; $record.audit.freshForcedLockedRestore=$false; $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'uncovered abuse class' $ciPath { param($text) $record=$text|ConvertFrom-Json; $record.securityCoverage[0].passedCases=0; $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'duplicate class coverage' $ciPath { param($text) $record=$text|ConvertFrom-Json; $record.securityCoverage[0].testClass=$record.securityCoverage[1].testClass; $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'native summary does not match actual cases' $ciPath { param($text) $record=$text|ConvertFrom-Json; $record.testResults[0].passed=0; $record|ConvertTo-Json -Depth 50 }
+    Reject-P09 'skipped native tests' $ciPath { param($text) $record=$text|ConvertFrom-Json; $record.testResults[0].skipped=1; $record|ConvertTo-Json -Depth 50 }
+}
+Check-P09Fixture
 Write-Output "PASS: P09 execution baseline; $script:p09Rejections invalid authorization/approval/production/predecessor/audit/preservation/evidence claims rejected. No runtime or user approval inferred."
