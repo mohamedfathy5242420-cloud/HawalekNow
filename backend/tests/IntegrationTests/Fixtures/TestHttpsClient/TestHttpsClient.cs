@@ -22,7 +22,8 @@ public sealed class TestHttpsClient : IAsyncDisposable
     public Uri Address { get; }
 
     public TestHttpsClient(SqlDatabase database, TimeProvider? clock = null,
-        IReadOnlyDictionary<string, string?>? settings = null, bool ephemeralProtection = true)
+        IReadOnlyDictionary<string, string?>? settings = null, bool ephemeralProtection = true,
+        Action<IServiceCollection>? configure = null)
     {
         var now = DateTimeOffset.UtcNow;
         var rootRequest = new CertificateRequest("CN=HawalekNow isolated test CA", rootKey, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
@@ -51,7 +52,7 @@ public sealed class TestHttpsClient : IAsyncDisposable
             CryptographicOperations.ZeroMemory(pkcs12);
         }
 
-        Factory = new(database, clock, settings: settings, ephemeralProtection: ephemeralProtection);
+        Factory = new(database, clock, configure, settings, ephemeralProtection);
         Factory.UseKestrel(options => options.Listen(IPAddress.Loopback, 0, listener => listener.UseHttps(server)));
         var addresses = Factory.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses;
         Address = new(addresses.Single(address => address.StartsWith("https:", StringComparison.Ordinal)));

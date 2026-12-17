@@ -80,4 +80,24 @@ if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S02-ci.json')) {
     Reject-P09 'no matching recovery tests' $restorePath { param($text) $record=$text|ConvertFrom-Json; $record.testLines[1]='No test matches'; $record|ConvertTo-Json -Depth 50 }
 }
 Check-P09Fixture
+if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S03-ci.json')) {
+    $journeyPath = 'planning/phase-09/evidence/S03-ci.json'
+    Reject-P09 'mock substituted for actual Postman' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.kind='Mock collection shape'; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'journey from another source' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.sourceHead=('a'*40); $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'failed journey' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.status='Failed'; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'unvalidated HTTPS journey' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.tlsCertificateValidation=$false; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'missing real migrations' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.migrationCount=0; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'unowned journey cleanup' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.ownedContainersRemoved=$false; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'partial collection' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.postman.allRequestsExecuted=$false; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'polls counted as distinct requests' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.postman.distinctRequests=87; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'failed Postman assertion' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.postman.assertions.failed=1; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'skipped Postman assertion' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.postman.assertions.skipped=1; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'zero matching requests' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.postman.requests.executed=0; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'missing private merchant boundary' $journeyPath { param($text) $record=$text|ConvertFrom-Json; foreach($sample in $record.journey.postman.samples){if($sample.name -eq 'Merchant private report denied'){$sample.name='Unrelated request'}}; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'individual skipped assertion hidden by total' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.postman.samples[0].assertions[0].skipped=$true; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'individual script error hidden by total' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.postman.samples[0].executionErrors=1; $record|ConvertTo-Json -Depth 60 }
+    Reject-P09 'time boundaries not executed' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.timeBoundaryCoverage[0].passedCases=0; $record|ConvertTo-Json -Depth 60 }
+}
+Check-P09Fixture
 Write-Output "PASS: P09 execution baseline; $script:p09Rejections invalid authorization/approval/production/predecessor/audit/preservation/evidence claims rejected. No runtime or user approval inferred."
+exit 0

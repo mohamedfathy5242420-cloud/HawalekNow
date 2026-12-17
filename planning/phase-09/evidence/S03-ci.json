@@ -1,0 +1,3720 @@
+{
+  "id": 49795352901,
+  "headSha": "bc31ed9f16450f6075dcaeaf13a411fe0ef20cc3",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "attempt": 1,
+  "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49795352901",
+  "observedAt": "2026-12-16T12:35:54.0799882+00:00",
+  "jobs": [
+    {
+      "id": 153413241313,
+      "name": "Restore, build, tests and format",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49795352901/job/153413241313",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T12:21:30Z",
+          "completed_at": "2026-12-16T12:21:31Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T12:21:31Z",
+          "completed_at": "2026-12-16T12:21:33Z"
+        },
+        {
+          "name": "Read the pinned SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T12:21:33Z",
+          "completed_at": "2026-12-16T12:21:33Z"
+        },
+        {
+          "name": "Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T12:21:33Z",
+          "completed_at": "2026-12-16T12:21:41Z"
+        },
+        {
+          "name": "Verify the selected SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T12:21:41Z",
+          "completed_at": "2026-12-16T12:21:41Z"
+        },
+        {
+          "name": "Audit the locked direct and transitive dependency graph",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T12:21:41Z",
+          "completed_at": "2026-12-16T12:22:03Z"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T12:22:03Z",
+          "completed_at": "2026-12-16T12:22:34Z"
+        },
+        {
+          "name": "Build the pinned SQL Server Full Text image for search integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T12:22:34Z",
+          "completed_at": "2026-12-16T12:23:56Z"
+        },
+        {
+          "name": "Start isolated SQL Server for actual migrations and transaction tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T12:23:56Z",
+          "completed_at": "2026-12-16T12:24:04Z"
+        },
+        {
+          "name": "Start isolated local Mailpit for SMTP acceptance and lost-ACK tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-16T12:24:04Z",
+          "completed_at": "2026-12-16T12:24:06Z"
+        },
+        {
+          "name": "Test the current P09 step and every architecture rule",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-16T12:24:06Z",
+          "completed_at": "2026-12-16T12:29:40Z"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-16T12:29:40Z",
+          "completed_at": "2026-12-16T12:29:45Z"
+        },
+        {
+          "name": "Install and audit the pinned isolated Postman CLI without installation hooks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-16T12:29:45Z",
+          "completed_at": "2026-12-16T12:29:56Z"
+        },
+        {
+          "name": "Run actual P09 Postman journeys on new owned services and standalone HTTPS API",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-16T12:29:56Z",
+          "completed_at": "2026-12-16T12:34:03Z"
+        },
+        {
+          "name": "Verify existing P07 Postman contracts and CSRF script",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-16T12:34:03Z",
+          "completed_at": "2026-12-16T12:34:03Z"
+        },
+        {
+          "name": "Verify P08 Postman contracts and safe local scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-16T12:34:03Z",
+          "completed_at": "2026-12-16T12:34:03Z"
+        },
+        {
+          "name": "Verify format without modifying files",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-16T12:34:03Z",
+          "completed_at": "2026-12-16T12:34:58Z"
+        },
+        {
+          "name": "Remove only this run's SQL container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-16T12:34:58Z",
+          "completed_at": "2026-12-16T12:34:59Z"
+        },
+        {
+          "name": "Remove only this run's Mailpit container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-16T12:34:59Z",
+          "completed_at": "2026-12-16T12:34:59Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-16T12:34:59Z",
+          "completed_at": "2026-12-16T12:34:59Z"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-16T12:34:59Z",
+          "completed_at": "2026-12-16T12:34:59Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-16T12:34:59Z",
+          "completed_at": "2026-12-16T12:34:59Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-16T12:34:59Z",
+          "completed_at": "2026-12-16T12:35:00Z"
+        }
+      ]
+    }
+  ],
+  "testResults": [
+    {
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "passed": 55,
+      "skipped": 0,
+      "project": "Architecture",
+      "total": 55,
+      "failed": 0,
+      "rawSummary": "2026-12-16T12:24:49.3853500Z Test Run Successful.\n2026-12-16T12:24:49.3854014Z Total tests: 55\n2026-12-16T12:24:49.3854500Z      Passed: 55\n2026-12-16T12:24:49.3856275Z  Total time: 41.8259 Seconds"
+    },
+    {
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "passed": 106,
+      "skipped": 0,
+      "project": "Integration",
+      "total": 106,
+      "failed": 0,
+      "rawSummary": "2026-12-16T12:29:40.4972058Z Test Run Successful.\n2026-12-16T12:29:40.4974168Z Total tests: 106\n2026-12-16T12:29:40.4974681Z      Passed: 106\n2026-12-16T12:29:40.4975157Z  Total time: 5.5438 Minutes"
+    },
+    {
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "passed": 370,
+      "skipped": 0,
+      "project": "Unit",
+      "total": 370,
+      "failed": 0,
+      "rawSummary": "2026-12-16T12:24:12.6499935Z Test Run Successful.\n2026-12-16T12:24:12.6500354Z Total tests: 370\n2026-12-16T12:24:12.6501125Z      Passed: 370\n2026-12-16T12:24:12.6501609Z  Total time: 4.7906 Seconds"
+    }
+  ],
+  "audit": {
+    "freshForcedLockedRestore": true,
+    "sourceFailureRejected": true,
+    "projectsAudited": 7,
+    "directAndTransitive": true,
+    "low": 0,
+    "moderateHighCritical": 0
+  },
+  "securityCoverage": [
+    {
+      "passedCases": 0,
+      "testClass": "BrowserSecurityTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AuthorizationTests"
+    },
+    {
+      "passedCases": 17,
+      "testClass": "SessionTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AccountSecurityTests"
+    },
+    {
+      "passedCases": 8,
+      "testClass": "OtpOutboxTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "LocalFileStorageTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ProductImageStorageTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ProductImageHttpTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ProductAdministrationSecurityTests"
+    },
+    {
+      "passedCases": 9,
+      "testClass": "ProductReportTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "PickupPointReportTests"
+    },
+    {
+      "passedCases": 8,
+      "testClass": "ReportReviewTests"
+    },
+    {
+      "passedCases": 7,
+      "testClass": "ReportNotificationTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AnalyticsCaptureTests"
+    },
+    {
+      "passedCases": 4,
+      "testClass": "AnalyticsDeduplicationTests"
+    },
+    {
+      "passedCases": 6,
+      "testClass": "MerchantAnalyticsTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AdminOperationsTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OutboxRecoveryTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OutboxAtomicityTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AuditInterceptorTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ApiErrorTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ApiFoundationTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "PipelineTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OutboxTraceTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OutboxLoggingTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "LoggerIsolationTests"
+    }
+  ],
+  "recoveryDrillLines": [],
+  "recoveryPassedCases": 0,
+  "journey": {
+    "schema": 1,
+    "kind": "Actual Postman v2.1 run",
+    "status": "Passed",
+    "sourceHead": "bc31ed9f16450f6075dcaeaf13a411fe0ef20cc3",
+    "environment": "Linux Docker SQL/FTS + Mailpit, standalone Program/Kestrel HTTPS; generated test secrets",
+    "runtime": "10.0.16",
+    "personalTrial": "Deferred",
+    "teaching": "Deferred",
+    "migrationCount": 33,
+    "postman": {
+      "status": "Passed",
+      "runner": "Postman CLI 1.99.0",
+      "cliExitCode": 0,
+      "allRequestsExecuted": true,
+      "distinctRequests": 88,
+      "expectedRequests": 88,
+      "requests": {
+        "executed": 211,
+        "errors": 0
+      },
+      "assertions": {
+        "executed": 399,
+        "failed": 0,
+        "passed": 399,
+        "skipped": 0
+      },
+      "prerequestScripts": {
+        "executed": 163,
+        "errors": 0
+      },
+      "testScripts": {
+        "executed": 163,
+        "errors": 0
+      },
+      "failures": [],
+      "samples": [
+        {
+          "name": "Anonymous Admin operations denied",
+          "status": 401,
+          "durationMs": 82,
+          "assertions": [
+            {
+              "name": "Expected HTTP 401",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Invalid registration terms denied",
+          "status": 400,
+          "durationMs": 86,
+          "assertions": [
+            {
+              "name": "Expected HTTP 400",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Register merchant",
+          "status": 204,
+          "durationMs": 585,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Register other",
+          "status": 204,
+          "durationMs": 104,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Register customer",
+          "status": 204,
+          "durationMs": 97,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login unconfirmed merchant (1)",
+          "status": 204,
+          "durationMs": 291,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Unconfirmed merchant setup denied",
+          "status": 403,
+          "durationMs": 69,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Duplicate registration keeps generic contract",
+          "status": 204,
+          "durationMs": 96,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 11,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 5,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Exactly one matching SMTP message",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Read merchant test OTP",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Actual delivered OTP available",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Confirm merchant email",
+          "status": 204,
+          "durationMs": 57,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for other verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Exactly one matching SMTP message",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Read other test OTP",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Actual delivered OTP available",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Confirm other email",
+          "status": 204,
+          "durationMs": 20,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for customer verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Exactly one matching SMTP message",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Read customer test OTP",
+          "status": 200,
+          "durationMs": 5,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Actual delivered OTP available",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Confirm customer email",
+          "status": 204,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login admin (1)",
+          "status": 204,
+          "durationMs": 88,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Seeded activities visible",
+          "status": 200,
+          "durationMs": 43,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Explicit approved reference seed present",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create compatible category",
+          "status": 200,
+          "durationMs": 122,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create owned test governorate",
+          "status": 200,
+          "durationMs": 54,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create owned test city",
+          "status": 200,
+          "durationMs": 46,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create owned test area",
+          "status": 200,
+          "durationMs": 49,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login merchant (2)",
+          "status": 204,
+          "durationMs": 84,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Confirmed Pending merchant state",
+          "status": 200,
+          "durationMs": 38,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Pending and confirmed",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Merchant Admin operation denied",
+          "status": 403,
+          "durationMs": 7,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create Pending store privately",
+          "status": 200,
+          "durationMs": 88,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Pending store is not public",
+          "status": 404,
+          "durationMs": 50,
+          "assertions": [
+            {
+              "name": "Expected HTTP 404",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create Pending branch 1",
+          "status": 200,
+          "durationMs": 296,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create Pending branch 2",
+          "status": 200,
+          "durationMs": 20,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create Pending draft product",
+          "status": 200,
+          "durationMs": 134,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Pending publish denied",
+          "status": 403,
+          "durationMs": 93,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Save branch 1 price",
+          "status": 200,
+          "durationMs": 100,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Save branch 2 price",
+          "status": 200,
+          "durationMs": 24,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Upload product image",
+          "status": 200,
+          "durationMs": 152,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Pending product is not public",
+          "status": 404,
+          "durationMs": 42,
+          "assertions": [
+            {
+              "name": "Expected HTTP 404",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Remember pre-edit version",
+          "status": 200,
+          "durationMs": 45,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Edit draft with current version",
+          "status": 200,
+          "durationMs": 41,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Stale product write conflicts",
+          "status": 409,
+          "durationMs": 15,
+          "assertions": [
+            {
+              "name": "Expected HTTP 409",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login other (1)",
+          "status": 204,
+          "durationMs": 83,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Other merchant cannot read product",
+          "status": 404,
+          "durationMs": 12,
+          "assertions": [
+            {
+              "name": "Expected HTTP 404",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Other merchant cannot read Analytics",
+          "status": 404,
+          "durationMs": 34,
+          "assertions": [
+            {
+              "name": "Expected HTTP 404",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login admin (2)",
+          "status": 204,
+          "durationMs": 81,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Approve prepared merchant",
+          "status": 200,
+          "durationMs": 48,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Approved",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login approved merchant (3)",
+          "status": 204,
+          "durationMs": 81,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Refresh draft version after approval",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Publish eligible product",
+          "status": 200,
+          "durationMs": 36,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Published",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Public product has both branch prices",
+          "status": 200,
+          "durationMs": 59,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Two distinct approved prices",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Public product image bytes",
+          "status": 200,
+          "durationMs": 51,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "PNG public derivative",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 327,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 21,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 22,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 18,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 38,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 15,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 15,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 14,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 15,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 19,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Area search retains both branch identities and prices",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Precise location search distances",
+          "status": 200,
+          "durationMs": 185,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Precise scope and distances",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Invalid mixed search scope rejected",
+          "status": 400,
+          "durationMs": 9,
+          "assertions": [
+            {
+              "name": "Expected HTTP 400",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "GET alone does not create views",
+          "status": 200,
+          "durationMs": 64,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "No implicit GET metrics",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Logout before visitor journey",
+          "status": 204,
+          "durationMs": 55,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Visitor receipt from real HTTPS",
+          "status": 204,
+          "durationMs": 8,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Protected no-store visitor receipt",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Visitor product view",
+          "status": 204,
+          "durationMs": 89,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Visitor same event retry",
+          "status": 204,
+          "durationMs": 19,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login customer (1)",
+          "status": 204,
+          "durationMs": 81,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Confirmed customer session",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Confirmed customer only",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Missing CSRF logout denied",
+          "status": 400,
+          "durationMs": 6,
+          "assertions": [
+            {
+              "name": "Expected HTTP 400",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Rejected CSRF did not revoke session",
+          "status": 200,
+          "durationMs": 6,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Same event identifier after login has separate history",
+          "status": 204,
+          "durationMs": 42,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Registered same event retry",
+          "status": 204,
+          "durationMs": 18,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Invalid client save event rejected",
+          "status": 400,
+          "durationMs": 8,
+          "assertions": [
+            {
+              "name": "Expected HTTP 400",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Customer Admin operations denied",
+          "status": 403,
+          "durationMs": 5,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Customer merchant setup denied",
+          "status": 403,
+          "durationMs": 5,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Save product favorite",
+          "status": 204,
+          "durationMs": 44,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Repeat product favorite is idempotent",
+          "status": 204,
+          "durationMs": 11,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Save store favorite",
+          "status": 204,
+          "durationMs": 37,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Customer product favorite list",
+          "status": 200,
+          "durationMs": 40,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "One favorite despite retry",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create product report with private attachment",
+          "status": 200,
+          "durationMs": 92,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Private attachment accepted",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Repeated report creates an independent receipt",
+          "status": 200,
+          "durationMs": 20,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Existing report multiplicity contract retained",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Customer cannot fetch Admin attachment",
+          "status": 403,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Guessed public attachment route is absent",
+          "status": 404,
+          "durationMs": 7,
+          "assertions": [
+            {
+              "name": "Expected HTTP 404",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login admin (3)",
+          "status": 204,
+          "durationMs": 80,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Admin reads private report metadata",
+          "status": 200,
+          "durationMs": 33,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Review sees private note only here",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Admin downloads private PNG",
+          "status": 200,
+          "durationMs": 25,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "PNG and no-store",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Move report UnderReview",
+          "status": 200,
+          "durationMs": 44,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Stale report review conflicts",
+          "status": 409,
+          "durationMs": 11,
+          "assertions": [
+            {
+              "name": "Expected HTTP 409",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Resolve reviewed report and enqueue merchant notice",
+          "status": 200,
+          "durationMs": 50,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Repeat final decision conflicts",
+          "status": 409,
+          "durationMs": 9,
+          "assertions": [
+            {
+              "name": "Expected HTTP 409",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Admin aggregate operations only",
+          "status": 200,
+          "durationMs": 96,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Aggregate health without payloads",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Exactly one matching SMTP message",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Read private-safe report notification",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Report reference reached merchant; reporter privacy retained",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login merchant checks final counts (4)",
+          "status": 204,
+          "durationMs": 82,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Merchant aggregate counts prove history separation and favorite idempotency",
+          "status": 200,
+          "durationMs": 40,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Two separate views and one actual save per target",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Merchant product count page",
+          "status": 200,
+          "durationMs": 73,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Scoped product counters only",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Merchant private report denied",
+          "status": 403,
+          "durationMs": 6,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        }
+      ],
+      "durationMs": 175730
+    },
+    "tlsCertificateValidation": true,
+    "database": "new fixture-owned database",
+    "sqlImage": "hawaleknow/sql-fts:p06-tests",
+    "mailpitImage": "axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387",
+    "bootstrap": "33 migrations, explicit reference seed and Admin CLI; HTTP registration/OTP for business accounts",
+    "ownedContainersRemoved": true
+  },
+  "timeBoundaryCoverage": [
+    {
+      "passedCases": 4,
+      "testClass": "AnalyticsDeduplicationTests"
+    },
+    {
+      "passedCases": 17,
+      "testClass": "AccountLifecycleTests"
+    },
+    {
+      "passedCases": 3,
+      "testClass": "ProductTrashPersistenceTests"
+    },
+    {
+      "passedCases": 8,
+      "testClass": "OtpOutboxTests"
+    }
+  ],
+  "backendLogSha256": "DBC5094D7749B87BEC6A5568CBB502B8313D554F707C59DF700EE59B8495F577",
+  "testLines": [
+    "2026-12-16T12:24:49.3853500Z Test Run Successful.\n2026-12-16T12:24:49.3854014Z Total tests: 55\n2026-12-16T12:24:49.3854500Z      Passed: 55\n2026-12-16T12:24:49.3856275Z  Total time: 41.8259 Seconds",
+    "2026-12-16T12:29:40.4972058Z Test Run Successful.\n2026-12-16T12:29:40.4974168Z Total tests: 106\n2026-12-16T12:29:40.4974681Z      Passed: 106\n2026-12-16T12:29:40.4975157Z  Total time: 5.5438 Minutes",
+    "2026-12-16T12:24:12.6499935Z Test Run Successful.\n2026-12-16T12:24:12.6500354Z Total tests: 370\n2026-12-16T12:24:12.6501125Z      Passed: 370\n2026-12-16T12:24:12.6501609Z  Total time: 4.7906 Seconds"
+  ]
+}

@@ -891,7 +891,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S03 اختبارات الرحلات الكاملة
 
-- Status: InProgress؛ ExecutionStatus: InProgress؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
 
 - الاعتمادات السابقة: [P09-S02](#p09-s02).
 - المخرج المطلوب: Postman Collection لحسابات وتاجر ومنتج وبحث وبلاغ.
@@ -900,6 +900,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p09-s04"></a>
 
 ### P09-S04 اختبارات الأداء الأساسية
+
+- Status: InProgress؛ ExecutionStatus: InProgress؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
 
 - الاعتمادات السابقة: [P09-S03](#p09-s03).
 - المخرج المطلوب: Baselines للبحث والقوائم وAnalytics والJobs.

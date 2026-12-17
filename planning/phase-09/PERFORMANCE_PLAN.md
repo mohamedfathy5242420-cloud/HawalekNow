@@ -1,8 +1,9 @@
 # P09 S04 — خطة القياس قبل التنفيذ
 
-ExecutionStatus: NotStarted
+ExecutionStatus: InProgress
 Authorization: D035
 Prerequisite: P09-S03 Verified
+InitialThresholdsHead: f873b041281b0a224a3eab1f5391701103b70b43
 
 هذه خطة وحدود معلنة قبل القياس، ضمن تجهيز خطة المرحلة. لا يبدأ تنفيذ S04 أو ملف خطوتها قبل بوابة S03. لا نتائج أداء في هذا الملف، ولا SLA إنتاجية مستنتجة من CI.
 
@@ -20,6 +21,7 @@ Linux CI على runner جديدة، SDK10.0.405 وRuntime10.0.16 وSQL/FTS ال�
 | قوائم الإدارة/منتجات التاجر |5warmup ثم40عينة لكل workload ولكل مستوى |1 ثم4 |نفس حدودHTTP أعلاه؛ صفحات bounded وصلاحيات صحيحة |
 | Analytics للمتجر وصفحة المنتجات |5warmup ثم40عينة لكل workload ولكل مستوى |1 ثم4 |نفس حدودHTTP؛ أعداد وملكية صحيحة دون معرفات زوار |
 | Outbox/Jobs فعلية |دفعةwarmup مستقلة، ثم25نية إشعار صالحة مشفرة إلىMailpit |عامل واحد، كما الإنتاج |كل25تصل SMTP وتصبحSent، دونFailed/Processing متبقية للدفعة؛ مدة≤25s ومعدل≥1message/s |
+| Search reconciliation job |تشغيلwarmup ثم5عينات فعلية علىنفسdataset |عامل واحد |كلJob تصبحSucceeded وتبقىprojection صحيحة؛ p95≤5000ms وأقصى≤10000ms ومعدل≥0.2job/s وصفرأخطاء |
 
 الحدود smoke لقبول تقوية Backend منخفضة الحمل على عتاد CI، وليست سعة تجارية أووعدًا للمستخدم النهائي. حدp95 ثانيتين يسمح بتفاوتrunner ويكشف التراجع الكبير؛ حد5ثوانٍ يكشف توقفًا منفردًا؛ الحد الأدنى للمعدل يمنع وصف سلسلة بطيئة كنجاح. دفعة25هي حدOutbox الفعلي القائم، وحد25ثانية يختبر تقدمها الطبيعي معSMTP محلية؛ لا يغير90ثانية للمعالج أوlease أوretry الإنتاجية.
 
@@ -28,3 +30,7 @@ Linux CI على runner جديدة، SDK10.0.405 وRuntime10.0.16 وSQL/FTS ال�
 تلتقط خطط SQL الفعلية أوcached execution plans المرتبطة بالطلبات المقاسة للبحث والقوائم وAnalytics، معSQL/query hash وأسماء الفهارس/عملياتscan وأعداد الصفوف/القراءات حيث تتاح؛ لا يكفي سرد أسماء فهارس منschema. يكشف التقرير ما إذا كانت الخطة estimated أوcached/actual، ولا يدعيactual row counts دونقياسها. يراجع سبب أيscan بحسب حجم البيانات وانتقائيتها قبل اعتباره عيبًا.
 
 أي فشل يحفظ معالرأس والبيئة والبيانات والحد الأصلي. لا ترفع الحدود أوتستبعد عينة لإخفاءه. يصلح الاختناق المثبت داخل النطاق معاختبار سلوك مناسب، ثم يعاد الجزء المتأثر بنفس البيانات وشروط القياس. عدم توفر البيئة يسجلUnavailable، ولايحول إلىPassed. قاعدةالتطبيق الأصلية والخدمات الموجودة لا تُستخدم أوتُنظف.
+
+بعدنجاحS03 فُتحتS04، ولميبدأالقياس بعد. حدودHTTP ودفعةOutbox أعلاه لمتتغيرعنf873b04؛ أضيفقبلأولقياس بندSearch reconciliation ليغطيJob البحث إلىجانبالبريد. حد5ثوانٍ للـrebuild الصغير وحد10ثوانٍ لمنعالتوقف smoke على300منتج، ويشملدليلالـJob الانتظاروالتنفيذ كمايقاس فعليًا.
+
+يعزلbenchmark عنجدولةمجموعاتxUnit الأخرى فقط للحصولعلىقياسقابلللتفسير؛ تبقىسباقاتTask.WhenAll واختباراتالتزامنالأصلية وتوازي1/4 داخلbenchmark فعالة. لايُغيرحدالتوازيالعام أوtimeout إنتاجية. إنفُعلتLAST_QUERY_PLAN_STATS فذلكداخلقاعدةالfixture الجديدةفقط وقبلwarmup؛ المصدر[Microsoft](https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-exec-query-plan-stats-transact-sql?view=sql-server-ver17). يوسمدليلlast-known actual أوcached/estimated بحسبالمخرجات، وتحذفقيمparameters منXML قبلحفظهاحتىلوكانتsynthetic؛ تبقىالعملياتوالفهارسوالأعدادالمقاسةفقط.

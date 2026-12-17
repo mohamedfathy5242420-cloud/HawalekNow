@@ -1,7 +1,7 @@
 # P09 S03 — الرحلات الفعلية
 
-Status: InProgress
-VerificationStatus: Pending
+Status: InReview
+VerificationStatus: Passed
 UserApproval: Pending
 ReviewStatus: Pending
 V4: Pending
@@ -58,3 +58,5 @@ Program، باعتبارهcomposition root، يستخدم الآن تسجيلا�
 ## نتائج التشغيل
 
 Pending للرأس المصحح الذي سيحمل التنفيذ. المحاولة الأولىFailed ولم تبدأCollection؛513اختبارًا نجحت منفصلة، والخطوات اللاحقة للفشل لمتنفذ. نجاح S02 الكامل على505407b موثق أيضًا في[baseline CI](evidence/S02-baseline-ci.json):1080اختبارًا دون فشل أوتخطٍ، معDocker؛ هذه نتيجة S02 وليست إثبات S03.
+
+نجحت [CI49795352901](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49795352901) علىbc31ed9f16450f6075dcaeaf13a411fe0ef20cc3:531اختبارًا، وكل88طلبًا مستقلًا، و399assertion ناجحة بلافشل أوتخطٍ، و211طلبشبكةيتضمنCSRF/polling. [الدليلالفعلي](evidence/S03-ci.json) يشملTLS و33migration وCLI وحاوياتمملوكةنُظفت، و32حالةSQL/TimeProvider منالمجموعاتالأربع. التجربةالشخصيةوالشرحDeferred؛ لااعتمادإنتاج.
