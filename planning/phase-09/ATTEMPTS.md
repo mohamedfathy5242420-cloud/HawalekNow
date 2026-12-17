@@ -56,3 +56,29 @@ CI49795352901 علىbc31ed9 نجحت بـ531اختبارًا و88طلبPostman �
 أولBuild لهارنيسS04 فشلت محليًا بـ2compiler errors و1warning: تعارضاسمProductAvailability معnamespace fixture، وأولويةswitch expression، وxUnit2031 لـAssert.Single. صححتالتسميةالمؤهلة والأقواس وoverload الخاصبالفلترة؛ لاحدأداء أوassertion أوtimeout إنتاجيةتغير. القياسالفعليةلميبدأفيتلكالمحاولة.
 
 بوابةP09 نفسها نجحت في55حالةرفض، لكنwrapper محلي قرأLASTEXITCODE=1 المتبقي منGit فيحالةرفضمتعمدة فظنهفشلالفاحص. أضيفexit0 بعدنجاحكلassertions مثلverify-git-workflow؛ إعادةالتشغيلأثبتت55رفضًا وexit0، دونتخفيفشرط.
+
+## S05 — المحاولة الأولى: منافذ الشبكة الداخلية
+
+[CI50020065654](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50020065654)
+على `ec7077b13e8a46efec4973b2a624bc657cb89dac` فشلت إجمالًا.
+نجحت 445 حالة اختبار (370 Unit، و55 Architecture، و20 Integration)، والرحلة
+المستقلة نفذت 88 طلبًا مميزًا و356 assertion دون فشل أو تخطٍ. نجحت Clone مستقلة
+مطابقة للرأس وبلا مدخلات محلية، وrestore/audit للمشاريع السبعة، وRelease build،
+وnpm دون hooks، وبناء صورتي SQL/FTS وAPI دون cache. فشل تجهيز موارد Docker
+بـKeyError قبل migrations والرحلة داخل الصورة. Format والخطوات التالية Skipped؛
+لا تسجل Passed. نجح تنظيف الموارد والصور والـClone المملوكة.
+[الدليل الأصلي والملخصات الجزئية](evidence/S05-ci-attempt1.json) منفصلة عن أي نجاح لاحق.
+
+Docker الفعلية كانت 28.0.4. [مصدر المحرك لنفس النسخة](https://github.com/moby/moby/blob/v28.0.4/libnetwork/endpoint.go#L658)
+يتجاوز إعداد external connectivity لشبكة internal؛ قراءة المنافذ المنشورة التي
+افترضها الـharness لا تصلح لهذا التكوين. التصحيح يحتفظ بالشبكة internal وبقيد
+SMTP على loopback: ثلاث وصلات TCP مؤقتة تربط 127.0.0.1 فقط بعناوين حاويات
+متحقق من ملكيتها ووقوعها داخل الشبكة الجديدة. لا Docker host ports منشورة، ولا
+تغيير في API أو شروط HTTPS أو CSRF أو الاستمرار أو timeouts المطلوبة. توثق
+[Docker إمكانية وصول المضيف لعناوين bridge الداخلية](https://docs.docker.com/engine/network/port-publishing/#gateway-modes).
+
+فحص النقل المحلي للأداة حافظ على أربعة payloads ثنائية متزامنة كما هي. فحص
+إغلاق أولي افترض ConnectionRefusedError خلال ثانية، لكن Windows أعاد TimeoutError؛
+لا يسجل ذلك الفحص ناجحًا. التحقق المصحح يفحص غياب TCP listener من نظام التشغيل
+بعد إغلاق الموارد، مع بقاء مهلة الاختبار وكل تأكيدات النقل وسلوك التطبيق.
+هذا فحص أداة محلي، وليس إثبات Docker أو رحلة API.

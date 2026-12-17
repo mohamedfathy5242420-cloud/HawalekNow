@@ -118,5 +118,37 @@ if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S04-ci.json')) {
     Reject-P09 'schema inventory replaced measured queries' $performancePath { param($text) $record=$text|ConvertFrom-Json; foreach($plan in $record.performancePlans){$plan.sql='SELECT name FROM sys.indexes'}; $record|ConvertTo-Json -Depth 70 }
 }
 Check-P09Fixture
+if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S05-ci.json')) {
+    $cleanPath = 'planning/phase-09/evidence/S05-ci.json'
+    Reject-P09 'workspace substituted for clean clone' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.kind='Workspace image smoke'; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'different clone revision' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.clone.headSha=('a'*40); $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'shared git object store' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.clone.independentGitObjects=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'local inputs in clean clone' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.clone.localInputsBeforeBootstrap=1; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'copied bin or obj' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.freshBootstrap.copiedBinObjOrNodeModules=$true; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'stale clean-room restore' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.freshBootstrap.forcedLockedRestore=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'clean-room audit finding' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.freshBootstrap.directAndTransitiveFindings=1; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'npm installation hooks enabled' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.freshBootstrap.npmInstallHooks=$true; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'reused application image' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.images[0].noCache=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'image from different source' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.images[0].sourceHead=('a'*40); $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'missing fresh image' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.images=@($record.cleanRoom.images|Select-Object -First 1); $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'failed Docker clean bootstrap' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.status='Failed'; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'original application resources reused' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.resources.existingApplicationResourcesUsed=$true; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'non-loopback SMTP weakening' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.developmentSmtp.loopbackHost='mail'; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'partial Docker journey' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.postman.allRequestsExecuted=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'Docker journey assertion skipped' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.postman.assertions.skipped=1; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'root Docker runtime' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.runtime.uid=0; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'writable application root' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.runtime.readOnlyRootfs=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'old actual Docker runtime' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.runtime.aspNetCore='10.0.8'; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'private files permission drift' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.runtime.privateFiles600=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'persistence recreated by reseeding' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.persistence.reseeded=$true; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'persistence recreated by fresh login' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.persistence.reloggedIn=$true; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'protected CSRF state lost' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.persistence.oldProtectedCsrfReachedBusinessConflict=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'private attachment changed after recreation' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.persistence.attachmentSha256Unchanged=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'unverified owned resource cleanup' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.ownedResourcesRemoved=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'host relay exposed beyond loopback' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.resources.hostAccessLoopbackOnly=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'owned relays left running' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.ownedRelaysStopped=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'production email falsely certified' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.productionConfigurationProbe.productionMailTested=$true; $record|ConvertTo-Json -Depth 80 }
+}
+Check-P09Fixture
 Write-Output "PASS: P09 execution baseline; $script:p09Rejections invalid authorization/approval/production/predecessor/audit/preservation/evidence claims rejected. No runtime or user approval inferred."
 exit 0

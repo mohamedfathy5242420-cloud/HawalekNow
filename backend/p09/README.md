@@ -43,8 +43,10 @@ HEAD. It rejects existing bin, obj, node_modules and local configuration inputs.
    files, the Data Protection key ring and certificate.
 6. Run all 88 Postman journey items over certificate-validated HTTPS. Mailpit and
    API share the owned Mailpit network namespace so Development SMTP still uses
-   **127.0.0.1:1025**. The HTTPS port is published on that namespace's owner.
-   SQL, HTTPS and Mailpit HTTP host ports are bound to host loopback only.
+   **127.0.0.1:1025**. Three temporary TCP relays bind host loopback only and
+   forward opaque SQL, HTTPS and Mailpit HTTP traffic to container IPs verified
+   against the exact owned network. Docker host ports are not published. The
+   runtime network remains internal, without an external default route.
 7. Inspect actual runtimes, UID, read-only rejection and private directory/file
    permissions. Restart SQL and recreate the API on the same owned volumes.
    Reuse the saved sessions, file hash and protected CSRF token without login or
@@ -53,7 +55,7 @@ HEAD. It rejects existing bin, obj, node_modules and local configuration inputs.
 8. Probe isolated Production configuration: health/session work, while Scalar
    and OpenAPI are absent. This does not test production email or deploy a
    production service.
-9. Remove only resources with the exact owner label, then only the marked clone
+9. Stop only the three owned relays. Remove resources with the exact owner label, then only the marked clone
    directory and unique image tags. There is no prune or broad volume deletion.
 
 The public JSON and `P09_CLEAN_ROOM_PROOF` contain counts and safe metadata only.
@@ -65,7 +67,10 @@ the exact owner label and temporary marker before manually removing any leftover
 resource; never use a global cleanup command.
 
 Docker's [container network documentation](https://docs.docker.com/engine/network/#container-networks)
-explains namespace sharing and why `--publish` belongs to the Mailpit owner.
+explains namespace sharing. Docker 28.0.4 skips external port programming for
+internal networks ([engine source](https://github.com/moby/moby/blob/v28.0.4/libnetwork/endpoint.go#L658));
+the [host can access their bridge addresses](https://docs.docker.com/engine/network/port-publishing/#gateway-modes).
+The relays retain internal network isolation and loopback-only host access.
 The application Development SMTP loopback restriction is unchanged.
 
 ## Standalone HTTPS journey
@@ -78,7 +83,7 @@ python3 backend/p09/run-isolated.py --output /tmp/p09-journey-result.json
 
 This uses its own new SQL/FTS and Mailpit containers and starts the built API as a
 separate Kestrel process. It complements the Docker clean-room drill. See the
-[journey review](../../planning/phase-09/JOURNEY_REVIEW.md) and the importable
+[journey review](../../planning/phase-09/E2E_JOURNEYS.md) and the importable
 [collection](../postman/HawalekNow.P09.postman_collection.json). The tracked
 [environment template](../postman/HawalekNow.P09.Local.postman_environment.json) has
 blank values; secrets belong only in a private runtime copy. Official Postman

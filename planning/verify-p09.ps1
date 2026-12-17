@@ -173,6 +173,59 @@ for ($index = 1; $index -le 7; $index++) {
             Require-P09 ($sql -match 'CONTAINSTABLE' -and $sql.Contains('[analytics].[Events]') -and
                 $sql.Contains('[catalog].[Products]') -and $sql.Contains('[merchants].[Stores]')) 'S04 cannot replace measured query plans with a schema/index inventory.'
         }
+        if ($index -eq 5) {
+            $clean = $proof.cleanRoom
+            Require-P09 ($clean.kind -eq 'Actual fresh-clone Docker clean-room' -and $clean.status -eq 'Passed' -and
+                $clean.sourceHead -eq $head -and $clean.clone.headSha -eq $head -and $clean.clone.independentGitObjects -and
+                $clean.clone.localInputsBeforeBootstrap -eq 0 -and $clean.ownedCloneRemoved -and $clean.ownedImagesRemoved -and
+                $clean.personalTrial -eq 'Deferred' -and $clean.teaching -eq 'Deferred') 'S05 requires a real independent same-head clone with no copied outputs and exact owned cleanup.'
+            $fresh = $clean.freshBootstrap
+            Require-P09 ($fresh.sdk -eq '10.0.405' -and $fresh.runtime -eq '10.0.16' -and $fresh.forcedLockedRestore -and
+                $fresh.auditedProjects -eq 7 -and $fresh.directAndTransitiveFindings -eq 0 -and $fresh.releaseBuild -and
+                -not $fresh.npmInstallHooks -and -not $fresh.copiedBinObjOrNodeModules) 'S05 cannot substitute a workspace build, stale audit or installation hooks for documented clean bootstrap.'
+            Require-P09 ($clean.images.Count -eq 2) 'S05 needs fresh API and SQL/FTS image builds.'
+            foreach ($role in @('API','SQL/FTS')) {
+                $image = @($clean.images | Where-Object role -eq $role)
+                Require-P09 ($image.Count -eq 1 -and $image[0].id -match '^sha256:[a-f0-9]{64}$' -and
+                    $image[0].sourceHead -eq $head -and $image[0].noCache) "S05 lacks its fresh source-labelled image: $role"
+            }
+            $bootstrap = $clean.bootstrap
+            Require-P09 ($bootstrap.kind -eq 'Actual Docker HTTPS journey and persistence' -and $bootstrap.status -eq 'Passed' -and
+                $bootstrap.sourceHead -eq $head -and $bootstrap.migrationCount -eq 33 -and $bootstrap.tlsCertificateValidation -and
+                $bootstrap.ownedResourcesRemoved -and $bootstrap.ownedRelaysStopped -and $bootstrap.dockerVersion.Length -gt 0 -and
+                $bootstrap.personalTrial -eq 'Deferred' -and $bootstrap.teaching -eq 'Deferred') 'S05 needs actual cloned Docker HTTPS/migrations/runtime evidence and owned cleanup.'
+            $resources = $bootstrap.resources
+            Require-P09 ($resources.newOwnedNetwork -and $resources.internalNetwork -and $resources.newOwnedVolumes -eq 2 -and
+                -not $resources.existingApplicationResourcesUsed -and $resources.generatedTestSecrets -and
+                $resources.hostAccessLoopbackOnly -and $resources.dockerPublishedHostPorts -eq 0 -and $resources.ownedTcpRelays -eq 3 -and
+                $bootstrap.developmentSmtp.loopbackHost -eq '127.0.0.1' -and
+                $bootstrap.developmentSmtp.sharedOwnedMailpitNetworkNamespace) 'S05 must use only new isolated owned resources while preserving Development SMTP loopback.'
+            $postman = $bootstrap.postman
+            Require-P09 ($postman.status -eq 'Passed' -and $postman.runner -eq 'Postman CLI 1.99.0' -and $postman.cliExitCode -eq 0 -and
+                $postman.allRequestsExecuted -and $postman.distinctRequests -eq 88 -and $postman.expectedRequests -eq 88 -and
+                $postman.requests.executed -ge 88 -and $postman.requests.errors -eq 0 -and
+                $postman.assertions.executed -gt 150 -and $postman.assertions.passed -eq $postman.assertions.executed -and
+                $postman.assertions.failed -eq 0 -and $postman.assertions.skipped -eq 0 -and
+                $postman.prerequestScripts.errors -eq 0 -and $postman.testScripts.errors -eq 0 -and $postman.failures.Count -eq 0 -and
+                @($postman.samples.name | Sort-Object -Unique).Count -eq 88) 'S05 must rerun every actual journey on the fresh Docker API, with no failures or skips.'
+            foreach ($sample in $postman.samples) {
+                Require-P09 ($sample.status -gt 0 -and $sample.executionErrors -eq 0 -and $sample.assertions.Count -gt 0 -and
+                    @($sample.assertions | Where-Object { -not $_.passed -or $_.skipped }).Count -eq 0) 'S05 Docker journey sample failed or skipped.'
+            }
+            $runtime = $bootstrap.runtime
+            Require-P09 ($runtime.uid -eq 1654 -and $runtime.nonRoot -and $runtime.readOnlyRootfs -and $runtime.rootWriteRejected -and
+                $runtime.netCore -eq '10.0.16' -and $runtime.aspNetCore -eq '10.0.16' -and $runtime.privateDirectories700 -and
+                $runtime.privateFiles600 -and $runtime.dataFileCount -gt 1) 'S05 must inspect actual patched runtimes, non-root/read-only and private storage permissions.'
+            $persistence = $bootstrap.persistence
+            Require-P09 ($persistence.sqlRestarted -and $persistence.apiRecreated -and $persistence.sameOwnedVolumes -and
+                -not $persistence.reseeded -and -not $persistence.reloggedIn -and $persistence.merchantSessionStatus -eq 200 -and
+                $persistence.adminPrivatePngStatus -eq 200 -and $persistence.attachmentSha256Unchanged -and
+                $persistence.oldProtectedCsrfReachedBusinessConflict) 'S05 must prove persisted SQL, old sessions, private files and protected CSRF after actual recreation.'
+            $configuration = $bootstrap.productionConfigurationProbe
+            Require-P09 ($bootstrap.developmentDocs.scalar -eq 200 -and $bootstrap.developmentDocs.openapi -eq 200 -and
+                $configuration.health -eq 200 -and $configuration.session -eq 200 -and $configuration.scalar -eq 404 -and
+                $configuration.openapi -eq 404 -and -not $configuration.deployment -and -not $configuration.productionMailTested) 'S05 documentation configuration probes must be actual and cannot imply a production deployment or production email verification.'
+        }
     }
 }
 $active = Get-Content (Join-Path $Root ('planning/phase-09/steps/S{0:d2}.md' -f $number)) -Raw

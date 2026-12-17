@@ -72,17 +72,27 @@ def main():
                           '--no-restore', '--format', 'json', '--output-version', '1'], capture=True)
         audit_file.write_text(report)
         command(['pwsh', './backend/verify-nuget-audit.ps1', '-ReportPath', str(audit_file)])
+        audited = json.loads(report)
+        findings = sum(len(package.get('vulnerabilities', []))
+                       for project in audited['projects']
+                       for framework in project.get('frameworks', [])
+                       for package in framework.get('topLevelPackages', []) + framework.get('transitivePackages', []))
+        if findings:
+            raise RuntimeError('Clean-room evidence requires zero direct and transitive findings, including Low.')
         command(['dotnet', 'build', 'backend/HawalekNow.slnx', '--configuration', 'Release', '--no-restore', '--disable-build-servers', '-m:1'])
         command(['npm', 'ci', '--prefix', 'backend/p09', '--ignore-scripts', '--no-fund'])
         command(['npm', 'audit', '--prefix', 'backend/p09', '--audit-level=low'])
         command(['node', 'backend/p09/build-collection.cjs', '--check'])
         proof['freshBootstrap'] = {'sdk': '10.0.405', 'runtime': '10.0.16', 'forcedLockedRestore': True,
-                                   'auditedProjects': 7, 'directAndTransitiveFindings': 0,
+                                   'auditedProjects': len(audited['projects']), 'directAndTransitiveFindings': findings,
                                    'releaseBuild': True, 'npmInstallHooks': False, 'copiedBinObjOrNodeModules': False}
         stage = 'fresh pinned Docker image builds'
         sql_image = 'hawaleknow/p09-sql:' + owner
         api_image = 'hawaleknow/p09-api:' + owner
         for name, context, dockerfile in [(sql_image, 'docker/sql', None), (api_image, '.', 'backend/Dockerfile')]:
+            existing = subprocess.run(['docker', 'image', 'inspect', name], stdout=log_file, stderr=log_file)
+            if existing.returncode == 0:
+                raise RuntimeError('Refusing to overwrite an existing image tag.')
             images.append(name)
             argv = ['docker', 'build', '--no-cache', '--platform', 'linux/amd64', '--tag', name,
                     '--label', 'io.hawaleknow.clean-room-owner=' + owner, '--label', 'io.hawaleknow.source-head=' + head]

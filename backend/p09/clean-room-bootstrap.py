@@ -3,6 +3,7 @@
 import argparse
 import base64
 import hashlib
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -16,6 +17,7 @@ import urllib.error
 import urllib.request
 import uuid
 import zlib
+from loopback_relays import start_relays
 
 ROOT = Path(__file__).resolve().parents[2]
 MAIL_IMAGE = 'axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387'
@@ -37,6 +39,7 @@ def main():
         raise RuntimeError('Preserve earlier bootstrap attempts.')
     log = (root / 'private-runtime.log').open('w')
     resources = {'container': [], 'volume': [], 'network': []}
+    close_relays = None
     stage = 'owned resource setup'
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     proof = {'schema': 1, 'kind': 'Actual Docker HTTPS journey and persistence', 'sourceHead': head, 'status': 'Failed',
@@ -74,8 +77,12 @@ def main():
         new_resource('container', name)
         return command(['docker', 'run', '--name', name, '--label', LABEL + '=' + owner, *options, image, *(tail or [])], capture=True)
 
-    def host_port(name, internal):
-        return require_owned('container', name)['NetworkSettings']['Ports'][str(internal) + '/tcp'][0]['HostPort']
+    def owned_ip(name, network):
+        subnet = require_owned('network', network)['IPAM']['Config'][0]['Subnet']
+        address = require_owned('container', name)['NetworkSettings']['Networks'][network]['IPAddress']
+        if ipaddress.ip_address(address) not in ipaddress.ip_network(subnet):
+            raise RuntimeError('Container relay target is outside the exact owned network.')
+        return address
 
     def wait(check, budget, label):
         deadline = time.monotonic() + budget
@@ -118,12 +125,10 @@ def main():
         mail = owner + '-mail'
         api = owner + '-api'
         run_container(sql, args.sql_image, ['--detach', '--network', network, '--network-alias', 'sql',
-                                          '--env-file', str(sql_config), '--mount', 'type=volume,src=' + sql_volume + ',dst=/var/opt/mssql',
-                                          '--publish', '127.0.0.1::1433'])
+                                          '--env-file', str(sql_config), '--mount', 'type=volume,src=' + sql_volume + ',dst=/var/opt/mssql'])
         run_container(mail, MAIL_IMAGE, ['--detach', '--network', network, '--network-alias', 'mail',
                                         '--env', 'MP_DISABLE_VERSION_CHECK=true', '--env', 'MP_BLOCK_REMOTE_CSS_AND_FONTS=true',
-                                        '--env', 'MP_SMTP_DISABLE_RDNS=true', '--publish', '127.0.0.1::8025',
-                                        '--publish', '127.0.0.1::8443'])
+                                        '--env', 'MP_SMTP_DISABLE_RDNS=true'])
         sql_env = {**os.environ, 'SQLCMDPASSWORD': password}
 
         def sql_ready():
@@ -132,12 +137,19 @@ def main():
                                   env=sql_env, stdout=log, stderr=log).returncode == 0
 
         wait(sql_ready, 120, 'new SQL')
-        mail_url = 'http://127.0.0.1:' + host_port(mail, 8025)
+        stage = 'owned loopback TCP relays into internal network'
+        if any(require_owned('container', name)['HostConfig'].get('PortBindings') for name in [sql, mail]):
+            raise RuntimeError('Internal services must not publish Docker host ports.')
+        relay_ports, close_relays = start_relays({'sql': (owned_ip(sql, network), 1433),
+                                                'mail': (owned_ip(mail, network), 8025),
+                                                'https': (owned_ip(mail, network), 8443)})
+        proof['resources'].update({'hostAccessLoopbackOnly': True, 'dockerPublishedHostPorts': 0, 'ownedTcpRelays': 3})
+        mail_url = 'http://127.0.0.1:' + relay_ports['mail']
         wait(lambda: urllib.request.urlopen(mail_url + '/readyz', timeout=2).status == 200, 30, 'new Mailpit')
         stage = 'fresh-clone migrations'
         database = 'HN_P09_Clean_' + uuid.uuid4().hex
         host_env = os.environ.copy()
-        host_env['ConnectionStrings__Application'] = f'Server=127.0.0.1,{host_port(sql,1433)};Database={database};User ID=sa;Password={password};Encrypt=True;TrustServerCertificate=True'
+        host_env['ConnectionStrings__Application'] = f'Server=127.0.0.1,{relay_ports["sql"]};Database={database};User ID=sa;Password={password};Encrypt=True;TrustServerCertificate=True'
         command(['dotnet', 'tool', 'restore'], env=host_env)
         command(['dotnet', 'tool', 'run', 'dotnet-ef', 'database', 'update', '--project', 'backend/src/HawalekNow.Infrastructure',
                  '--configuration', 'Release', '--no-build'], env=host_env)
@@ -181,16 +193,11 @@ def main():
                  '--entrypoint', 'sh', '--mount', 'type=volume,src=' + api_volume + ',dst=/data', args.api_image, '-c',
                  'umask 077; mkdir -p /data/keys /data/files; cat > /data/server.pfx; chown -R 1654:1654 /data; chmod 700 /data /data/keys /data/files; chmod 600 /data/server.pfx'],
                 input_bytes=pfx.read_bytes())
-        api_port = host_port(mail, 8443)
-        for container in [sql, mail]:
-            ports = require_owned('container', container)['NetworkSettings']['Ports']
-            if any(binding['HostIp'] != '127.0.0.1' for bindings in ports.values() if bindings for binding in bindings):
-                raise RuntimeError('Test service host ports must remain loopback-only.')
-        proof['resources']['publishedHostPortsLoopbackOnly'] = True
+        api_port = relay_ports['https']
 
         def start_api():
             # Development SMTP deliberately accepts loopback only. Share the owned
-            # Mailpit network namespace; publish HTTPS on that namespace's owner.
+            # Mailpit network namespace; the owned host relay carries opaque TLS.
             require_owned('container', mail)
             run_container(api, args.api_image, ['--detach', '--network', 'container:' + mail, '--read-only',
                                                '--tmpfs', '/tmp:rw,noexec,nosuid,size=64m',
@@ -243,12 +250,15 @@ def main():
         metadata = require_owned('container', api)
         actual_uid = command(['docker', 'exec', api, 'id', '-u'], capture=True)
         runtimes = command(['docker', 'exec', api, 'dotnet', '--list-runtimes'], capture=True)
+        proof['runtimeObserved'] = {'uid': actual_uid, 'readOnlyRootfs': metadata['HostConfig']['ReadonlyRootfs'],
+                                    'frameworkVersions': re.findall(r'^(Microsoft\.[A-Za-z.]+) ([0-9.]+) ', runtimes, re.M)}
         if actual_uid != '1654' or not metadata['HostConfig']['ReadonlyRootfs'] or not all(re.search(r'^' + name + r' 10\.0\.16 ', runtimes, re.M) for name in ['Microsoft.NETCore.App', 'Microsoft.AspNetCore.App']):
             raise RuntimeError('Runtime/user/read-only contract failed.')
         write_probe = subprocess.run(['docker', 'exec', api, 'sh', '-c', 'touch /app/p09-readonly-probe'], stdout=log, stderr=log)
         if write_probe.returncode == 0:
             raise RuntimeError('Read-only root write unexpectedly succeeded.')
         modes = command(['docker', 'exec', api, 'sh', '-c', 'find /data/keys /data/files -type d -printf "%U:directory:%m\n"; find /data/keys /data/files -type f -printf "%U:file:%m\n"'], capture=True).splitlines()
+        proof['privatePermissionsObserved'] = {'uniqueModes': sorted(set(modes)), 'entryCount': len(modes)}
         if not modes or not any(':file:' in mode for mode in modes) or any(mode not in ['1654:directory:700', '1654:file:600'] for mode in modes):
             raise RuntimeError('Private storage/key-ring permission contract failed.')
         proof['runtime'] = {'uid': 1654, 'nonRoot': True, 'readOnlyRootfs': True, 'rootWriteRejected': True,
@@ -266,6 +276,9 @@ def main():
         attachment_status, attachment = request('/api/v1/admin/reports/' + state['reportId'] + '/attachment', state['adminCookie'])
         review_status, _ = request('/api/v1/admin/reports/' + state['reportId'] + '/review', state['adminCookie'],
                                    {'status': 'Resolved', 'rowVersion': state['reportVersion'], 'reason': 'Persistence probe must remain a conflict'}, state['adminCsrf'], 'PUT')
+        proof['persistenceObserved'] = {'merchantSessionStatus': store_status, 'adminPrivatePngStatus': attachment_status,
+                                        'repeatReviewStatus': review_status,
+                                        'attachmentSha256Unchanged': hashlib.sha256(attachment).hexdigest() == state['attachmentSha256']}
         if store_status != 200 or json.loads(store_body)['id'] != state['storeId'] or attachment_status != 200 or hashlib.sha256(attachment).hexdigest() != state['attachmentSha256'] or review_status != 409:
             raise RuntimeError('Persistence failed for old sessions, file hashes, database or protected CSRF state.')
         proof['persistence'] = {'sqlRestarted': True, 'apiRecreated': True, 'sameOwnedVolumes': True, 'reseeded': False,
@@ -291,6 +304,13 @@ def main():
             proof['postman'] = json.loads(candidate.read_text())
     finally:
         cleanup = True
+        if close_relays is not None:
+            try:
+                close_relays()
+                proof['ownedRelaysStopped'] = True
+            except Exception:
+                cleanup = False
+                proof['ownedRelaysStopped'] = False
         for kind in ['container', 'volume', 'network']:
             for name in reversed(resources[kind]):
                 metadata = inspect(kind, name)
