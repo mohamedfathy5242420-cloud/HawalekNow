@@ -25,6 +25,7 @@ using Serilog;
 
 if (args.Contains("--seed-reference-data", StringComparer.Ordinal))
 {
+    var bootstrapStage = "configuration";
     try
     {
         if (args.Contains("--seed-admin", StringComparer.Ordinal))
@@ -32,14 +33,19 @@ if (args.Contains("--seed-reference-data", StringComparer.Ordinal))
         var bootstrap = Host.CreateApplicationBuilder(args.Where(argument => argument != "--seed-reference-data").ToArray());
         bootstrap.Logging.ClearProviders();
         Program.AddReferenceSeedBootstrap(bootstrap.Services, bootstrap.Configuration);
+        bootstrapStage = "services";
         using var bootstrapHost = bootstrap.Build();
         await using var scope = bootstrapHost.Services.CreateAsyncScope();
+        bootstrapStage = "source";
+        scope.ServiceProvider.GetRequiredService<IReferenceSeedSource>().Read();
+        bootstrapStage = "seed";
         var result = await scope.ServiceProvider.GetRequiredService<IReferenceDataSeeder>().SeedAsync();
         Console.WriteLine($"Reference seed completed. Added activities={result.ActivitiesAdded}; governorates={result.GovernoratesAdded}; cities={result.CitiesAdded}; areas={result.AreasAdded}. Existing Admin data preserved; nationwide completeness not claimed.");
     }
-    catch (Exception)
+    catch (Exception error)
     {
         Console.Error.WriteLine("Reference seed failed. Check the reviewed database configuration and pinned dataset.");
+        Console.Error.WriteLine("Reference seed diagnostic (" + bootstrapStage + "): " + BootstrapFailureDiagnostics.Describe(error));
         Environment.ExitCode = 1;
     }
 
@@ -48,20 +54,24 @@ if (args.Contains("--seed-reference-data", StringComparer.Ordinal))
 
 if (args.Contains("--seed-admin", StringComparer.Ordinal))
 {
+    var bootstrapStage = "configuration";
     try
     {
         var bootstrap = Host.CreateApplicationBuilder(args.Where(argument => argument != "--seed-admin").ToArray());
         bootstrap.Logging.ClearProviders();
         Program.AddAdminSeedBootstrap(bootstrap.Services, bootstrap.Configuration);
+        bootstrapStage = "services";
         using var bootstrapHost = bootstrap.Build();
         await using var scope = bootstrapHost.Services.CreateAsyncScope();
+        bootstrapStage = "seed";
         await scope.ServiceProvider.GetRequiredService<AdminSeeder>().SeedAsync(AdminSeedSettings.Read(bootstrap.Configuration));
         Console.WriteLine("Admin bootstrap completed. Existing accounts were preserved.");
     }
-    catch (Exception)
+    catch (Exception error)
     {
-        // Bootstrap is an explicit operator command, not an HTTP endpoint. Never print settings or exception details.
+        // Operator-only codes omit settings, exception messages, stack traces and data.
         Console.Error.WriteLine("Admin bootstrap failed. Check local configuration and database availability.");
+        Console.Error.WriteLine("Admin seed diagnostic (" + bootstrapStage + "): " + BootstrapFailureDiagnostics.Describe(error));
         Environment.ExitCode = 1;
     }
 

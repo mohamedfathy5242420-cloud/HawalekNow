@@ -66,11 +66,10 @@ remain Failed even when some substeps passed. If interrupted externally, inspect
 the exact owner label and temporary marker before manually removing any leftover
 resource; never use a global cleanup command.
 
-If an actual seed CLI fails, a separately compiled fixture may replay it only
-against the owned generated clean-room target and emit exception type/code
-metadata. It emits no exception messages or settings. The original CLI outcome
-remains Failed even if the diagnostic replay succeeds; diagnostics cannot replace
-the required bootstrap. This temporary helper has no package dependencies.
+If an actual seed CLI fails, the harness retains only its bounded stage/category
+and numeric error codes. It emits no exception messages, stack, settings or data.
+The original CLI outcome remains Failed. A failed temporary replay prototype is
+preserved in the attempt history and is not used by this bootstrap.
 
 Docker's [container network documentation](https://docs.docker.com/engine/network/#container-networks)
 explains namespace sharing. Docker 28.0.4 skips external port programming for
