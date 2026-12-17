@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import secrets
 import ssl
 import struct
@@ -160,6 +161,7 @@ def main():
             raise RuntimeError('Complete migration history not applied.')
         proof['migrationCount'] = 33
         config = {'ConnectionStrings__Application': f'Server=sql,1433;Database={database};User ID=sa;Password={password};Encrypt=True;TrustServerCertificate=True',
+                  'P09_CLEAN_ROOM_OWNER': owner,
                   'ASPNETCORE_ENVIRONMENT': 'Development', 'DOTNET_ENVIRONMENT': 'Development', 'Background__Enabled': 'true',
                   'Email__SmtpHost': '127.0.0.1', 'Email__SmtpPort': '1025', 'Jwt__Issuer': owner, 'Jwt__Audience': owner + '-client',
                   'Security__KeyRingPath': '/data/keys', 'FileStorage__Root': '/data/files',
@@ -171,10 +173,40 @@ def main():
             config[key] = base64.b64encode(secrets.token_bytes(32)).decode()
         api_config = root / 'api.env'
         env_file(api_config, config)
-        stage = 'explicit CLI seed inside fresh image'
         for suffix, flag in [('references', '--seed-reference-data'), ('admin', '--seed-admin')]:
-            run_container(owner + '-seed-' + suffix, args.api_image,
-                          ['--rm', '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,size=64m', '--network', network, '--env-file', str(api_config)], [flag])
+            stage = 'explicit ' + suffix + ' CLI seed inside fresh image'
+            try:
+                run_container(owner + '-seed-' + suffix, args.api_image,
+                              ['--rm', '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,size=64m', '--network', network, '--env-file', str(api_config)], [flag])
+            except RuntimeError:
+                # The real command remains Failed. This separate test-only program
+                # emits bounded exception types/codes, never messages or settings.
+                diagnostic = root / 'diagnostic'
+                diagnostic.mkdir()
+                empty = diagnostic / 'empty-source'
+                empty.mkdir()
+                shutil.copyfile(ROOT / 'backend/tests/IntegrationTests/Fixtures/Bootstrap/BootstrapDiagnostics.cs', diagnostic / 'BootstrapDiagnostics.cs')
+                (diagnostic / 'Program.cs').write_text('return await HawalekNow.IntegrationTests.Fixtures.Bootstrap.BootstrapDiagnostics.RunAsync(args);\n')
+                project = diagnostic / 'BootstrapDiagnostics.csproj'
+                project.write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><RestorePackagesWithLockFile>true</RestorePackagesWithLockFile></PropertyGroup><ItemGroup><FrameworkReference Include="Microsoft.AspNetCore.App" /></ItemGroup></Project>')
+                command(['dotnet', 'restore', str(project), '--source', str(empty)])
+                command(['dotnet', 'restore', str(project), '--locked-mode', '--force', '--no-http-cache', '--source', str(empty)])
+                published = diagnostic / 'publish'
+                command(['dotnet', 'publish', str(project), '--configuration', 'Release', '--no-restore', '--output', str(published), '--disable-build-servers', '-m:1'])
+                name = owner + '-diagnostic'
+                new_resource('container', name)
+                result = subprocess.run(['docker', 'run', '--rm', '--name', name, '--label', LABEL + '=' + owner,
+                                         '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,size=64m', '--network', network,
+                                         '--env-file', str(api_config), '--mount', 'type=bind,src=' + str(published / 'BootstrapDiagnostics.dll') + ',dst=/app/BootstrapDiagnostics.dll,readonly',
+                                         '--entrypoint', 'dotnet', args.api_image, 'exec', '--depsfile', '/app/HawalekNow.Api.deps.json',
+                                         '--runtimeconfig', '/app/HawalekNow.Api.runtimeconfig.json', '/app/BootstrapDiagnostics.dll', suffix],
+                                        text=True, stdout=subprocess.PIPE, stderr=log)
+                proof['bootstrapDiagnosticExitCode'] = result.returncode
+                try:
+                    proof['bootstrapDiagnostic'] = json.loads(result.stdout)
+                except ValueError:
+                    proof['bootstrapDiagnostic'] = {'status': 'Unavailable', 'reason': 'No bounded JSON diagnostic emitted'}
+                raise
         stage = 'private TLS and persistent storage initialization'
         cert = root / 'ca.pem'
         key = root / 'server.key'
