@@ -124,6 +124,55 @@ for ($index = 1; $index -le 7; $index++) {
                 Require-P09 ($cases.Count -eq 1 -and $cases[0].passedCases -gt 0) "S03 has no actual SQL/time-boundary cases for $class"
             }
         }
+        if ($index -eq 4) {
+            $performance = $proof.performance
+            Require-P09 ($proof.performancePassedCases -eq 1 -and $performance.sourceHead -eq $head -and
+                $performance.status -eq 'Passed' -and $performance.kind -eq 'Real HTTPS SQL FTS and Hangfire performance baseline') 'S04 requires its actual same-head performance case, not a planned dataset or collection timing.'
+            Require-P09 ($performance.environment.runtime -match '10\.0\.16' -and $performance.environment.processors -gt 0 -and
+                $performance.environment.availableMemoryBytes -gt 0 -and $performance.sqlVersion -match '^17\.' -and
+                $performance.thresholds.declaredBeforeMeasurement -and $performance.thresholds.planSha256 -match '^[A-Fa-f0-9]{64}$') 'S04 needs recorded runtime/hardware/SQL and its predeclared plan fingerprint.'
+            foreach ($pair in @(@('stores',12),@('branches',36),@('products',300),@('publishedProducts',300),@('listings',900),
+                @('activities',3),@('categories',6),@('synonymGroups',3),@('areas',2),@('analyticsRows',12000))) {
+                Require-P09 ($performance.dataset.($pair[0]) -eq $pair[1]) "S04 dataset does not match its declared size: $($pair[0])"
+            }
+            Require-P09 ($performance.http.Count -eq 10) 'S04 must cover all five HTTP workloads at concurrency1 and4.'
+            foreach ($name in @('Search','AdminStores','MerchantProducts','StoreAnalytics','ProductAnalytics')) {
+                foreach ($concurrency in @(1,4)) {
+                    $measurement = @($performance.http | Where-Object { $_.name -eq $name -and $_.concurrency -eq $concurrency })
+                    Require-P09 ($measurement.Count -eq 1) "Missing S04 workload/concurrency: $name/$concurrency"
+                    $measurement = $measurement[0]
+                    $expectedSamples = if ($name -eq 'Search') {20} else {40}
+                    $expectedWarmup = if ($name -eq 'Search') {4} else {5}
+                    Require-P09 ($measurement.passed -and $measurement.samples -eq $expectedSamples -and
+                        $measurement.warmup -eq $expectedWarmup -and $measurement.latenciesMs.Count -eq $expectedSamples -and
+                        @($measurement.latenciesMs | Where-Object {$_ -le 0}).Count -eq 0 -and $measurement.errors -eq 0 -and
+                        $measurement.p95LimitMs -eq 2000 -and $measurement.maximumLimitMs -eq 5000 -and $measurement.minimumThroughput -eq 2 -and
+                        $measurement.p95Ms -gt 0 -and $measurement.p95Ms -le 2000 -and $measurement.maximumMs -le 5000 -and
+                        $measurement.throughput -ge 2 -and $measurement.elapsedMs -gt 0) 'S04 HTTP samples/errors/thresholds cannot be omitted, skipped or moved to hide failure.'
+                    Require-P09 ([Math]::Abs($measurement.throughput - ($expectedSamples*1000/$measurement.elapsedMs)) -lt 0.001) 'S04 throughput must agree with the actual group elapsed time.'
+                }
+            }
+            $outbox = $performance.jobs.outbox
+            Require-P09 ($outbox.passed -and $outbox.warmup -eq 1 -and $outbox.messages -eq 25 -and
+                $outbox.smtpAccepted -eq 25 -and $outbox.sent -eq 25 -and $outbox.errors -eq 0 -and
+                $outbox.maximumMs -eq 25000 -and $outbox.minimumThroughput -eq 1 -and $outbox.includesWorkerStartupAndQueue -and
+                $outbox.elapsedMs -gt 0 -and $outbox.elapsedMs -le 25000 -and $outbox.throughput -ge 1) 'S04 needs the real encrypted SMTP/SQL batch within the original job limits.'
+            $search = $performance.jobs.search
+            Require-P09 ($search.passed -and $search.samples -eq 5 -and $search.warmup -eq 1 -and
+                $search.latenciesMs.Count -eq 5 -and $search.errors -eq 0 -and $search.concurrency -eq 1 -and
+                $search.p95LimitMs -eq 5000 -and $search.maximumLimitMs -eq 10000 -and $search.minimumThroughput -eq 0.2 -and
+                $search.p95Ms -le 5000 -and $search.maximumMs -le 10000 -and $search.throughput -ge 0.2) 'S04 needs the real completed Search reconciliation jobs, not enqueue-only timing.'
+            Require-P09 ($performance.plans.Count -gt 0 -and $proof.performancePlans.Count -eq $performance.plans.Count) 'S04 must retain the measured queries and verified sanitized SQL plans.'
+            foreach ($plan in $proof.performancePlans) {
+                $manifest = @($performance.plans | Where-Object queryHash -eq $plan.queryHash)
+                Require-P09 ($manifest.Count -eq 1 -and $manifest[0].xmlSha256 -eq $plan.xmlSha256 -and
+                    $plan.xmlSha256 -match '^[A-Fa-f0-9]{64}$' -and $plan.sql.Length -gt 0 -and $plan.executions -gt 0 -and
+                    $plan.kind -in @('LastKnownActual','CachedEstimatedOrSimplified')) 'S04 SQL plan manifest must match its real decoded evidence and explicit plan kind.'
+            }
+            $sql = @($proof.performancePlans.sql) -join "`n"
+            Require-P09 ($sql -match 'CONTAINSTABLE' -and $sql.Contains('[analytics].[Events]') -and
+                $sql.Contains('[catalog].[Products]') -and $sql.Contains('[merchants].[Stores]')) 'S04 cannot replace measured query plans with a schema/index inventory.'
+        }
     }
 }
 $active = Get-Content (Join-Path $Root ('planning/phase-09/steps/S{0:d2}.md' -f $number)) -Raw

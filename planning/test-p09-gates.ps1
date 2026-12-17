@@ -99,5 +99,24 @@ if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S03-ci.json')) {
     Reject-P09 'time boundaries not executed' $journeyPath { param($text) $record=$text|ConvertFrom-Json; $record.timeBoundaryCoverage[0].passedCases=0; $record|ConvertTo-Json -Depth 60 }
 }
 Check-P09Fixture
+if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S04-ci.json')) {
+    $performancePath = 'planning/phase-09/evidence/S04-ci.json'
+    Reject-P09 'performance case not executed' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performancePassedCases=0; $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'performance from another source' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performance.sourceHead=('a'*40); $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'failed measurement called passed' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performance.status='Failed'; $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'missing diverse data' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performance.dataset.analyticsRows=0; $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'missing workload' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performance.http=@($record.performance.http|Where-Object name -ne 'Search'); $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'zero performance samples' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performance.http[0].samples=0; $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'moved performance limit' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performance.http[0].p95LimitMs=20000; $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'failed HTTP performance hidden' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performance.http[0].errors=1; $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'fabricated throughput' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performance.http[0].throughput=999999; $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'SMTP batch not delivered' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performance.jobs.outbox.smtpAccepted=24; $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'Outbox only enqueued' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performance.jobs.outbox.sent=0; $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'search jobs not measured' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performance.jobs.search.samples=0; $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'missing actual SQL plans' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performancePlans=@(); $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'SQL plan checksum mismatch' $performancePath { param($text) $record=$text|ConvertFrom-Json; $record.performancePlans[0].xmlSha256=('a'*64); $record|ConvertTo-Json -Depth 70 }
+    Reject-P09 'schema inventory replaced measured queries' $performancePath { param($text) $record=$text|ConvertFrom-Json; foreach($plan in $record.performancePlans){$plan.sql='SELECT name FROM sys.indexes'}; $record|ConvertTo-Json -Depth 70 }
+}
+Check-P09Fixture
 Write-Output "PASS: P09 execution baseline; $script:p09Rejections invalid authorization/approval/production/predecessor/audit/preservation/evidence claims rejected. No runtime or user approval inferred."
 exit 0

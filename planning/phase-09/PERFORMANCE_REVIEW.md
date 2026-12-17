@@ -1,7 +1,7 @@
 # P09 S04 — القياس الأساسي
 
-Status: InProgress
-VerificationStatus: Pending
+Status: InReview
+VerificationStatus: Passed
 UserApproval: Pending
 ReviewStatus: Pending
 V4: Pending
@@ -39,3 +39,23 @@ dotnet test backend/HawalekNow.slnx --configuration Release --no-build --no-rest
 ## النتائج والحدود
 
 Pending للتنفيذالفعلية. Build0/0 وUnit370 وArchitecture55 وBootstrapComposition2 نجحت محليًا؛ format Passed. هذهفحوصكودوليستقياساتأداء. النتيجةاللاحقةمحدودةببياناتsynthetic وحجمها وعتادCI؛ لاSLA إنتاجية أوحمل علىخدمةحقيقية. أيفشليحفظبالرأسوالحدالأصلي، دونتحريكthresholds لإخفائه.
+
+## نتيجة34099be الفعلية
+
+[CI50014744745](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50014744745) Passed على34099be34cec4d2f7b21d223030539c8f6887c86:445اختبارًا (370Unit/55Architecture/20Integration)، معحالةالأداءالفعلية ورحلةPostman وFormat والتنظيف. [الدليل](evidence/S04-ci.json) يحفظ360عينةHTTP مقاسة و48warmup إجمالًا، والأخطاءصفر فيكلworkload، والحدودالأصليةكماهي.
+
+|Workload|p95 ms تزامن1|p95 ms تزامن4|request/s تزامن1|request/s تزامن4|
+|---|---:|---:|---:|---:|
+|Search|22.84|374.48|49.13|46.63|
+|AdminStores|15.21|28.61|75.14|183.23|
+|MerchantProducts|12.89|27.54|100.11|218.90|
+|StoreAnalytics|16.93|48.55|74.58|95.33|
+|ProductAnalytics|17.90|52.46|67.44|86.35|
+
+أقصىHTTP428.57ms دونحد5000ms؛ p95 كلها دون2000ms. دفعة25إشعارًا مشفرًا:25SMTPaccepted و25Sent في2148.46ms، بمعدل11.64message/s، شاملًا بدءالعامل والانتظار. Search job:5عيناتSucceeded بعدwarmup، p95/max106.22ms ومعدل9.46job/s، معprojection300منتج صحيحة.
+
+البيئة:Ubuntu24.04.5 LTS،X64،.NET10.0.16،4processors و16760315904availableMemoryBytes كمايراها.NET؛ runnerImage20261129.29.1، وحدSQL المطلوب2048MB. SQLversion الدقيقة فيالدليل. حجمdataset مطابق للإعداد المعلن؛ مصدرالتحضير والـmetadata-only للصور موضحانأعلاه.
+
+حُفظت12خطةLastKnownActual ببصماتXML متطابقة وقيمparameters محذوفة في[evidence/performance](evidence/performance/README.md). تجميعAnalytics يستخدمIX_Events_StoreId_TargetKind_TargetId_Kind_Counted:15قراءةمنطقية لإجماليالمتجر و89لصفحةالمنتجات فيآخرتنفيذمخزن. قوائم300منتج/12متجرًا أظهرتscans وsorts صغيرة (17–27قراءةمنطقية فيأمثلتها)، فوجودscan وحدهليسبينةعيب. خططالبحث تعرضCONTAINSTABLE/TVF معseeks/scans و1704–2075قراءةمنطقية لآخرالطلباتالمسجلة؛ ليستأرقامًا لكلعينةHTTP ولا مجموعكلworkload.
+
+زادp95 البحثعندالتزامن4 ولميزدمعدلهفيهذهالعينة. هذهحدودتوسع مرصودة، والبياناتالحاليةلاتعزلسببًا وحيدًا أوتثبتإصلاحًا بعينه؛ لميُنشأindex أوتغييرBusiness افتراضي لمجردتحسينرقم. كلحدودsmoke المعلنةنجحت، ولاSLA إنتاجية أوادعاءقدرةتوسع. يلزمتكراربتنوعوأحجاموحملأكبر فيبيئةتشبهالنشر قبلقرارالسعة. نقلالصورغيرمقاسهنا، والبريدمازالMailpit.

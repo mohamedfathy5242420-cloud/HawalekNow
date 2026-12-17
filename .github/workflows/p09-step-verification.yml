@@ -113,6 +113,8 @@ jobs:
         run: |
           node backend/p09/build-collection.cjs --check
           python3 backend/p09/run-isolated.py --output "$RUNNER_TEMP/p09-journey.json"
+      - name: Run fresh-clone Docker bootstrap, journeys and persistence
+        run: python3 backend/p09/run-clean-room.py --output "$RUNNER_TEMP/p09-clean-room.json"
       - name: Verify existing P07 Postman contracts and CSRF script
         run: node backend/postman/verify-p07.cjs
       - name: Verify P08 Postman contracts and safe local scripts
