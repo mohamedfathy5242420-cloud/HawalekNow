@@ -184,6 +184,18 @@ for ($index = 1; $index -le 7; $index++) {
                 $fresh.auditedProjects -eq 7 -and $fresh.directAndTransitiveFindings -eq 0 -and $fresh.releaseBuild -and
                 -not $fresh.npmInstallHooks -and -not $fresh.copiedBinObjOrNodeModules) 'S05 cannot substitute a workspace build, stale audit or installation hooks for documented clean bootstrap.'
             Require-P09 ($clean.images.Count -eq 2) 'S05 needs fresh API and SQL/FTS image builds.'
+            $packaging = $clean.packagingRegression
+            Require-P09 ($clean.ownedPermissionProbesRemoved -and
+                $clean.clone.restrictivePublicConfigInputModes.'appsettings.json' -eq '0o600' -and
+                $clean.clone.restrictivePublicConfigInputModes.'appsettings.Development.json' -eq '0o600' -and
+                $packaging.kind -eq 'Actual non-root restrictive-mode comparison' -and
+                $packaging.priorPackagingSource -eq 'a5b7aa478a611c6c27194be56ec5813e3591e2ca' -and
+                $packaging.priorDockerfileSha256 -match '^[a-f0-9]{64}$' -and $packaging.priorImageId -match '^sha256:[a-f0-9]{64}$' -and
+                $packaging.sameFreshApplicationSource -eq $head -and $packaging.before.uid -eq 1654 -and $packaging.after.uid -eq 1654 -and
+                $packaging.before.readExitCode -eq 1 -and $packaging.after.readExitCode -eq 0 -and
+                $packaging.before.publicConfigModes.Count -eq 2 -and $packaging.after.publicConfigModes.Count -eq 2 -and
+                @($packaging.before.publicConfigModes | Where-Object {$_ -notmatch ':0:600$'}).Count -eq 0 -and
+                @($packaging.after.publicConfigModes | Where-Object {$_ -notmatch ':0:644$'}).Count -eq 0) 'S05 must reproduce restrictive-mode packaging failure and prove corrected non-root public configuration reads without relaxing private storage permissions.'
             foreach ($role in @('API','SQL/FTS')) {
                 $image = @($clean.images | Where-Object role -eq $role)
                 Require-P09 ($image.Count -eq 1 -and $image[0].id -match '^sha256:[a-f0-9]{64}$' -and

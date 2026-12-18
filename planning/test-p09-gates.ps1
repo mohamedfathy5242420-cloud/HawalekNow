@@ -120,6 +120,10 @@ if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S04-ci.json')) {
 Check-P09Fixture
 if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S05-ci.json')) {
     $cleanPath = 'planning/phase-09/evidence/S05-ci.json'
+    Reject-P09 'packaging regression not executed' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.packagingRegression.kind='Source text only'; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'old packaging failure not reproduced' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.packagingRegression.before.readExitCode=0; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'current public configuration unreadable' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.packagingRegression.after.readExitCode=1; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'permission probes left running' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.ownedPermissionProbesRemoved=$false; $record|ConvertTo-Json -Depth 80 }
     Reject-P09 'workspace substituted for clean clone' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.kind='Workspace image smoke'; $record|ConvertTo-Json -Depth 80 }
     Reject-P09 'different clone revision' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.clone.headSha=('a'*40); $record|ConvertTo-Json -Depth 80 }
     Reject-P09 'shared git object store' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.clone.independentGitObjects=$false; $record|ConvertTo-Json -Depth 80 }

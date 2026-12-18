@@ -25,6 +25,9 @@ python3 backend/p09/run-clean-room.py --output /tmp/p09-clean-room-result.json
 The output path must be new. The command performs these steps from a new,
 independent `git clone --no-hardlinks --no-checkout` and detaches its exact source
 HEAD. It rejects existing bin, obj, node_modules and local configuration inputs.
+It deliberately sets the two tracked public appsettings files to mode 600 in
+that owned clone. This checks that image packaging supplies readable public
+application artifacts instead of depending on the operator's checkout umask.
 
 1. Check the selected SDK and both runtimes. Run forced locked restore, direct
    and transitive NuGet audit for all seven projects, and Release build.
@@ -34,6 +37,14 @@ HEAD. It rejects existing bin, obj, node_modules and local configuration inputs.
    pinned base images. No previous application image or workspace build output
    supplies the application. Images receive unique local tags and owner/source
    labels; nothing is pushed to a registry.
+   A separate comparison image uses the prior Dockerfile at
+   `a5b7aa478a611c6c27194be56ec5813e3591e2ca` against the same fresh application
+   source. Its UID-1654 configuration reads must fail with root-owned mode-600
+   files; the corrected image must read root-owned mode-644 files successfully.
+   This extra image is regression evidence only. It never substitutes for the
+   corrected image used by the actual bootstrap and journeys. The fixed publish
+   tree has public directories 755 / files 644; runtime private volumes retain
+   directories 700 / files 600. The CI checkout retains history for the comparison.
 4. Create a new internal network, SQL and API data volumes, SQL/FTS and pinned
    Mailpit containers. Apply all 33 migrations to a new random database from the
    clone. Run explicit reference and Admin seed commands inside the new image.

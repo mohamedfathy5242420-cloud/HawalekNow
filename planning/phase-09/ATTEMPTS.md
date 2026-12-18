@@ -144,3 +144,26 @@ reference seed الأصلي. prototype الـreplay خرج بـ139 دون JSON �
 مملوكة للاختبار لا تقدم SQL أعاد exit1 وأكواد مرحلة seed فقط دون بيانات الدخول؛
 ليس ذلك فحص SQL أو Docker. سبب فشل seed داخل الصورة مازال Pending حتى دليل CI
 الأصلي الجديد؛ لا تسجل الإضافة كإصلاح مثبت لذلك السبب بعد.
+
+## 2026-12-18 — S05 المحاولة الرابعة: منع قراءة الإعدادات
+
+[CI50031280721](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50031280721)
+على `a5b7aa478a611c6c27194be56ec5813e3591e2ca` فشلت في configuration لأمر
+reference seed، بأكواد FileAccess/HRESULT=0x80070005 ثم FileSystem/0x0000000D
+(منع وصول). لم تصل إلى source أو seed. نجحت 446 حالة اختبار والرحلة المستقلة
+(88 طلبًا مميزًا و362 assertion)، و33 migration في clean-room والتنظيف.
+[الدليل](evidence/S05-ci-attempt4.json) محفوظ دون رسالة الاستثناء أو مساراته.
+
+على الرأس نفسه نجحت [baseline50031291150](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50031291150)
+بـ1084 اختبارًا (370 Unit و55 Architecture و659 Integration)، مع وظائف الصور
+والتخزين والتوثيق. [إيصالها](evidence/S05-baseline-attempt4.json) مستقل؛ لا يعوض
+فشل clean-room أو يرقّي S05 إلى Passed.
+
+يراجع التصحيح أذونات تغليف الملفات العامة: Clone التجربة تحت umask077، وCOPY
+تحافظ على أذونات الملفات. يثبت Dockerfile أذونات شجرة publish العامة إلى755
+للمجلدات و644 للملفات قبل نسخها إلى صورة UID1654؛ لا يمس env أو المفاتيح أو
+الملفات الخاصة. أضيفت مقارنة فعلية مطلوبة: نفس مصدر التطبيق الجديد، بمدخلات
+appsettings600، يبني التغليف السابق من revision أعلاه والتغليف المصحح. يجب أن
+تفشل القراءة القديمة وتنجح الجديدة، ثم تنفذ bootstrap والرحلات على الصورة
+المصححة. نجاح المقارنة والتشغيل الكامل مازال Pending حتى CI الجديدة؛ لا تخفيف
+لشرط non-root/read-only أو أذونات التخزين الخاصة أو assertions أو timeouts.
