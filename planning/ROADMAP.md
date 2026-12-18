@@ -931,7 +931,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S07 Release candidate review
 
-- Status: InProgress؛ ExecutionStatus: InProgress؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
 - ملف العمل: [S07](phase-09/steps/S07.md).
 
 - الاعتمادات السابقة: [P09-S06](#p09-s06).

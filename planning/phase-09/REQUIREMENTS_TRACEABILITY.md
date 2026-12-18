@@ -12,7 +12,7 @@ D014 و D019 وما بعدها تفسر الحدود المعتمدة؛ المر
 | P09-S04 الأداء |5 HTTP workloads في تزامن 1/4 و 360 عينة و Jobs وخطط | [PERFORMANCE_REVIEW](PERFORMANCE_REVIEW.md)، thresholds معلنة مسبقًا؛ لا SLA |
 | P09-S05 Clone جديدة | bootstrap وصور جديدة و CLI و HTTPS و non-root/read-only واستمرار | [CLEAN_ROOM_REVIEW](CLEAN_ROOM_REVIEW.md)، مقارنة أذونات حقيقية؛ لا موارد أصلية |
 | P09-S06 التوثيق | OpenAPI/Scalar و Cookie/policies و CSRF/Correlation/errors ودليل تشغيل | [DOCUMENTATION_REVIEW](DOCUMENTATION_REVIEW.md)، walkthrough فعلية في بيئتين؛ الشرح Deferred |
-| P09-S07 مراجعة RC | هذه المصفوفة و Known Issues والتقرير والتسليم المؤجل | [RC_REVIEW](RC_REVIEW.md)، التحقق الشامل Pending حتى CI الرأس المحدد؛ الاعتماد بشري |
+| P09-S07 مراجعة RC | هذه المصفوفة و Known Issues والتقرير والتسليم المؤجل | [RC_REVIEW](RC_REVIEW.md)، التحقق الشامل نجح على5bc89de بإيصالات S07؛ CI رأس تعبئة التسليم مستقلة والاعتماد بشري |
 | Word1: الاكتشاف والبيع الخارجي | API للقراءة والبحث والتواصل؛ لا checkout أو معاملات بيع | [SCOPE](../../docs/SCOPE.md)، Search/Product journey؛ الواجهة مؤجلة |
 | Word2–3: فصل الأدوار والتسجيل و OTP والجلسات والحذف 30 يومًا | Identity و Policies وتفرد ضمن نوع الحساب وفق D014 ومعرّفات محجوزة | [IDENTITY_OPERATIONS](../../backend/IDENTITY_OPERATIONS.md)، اختبارات Authorization/Session/AccountLifecycle/OtpOutbox و S03 |
 | Word3–4: Pending/Changes/Approve والمالك الواحد والفروع ونقاط الاستلام والاتصالات والمواعيد | Merchants و Admin policies و Draft/Publish وأهلية فعلية | [MERCHANT_OPERATIONS](../../backend/MERCHANT_OPERATIONS.md)، اختبارات Merchant/Store/Branch و S03؛ لا مستندات إلزامية جديدة |

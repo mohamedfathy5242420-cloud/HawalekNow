@@ -1,6 +1,6 @@
 # تقرير تسليم Backend Release Candidate — P09
 
-Status: InProgress
+Status: InReview
 Authorization: D035
 UserApproval: Pending
 ReviewStatus: Pending
@@ -11,8 +11,7 @@ UserPostmanReview: Deferred
 EducationalWalkthrough: Deferred
 HumanLearningReview: Pending
 
-P09 S01–S06 Verified تقنيًا، و S07 قيد التحقق الشامل. التسليم المستهدف **InReview
-في Draft PR17 واحدة**، دون Ready أو دمج أو نشر أو Release عامة أو Registry push.
+P09 S01–S07 Verified تقنيًا، والمرحلة **InReview في Draft PR17 واحدة**، دون Ready أو دمج أو نشر أو Release عامة أو Registry push.
 [PR17](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/17)،
 [مراجعة RC](RC_REVIEW.md)، [مطابقة المتطلبات](REQUIREMENTS_TRACEABILITY.md)،
 [القيود والقرارات](KNOWN_ISSUES.md)، [سجل الأدلة](verification.json).
@@ -70,7 +69,7 @@ walkthrough فعلية عبر HTTPS فحصت 115 مسارًا و 147 عملية 
 | S04 |34099be / [50014744745](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50014744745) |445 اختبارًا و 360 عينة HTTP و 25 إشعارًا و 5 Search jobs و 12 خطة SQL فعلية منقحة |
 | S05 |41d8722 / [50199455785](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50199455785) |446 اختبارًا، bootstrap من Clone وصور جديدة،88 بند Docker و 366 assertion، صلاحيات واستمرار وتنظيف |
 | S06 |e3c704e / [50205133151](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50205133151) |475 اختبارًا؛18 check توثيق في كل بيئة؛88 بند مستقل 381 assertion و Docker388، فحص 26 ملفًا و 186 رابطًا و 15 إعدادًا |
-| S07 |Pending |full suite وعمليات restore/audit/build/format/gates/runtime جديدة مطلوبة قبل إغلاق التحقق التقني |
+| S07 |5bc89de / [full50208677821](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208677821) و[runtime50208677888](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208677888) |1086 اختبارًا كاملة و 513 معزولة؛ restore/audit7/7/build/format/gates/Docker والاستعادة والأداء والرحلات والوثائق والتنظيف نجحت |
 
 دي أدلة تاريخية على رؤوسها، وليست نقلًا لنتائج رأس قديم إلى commit التسليم.
 Linux CI هي بيئة SQL/FTS/Mailpit/Docker الفعلية. SDK10.0.405 و.NET/ASP.NET10.0.16
@@ -89,6 +88,36 @@ job max106.22ms. كلها داخل الحدود المعلنة مسبقًا، د
 داخلية، وتشخيص CLI، وفشل fixture D029 التاريخية بعد تغيير تغليف مأذون. الأخيرة
 تستخدم الآن blobs التاريخية المراجعة ونفس SHA manifest، مع 31 حالة رفض؛ مصدر P09
 الحالي يفحص بشكل مستقل. لا assertions أو timeouts أو NuGetAudit خُففت لإخفاء فشل.
+
+## التحقق الشامل لمراجعة RC
+
+SourceHead: `5bc89dec220513142d377a780b260d0a8c674ca5`.
+[Full push](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208677821)
+و[Runtime push](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208677888)
+نجحتا على نفس SHA، و[PR merge-ref](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208684000)
+نجحت منفصلة. كل الوظائف والخطوات ناجحة؛ لا مصدر تدقيق غير متاح أو اختبار
+صفري أو متخطٍ. الحل الكامل 370 Unit و 55 Architecture و 661 Integration، والمعزول
+370/55/88. بوابة S07 قبلت الأدلة ورفضت 149 ادعاءً غير صحيح، منها نتائج full suite
+الجزئية أو مصدر مختلف أو نقص الاستعادة أو الخطط أو الاستمرار أو التوثيق.
+
+الإعادة الشاملة شغلت drills الثلاثة و 33 migration و 360 عينة HTTP والـ Jobs
+والرحلات من جديد. API المستقلة نفذت 88 بندًا و 388 assertion، و Docker 88 بندًا
+و 394 assertion؛ كل checks الـ 18 للتوثيق نجحت في كل بيئة. وثائق المصدر النظيفة:
+34 ملفًا و 241 رابطًا و 15 إعدادًا، و Environment متتبعة فاضية.
+
+بيئة القياس: Ubuntu 24.04.5/X64، و 4 CPU و 16,464,277,504 bytes RAM متاحة،
+و.NET 10.0.16 و SQL17 بحد ذاكرة مطلوب 2048MB. في full-suite هذه: Search p95
+تزامن 1/4 =12.69/189.89ms، وأقصى HTTP267.46ms.25 رسالة SMTP/Sent في 1694.84ms
+بمعدل 14.75/s، و 5 Search jobs بحد أقصى 112.03ms. صفر أخطاء وكل الحدود الأصلية
+نجحت. لا مقارنة سببية لتغير سرعة runner ولا SLA.
+[خطط SQL12 الفعلية المنقحة وبصماتها](evidence/rc-performance/README.md) محفوظة.
+
+فحص الحفظ على نفس المصدر أكد 4 ملفات محمية، و 7 blobs لبيانات Seed والتراخيص،
+و 18 إيصال P08 مطابقًا، ووجود 17 فرعًا سابقًا مع main و P08 على رأسيهما المحفوظين.
+[دليله](evidence/S07-preservation.json). فحص أنماط الأسرار شمل 3599 blob نصية
+و 39,025,783 bytes ولم يجد matches؛ [النطاق والحدود](evidence/S07-secret-patterns.json).
+هذه ليست شهادة شاملة للأسرار. يتكرر الفحص والحفظ على commit التسليم النهائي
+خارج إيصالات المصدر المعبأة، ونتيجتهما في التسليم و PR.
 
 ## الملفات والحزم و Migrations والحفظ
 
@@ -138,7 +167,10 @@ git diff --check
 
 ## توصية المراجعة
 
-PendingFinalCI؛ تتحول إلى ReadyForTechnicalReview بعد نتائج S07 الفعلية فقط.
+التوصية **ReadyForTechnicalReview** استنادًا إلى نتائج S07 الفعلية على الرأس المعبأ
+أعلاه، مع اشتراط نجاح CI commit التسليم النهائي المستقلة قبل إرسال التسليم.
+الرأس النهائي وروابط فحوصه المحددة تنشر في PR17 ورسالة التسليم؛ هذا الملف يحفظ
+SourceHead للأدلة المعبأة ولا يدعي SHA ذاتية المرجع. لا Ready للـ PR أو اعتماد مستخدم.
 جاهزية الإنتاج غير ممنوحة بسبب الاستضافة والبريد والسياسة والسعة والتحقق البشري
 المتبقي. GET وحدها لا تسجل القياس، Mailpit تطويرفقط والتكرار الخارجي ممكن، والاحتفاظ
 النهائي قرار مستقل Pending. [Known Issues](KNOWN_ISSUES.md) تحدد الأثر والخطورة.

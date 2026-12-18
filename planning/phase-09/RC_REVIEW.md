@@ -1,6 +1,6 @@
 # مراجعة Backend Release Candidate
 
-Status: InProgress
+Status: InReview
 Authorization: D035
 UserApproval: Pending
 ReviewStatus: Pending
@@ -11,9 +11,12 @@ UserPostmanReview: Deferred
 EducationalWalkthrough: Deferred
 HumanLearningReview: Pending
 
-التوصية الحالية PendingFinalCI. S01–S06 Verified تقنيًا، و S07 تجمع التحقق الشامل
-الجديد وحزمة المراجعة. النتيجة المستهدفة ReadyForTechnicalReview في Draft PR17،
-ثم قرار المستخدم المستقل؛ لا اعتماد ذاتي أو إغلاق أو نشر.
+التوصية **ReadyForTechnicalReview**. S01–S07 Verified تقنيًا، وحزمة Backend
+InReview في Draft PR17. نتيجة S07 على 5bc89de شملت 1086 اختبارًا كاملة و 513
+معزولة، و restore/audit7/7/build/format والبوابات و Docker والاستعادة والأداء
+والرحلات والتوثيق. [الأدلة](verification.json) و[التقرير](DELIVERY_REPORT.md).
+قرار المستخدم مستقل؛ لا اعتماد ذاتي أو إغلاق أو نشر. فحوص commit التسليم النهائي
+شرط مستقل بعد تعبئة هذه الإيصالات، وتنشر SHA وروابطها في PR17 ورسالة التسليم.
 
 ## ما يراجعه المستخدم
 
@@ -39,7 +42,7 @@ NuGetAudit. لا تُمنح Passed لفحص غير متاح أو عدد اختب
 
 ## حدود التوصية والخطوات البشرية
 
-بعد نجاح CI، يصلح Backend لمراجعة RC الفنية والتخطيط لتكامل الواجهة بإذن مستقل.
+استنادًا إلى CI الرأس المراجع، يصلح Backend لمراجعة RC الفنية والتخطيط لتكامل الواجهة بإذن مستقل.
 الإنتاج يحتاج حسم KI01–KI04 وخطة الاستضافة والأسرار والمراقبة والتعافي الفعلي
 وسياسة الاحتفاظ. Mailpit تطوير فقط والتكرار الخارجي ممكن، والقياس صريح لا GET.
 

@@ -1,0 +1,1887 @@
+{
+  "id": 50208684000,
+  "headSha": "5bc89dec220513142d377a780b260d0a8c674ca5",
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "success",
+  "attempt": 1,
+  "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208684000",
+  "observedAt": "2026-12-18T12:42:28.5521971+00:00",
+  "jobs": [
+    {
+      "id": 154847471301,
+      "name": "Restore, build, tests and format",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208684000/job/154847471301",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T02:21:16Z",
+          "completed_at": "2026-12-18T02:21:17Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T02:21:17Z",
+          "completed_at": "2026-12-18T02:21:18Z"
+        },
+        {
+          "name": "Read the pinned SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T02:21:18Z",
+          "completed_at": "2026-12-18T02:21:18Z"
+        },
+        {
+          "name": "Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T02:21:18Z",
+          "completed_at": "2026-12-18T02:21:26Z"
+        },
+        {
+          "name": "Verify the selected SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T02:21:26Z",
+          "completed_at": "2026-12-18T02:21:26Z"
+        },
+        {
+          "name": "Audit the locked direct and transitive dependency graph",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T02:21:26Z",
+          "completed_at": "2026-12-18T02:21:38Z"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T02:21:38Z",
+          "completed_at": "2026-12-18T02:22:01Z"
+        },
+        {
+          "name": "Build the pinned SQL Server Full Text image for search integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T02:22:01Z",
+          "completed_at": "2026-12-18T02:24:13Z"
+        },
+        {
+          "name": "Start isolated SQL Server for actual migrations and transaction tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-18T02:24:13Z",
+          "completed_at": "2026-12-18T02:24:20Z"
+        },
+        {
+          "name": "Start isolated local Mailpit for SMTP acceptance and lost-ACK tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-18T02:24:20Z",
+          "completed_at": "2026-12-18T02:24:21Z"
+        },
+        {
+          "name": "Test with the normal parallelization settings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-18T02:24:21Z",
+          "completed_at": "2026-12-18T02:42:39Z"
+        },
+        {
+          "name": "Verify format without modifying files",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T02:42:39Z",
+          "completed_at": "2026-12-18T02:43:11Z"
+        },
+        {
+          "name": "Remove only this run's SQL container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T02:43:11Z",
+          "completed_at": "2026-12-18T02:43:11Z"
+        },
+        {
+          "name": "Remove only this run's Mailpit container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-18T02:43:11Z",
+          "completed_at": "2026-12-18T02:43:11Z"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-18T02:43:11Z",
+          "completed_at": "2026-12-18T02:43:11Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-18T02:43:11Z",
+          "completed_at": "2026-12-18T02:43:11Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-18T02:43:11Z",
+          "completed_at": "2026-12-18T02:43:11Z"
+        }
+      ]
+    },
+    {
+      "id": 154847471570,
+      "name": "API and SQL image builds",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208684000/job/154847471570",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T02:21:16Z",
+          "completed_at": "2026-12-18T02:21:18Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T02:21:18Z",
+          "completed_at": "2026-12-18T02:21:22Z"
+        },
+        {
+          "name": "Read the existing pinned SDK for the standalone storage verifier",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T02:21:22Z",
+          "completed_at": "2026-12-18T02:21:23Z"
+        },
+        {
+          "name": "Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T02:21:23Z",
+          "completed_at": "2026-12-18T02:21:32Z"
+        },
+        {
+          "name": "Verify Docker exclusions, build API and inspect embedded seed artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T02:21:32Z",
+          "completed_at": "2026-12-18T02:22:21Z"
+        },
+        {
+          "name": "Verify application startup and environment gates in Docker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T02:22:21Z",
+          "completed_at": "2026-12-18T02:22:23Z"
+        },
+        {
+          "name": "Verify logo and product variants across real process/container restarts and unrelated-user denial",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T02:22:23Z",
+          "completed_at": "2026-12-18T02:22:45Z"
+        },
+        {
+          "name": "Build the existing SQL Full Text image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T02:22:45Z",
+          "completed_at": "2026-12-18T02:24:00Z"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-18T02:24:00Z",
+          "completed_at": "2026-12-18T02:24:00Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-18T02:24:00Z",
+          "completed_at": "2026-12-18T02:24:00Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-18T02:24:00Z",
+          "completed_at": "2026-12-18T02:24:00Z"
+        }
+      ]
+    },
+    {
+      "id": 154847471661,
+      "name": "Documentation and Git rules",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208684000/job/154847471661",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T02:21:15Z",
+          "completed_at": "2026-12-18T02:21:16Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T02:21:16Z",
+          "completed_at": "2026-12-18T02:21:18Z"
+        },
+        {
+          "name": "Verify roadmap and phase gates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T02:21:18Z",
+          "completed_at": "2026-12-18T02:21:31Z"
+        },
+        {
+          "name": "Verify Git rules",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T02:21:31Z",
+          "completed_at": "2026-12-18T02:21:46Z"
+        },
+        {
+          "name": "Exercise all historical and active phase gate rejection cases",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T02:21:46Z",
+          "completed_at": "2026-12-18T02:23:05Z"
+        },
+        {
+          "name": "Exercise NuGet audit report acceptance and rejection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T02:23:05Z",
+          "completed_at": "2026-12-18T02:23:05Z"
+        },
+        {
+          "name": "Verify P05 Postman artifacts and mocked CSRF script",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T02:23:05Z",
+          "completed_at": "2026-12-18T02:23:06Z"
+        },
+        {
+          "name": "Verify P06 Postman artifacts and mocked CSRF script",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T02:23:06Z",
+          "completed_at": "2026-12-18T02:23:06Z"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-18T02:23:06Z",
+          "completed_at": "2026-12-18T02:23:11Z"
+        },
+        {
+          "name": "Verify P07, P08 and P09 collection contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-18T02:23:11Z",
+          "completed_at": "2026-12-18T02:23:11Z"
+        },
+        {
+          "name": "Verify P09 source links, configuration and blank environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-18T02:23:11Z",
+          "completed_at": "2026-12-18T02:23:11Z"
+        },
+        {
+          "name": "Verify Docker smoke response parsing and rejection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T02:23:11Z",
+          "completed_at": "2026-12-18T02:23:12Z"
+        },
+        {
+          "name": "Check whitespace in the commit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T02:23:12Z",
+          "completed_at": "2026-12-18T02:23:12Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-18T02:23:12Z",
+          "completed_at": "2026-12-18T02:23:12Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-18T02:23:12Z",
+          "completed_at": "2026-12-18T02:23:12Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-18T02:23:12Z",
+          "completed_at": "2026-12-18T02:23:12Z"
+        }
+      ]
+    }
+  ],
+  "testResults": [
+    {
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "passed": 55,
+      "failed": 0,
+      "total": 55,
+      "rawSummary": "2026-12-18T02:24:46.1816934Z Test Run Successful.\n2026-12-18T02:24:46.1817444Z Total tests: 55\n2026-12-18T02:24:46.1817665Z      Passed: 55\n2026-12-18T02:24:46.1818726Z  Total time: 23.6664 Seconds",
+      "skipped": 0,
+      "project": "Architecture"
+    },
+    {
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "passed": 661,
+      "failed": 0,
+      "total": 661,
+      "rawSummary": "2026-12-18T02:42:39.7721798Z Test Run Successful.\n2026-12-18T02:42:39.7722225Z Total tests: 661\n2026-12-18T02:42:39.7722418Z      Passed: 661\n2026-12-18T02:42:39.7723001Z  Total time: 18.2830 Minutes",
+      "skipped": 0,
+      "project": "Integration"
+    },
+    {
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "passed": 370,
+      "failed": 0,
+      "total": 370,
+      "rawSummary": "2026-12-18T02:24:25.2917186Z Test Run Successful.\n2026-12-18T02:24:25.2917517Z Total tests: 370\n2026-12-18T02:24:25.2917825Z      Passed: 370\n2026-12-18T02:24:25.2918189Z  Total time: 2.4944 Seconds",
+      "skipped": 0,
+      "project": "Unit"
+    }
+  ],
+  "audit": {
+    "low": 0,
+    "freshForcedLockedRestore": true,
+    "directAndTransitive": true,
+    "moderateHighCritical": 0,
+    "projectsAudited": 7,
+    "sourceFailureRejected": true
+  },
+  "securityCoverage": [
+    {
+      "passedCases": 22,
+      "testClass": "BrowserSecurityTests"
+    },
+    {
+      "passedCases": 21,
+      "testClass": "AuthorizationTests"
+    },
+    {
+      "passedCases": 17,
+      "testClass": "SessionTests"
+    },
+    {
+      "passedCases": 13,
+      "testClass": "AccountSecurityTests"
+    },
+    {
+      "passedCases": 8,
+      "testClass": "OtpOutboxTests"
+    },
+    {
+      "passedCases": 23,
+      "testClass": "LocalFileStorageTests"
+    },
+    {
+      "passedCases": 19,
+      "testClass": "ProductImageStorageTests"
+    },
+    {
+      "passedCases": 14,
+      "testClass": "ProductImageHttpTests"
+    },
+    {
+      "passedCases": 6,
+      "testClass": "ProductAdministrationSecurityTests"
+    },
+    {
+      "passedCases": 9,
+      "testClass": "ProductReportTests"
+    },
+    {
+      "passedCases": 8,
+      "testClass": "PickupPointReportTests"
+    },
+    {
+      "passedCases": 8,
+      "testClass": "ReportReviewTests"
+    },
+    {
+      "passedCases": 7,
+      "testClass": "ReportNotificationTests"
+    },
+    {
+      "passedCases": 7,
+      "testClass": "AnalyticsCaptureTests"
+    },
+    {
+      "passedCases": 4,
+      "testClass": "AnalyticsDeduplicationTests"
+    },
+    {
+      "passedCases": 6,
+      "testClass": "MerchantAnalyticsTests"
+    },
+    {
+      "passedCases": 16,
+      "testClass": "AdminOperationsTests"
+    },
+    {
+      "passedCases": 4,
+      "testClass": "OutboxRecoveryTests"
+    },
+    {
+      "passedCases": 2,
+      "testClass": "OutboxAtomicityTests"
+    },
+    {
+      "passedCases": 3,
+      "testClass": "AuditInterceptorTests"
+    },
+    {
+      "passedCases": 24,
+      "testClass": "ApiErrorTests"
+    },
+    {
+      "passedCases": 27,
+      "testClass": "ApiFoundationTests"
+    },
+    {
+      "passedCases": 18,
+      "testClass": "PipelineTests"
+    },
+    {
+      "passedCases": 4,
+      "testClass": "OutboxTraceTests"
+    },
+    {
+      "passedCases": 1,
+      "testClass": "OutboxLoggingTests"
+    },
+    {
+      "passedCases": 4,
+      "testClass": "LoggerIsolationTests"
+    }
+  ],
+  "recoveryDrillLines": [
+    "2026-12-18T02:36:51.2834801Z P09 restore drill: COPY_ONLY/CHECKSUM backup + VERIFYONLY + new independent restore + CHECKDB; tables=37, rows=58; counts unchanged; TLS session, private PNG SHA256, protected visitor receipt and encrypted SMTP delivery recovered; wrong Outbox key rejected. Files/key ring restored separately. Source database unchanged by restore.",
+    "2026-12-18T02:37:06.6028044Z P09 migration drill: migrations=33; empty -> latest -> 0 -> latest; disabled/untrusted constraints=0; full-text catalog=1.",
+    "2026-12-18T02:37:19.6248222Z P09 compatibility drill: P07-shaped synthetic Outbox/Audit rows and v1 ciphertext retained through P08 upgrade, rollback and reapply; no populated Analytics rollback claimed."
+  ],
+  "recoveryPassedCases": 3,
+  "timeBoundaryCoverage": [
+    {
+      "passedCases": 4,
+      "testClass": "AnalyticsDeduplicationTests"
+    },
+    {
+      "passedCases": 17,
+      "testClass": "AccountLifecycleTests"
+    },
+    {
+      "passedCases": 3,
+      "testClass": "ProductTrashPersistenceTests"
+    },
+    {
+      "passedCases": 8,
+      "testClass": "OtpOutboxTests"
+    }
+  ],
+  "documentationTestCoverage": [
+    {
+      "passedCases": 27,
+      "testClass": "ApiFoundationTests"
+    },
+    {
+      "passedCases": 1,
+      "testClass": "OpenApiSecurityTests"
+    },
+    {
+      "passedCases": 1,
+      "testClass": "OpenApiProblemTests"
+    }
+  ],
+  "performance": {
+    "schema": 1,
+    "kind": "Real HTTPS SQL FTS and Hangfire performance baseline",
+    "sourceHead": "69848a6271afefb78510928859035cb86b826b8e",
+    "status": "Passed",
+    "http": [
+      {
+        "name": "Search",
+        "concurrency": 1,
+        "warmup": 4,
+        "samples": 20,
+        "latenciesMs": [
+          13.3859,
+          11.677,
+          17.4234,
+          24.4409,
+          12.0393,
+          12.7654,
+          10.1163,
+          8.7772,
+          9.9342,
+          10.113,
+          10.445,
+          9.5993,
+          10.0873,
+          10.3937,
+          9.6445,
+          8.6415,
+          16.2123,
+          14.9123,
+          15.2624,
+          12.8808
+        ],
+        "p95Ms": 17.4234,
+        "maximumMs": 24.4409,
+        "elapsedMs": 251.7623,
+        "throughput": 79.44001147113765,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "AdminStores",
+        "concurrency": 1,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          10.1575,
+          6.1089,
+          5.9294,
+          8.6966,
+          8.0067,
+          6.2665,
+          6.6767,
+          6.6776,
+          5.9191,
+          6.1099,
+          5.4768,
+          5.9754,
+          6.2939,
+          5.6417,
+          6.0324,
+          6.5189,
+          6.3231,
+          6.3394,
+          6.0712,
+          5.3397,
+          5.6605,
+          7.4766,
+          7.9111,
+          7.374,
+          7.1473,
+          6.1598,
+          5.4361,
+          9.9656,
+          6.2723,
+          6.4731,
+          6.3727,
+          6.0842,
+          6.0157,
+          6.1173,
+          6.2716,
+          5.6178,
+          6.4767,
+          6.8711,
+          5.6689,
+          6.3869
+        ],
+        "p95Ms": 8.6966,
+        "maximumMs": 10.1575,
+        "elapsedMs": 262.5817,
+        "throughput": 152.33354038000365,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "MerchantProducts",
+        "concurrency": 1,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          4.6338,
+          4.7648,
+          4.5414,
+          4.1747,
+          4.6846,
+          4.2176,
+          4.281,
+          4.6868,
+          4.922,
+          5.3218,
+          5.434,
+          7.9526,
+          5.8676,
+          4.4516,
+          4.4479,
+          4.6976,
+          4.6006,
+          5.0032,
+          4.774,
+          4.5599,
+          4.394,
+          4.4283,
+          4.1153,
+          4.6862,
+          6.0714,
+          5.2289,
+          4.4456,
+          4.2976,
+          4.4518,
+          4.051,
+          4.2873,
+          4.7129,
+          4.4889,
+          6.7814,
+          5.2281,
+          4.6109,
+          4.6795,
+          4.8382,
+          4.4094,
+          4.1884
+        ],
+        "p95Ms": 6.0714,
+        "maximumMs": 7.9526,
+        "elapsedMs": 192.5355,
+        "throughput": 207.7538947362954,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "StoreAnalytics",
+        "concurrency": 1,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          6.4407,
+          7.2466,
+          6.653,
+          6.191,
+          6.4963,
+          7.0714,
+          6.1579,
+          6.0755,
+          6.6972,
+          7.2807,
+          7.2395,
+          6.3644,
+          6.6163,
+          6.8474,
+          5.8751,
+          6.1411,
+          7.5895,
+          7.9823,
+          7.8557,
+          8.1005,
+          8.0265,
+          7.6601,
+          7.6915,
+          7.1217,
+          7.725,
+          7.9033,
+          6.4806,
+          6.3462,
+          6.6071,
+          6.0472,
+          9.1502,
+          6.452,
+          7.1312,
+          5.771,
+          6.225,
+          6.6866,
+          6.5348,
+          7.0909,
+          7.0699,
+          6.6146
+        ],
+        "p95Ms": 8.0265,
+        "maximumMs": 9.1502,
+        "elapsedMs": 277.4091,
+        "throughput": 144.19137656262896,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "ProductAnalytics",
+        "concurrency": 1,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          8.5768,
+          8.0778,
+          8.1191,
+          7.2385,
+          6.6598,
+          7.1853,
+          8.5912,
+          7.6632,
+          6.8687,
+          7.07,
+          7.3701,
+          10.3853,
+          7.6962,
+          6.9165,
+          7.3672,
+          7.766,
+          7.4484,
+          7.3666,
+          12.3846,
+          7.705,
+          7.7345,
+          8.0241,
+          8.3061,
+          8.1908,
+          9.8356,
+          8.0229,
+          8.1954,
+          7.6428,
+          7.3013,
+          7.5155,
+          7.1162,
+          7.4433,
+          8.8884,
+          9.5321,
+          11.5192,
+          9.307,
+          10.1489,
+          13.5616,
+          8.9898,
+          9.3716
+        ],
+        "p95Ms": 11.5192,
+        "maximumMs": 13.5616,
+        "elapsedMs": 335.2781,
+        "throughput": 119.3039449937231,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "Search",
+        "concurrency": 4,
+        "warmup": 4,
+        "samples": 20,
+        "latenciesMs": [
+          174.9708,
+          56.7533,
+          67.4493,
+          167.4225,
+          18.8646,
+          18.5548,
+          16.0574,
+          14.9744,
+          15.5927,
+          23.7438,
+          18.8707,
+          11.5391,
+          16.5427,
+          229.1761,
+          226.7196,
+          18.0293,
+          20.0975,
+          19.5694,
+          20.8362,
+          17.6136
+        ],
+        "p95Ms": 226.7196,
+        "maximumMs": 229.1761,
+        "elapsedMs": 369.4685,
+        "throughput": 54.13181367288416,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "AdminStores",
+        "concurrency": 4,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          13.3911,
+          16.2465,
+          14.4666,
+          11.4284,
+          10.0944,
+          10.7441,
+          12.0561,
+          9.6533,
+          10.064,
+          14.9726,
+          15.0454,
+          15.1391,
+          15.3241,
+          10.5938,
+          8.9511,
+          11.3207,
+          10.0307,
+          12.0261,
+          9.6208,
+          11.6766,
+          12.6604,
+          10.8482,
+          11.3758,
+          12.2733,
+          12.6756,
+          11.1583,
+          11.324,
+          12.3739,
+          12.2505,
+          11.7238,
+          11.6818,
+          11.4775,
+          11.2436,
+          13.842,
+          10.703,
+          11.288,
+          12.4376,
+          11.8772,
+          12.7727,
+          10.2694
+        ],
+        "p95Ms": 15.1391,
+        "maximumMs": 16.2465,
+        "elapsedMs": 122.4297,
+        "throughput": 326.7181084328394,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "MerchantProducts",
+        "concurrency": 4,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          12.1606,
+          11.6495,
+          15.9066,
+          12.1109,
+          9.1594,
+          9.9298,
+          11.8045,
+          11.8923,
+          12.8681,
+          11.9735,
+          8.5857,
+          11.2293,
+          11.5652,
+          11.4833,
+          12.8348,
+          12.5585,
+          12.8117,
+          11.7626,
+          11.6502,
+          11.3251,
+          13.4445,
+          13.1969,
+          10.1234,
+          19.6689,
+          22.0882,
+          18.5849,
+          17.1552,
+          8.6385,
+          9.1029,
+          10.9471,
+          9.4281,
+          9.0473,
+          11.2848,
+          8.9243,
+          7.7398,
+          10.2249,
+          10.0525,
+          9.6382,
+          9.1655,
+          7.8724
+        ],
+        "p95Ms": 18.5849,
+        "maximumMs": 22.0882,
+        "elapsedMs": 118.4341,
+        "throughput": 337.74056627272046,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "StoreAnalytics",
+        "concurrency": 4,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          9.3659,
+          14.2094,
+          24.2792,
+          19.206,
+          20.2199,
+          21.5791,
+          21.8943,
+          22.3676,
+          22.4809,
+          21.7334,
+          24.5879,
+          24.2847,
+          24.0917,
+          23.3445,
+          19.8053,
+          19.5359,
+          19.4667,
+          19.1877,
+          20.0658,
+          22.7051,
+          23.6509,
+          25.7864,
+          27.0169,
+          27.0213,
+          26.846,
+          27.415,
+          28.3698,
+          28.5615,
+          28.9155,
+          28.6975,
+          28.1338,
+          28.1358,
+          29.3297,
+          29.6388,
+          30.2898,
+          30.712,
+          32.627,
+          32.7404,
+          33.312,
+          31.8901
+        ],
+        "p95Ms": 32.627,
+        "maximumMs": 33.312,
+        "elapsedMs": 259.632,
+        "throughput": 154.06421396438037,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "ProductAnalytics",
+        "concurrency": 4,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          45.3826,
+          14.6052,
+          34.4879,
+          24.9524,
+          41.6505,
+          40.9105,
+          42.1721,
+          40.4844,
+          38.6568,
+          38.8475,
+          37.6463,
+          45.3242,
+          52.0636,
+          60.0394,
+          65.6019,
+          58.671,
+          52.6218,
+          45.5857,
+          39.3857,
+          45.6881,
+          46.0988,
+          45.5924,
+          46.6468,
+          38.1623,
+          36.756,
+          35.5933,
+          33.268,
+          32.7438,
+          31.9255,
+          29.5661,
+          29.2919,
+          28.2709,
+          26.8805,
+          26.972,
+          27.6383,
+          27.7378,
+          28.0179,
+          27.4044,
+          25.5491,
+          25.6905
+        ],
+        "p95Ms": 58.671,
+        "maximumMs": 65.6019,
+        "elapsedMs": 388.2164,
+        "throughput": 103.0353174157506,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      }
+    ],
+    "environment": {
+      "os": "Ubuntu 24.04.5 LTS",
+      "runtime": ".NET 10.0.16",
+      "architecture": "X64",
+      "processors": 4,
+      "availableMemoryBytes": 16760320000,
+      "runnerImageVersion": "20261129.29.1",
+      "sqlMemoryLimitRequestedMb": 2048,
+      "scheduling": "Only this benchmark collection isolated from other xUnit collections; measured concurrency1/4 and all existing race assertions retained"
+    },
+    "dataset": {
+      "stores": 12,
+      "branches": 36,
+      "products": 300,
+      "publishedProducts": 300,
+      "listings": 900,
+      "activities": 3,
+      "categories": 6,
+      "synonymGroups": 3,
+      "areas": 2,
+      "analyticsRows": 12000,
+      "actors": "Synthetic independent anonymous/registered hashes, equal flags; no real users",
+      "preparation": "Existing Identity test fixture plus validated Domain constructors and direct owned SQL context; no production seed changes",
+      "images": "Valid image metadata only; no image-transfer latency claim"
+    },
+    "thresholds": {
+      "initialHead": "f873b041281b0a224a3eab1f5391701103b70b43",
+      "planSha256": "7E54B12DDECC8693BFD2FBF5CA4F3B4997BAFD39D35E75469D5DC10BEB81881D",
+      "httpP95Ms": 2000,
+      "httpMaximumMs": 5000,
+      "httpMinimumRequestsPerSecond": 2,
+      "outbox25MaximumMs": 25000,
+      "outboxMinimumMessagesPerSecond": 1,
+      "searchJobP95Ms": 5000,
+      "searchJobMaximumMs": 10000,
+      "searchJobMinimumPerSecond": 0.2,
+      "declaredBeforeMeasurement": true
+    },
+    "sqlVersion": "17.0.5015.4",
+    "plans": [
+      {
+        "queryHash": "0xCE1099C8AD3FF1C3",
+        "workloads": [
+          "ProductAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 88,
+        "lastReturnedRows": 20,
+        "lastElapsedMicroseconds": 492,
+        "indexes": [
+          "[IX_Events_StoreId_TargetKind_TargetId_Kind_Counted]"
+        ],
+        "operators": [
+          "Compute Scalar",
+          "Concatenation",
+          "Constant Scan",
+          "Index Seek",
+          "Merge Interval",
+          "Nested Loops",
+          "Sort",
+          "Stream Aggregate"
+        ],
+        "xmlSha256": "86E5AAB13E5EBD969022A9B243E70C099F6EB7446FDC02DD20D030C72210D8B1"
+      },
+      {
+        "queryHash": "0x0FB172E060563BC8",
+        "workloads": [
+          "ProductAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 2,
+        "lastReturnedRows": 1,
+        "lastElapsedMicroseconds": 28,
+        "indexes": [
+          "[IX_Products_StoreId]"
+        ],
+        "operators": [
+          "Index Seek",
+          "Stream Aggregate"
+        ],
+        "xmlSha256": "9B45FF71532B9FCA5DC2CBC1C2AF073FD0E205FC6E7CD0BBCDFF17CFCF4CBEE8"
+      },
+      {
+        "queryHash": "0xEED7E5715892D849",
+        "workloads": [
+          "ProductAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 17,
+        "lastReturnedRows": 20,
+        "lastElapsedMicroseconds": 261,
+        "indexes": [
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Compute Scalar",
+          "Sort",
+          "Top"
+        ],
+        "xmlSha256": "83F69325803CF1DE7325BE7C06637BCFDBB332B5BEAB89A81FE55B408FD19DBC"
+      },
+      {
+        "queryHash": "0xBA1796568927B625",
+        "workloads": [
+          "MerchantProducts",
+          "ProductAnalytics",
+          "StoreAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 270,
+        "lastLogicalReads": 2,
+        "lastReturnedRows": 1,
+        "lastElapsedMicroseconds": 24,
+        "indexes": [
+          "[PK_Stores]"
+        ],
+        "operators": [
+          "Clustered Index Seek",
+          "Top"
+        ],
+        "xmlSha256": "6A6D69F8BB1BCB7A01BBFE659403C8E019DB586F9F3ACF0234740CA2A90D79F9"
+      },
+      {
+        "queryHash": "0x3F44C0F7F4573774",
+        "workloads": [
+          "StoreAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 0,
+        "lastReturnedRows": 1,
+        "lastElapsedMicroseconds": 87,
+        "indexes": [
+          "[IX_Products_OwnerId_SavedAt_TargetId]",
+          "[IX_Products_StoreId]"
+        ],
+        "operators": [
+          "Compute Scalar",
+          "Index Scan",
+          "Index Seek",
+          "Nested Loops",
+          "Sort",
+          "Stream Aggregate"
+        ],
+        "xmlSha256": "FC76746B306E2D531793A372B17D82430A93E66149E06DCE113ADAAE97D4E550"
+      },
+      {
+        "queryHash": "0x8F611C180946A74F",
+        "workloads": [
+          "StoreAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 16,
+        "lastReturnedRows": 1,
+        "lastElapsedMicroseconds": 690,
+        "indexes": [
+          "[IX_Events_StoreId_TargetKind_TargetId_Kind_Counted]"
+        ],
+        "operators": [
+          "Compute Scalar",
+          "Index Seek",
+          "Stream Aggregate",
+          "Top"
+        ],
+        "xmlSha256": "F72B7565DBF87044CC72C1C18294307526BF8AC7821E7220B293BD174CBA6776"
+      },
+      {
+        "queryHash": "0x3B1C3BC89F4631FB",
+        "workloads": [
+          "MerchantProducts"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 27,
+        "lastReturnedRows": 21,
+        "lastElapsedMicroseconds": 491,
+        "indexes": [
+          "[PK_ProductImages]",
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Compute Scalar",
+          "Filter",
+          "Merge Join",
+          "Segment",
+          "Sequence Project",
+          "Sort",
+          "Top"
+        ],
+        "xmlSha256": "9563735FF0E329BD10E15EEB51D24D7204ECEB8DADDB11122B252E5BCDA11222"
+      },
+      {
+        "queryHash": "0x22A465D81B7C41EB",
+        "workloads": [
+          "AdminStores"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 27,
+        "lastReturnedRows": 12,
+        "lastElapsedMicroseconds": 89,
+        "indexes": [
+          "[PK_Accounts]",
+          "[PK_Stores]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Clustered Index Seek",
+          "Nested Loops",
+          "Top"
+        ],
+        "xmlSha256": "3DAD6830C18F034CA5B52C7CBE49EB6DCB28F27996E6E79DC5C949B613BF4B8E"
+      },
+      {
+        "queryHash": "0x8C42CC2CB0198D3C",
+        "workloads": [
+          "Search"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 12,
+        "lastLogicalReads": 1661,
+        "lastReturnedRows": 21,
+        "lastElapsedMicroseconds": 3755,
+        "indexes": [
+          "[AK_Categories_Id_ActivityId]",
+          "[IX_Documents_Kind_SourceId]",
+          "[IX_ProductImages_ProductId_Position]",
+          "[IX_ProductImages_ProductId]",
+          "[IX_ProductListings_ProductId_BranchId]",
+          "[PK_ProductListings]",
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Clustered Index Seek",
+          "Compute Scalar",
+          "Filter",
+          "Hash Match",
+          "Index Seek",
+          "Nested Loops",
+          "Segment",
+          "Sequence Project",
+          "Sort",
+          "Stream Aggregate",
+          "Table Spool",
+          "Table-valued function",
+          "Top"
+        ],
+        "xmlSha256": "8E391C9D2E629E605544957BF6166943AE64FF1DE15DB17B5C40B7EF82D54250"
+      },
+      {
+        "queryHash": "0xC38F058F28B8BE8F",
+        "workloads": [
+          "Search"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 12,
+        "lastLogicalReads": 1976,
+        "lastReturnedRows": 21,
+        "lastElapsedMicroseconds": 5666,
+        "indexes": [
+          "[AK_Categories_Id_ActivityId]",
+          "[IX_ProductImages_ProductId_Position]",
+          "[IX_ProductImages_ProductId]",
+          "[IX_ProductListings_ProductId_BranchId]",
+          "[PK_Documents]",
+          "[PK_ProductListings]",
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Clustered Index Seek",
+          "Compute Scalar",
+          "Filter",
+          "Hash Match",
+          "Index Scan",
+          "Index Seek",
+          "Nested Loops",
+          "Sort",
+          "Stream Aggregate",
+          "Table-valued function",
+          "Top"
+        ],
+        "xmlSha256": "CDDD2BE4DD2446CAA87250289236BCAD0813A6BD9D77A2DA4FE99AD3A018FECC"
+      },
+      {
+        "queryHash": "0xB9913EB617D3CA64",
+        "workloads": [
+          "Search"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 12,
+        "lastLogicalReads": 2076,
+        "lastReturnedRows": 21,
+        "lastElapsedMicroseconds": 6027,
+        "indexes": [
+          "[AK_Categories_Id_ActivityId]",
+          "[IX_ProductImages_ProductId_Position]",
+          "[IX_ProductImages_ProductId]",
+          "[IX_ProductListings_ProductId_BranchId]",
+          "[PK_Documents]",
+          "[PK_ProductListings]",
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Clustered Index Seek",
+          "Compute Scalar",
+          "Filter",
+          "Hash Match",
+          "Index Scan",
+          "Index Seek",
+          "Nested Loops",
+          "Sort",
+          "Stream Aggregate",
+          "Table-valued function",
+          "Top"
+        ],
+        "xmlSha256": "0848BDCE44301D01559FD13AFAA3D67416CB90EA0D6A842DBB6EE17C8BC6ECB4"
+      },
+      {
+        "queryHash": "0x1CC99AC0766324FF",
+        "workloads": [
+          "Search"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 12,
+        "lastLogicalReads": 1976,
+        "lastReturnedRows": 21,
+        "lastElapsedMicroseconds": 6305,
+        "indexes": [
+          "[AK_Categories_Id_ActivityId]",
+          "[IX_ProductImages_ProductId_Position]",
+          "[IX_ProductImages_ProductId]",
+          "[IX_ProductListings_ProductId_BranchId]",
+          "[PK_Documents]",
+          "[PK_ProductListings]",
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Clustered Index Seek",
+          "Compute Scalar",
+          "Filter",
+          "Hash Match",
+          "Index Scan",
+          "Index Seek",
+          "Nested Loops",
+          "Sort",
+          "Stream Aggregate",
+          "Table-valued function",
+          "Top"
+        ],
+        "xmlSha256": "543E652BE74814380A51DB9761846BE53D80EA12014FA14FEF43AB44477F526D"
+      }
+    ],
+    "jobs": {
+      "outbox": {
+        "warmup": 1,
+        "messages": 25,
+        "smtpAccepted": 25,
+        "sent": 25,
+        "errors": 0,
+        "elapsedMs": 1829.2458,
+        "throughput": 13.666834714066312,
+        "maximumMs": 25000,
+        "minimumThroughput": 1,
+        "includesWorkerStartupAndQueue": true,
+        "passed": true
+      },
+      "search": {
+        "name": "SearchReconciliationJob",
+        "concurrency": 1,
+        "warmup": 1,
+        "samples": 5,
+        "latenciesMs": [
+          104.7592,
+          105.5808,
+          104.1971,
+          104.0821,
+          104.2576
+        ],
+        "p95Ms": 105.5808,
+        "maximumMs": 105.5808,
+        "elapsedMs": 522.8768,
+        "throughput": 9.562482022533798,
+        "errors": 0,
+        "p95LimitMs": 5000,
+        "maximumLimitMs": 10000,
+        "minimumThroughput": 0.2,
+        "passed": true
+      }
+    }
+  },
+  "performanceSourceObservation": "Performance sourceHead records the checked-out PR merge ref; run.headSha identifies the branch source. Exact branch execution is independently required from the push workflow.",
+  "performancePassedCases": 1,
+  "performancePlans": [
+    {
+      "queryHash": "0xCE1099C8AD3FF1C3",
+      "workloads": [
+        "ProductAnalytics"
+      ],
+      "sql": "SELECT [e].[TargetId], COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(1 AS bit) AND [e].[Kind] = 1 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(1 AS bit) AND [e].[Kind] = 2 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(1 AS bit) AND [e].[Kind] = 4 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(1 AS bit) AND [e].[Kind] = 5 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(1 AS bit) AND [e].[Kind] = 6 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(0 AS bit) THEN 1\nEND)\nFROM [analytics].[Events] AS [e]\nWHERE [e].[StoreId] = @storeId AND [e].[TargetKind] = 1 AND [e].[TargetId] IN (@ids1, @ids2, @ids3, @ids4, @ids5, @ids6, @ids7, @ids8, @ids9, @ids10, @ids11, @ids12, @ids13, @ids14, @ids15, @ids16, @ids17, @ids18, @ids19, @ids20)\nGROUP BY [e].[TargetId]",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 88,
+      "lastReturnedRows": 20,
+      "lastElapsedMicroseconds": 492,
+      "indexes": [
+        "[IX_Events_StoreId_TargetKind_TargetId_Kind_Counted]"
+      ],
+      "operators": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops",
+        "Sort",
+        "Stream Aggregate"
+      ],
+      "xmlSha256": "86E5AAB13E5EBD969022A9B243E70C099F6EB7446FDC02DD20D030C72210D8B1"
+    },
+    {
+      "queryHash": "0x0FB172E060563BC8",
+      "workloads": [
+        "ProductAnalytics"
+      ],
+      "sql": "SELECT COUNT_BIG(*)\nFROM [catalog].[Products] AS [p]\nWHERE [p].[StoreId] = @storeId",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 2,
+      "lastReturnedRows": 1,
+      "lastElapsedMicroseconds": 28,
+      "indexes": [
+        "[IX_Products_StoreId]"
+      ],
+      "operators": [
+        "Index Seek",
+        "Stream Aggregate"
+      ],
+      "xmlSha256": "9B45FF71532B9FCA5DC2CBC1C2AF073FD0E205FC6E7CD0BBCDFF17CFCF4CBEE8"
+    },
+    {
+      "queryHash": "0xEED7E5715892D849",
+      "workloads": [
+        "ProductAnalytics"
+      ],
+      "sql": "SELECT [p].[Id], [p].[StoreId], [p].[Name], CASE\n    WHEN [p].[Status] = 2 THEN N'Published'\n    ELSE N'Draft'\nEND AS [Status], [p].[IsHidden], CASE\n    WHEN [p].[DeletedAt] IS NOT NULL THEN CAST(1 AS bit)\n    ELSE CAST(0 AS bit)\nEND AS [IsDeleted], [p].[CreatedAt]\nFROM [catalog].[Products] AS [p]\nWHERE [p].[StoreId] = @storeId\nORDER BY [p].[CreatedAt] DESC, [p].[Id]\nOFFSET @p ROWS FETCH NEXT @p2 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 17,
+      "lastReturnedRows": 20,
+      "lastElapsedMicroseconds": 261,
+      "indexes": [
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Compute Scalar",
+        "Sort",
+        "Top"
+      ],
+      "xmlSha256": "83F69325803CF1DE7325BE7C06637BCFDBB332B5BEAB89A81FE55B408FD19DBC"
+    },
+    {
+      "queryHash": "0xBA1796568927B625",
+      "workloads": [
+        "MerchantProducts",
+        "ProductAnalytics",
+        "StoreAnalytics"
+      ],
+      "sql": "SELECT TOP(2) [s].[Id], [s].[ActivityId], [s].[Facebook], [s].[Instagram], [s].[IsHidden], [s].[IsSuspended], [s].[LogoKey], [s].[MerchantAccountId], [s].[Name], [s].[Phone], [s].[RowVersion], [s].[SuspensionReason], [s].[TikTok], [s].[VisibilityReason], [s].[WhatsApp]\nFROM [merchants].[Stores] AS [s]\nWHERE [s].[Id] = @id AND [s].[MerchantAccountId] = @owner_Value_Id",
+      "kind": "LastKnownActual",
+      "executions": 270,
+      "lastLogicalReads": 2,
+      "lastReturnedRows": 1,
+      "lastElapsedMicroseconds": 24,
+      "indexes": [
+        "[PK_Stores]"
+      ],
+      "operators": [
+        "Clustered Index Seek",
+        "Top"
+      ],
+      "xmlSha256": "6A6D69F8BB1BCB7A01BBFE659403C8E019DB586F9F3ACF0234740CA2A90D79F9"
+    },
+    {
+      "queryHash": "0x3F44C0F7F4573774",
+      "workloads": [
+        "StoreAnalytics"
+      ],
+      "sql": "SELECT COALESCE(SUM([p1].[Count]), CAST(0 AS bigint))\nFROM [catalog].[Products] AS [p]\nINNER JOIN (\n    SELECT [p0].[TargetId], COUNT_BIG(*) AS [Count]\n    FROM [favorites].[Products] AS [p0]\n    GROUP BY [p0].[TargetId]\n) AS [p1] ON [p].[Id] = [p1].[TargetId]\nWHERE [p].[StoreId] = @storeId",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 0,
+      "lastReturnedRows": 1,
+      "lastElapsedMicroseconds": 87,
+      "indexes": [
+        "[IX_Products_OwnerId_SavedAt_TargetId]",
+        "[IX_Products_StoreId]"
+      ],
+      "operators": [
+        "Compute Scalar",
+        "Index Scan",
+        "Index Seek",
+        "Nested Loops",
+        "Sort",
+        "Stream Aggregate"
+      ],
+      "xmlSha256": "FC76746B306E2D531793A372B17D82430A93E66149E06DCE113ADAAE97D4E550"
+    },
+    {
+      "queryHash": "0x8F611C180946A74F",
+      "workloads": [
+        "StoreAnalytics"
+      ],
+      "sql": "SELECT TOP(2) COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 1 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 2 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 3 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 4 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 5 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 6 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 7 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(0 AS bit) THEN 1\nEND)\nFROM (\n    SELECT [e].[Counted], [e].[Kind], 1 AS [Key]\n    FROM [analytics].[Events] AS [e]\n    WHERE [e].[StoreId] = @storeId\n) AS [e0]\nGROUP BY [e0].[Key]",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 16,
+      "lastReturnedRows": 1,
+      "lastElapsedMicroseconds": 690,
+      "indexes": [
+        "[IX_Events_StoreId_TargetKind_TargetId_Kind_Counted]"
+      ],
+      "operators": [
+        "Compute Scalar",
+        "Index Seek",
+        "Stream Aggregate",
+        "Top"
+      ],
+      "xmlSha256": "F72B7565DBF87044CC72C1C18294307526BF8AC7821E7220B293BD174CBA6776"
+    },
+    {
+      "queryHash": "0x3B1C3BC89F4631FB",
+      "workloads": [
+        "MerchantProducts"
+      ],
+      "sql": "SELECT [p1].[Id], [p1].[StoreId], [p1].[CategoryId], [p1].[Name], [p1].[Status], [p1].[CreatedAt], [p1].[LastUpdatedAt], [p1].[RowVersion], [p1].[IsHidden], [p1].[HiddenReason], [p3].[Id], [p3].[Position], [p3].[IsPrimary], [p3].[DisplayWidth], [p3].[DisplayHeight], [p3].[c]\nFROM (\n    SELECT [p].[Id], [p].[StoreId], [p].[CategoryId], [p].[Name], [p].[Status], [p].[CreatedAt], [p].[LastUpdatedAt], [p].[RowVersion], [p].[IsHidden], [p].[HiddenReason]\n    FROM [catalog].[Products] AS [p]\n    WHERE [p].[StoreId] = @access_Value_StoreId AND [p].[DeletedAt] IS NULL AND [p].[Status] IN (1, 2)\n    ORDER BY [p].[CreatedAt], [p].[Id]\n    OFFSET @p ROWS FETCH NEXT @p2 ROWS ONLY\n) AS [p1]\nLEFT JOIN (\n    SELECT [p2].[Id], [p2].[Position], [p2].[IsPrimary], [p2].[DisplayWidth], [p2].[DisplayHeight], [p2].[c], [p2].[ProductId]\n    FROM (\n        SELECT [p0].[Id], [p0].[Position], [p0].[IsPrimary], [p0].[DisplayWidth], [p0].[DisplayHeight], 1 AS [c], [p0].[ProductId], ROW_NUMBER() OVER(PARTITION BY [p0].[ProductId] ORDER BY [p0].[Id]) AS [row]\n        FROM [catalog].[ProductImages] AS [p0]\n        WHERE [p0].[IsPrimary] = CAST(1 AS bit)\n    ) AS [p2]\n    WHERE [p2].[row] <= 1\n) AS [p3] ON [p1].[Id] = [p3].[ProductId]\nORDER BY [p1].[CreatedAt], [p1].[Id]",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 27,
+      "lastReturnedRows": 21,
+      "lastElapsedMicroseconds": 491,
+      "indexes": [
+        "[PK_ProductImages]",
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Compute Scalar",
+        "Filter",
+        "Merge Join",
+        "Segment",
+        "Sequence Project",
+        "Sort",
+        "Top"
+      ],
+      "xmlSha256": "9563735FF0E329BD10E15EEB51D24D7204ECEB8DADDB11122B252E5BCDA11222"
+    },
+    {
+      "queryHash": "0x22A465D81B7C41EB",
+      "workloads": [
+        "AdminStores"
+      ],
+      "sql": "SELECT [s].[Id], [s].[ActivityId], [s].[Facebook], [s].[Instagram], [s].[IsHidden], [s].[IsSuspended], [s].[LogoKey], [s].[MerchantAccountId], [s].[Name], [s].[Phone], [s].[RowVersion], [s].[SuspensionReason], [s].[TikTok], [s].[VisibilityReason], [s].[WhatsApp], [a].[Id], [a].[ReviewReason], [a].[ReviewedAt], [a].[ReviewedBy], [a].[RowVersion], [a].[Status], [a].[UserId]\nFROM [merchants].[Stores] AS [s]\nINNER JOIN [merchants].[Accounts] AS [a] ON [s].[MerchantAccountId] = [a].[Id]\nORDER BY [s].[Id]\nOFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 27,
+      "lastReturnedRows": 12,
+      "lastElapsedMicroseconds": 89,
+      "indexes": [
+        "[PK_Accounts]",
+        "[PK_Stores]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Clustered Index Seek",
+        "Nested Loops",
+        "Top"
+      ],
+      "xmlSha256": "3DAD6830C18F034CA5B52C7CBE49EB6DCB28F27996E6E79DC5C949B613BF4B8E"
+    },
+    {
+      "queryHash": "0x8C42CC2CB0198D3C",
+      "workloads": [
+        "Search"
+      ],
+      "sql": "SELECT [s].[Id] AS [ProductId], [p4].[Id] AS [ListingId], [h1].[StoreId], [h1].[BranchId], [s].[CategoryId], [s].[Name], [h1].[StoreName], [h1].[BranchName], [h1].[AreaId], [p4].[Price], CAST([p4].[Availability] AS int) AS [Availability], CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND AS [LastUpdatedAt], [h1].[DistanceMeters], [h0].[Score]\nFROM [search].[Documents] AS [d]\nINNER JOIN (\n    SELECT [h].[DocumentId], MAX([h].[Score]) AS [Score]\n    FROM (\n        SELECT COALESCE(n.[KEY],b.[KEY]) AS DocumentId,\n               CASE WHEN n.[RANK] IS NULL THEN 0 ELSE 1000000+n.[RANK]*4 END+COALESCE(b.[RANK],0) AS Score\n        FROM CONTAINSTABLE(search.Documents,NameText,@p0,LANGUAGE 0) n\n        FULL OUTER JOIN CONTAINSTABLE(search.Documents,SearchText,@p1,LANGUAGE 0) b ON b.[KEY]=n.[KEY]\n    ) AS [h]\n    GROUP BY [h].[DocumentId]\n) AS [h0] ON [d].[Id] = [h0].[DocumentId]\nINNER JOIN (\n    SELECT [p].[Id], [p].[CategoryId], [p].[LastUpdatedAt], [p].[Name], [p].[StoreId], [c].[ActivityId]\n    FROM [catalog].[Products] AS [p]\n    INNER JOIN [catalog].[Categories] AS [c] ON [p].[CategoryId] = [c].[Id]\n    WHERE [p].[Status] = 2 AND [p].[DeletedAt] IS NULL AND [p].[IsHidden] = CAST(0 AS bit) AND [p].[CategoryId] IS NOT NULL AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p0]\n        WHERE [p].[Id] = [p0].[ProductId]) >= 1 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p1]\n        WHERE [p].[Id] = [p1].[ProductId]) <= 5 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p2]\n        WHERE [p].[Id] = [p2].[ProductId] AND [p2].[IsPrimary] = CAST(1 AS bit)) = 1 AND EXISTS (\n        SELECT 1\n        FROM [catalog].[ProductListings] AS [p3]\n        WHERE [p3].[ProductId] = [p].[Id])\n) AS [s] ON [d].[SourceId] = [s].[Id]\nINNER JOIN [catalog].[ProductListings] AS [p4] ON [s].[Id] = [p4].[ProductId]\nINNER JOIN (\n    SELECT StoreId,ActivityId,StoreName,BranchId,BranchName,AreaId,DistanceMeters\n    FROM OPENJSON(@p2) WITH(\n        StoreId uniqueidentifier '$.StoreId',\n        ActivityId uniqueidentifier '$.ActivityId',\n        StoreName nvarchar(200) '$.StoreName',\n        BranchId uniqueidentifier '$.BranchId',\n        BranchName nvarchar(200) '$.BranchName',\n        AreaId uniqueidentifier '$.AreaId',\n        DistanceMeters float '$.DistanceMeters')\n) AS [h1] ON [p4].[BranchId] = [h1].[BranchId] AND [p4].[StoreId] = [h1].[StoreId]\nWHERE [d].[Kind] = N'Product' AND [s].[StoreId] = [p4].[StoreId] AND [s].[ActivityId] = [h1].[ActivityId] AND [s].[CategoryId] = @categoryIds1\nORDER BY CASE\n    WHEN [p4].[Availability] = 3 THEN 1\n    ELSE 0\nEND, [h0].[Score] DESC, [h1].[DistanceMeters], CAST([p4].[Availability] AS int), CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND DESC, [s].[Id], [h1].[BranchId], [p4].[Id]\nOFFSET @p4 ROWS FETCH NEXT @p5 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 12,
+      "lastLogicalReads": 1661,
+      "lastReturnedRows": 21,
+      "lastElapsedMicroseconds": 3755,
+      "indexes": [
+        "[AK_Categories_Id_ActivityId]",
+        "[IX_Documents_Kind_SourceId]",
+        "[IX_ProductImages_ProductId_Position]",
+        "[IX_ProductImages_ProductId]",
+        "[IX_ProductListings_ProductId_BranchId]",
+        "[PK_ProductListings]",
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Hash Match",
+        "Index Seek",
+        "Nested Loops",
+        "Segment",
+        "Sequence Project",
+        "Sort",
+        "Stream Aggregate",
+        "Table Spool",
+        "Table-valued function",
+        "Top"
+      ],
+      "xmlSha256": "8E391C9D2E629E605544957BF6166943AE64FF1DE15DB17B5C40B7EF82D54250"
+    },
+    {
+      "queryHash": "0xC38F058F28B8BE8F",
+      "workloads": [
+        "Search"
+      ],
+      "sql": "SELECT [s].[Id] AS [ProductId], [p4].[Id] AS [ListingId], [h1].[StoreId], [h1].[BranchId], [s].[CategoryId], [s].[Name], [h1].[StoreName], [h1].[BranchName], [h1].[AreaId], [p4].[Price], CAST([p4].[Availability] AS int) AS [Availability], CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND AS [LastUpdatedAt], [h1].[DistanceMeters], [h0].[Score]\nFROM [search].[Documents] AS [d]\nINNER JOIN (\n    SELECT [h].[DocumentId], MAX([h].[Score]) AS [Score]\n    FROM (\n        SELECT COALESCE(n.[KEY],b.[KEY]) AS DocumentId,\n               CASE WHEN n.[RANK] IS NULL THEN 0 ELSE 1000000+n.[RANK]*4 END+COALESCE(b.[RANK],0) AS Score\n        FROM CONTAINSTABLE(search.Documents,NameText,@p0,LANGUAGE 0) n\n        FULL OUTER JOIN CONTAINSTABLE(search.Documents,SearchText,@p1,LANGUAGE 0) b ON b.[KEY]=n.[KEY]\n    ) AS [h]\n    GROUP BY [h].[DocumentId]\n) AS [h0] ON [d].[Id] = [h0].[DocumentId]\nINNER JOIN (\n    SELECT [p].[Id], [p].[CategoryId], [p].[LastUpdatedAt], [p].[Name], [p].[StoreId], [c].[ActivityId]\n    FROM [catalog].[Products] AS [p]\n    INNER JOIN [catalog].[Categories] AS [c] ON [p].[CategoryId] = [c].[Id]\n    WHERE [p].[Status] = 2 AND [p].[DeletedAt] IS NULL AND [p].[IsHidden] = CAST(0 AS bit) AND [p].[CategoryId] IS NOT NULL AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p0]\n        WHERE [p].[Id] = [p0].[ProductId]) >= 1 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p1]\n        WHERE [p].[Id] = [p1].[ProductId]) <= 5 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p2]\n        WHERE [p].[Id] = [p2].[ProductId] AND [p2].[IsPrimary] = CAST(1 AS bit)) = 1 AND EXISTS (\n        SELECT 1\n        FROM [catalog].[ProductListings] AS [p3]\n        WHERE [p3].[ProductId] = [p].[Id])\n) AS [s] ON [d].[SourceId] = [s].[Id]\nINNER JOIN [catalog].[ProductListings] AS [p4] ON [s].[Id] = [p4].[ProductId]\nINNER JOIN (\n    SELECT StoreId,ActivityId,StoreName,BranchId,BranchName,AreaId,DistanceMeters\n    FROM OPENJSON(@p2) WITH(\n        StoreId uniqueidentifier '$.StoreId',\n        ActivityId uniqueidentifier '$.ActivityId',\n        StoreName nvarchar(200) '$.StoreName',\n        BranchId uniqueidentifier '$.BranchId',\n        BranchName nvarchar(200) '$.BranchName',\n        AreaId uniqueidentifier '$.AreaId',\n        DistanceMeters float '$.DistanceMeters')\n) AS [h1] ON [p4].[BranchId] = [h1].[BranchId] AND [p4].[StoreId] = [h1].[StoreId]\nWHERE [d].[Kind] = N'Product' AND [s].[StoreId] = [p4].[StoreId] AND [s].[ActivityId] = [h1].[ActivityId] AND [s].[CategoryId] IN (@categoryIds1, @categoryIds2, @categoryIds3, @categoryIds4, @categoryIds5, @categoryIds6, @categoryIds7, @categoryIds8, @categoryIds9, @categoryIds10)\nORDER BY CASE\n    WHEN [p4].[Availability] = 3 THEN 1\n    ELSE 0\nEND, [p4].[Price], [h0].[Score] DESC, [h1].[DistanceMeters], CAST([p4].[Availability] AS int), CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND DESC, [s].[Id], [h1].[BranchId], [p4].[Id]\nOFFSET @p4 ROWS FETCH NEXT @p5 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 12,
+      "lastLogicalReads": 1976,
+      "lastReturnedRows": 21,
+      "lastElapsedMicroseconds": 5666,
+      "indexes": [
+        "[AK_Categories_Id_ActivityId]",
+        "[IX_ProductImages_ProductId_Position]",
+        "[IX_ProductImages_ProductId]",
+        "[IX_ProductListings_ProductId_BranchId]",
+        "[PK_Documents]",
+        "[PK_ProductListings]",
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Hash Match",
+        "Index Scan",
+        "Index Seek",
+        "Nested Loops",
+        "Sort",
+        "Stream Aggregate",
+        "Table-valued function",
+        "Top"
+      ],
+      "xmlSha256": "CDDD2BE4DD2446CAA87250289236BCAD0813A6BD9D77A2DA4FE99AD3A018FECC"
+    },
+    {
+      "queryHash": "0xB9913EB617D3CA64",
+      "workloads": [
+        "Search"
+      ],
+      "sql": "SELECT [s].[Id] AS [ProductId], [p4].[Id] AS [ListingId], [h1].[StoreId], [h1].[BranchId], [s].[CategoryId], [s].[Name], [h1].[StoreName], [h1].[BranchName], [h1].[AreaId], [p4].[Price], CAST([p4].[Availability] AS int) AS [Availability], CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND AS [LastUpdatedAt], [h1].[DistanceMeters], [h0].[Score]\nFROM [search].[Documents] AS [d]\nINNER JOIN (\n    SELECT [h].[DocumentId], MAX([h].[Score]) AS [Score]\n    FROM (\n        SELECT COALESCE(n.[KEY],b.[KEY]) AS DocumentId,\n               CASE WHEN n.[RANK] IS NULL THEN 0 ELSE 1000000+n.[RANK]*4 END+COALESCE(b.[RANK],0) AS Score\n        FROM CONTAINSTABLE(search.Documents,NameText,@p0,LANGUAGE 0) n\n        FULL OUTER JOIN CONTAINSTABLE(search.Documents,SearchText,@p1,LANGUAGE 0) b ON b.[KEY]=n.[KEY]\n    ) AS [h]\n    GROUP BY [h].[DocumentId]\n) AS [h0] ON [d].[Id] = [h0].[DocumentId]\nINNER JOIN (\n    SELECT [p].[Id], [p].[CategoryId], [p].[LastUpdatedAt], [p].[Name], [p].[StoreId], [c].[ActivityId]\n    FROM [catalog].[Products] AS [p]\n    INNER JOIN [catalog].[Categories] AS [c] ON [p].[CategoryId] = [c].[Id]\n    WHERE [p].[Status] = 2 AND [p].[DeletedAt] IS NULL AND [p].[IsHidden] = CAST(0 AS bit) AND [p].[CategoryId] IS NOT NULL AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p0]\n        WHERE [p].[Id] = [p0].[ProductId]) >= 1 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p1]\n        WHERE [p].[Id] = [p1].[ProductId]) <= 5 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p2]\n        WHERE [p].[Id] = [p2].[ProductId] AND [p2].[IsPrimary] = CAST(1 AS bit)) = 1 AND EXISTS (\n        SELECT 1\n        FROM [catalog].[ProductListings] AS [p3]\n        WHERE [p3].[ProductId] = [p].[Id])\n) AS [s] ON [d].[SourceId] = [s].[Id]\nINNER JOIN [catalog].[ProductListings] AS [p4] ON [s].[Id] = [p4].[ProductId]\nINNER JOIN (\n    SELECT StoreId,ActivityId,StoreName,BranchId,BranchName,AreaId,DistanceMeters\n    FROM OPENJSON(@p2) WITH(\n        StoreId uniqueidentifier '$.StoreId',\n        ActivityId uniqueidentifier '$.ActivityId',\n        StoreName nvarchar(200) '$.StoreName',\n        BranchId uniqueidentifier '$.BranchId',\n        BranchName nvarchar(200) '$.BranchName',\n        AreaId uniqueidentifier '$.AreaId',\n        DistanceMeters float '$.DistanceMeters')\n) AS [h1] ON [p4].[BranchId] = [h1].[BranchId] AND [p4].[StoreId] = [h1].[StoreId]\nWHERE [d].[Kind] = N'Product' AND [s].[StoreId] = [p4].[StoreId] AND [s].[ActivityId] = [h1].[ActivityId] AND [s].[CategoryId] IN (@categoryIds1, @categoryIds2, @categoryIds3, @categoryIds4, @categoryIds5, @categoryIds6, @categoryIds7, @categoryIds8, @categoryIds9, @categoryIds10)\nORDER BY CASE\n    WHEN [p4].[Availability] = 3 THEN 1\n    ELSE 0\nEND, [h1].[DistanceMeters], [h0].[Score] DESC, CAST([p4].[Availability] AS int), CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND DESC, [s].[Id], [h1].[BranchId], [p4].[Id]\nOFFSET @p4 ROWS FETCH NEXT @p5 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 12,
+      "lastLogicalReads": 2076,
+      "lastReturnedRows": 21,
+      "lastElapsedMicroseconds": 6027,
+      "indexes": [
+        "[AK_Categories_Id_ActivityId]",
+        "[IX_ProductImages_ProductId_Position]",
+        "[IX_ProductImages_ProductId]",
+        "[IX_ProductListings_ProductId_BranchId]",
+        "[PK_Documents]",
+        "[PK_ProductListings]",
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Hash Match",
+        "Index Scan",
+        "Index Seek",
+        "Nested Loops",
+        "Sort",
+        "Stream Aggregate",
+        "Table-valued function",
+        "Top"
+      ],
+      "xmlSha256": "0848BDCE44301D01559FD13AFAA3D67416CB90EA0D6A842DBB6EE17C8BC6ECB4"
+    },
+    {
+      "queryHash": "0x1CC99AC0766324FF",
+      "workloads": [
+        "Search"
+      ],
+      "sql": "SELECT [s].[Id] AS [ProductId], [p4].[Id] AS [ListingId], [h1].[StoreId], [h1].[BranchId], [s].[CategoryId], [s].[Name], [h1].[StoreName], [h1].[BranchName], [h1].[AreaId], [p4].[Price], CAST([p4].[Availability] AS int) AS [Availability], CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND AS [LastUpdatedAt], [h1].[DistanceMeters], [h0].[Score]\nFROM [search].[Documents] AS [d]\nINNER JOIN (\n    SELECT [h].[DocumentId], MAX([h].[Score]) AS [Score]\n    FROM (\n        SELECT COALESCE(n.[KEY],b.[KEY]) AS DocumentId,\n               CASE WHEN n.[RANK] IS NULL THEN 0 ELSE 1000000+n.[RANK]*4 END+COALESCE(b.[RANK],0) AS Score\n        FROM CONTAINSTABLE(search.Documents,NameText,@p0,LANGUAGE 0) n\n        FULL OUTER JOIN CONTAINSTABLE(search.Documents,SearchText,@p1,LANGUAGE 0) b ON b.[KEY]=n.[KEY]\n    ) AS [h]\n    GROUP BY [h].[DocumentId]\n) AS [h0] ON [d].[Id] = [h0].[DocumentId]\nINNER JOIN (\n    SELECT [p].[Id], [p].[CategoryId], [p].[LastUpdatedAt], [p].[Name], [p].[StoreId], [c].[ActivityId]\n    FROM [catalog].[Products] AS [p]\n    INNER JOIN [catalog].[Categories] AS [c] ON [p].[CategoryId] = [c].[Id]\n    WHERE [p].[Status] = 2 AND [p].[DeletedAt] IS NULL AND [p].[IsHidden] = CAST(0 AS bit) AND [p].[CategoryId] IS NOT NULL AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p0]\n        WHERE [p].[Id] = [p0].[ProductId]) >= 1 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p1]\n        WHERE [p].[Id] = [p1].[ProductId]) <= 5 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p2]\n        WHERE [p].[Id] = [p2].[ProductId] AND [p2].[IsPrimary] = CAST(1 AS bit)) = 1 AND EXISTS (\n        SELECT 1\n        FROM [catalog].[ProductListings] AS [p3]\n        WHERE [p3].[ProductId] = [p].[Id])\n) AS [s] ON [d].[SourceId] = [s].[Id]\nINNER JOIN [catalog].[ProductListings] AS [p4] ON [s].[Id] = [p4].[ProductId]\nINNER JOIN (\n    SELECT StoreId,ActivityId,StoreName,BranchId,BranchName,AreaId,DistanceMeters\n    FROM OPENJSON(@p2) WITH(\n        StoreId uniqueidentifier '$.StoreId',\n        ActivityId uniqueidentifier '$.ActivityId',\n        StoreName nvarchar(200) '$.StoreName',\n        BranchId uniqueidentifier '$.BranchId',\n        BranchName nvarchar(200) '$.BranchName',\n        AreaId uniqueidentifier '$.AreaId',\n        DistanceMeters float '$.DistanceMeters')\n) AS [h1] ON [p4].[BranchId] = [h1].[BranchId] AND [p4].[StoreId] = [h1].[StoreId]\nWHERE [d].[Kind] = N'Product' AND [s].[StoreId] = [p4].[StoreId] AND [s].[ActivityId] = [h1].[ActivityId] AND [s].[CategoryId] IN (@categoryIds1, @categoryIds2, @categoryIds3, @categoryIds4, @categoryIds5, @categoryIds6, @categoryIds7, @categoryIds8, @categoryIds9, @categoryIds10)\nORDER BY CASE\n    WHEN [p4].[Availability] = 3 THEN 1\n    ELSE 0\nEND, [h0].[Score] DESC, [h1].[DistanceMeters], CAST([p4].[Availability] AS int), CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND DESC, [s].[Id], [h1].[BranchId], [p4].[Id]\nOFFSET @p4 ROWS FETCH NEXT @p5 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 12,
+      "lastLogicalReads": 1976,
+      "lastReturnedRows": 21,
+      "lastElapsedMicroseconds": 6305,
+      "indexes": [
+        "[AK_Categories_Id_ActivityId]",
+        "[IX_ProductImages_ProductId_Position]",
+        "[IX_ProductImages_ProductId]",
+        "[IX_ProductListings_ProductId_BranchId]",
+        "[PK_Documents]",
+        "[PK_ProductListings]",
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Hash Match",
+        "Index Scan",
+        "Index Seek",
+        "Nested Loops",
+        "Sort",
+        "Stream Aggregate",
+        "Table-valued function",
+        "Top"
+      ],
+      "xmlSha256": "543E652BE74814380A51DB9761846BE53D80EA12014FA14FEF43AB44477F526D"
+    }
+  ],
+  "backendLogSha256": "69A1A5F59E659AA282D192C7E1B6D4BDCC779CF51A2EF6EA1F9B2DA4DA28F76A",
+  "documentationStatic": {
+    "kind": "Static documentation source/link/config consistency",
+    "status": "Passed",
+    "sourceHead": "69848a6271afefb78510928859035cb86b826b8e",
+    "sourceHasUncommittedChanges": false,
+    "markdownFiles": 34,
+    "localLinksChecked": 241,
+    "localAnchorsChecked": 0,
+    "documentedConfigurationKeys": [
+      "Background__Enabled",
+      "ConnectionStrings__Application",
+      "Email__SmtpHost",
+      "Email__SmtpPort",
+      "FileStorage__Root",
+      "Identity__AdminSeed__Email",
+      "Identity__AdminSeed__Password",
+      "Identity__AdminSeed__Username",
+      "Identity__IdentifierKey",
+      "Identity__OtpKey",
+      "Jwt__Audience",
+      "Jwt__Issuer",
+      "Jwt__SigningKey",
+      "Outbox__EncryptionKey",
+      "Security__KeyRingPath"
+    ],
+    "lockedProjects": 7,
+    "sdk": "10.0.405",
+    "runtime": "10.0.16",
+    "postmanCli": "1.99.0",
+    "collectionItems": 88,
+    "trackedEnvironmentValuesBlank": true,
+    "runtimeExecutionClaimed": false,
+    "personalTrial": "Deferred",
+    "teaching": "Deferred"
+  },
+  "testLines": [
+    "2026-12-18T02:24:46.1816934Z Test Run Successful.\n2026-12-18T02:24:46.1817444Z Total tests: 55\n2026-12-18T02:24:46.1817665Z      Passed: 55\n2026-12-18T02:24:46.1818726Z  Total time: 23.6664 Seconds",
+    "2026-12-18T02:42:39.7721798Z Test Run Successful.\n2026-12-18T02:42:39.7722225Z Total tests: 661\n2026-12-18T02:42:39.7722418Z      Passed: 661\n2026-12-18T02:42:39.7723001Z  Total time: 18.2830 Minutes",
+    "2026-12-18T02:24:25.2917186Z Test Run Successful.\n2026-12-18T02:24:25.2917517Z Total tests: 370\n2026-12-18T02:24:25.2917825Z      Passed: 370\n2026-12-18T02:24:25.2918189Z  Total time: 2.4944 Seconds"
+  ]
+}

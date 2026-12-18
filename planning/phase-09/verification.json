@@ -1,9 +1,9 @@
 {
   "phase": "P09",
   "authorization": "D035",
-  "status": "InProgress",
-  "rcRecommendation": "PendingFinalCI",
-  "packageSourceHead": null,
+  "status": "InReview",
+  "rcRecommendation": "ReadyForTechnicalReview",
+  "packageSourceHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
   "finalCommitCi": "ExternalFinalHeadReceiptRequired",
   "userApproval": "Pending",
   "reviewStatus": "Pending",
@@ -71,7 +71,12 @@
     },
     {
       "step": "S07",
-      "status": "PendingCI"
+      "status": "Verified",
+      "sourceHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
+      "ciId": 50208677821,
+      "receipt": "planning/phase-09/evidence/S07-ci.json",
+      "runtimeCiId": 50208677888,
+      "runtimeReceipt": "planning/phase-09/evidence/S07-runtime-ci.json"
     }
   ],
   "requirements": [
@@ -122,7 +127,7 @@
       "scope": "Backend hardening",
       "review": "planning/phase-09/RC_REVIEW.md",
       "evidence": "planning/phase-09/evidence/S07-ci.json",
-      "status": "PendingCI"
+      "status": "Verified"
     },
     {
       "id": "REQ-Identity",
@@ -241,6 +246,86 @@
     "analyticsCapture": "Explicit frontend events; GET alone records no analytics",
     "finalReportRetention": "Independent decision Pending"
   },
-  "preservationFinalCheck": "Pending final-head audit",
-  "finalHeadEvidenceLocation": "Final commit CI is linked in PR17 and the final chat report, separately from the packaged source receipts."
+  "preservationFinalCheck": "Passed at packaged source; final-delivery-head checks required separately in PR17 and final report",
+  "finalHeadEvidenceLocation": "Final commit CI is linked in PR17 and the final chat report, separately from the packaged source receipts.",
+  "ci": {
+    "fullPush": {
+      "id": 50208677821,
+      "sourceHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
+      "status": "Passed",
+      "event": "push"
+    },
+    "runtimePush": {
+      "id": 50208677888,
+      "sourceHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
+      "status": "Passed",
+      "event": "push"
+    },
+    "prMergeRef": {
+      "id": 50208684000,
+      "branchHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
+      "status": "Passed",
+      "event": "pull_request",
+      "scope": "Separate merge-ref execution; exact branch runtime is proven by the two push runs"
+    }
+  },
+  "tests": {
+    "fullSolution": {
+      "unit": 370,
+      "architecture": 55,
+      "integration": 661,
+      "total": 1086,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolatedRuntime": {
+      "unit": 370,
+      "architecture": 55,
+      "integration": 88,
+      "total": 513,
+      "failed": 0,
+      "skipped": 0
+    },
+    "localPhaseGatesBeforeRcReceipts": {
+      "suites": 14,
+      "rejectedClaims": 637,
+      "p09Rejections": 130
+    },
+    "p09VerifiedGateRejections": 149
+  },
+  "audit": {
+    "projects": 7,
+    "forcedLockedRestore": true,
+    "directAndTransitive": true,
+    "findings": 0,
+    "sourceFailureRejected": true,
+    "auditGateFixtures": {
+      "accepted": 2,
+      "rejected": 10
+    }
+  },
+  "runtime": {
+    "migrationDrillsPassed": 3,
+    "existingMigrations": 33,
+    "httpMeasuredSamples": 360,
+    "outboxNotificationsSent": 25,
+    "searchJobsCompleted": 5,
+    "sanitizedFullSuiteSqlPlans": 12,
+    "standalonePostmanItems": 88,
+    "standaloneAssertions": 388,
+    "dockerPostmanItems": 88,
+    "dockerAssertions": 394,
+    "documentationChecksPerEnvironment": 18,
+    "actualDocumentedPaths": 115,
+    "actualDocumentedOperations": 147,
+    "actualDocumentedMutations": 86,
+    "actualDocumentedProblemResponses": 765,
+    "cleanRoom": "Passed",
+    "privatePermissions": "700/600",
+    "runtime": "10.0.16",
+    "uid": 1654,
+    "readOnlyRootfs": true,
+    "originalResourcesUsed": false,
+    "ownedCleanup": "Passed"
+  }
 }

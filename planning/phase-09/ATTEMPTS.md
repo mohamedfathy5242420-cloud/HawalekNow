@@ -197,3 +197,20 @@ problem+json فشل قبل إغلاق المخططات على الحقول ال�
 الفحص الثابت الأول على Windows فشل بسبب encoding الافتراضية عند قراءة Collection؛
 صُحح إلى UTF-8 صريحة، ثم نجح. لا يصنف هذا الفحص أو ApiFactory كتشغيل Docker
 أو walkthrough HTTPS فعلية. نتائج CI الخاصة بـS06 ما زالت Pending.
+
+## 2026-12-18 — تحقق S06 وRC على رأسيهما
+
+اكتملت النتيجة المعلقة أعلاه: [S06 runtime50205133151](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50205133151)
+و[baseline50205141039](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50205141039)
+نجحتا على `e3c704eb3dcf2564477328bf6d4cd2c7b400eb99`. الأولى475 اختبارًا مع
+walkthrough والرحلات وclean-room الفعلية، والثانية1086 اختبارًا كاملة والصور
+والبوابات. [إيصال baseline](evidence/S06-baseline-ci.json) يحفظ نجاح إصلاح fixture
+D029 دون تغيير فاحص الإغلاق أو إعادة تصنيف baseline الفاشلة السابقة.
+
+نجحت مراجعة RC على `5bc89dec220513142d377a780b260d0a8c674ca5`: [full push50208677821](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208677821)،
+[runtime push50208677888](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208677888)،
+و[PR merge-ref50208684000](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50208684000).
+1086 حالة كاملة و513 معزولة، وaudit7/7 وdrills الثلاثة والأداء والرحلات والتوثيق
+والصور والصلاحيات والاستمرار والتنظيف. بوابة S07 رفضت149 ادعاءً غير صحيح.
+لم تظهر محاولة فاشلة جديدة في هذه المجموعة. هذه إيصالات الرأس المراجع؛ فحوص
+commit تعبئة التسليم النهائي مستقلة وتنشر في PR17 ورسالة التسليم.
