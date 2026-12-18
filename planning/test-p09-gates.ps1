@@ -4,7 +4,14 @@ $fixture = Join-Path $Root ('tmp/p09-gates-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($fixture) | Out-Null
 $paths = @('docs/CURRENT_STATE.md','docs/DECISIONS.md','planning/phase-08/merge-verification.json') +
     @(Get-ChildItem (Join-Path $Root 'planning/phase-09') -Recurse -File | ForEach-Object { [IO.Path]::GetRelativePath($Root, $_.FullName) })
-foreach ($path in $paths) {
+if (Test-Path (Join-Path $Root 'planning/phase-09/verification.json')) {
+    $package = Get-Content (Join-Path $Root 'planning/phase-09/verification.json') -Raw | ConvertFrom-Json
+    foreach ($requirement in $package.requirements) {
+        $paths += $requirement.review
+        if ($requirement.PSObject.Properties.Name -contains 'tests') { $paths += $requirement.tests }
+    }
+}
+foreach ($path in @($paths | Sort-Object -Unique)) {
     $target = Join-Path $fixture $path
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     Copy-Item -LiteralPath (Join-Path $Root $path) -Destination $target
@@ -169,6 +176,47 @@ if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S06-ci.json')) {
     Reject-P09 'walkthrough certificate validation disabled' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.documentation.tlsCertificateValidation=$false; $record|ConvertTo-Json -Depth 80 }
     Reject-P09 'OpenAPI regression not executed' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.documentationTestCoverage[1].passedCases=0; $record|ConvertTo-Json -Depth 80 }
     Reject-P09 'technical walkthrough recast as personal trial' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.documentation.personalTrial='Passed'; $record|ConvertTo-Json -Depth 80 }
+}
+if (Test-Path (Join-Path $fixture 'planning/phase-09/steps/S07.md')) {
+    $packagePath = 'planning/phase-09/verification.json'
+    Reject-P09 'RC grants user approval' $packagePath {param($text) $x=$text|ConvertFrom-Json; $x.userApproval='Approved'; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC grants production readiness' $packagePath {param($text) $x=$text|ConvertFrom-Json; $x.productionReady='Granted'; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC claims personal trial' $packagePath {param($text) $x=$text|ConvertFrom-Json; $x.userScalarReview='Passed'; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC is no longer draft' $packagePath {param($text) $x=$text|ConvertFrom-Json; $x.pr.draft=$false; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC omits requirement' $packagePath {param($text) $x=$text|ConvertFrom-Json; $x.requirements=@($x.requirements|Select-Object -Skip 1); $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC links absent review' $packagePath {param($text) $x=$text|ConvertFrom-Json; $x.requirements[0].review='absent-review.md'; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC links absent test' $packagePath {param($text) $x=$text|ConvertFrom-Json; ($x.requirements|Where-Object id -eq 'REQ-Identity').tests='absent-test.cs'; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC claims frontend implemented' $packagePath {param($text) $x=$text|ConvertFrom-Json; ($x.requirements|Where-Object id -eq 'REQ-Frontend').status='Done'; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC omits known issues' $packagePath {param($text) $x=$text|ConvertFrom-Json; $x.knownIssues=@(); $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC hides mail duplication' $packagePath {param($text) $x=$text|ConvertFrom-Json; $x.limits.externalMailDuplicationPossible=$false; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC invents retention decision' $packagePath {param($text) $x=$text|ConvertFrom-Json; $x.limits.finalReportRetention='Approved'; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC claims production SLA' $packagePath {param($text) $x=$text|ConvertFrom-Json; $x.limits.productionSla=$true; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC claims new migrations' $packagePath {param($text) $x=$text|ConvertFrom-Json; $x.newMigrations=1; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'frontend handoff grants execution' 'planning/phase-09/handoffs/S07-to-Frontend.md' {param($text) $text.Replace('ExecutionAuthorization: NotGranted','ExecutionAuthorization: Granted')}
+    Reject-P09 'hosting handoff ready' 'planning/phase-09/handoffs/S07-to-Hosting.md' {param($text) $text.Replace('Status: Draft','Status: Ready')}
+}
+if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S07-ci.json')) {
+    $fullPath = 'planning/phase-09/evidence/S07-ci.json'
+    $runtimePath = 'planning/phase-09/evidence/S07-runtime-ci.json'
+    Reject-P09 'RC full proof from PR instead of exact push' $fullPath {param($text) $x=$text|ConvertFrom-Json; $x.event='pull_request'; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC full suite filtered' $fullPath {param($text) $x=$text|ConvertFrom-Json; ($x.testResults|Where-Object project -eq 'Integration').passed=50; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC full suite skipped case' $fullPath {param($text) $x=$text|ConvertFrom-Json; $x.testResults[0].skipped=1; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC native summary missing' $fullPath {param($text) $x=$text|ConvertFrom-Json; $x.testResults[0].rawSummary=''; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC failed full job hidden' $fullPath {param($text) $x=$text|ConvertFrom-Json; $x.jobs[0].conclusion='failure'; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC full audit unavailable' $fullPath {param($text) $x=$text|ConvertFrom-Json; $x.audit.sourceFailureRejected=$false; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC security group not executed' $fullPath {param($text) $x=$text|ConvertFrom-Json; $x.securityCoverage[0].passedCases=0; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC full recovery not executed' $fullPath {param($text) $x=$text|ConvertFrom-Json; $x.recoveryPassedCases=0; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC full performance not executed' $fullPath {param($text) $x=$text|ConvertFrom-Json; $x.performancePassedCases=0; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC archived plan checksum differs' $fullPath {param($text) $x=$text|ConvertFrom-Json; $x.performancePlans[0].xmlSha256='a'*64; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC package source differs' 'planning/phase-09/verification.json' {param($text) $x=$text|ConvertFrom-Json; $x.packageSourceHead='a'*40; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC runtime source differs' $runtimePath {param($text) $x=$text|ConvertFrom-Json; $x.headSha='a'*40; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC runtime from PR' $runtimePath {param($text) $x=$text|ConvertFrom-Json; $x.event='pull_request'; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC recovery not executed' $runtimePath {param($text) $x=$text|ConvertFrom-Json; $x.recoveryPassedCases=0; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC performance from another source' $runtimePath {param($text) $x=$text|ConvertFrom-Json; $x.performance.sourceHead='a'*40; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC performance failed samples' $runtimePath {param($text) $x=$text|ConvertFrom-Json; $x.performance.http[0].errors=1; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC partial Postman journey' $runtimePath {param($text) $x=$text|ConvertFrom-Json; $x.journey.postman.distinctRequests=87; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC cleanroom persistence omitted' $runtimePath {param($text) $x=$text|ConvertFrom-Json; $x.cleanRoom.bootstrap.persistence.apiRecreated=$false; $x|ConvertTo-Json -Depth 80}
+    Reject-P09 'RC documentation walkthrough omitted' $runtimePath {param($text) $x=$text|ConvertFrom-Json; $x.cleanRoom.bootstrap.documentation.checks=@(); $x|ConvertTo-Json -Depth 80}
 }
 Check-P09Fixture
 Write-Output "PASS: P09 execution baseline; $script:p09Rejections invalid authorization/approval/production/predecessor/audit/preservation/evidence claims rejected. No runtime or user approval inferred."

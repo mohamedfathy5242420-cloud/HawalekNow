@@ -3,7 +3,7 @@ name: Backend baseline, merchants and Catalog products
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, codex/p09-harden-backend-and-prepare-delivery]
   workflow_dispatch:
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
         run: ./planning/verify-roadmap.ps1
       - name: Verify Git rules
         run: ./planning/verify-git-workflow.ps1
-      - name: Exercise phase gate rejection cases
+      - name: Exercise all historical and active phase gate rejection cases
         run: ./planning/test-phase-gates.ps1
       - name: Exercise NuGet audit report acceptance and rejection
         run: ./backend/test-nuget-audit-gate.ps1
@@ -37,6 +37,22 @@ jobs:
         run: node backend/postman/verify-p05.cjs
       - name: Verify P06 Postman artifacts and mocked CSRF script
         run: node backend/postman/verify-p06.cjs
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Verify P07, P08 and P09 collection contracts
+        run: |
+          node backend/postman/verify-p07.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'P07 collection contract failed.' }
+          node backend/postman/verify-p08.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'P08 collection contract failed.' }
+          node backend/p09/build-collection.cjs --check
+          if ($LASTEXITCODE -ne 0) { throw 'P09 collection contract failed.' }
+      - name: Verify P09 source links, configuration and blank environment
+        run: |
+          python3 backend/p09/verify-docs.py --output "$env:RUNNER_TEMP/p09-docs.json"
+          if ($LASTEXITCODE -ne 0) { throw 'P09 documentation check failed.' }
       - name: Verify Docker smoke response parsing and rejection
         run: ./docker/test-smoke-contracts.ps1
       - name: Check whitespace in the commit
@@ -129,7 +145,7 @@ jobs:
           done
           test "$p02_mailpit_ready" = true
       - name: Test with the normal parallelization settings
-        run: dotnet test backend/HawalekNow.slnx --configuration Release --no-build --no-restore
+        run: dotnet test backend/HawalekNow.slnx --configuration Release --no-build --no-restore --logger 'console;verbosity=normal'
       - name: Verify format without modifying files
         run: dotnet format backend/HawalekNow.slnx --verify-no-changes --no-restore
       - name: Remove only this run's SQL container

@@ -1,11 +1,11 @@
 # P09 S04 — خطة القياس قبل التنفيذ
 
-ExecutionStatus: InProgress
+ExecutionStatus: Verified
 Authorization: D035
 Prerequisite: P09-S03 Verified
 InitialThresholdsHead: f873b041281b0a224a3eab1f5391701103b70b43
 
-هذه خطة وحدود معلنة قبل القياس، ضمن تجهيز خطة المرحلة. لا يبدأ تنفيذ S04 أو ملف خطوتها قبل بوابة S03. لا نتائج أداء في هذا الملف، ولا SLA إنتاجية مستنتجة من CI.
+هذه الخطة وحدودها أُعلنت قبل القياس ضمن تجهيز المرحلة. نفذت S04 بعد بوابة S03، ونتيجتها على34099be محفوظة في [PERFORMANCE_REVIEW](PERFORMANCE_REVIEW.md). الجداول هنا تحفظ الحدود الأصلية، وليست نتائج قياس أوSLA إنتاجية.
 
 ## البيانات والبيئة المقصودة
 

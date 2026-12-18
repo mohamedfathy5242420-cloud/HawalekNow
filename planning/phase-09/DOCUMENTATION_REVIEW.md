@@ -1,6 +1,6 @@
 # مراجعة توثيق API والتشغيل — S06
 
-Status: InProgress
+Status: InReview
 UserApproval: Pending
 ReviewStatus: Pending
 V4: Pending
@@ -33,8 +33,7 @@ SDK معزولة 10.0.405 وRuntime 10.0.16 على Windows؛ Release build بل�
 وتسجل CI الأرقام النهائية. فحص الروابط الخارجية خارج نطاق الأداة الثابتة.
 
 Docker المحلية Unavailable. الفحص الثابت واختبارات ApiFactory لا يعوضان
-walkthrough الفعلية المطلوبة. تشغيل HTTPS المستقلة وداخل Docker، مع 88 بند
-Postman وbootstrap والاستمرار، Pending حتى CI الرأس الملتزم.
+walkthrough الفعلية المطلوبة. التشغيل الفعلي تحقق في CI على الرأس الملتزم كما هو موضح أدناه.
 
 ## التشغيل القابل للتكرار
 
@@ -48,3 +47,24 @@ Postman وbootstrap والاستمرار، Pending حتى CI الرأس المل
 على موارد اختبار جديدة فقط، التوقف والاستمرار ونسخ SQL والملفات والمفاتيح
 واستعادتها، troubleshooting وحدود البريد والقياس والاحتفاظ. التجربة الشخصية
 وجلسة الشرح تظلان Deferred، وProductionReady غير ممنوحة.
+
+## نتيجة CI الفعلية
+
+[CI50205133151](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50205133151)
+نجحت على `e3c704eb3dcf2564477328bf6d4cd2c7b400eb99` في الوظيفتين وكل خطواتهما.
+475 اختبارًا:370 Unit و55 Architecture و50 Integration، ومنها27 ApiFoundation
+وحالة OpenApiSecurity وحالة OpenApiProblem. [الدليل](evidence/S06-ci.json).
+
+الفحص الثابت على مصدر نظيف:26 ملفًا و186 رابطًا محليًا و15 اسم إعداد و7 lockfiles؛
+القيم المتتبعة للـEnvironment فاضية. في كل من API المستقلة وDocker، نجحت18
+check عبر5 اتصالات HTTPS بشهادة متحقق منها، وفُحصت115 route و147 operation
+و86 mutation و765 problem response. لا استبدال لها بـmock أو فحص ملف ثابت.
+
+رحلة API المستقلة:88 بندًا مميزًا،202 تنفيذًا شبكيًا و381 assertion. رحلة
+Docker:88 بندًا،205 تنفيذات و388 assertion. كل النتائج Passed دون فشل أوتخطٍ.
+تتغير أعداد polling بحسب اكتمال العمل الفعلي؛ الثابت هو تنفيذ كل88 بندًا
+وتحقق كل assertions. نجحت bootstrap وmigrations33 والصلاحيات700/600 وRuntime16
+وUID1654 وread-only وإعادة الإنشاء والاستمرار والتنظيف في clean-room نفسها.
+
+التشغيل تقني آلي في Linux CI. UserApproval وReviewStatus وV4 Pending؛ التجربة
+الشخصية والشرح Deferred. النتيجة تؤهل S07 تقنيًا بعد بوابتها، ولا تمنح جاهزية إنتاج.

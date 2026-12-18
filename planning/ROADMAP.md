@@ -921,7 +921,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S06 توثيق API والتشغيل
 
-- Status: InProgress؛ ExecutionStatus: InProgress؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
 
 - الاعتمادات السابقة: [P09-S05](#p09-s05).
 - المخرج المطلوب: Scalar كامل وPostman وConfiguration وTroubleshooting.
@@ -930,6 +930,9 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p09-s07"></a>
 
 ### P09-S07 Release candidate review
+
+- Status: InProgress؛ ExecutionStatus: InProgress؛ VerificationStatus: Pending؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- ملف العمل: [S07](phase-09/steps/S07.md).
 
 - الاعتمادات السابقة: [P09-S06](#p09-s06).
 - المخرج المطلوب: قائمة Known Issues وDeferred Scope وقرار جاهزية.

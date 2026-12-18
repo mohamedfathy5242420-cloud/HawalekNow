@@ -5,3 +5,6 @@ backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/*.json -text
 # This exception applies only to these two hash-pinned vendor documents, not application code.
 backend/src/HawalekNow.Infrastructure/Shared/Storage/ThirdParty/Magick.NET-15.1.0.LICENSE.txt -text -whitespace
 backend/src/HawalekNow.Infrastructure/Shared/Storage/ThirdParty/Magick.NET-15.1.0.NOTICE.txt -text -whitespace
+
+# P09 RC evidence checksums cover the exact sanitized SQL plan bytes.
+planning/phase-09/evidence/rc-performance/*.sqlplan -text

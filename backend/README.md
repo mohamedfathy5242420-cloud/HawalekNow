@@ -1,6 +1,6 @@
 # Backend
 
-P09 قيد التنفيذ وفق D035: S01–S05 Verified تقنيًا، وS06 جارية. دليل التشغيل
+P09 قيد التنفيذ وفق D035: S01–S06 Verified تقنيًا، وS07 جارية. دليل التشغيل
 والعقود الجاري هو [P09_OPERATIONS](P09_OPERATIONS.md)، مع
 [التجربة النظيفة وأدلتها](../planning/phase-09/CLEAN_ROOM_REVIEW.md).
 UserApproval وReviewStatus وV4 Pending؛ التجربة الشخصية والشرح Deferred.

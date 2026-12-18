@@ -22,6 +22,44 @@ $step = Field-P09 $state 'Step' '- '
 Require-P09 ($step -match '^P09-S0[1-7]$') 'Unknown P09 step.'
 $number = [int]$step.Substring(5)
 Require-P09 ((Field-P09 $state 'ActiveStepFile' '- ') -eq ('planning/phase-09/steps/S{0:d2}.md' -f $number)) 'P09 active step file mismatch.'
+if ($number -eq 7) {
+    $packageRoot = 'planning/phase-09/'
+    $package = Get-Content (Join-Path $Root ($packageRoot + 'verification.json')) -Raw | ConvertFrom-Json
+    Require-P09 ($package.phase -eq 'P09' -and $package.authorization -eq 'D035' -and $package.status -eq $status -and
+        $package.userApproval -eq 'Pending' -and $package.reviewStatus -eq 'Pending' -and $package.V4 -eq 'Pending' -and
+        $package.productionReady -eq 'NotGranted' -and $package.userScalarReview -eq 'Deferred' -and
+        $package.userPostmanReview -eq 'Deferred' -and $package.educationalWalkthrough -eq 'Deferred' -and
+        $package.humanLearningReview -eq 'Pending' -and $package.pr.number -eq 17 -and $package.pr.draft -and
+        $package.pr.state -eq 'open' -and $package.pr.base -eq 'main') 'S07 package cannot invent acceptance, personal review, production readiness or a different PR.'
+    foreach ($path in @('DELIVERY_REPORT.md','RC_REVIEW.md','REQUIREMENTS_TRACEABILITY.md','KNOWN_ISSUES.md',
+        'handoffs/S07-to-Frontend.md','handoffs/S07-to-Hosting.md')) {
+        Require-P09 ((Test-Path (Join-Path $Root ($packageRoot + $path))) -and $path -in $package.packageFiles) "S07 package is incomplete: $path"
+    }
+    $required = @('P09-S01','P09-S02','P09-S03','P09-S04','P09-S05','P09-S06','P09-S07','REQ-Identity',
+        'REQ-Merchant','REQ-Products','REQ-Search','REQ-Reports','REQ-Analytics','REQ-Reference','REQ-Architecture','REQ-Frontend','REQ-Hosting')
+    Require-P09 ($package.requirements.Count -eq $required.Count -and
+        ((@($package.requirements.id | Sort-Object -Unique) -join '|') -eq (@($required | Sort-Object) -join '|'))) 'S07 must map every P09 step and the approved Backend capabilities and deferred plans.'
+    foreach ($requirement in $package.requirements) {
+        Require-P09 (Test-Path (Join-Path $Root $requirement.review)) "Missing requirement review: $($requirement.id)"
+        if ($requirement.PSObject.Properties.Name -contains 'tests') {
+            Require-P09 (Test-Path (Join-Path $Root $requirement.tests)) "Missing requirement test source: $($requirement.id)"
+        }
+    }
+    foreach ($id in @('REQ-Frontend','REQ-Hosting')) {
+        Require-P09 ((@($package.requirements | Where-Object id -eq $id)[0]).status -eq 'Deferred') 'S07 cannot start or complete the deferred frontend/hosting scope.'
+    }
+    Require-P09 ($package.knownIssues.Count -eq 10 -and
+        ((@($package.knownIssues | Sort-Object -Unique) -join '|') -eq ((@(1..10 | ForEach-Object {'KI{0:d2}' -f $_})) -join '|')) -and
+        $package.dotnetPackageChanges -eq 0 -and $package.newMigrations -eq 0 -and
+        $package.testedExistingMigrations -eq 33 -and $package.limits.mailpitDevelopmentOnly -and
+        $package.limits.externalMailDuplicationPossible -and -not $package.limits.securityCertification -and
+        -not $package.limits.productionSla -and $package.limits.finalReportRetention -eq 'Independent decision Pending') 'S07 must preserve package/migration facts and unresolved mail/retention/security/performance bounds.'
+    foreach ($path in @('handoffs/S07-to-Frontend.md','handoffs/S07-to-Hosting.md')) {
+        $handoff = Get-Content (Join-Path $Root ($packageRoot + $path)) -Raw
+        Require-P09 ((Field-P09 $handoff 'Status') -eq 'Draft' -and (Field-P09 $handoff 'TargetStatus') -eq 'NotStarted' -and
+            (Field-P09 $handoff 'ExecutionAuthorization') -eq 'NotGranted') 'S07 handoffs are planning drafts, not execution authorization.'
+    }
+}
 for ($index = 1; $index -le 7; $index++) {
     $path = Join-Path $Root ('planning/phase-09/steps/S{0:d2}.md' -f $index)
     if ($index -gt $number) {
@@ -40,6 +78,35 @@ for ($index = 1; $index -le 7; $index++) {
         Require-P09 ($execution -eq 'Verified') 'Prior P09 step must be technically verified.'
         $head = Field-P09 $record 'SourceHead'
         $proof = Get-Content (Join-Path $Root ('planning/phase-09/evidence/S{0:d2}-ci.json' -f $index)) -Raw | ConvertFrom-Json
+        if ($index -eq 7) {
+            $fullProof = $proof
+            Require-P09 ($fullProof.headSha -eq $head -and $fullProof.event -eq 'push' -and $fullProof.status -eq 'completed' -and
+                $fullProof.conclusion -eq 'success' -and $fullProof.jobs.Count -eq 3 -and $fullProof.testLines.Count -eq 3 -and
+                $fullProof.testResults.Count -eq 3) 'S07 requires the full three-job baseline on the exact pushed branch revision.'
+            foreach ($job in $fullProof.jobs) {
+                Require-P09 ($job.status -eq 'completed' -and $job.conclusion -eq 'success' -and
+                    @($job.steps | Where-Object { $_.status -ne 'completed' -or $_.conclusion -ne 'success' }).Count -eq 0) 'S07 full baseline cannot fail, skip or omit a job/step.'
+            }
+            foreach ($pair in @(@('Unit',370),@('Architecture',55),@('Integration',661))) {
+                $result = @($fullProof.testResults | Where-Object project -eq $pair[0])
+                Require-P09 ($result.Count -eq 1 -and $result[0].passed -eq $pair[1] -and $result[0].total -eq $pair[1] -and
+                    $result[0].failed -eq 0 -and $result[0].skipped -eq 0 -and $result[0].rawSummary -in $fullProof.testLines) 'S07 must run the entire 1086-case solution, not a filtered or no-match selection.'
+                $native = [regex]::Match($result[0].rawSummary, '(?m)Test Run Successful\.\r?\n.*Total tests:\s*(\d+)\r?\n.*Passed:\s*(\d+)\r?\n.*Total time:')
+                Require-P09 ($native.Success -and [int]$native.Groups[1].Value -eq $pair[1] -and [int]$native.Groups[2].Value -eq $pair[1]) 'S07 full-suite counts must agree with native summaries and passed-case evidence.'
+            }
+            Require-P09 ($package.packageSourceHead -eq $head -and $package.rcRecommendation -eq 'ReadyForTechnicalReview' -and
+                $package.steps.Count -eq 7 -and @($package.steps | Where-Object status -ne 'Verified').Count -eq 0) 'S07 requires a bounded review-ready package linked to its actually verified source.'
+            Require-P09 ($fullProof.recoveryPassedCases -eq 3 -and $fullProof.recoveryDrillLines.Count -eq 3 -and
+                $fullProof.performancePassedCases -eq 1 -and $fullProof.performance.sourceHead -eq $head -and
+                $fullProof.performance.status -eq 'Passed' -and $fullProof.performancePlans.Count -gt 0) 'S07 full-suite output must include its actual recovery and performance cases, not just a total count.'
+            foreach ($plan in $fullProof.performancePlans) {
+                Require-P09 ($plan.queryHash -match '^0x[a-fA-F0-9]{16}$' -and $plan.xmlSha256 -match '^[a-fA-F0-9]{64}$') 'S07 archived SQL plan needs a bounded name and checksum.'
+                $planPath = Join-Path $Root ('planning/phase-09/evidence/rc-performance/' + $plan.queryHash + '.sqlplan')
+                Require-P09 ((Test-Path $planPath) -and (Get-FileHash -LiteralPath $planPath -Algorithm SHA256).Hash -eq $plan.xmlSha256) 'S07 must retain the checksum-verified sanitized plans from its full-suite source.'
+            }
+            $proof = Get-Content (Join-Path $Root 'planning/phase-09/evidence/S07-runtime-ci.json') -Raw | ConvertFrom-Json
+            Require-P09 ($proof.headSha -eq $head -and $proof.event -eq 'push' -and $proof.jobs.Count -eq 2) 'S07 runtime and full-solution proofs must execute the same exact pushed revision.'
+        }
         Require-P09 ($head -match '^[a-f0-9]{40}$' -and $proof.headSha -eq $head -and $proof.status -eq 'completed' -and
             $proof.conclusion -eq 'success' -and $proof.jobs.Count -gt 0 -and $proof.testLines.Count -eq 3) 'Step requires actual-head CI and all three nonempty test summaries.'
         foreach ($job in $proof.jobs) {
@@ -62,29 +129,30 @@ for ($index = 1; $index -le 7; $index++) {
         if ($proof.PSObject.Properties.Name -contains 'testResults') {
             Require-P09 ($proof.testResults.Count -eq 3 -and ((@($proof.testResults.project | Sort-Object) -join ',') -eq 'Architecture,Integration,Unit')) 'All three test projects need independent summaries.'
         }
-        if ($index -eq 1) {
-            Require-P09 ($proof.audit.projectsAudited -eq 7 -and $proof.audit.freshForcedLockedRestore -and
-                $proof.audit.directAndTransitive -and $proof.audit.sourceFailureRejected -and
-                $proof.audit.low -eq 0 -and $proof.audit.moderateHighCritical -eq 0) 'S01 requires a fresh successful seven-project direct/transitive audit.'
+        if ($index -in @(1,7)) {
+            $securityProof = if ($index -eq 7) { $fullProof } else { $proof }
+            Require-P09 ($securityProof.audit.projectsAudited -eq 7 -and $securityProof.audit.freshForcedLockedRestore -and
+                $securityProof.audit.directAndTransitive -and $securityProof.audit.sourceFailureRejected -and
+                $securityProof.audit.low -eq 0 -and $securityProof.audit.moderateHighCritical -eq 0) 'S01/S07 require a fresh successful seven-project direct/transitive audit.'
             $classes = @('BrowserSecurityTests','AuthorizationTests','SessionTests','AccountSecurityTests','OtpOutboxTests','LocalFileStorageTests',
                 'ProductImageStorageTests','ProductImageHttpTests','ProductAdministrationSecurityTests','ProductReportTests','PickupPointReportTests',
                 'ReportReviewTests','ReportNotificationTests','AnalyticsCaptureTests','AnalyticsDeduplicationTests','MerchantAnalyticsTests',
                 'AdminOperationsTests','OutboxRecoveryTests','OutboxAtomicityTests','AuditInterceptorTests','ApiErrorTests','ApiFoundationTests',
                 'PipelineTests','OutboxTraceTests','OutboxLoggingTests','LoggerIsolationTests')
-            Require-P09 ($proof.securityCoverage.Count -eq $classes.Count) 'S01 requires its complete security coverage manifest.'
+            Require-P09 ($securityProof.securityCoverage.Count -eq $classes.Count) 'S01/S07 require the complete security coverage manifest.'
             foreach ($class in $classes) {
-                $coverage = @($proof.securityCoverage | Where-Object testClass -eq $class)
+                $coverage = @($securityProof.securityCoverage | Where-Object testClass -eq $class)
                 Require-P09 ($coverage.Count -eq 1 -and $coverage[0].passedCases -gt 0) "S01 has no actual passing cases for $class"
             }
         }
-        if ($index -eq 2) {
+        if ($index -in @(2,7)) {
             Require-P09 ($proof.recoveryPassedCases -eq 3 -and $proof.recoveryDrillLines.Count -eq 3) 'S02 requires all three actual recovery/migration cases and their runtime summaries.'
             $migration = @($proof.recoveryDrillLines | Where-Object { $_ -match 'P09 migration drill: migrations=([1-9][0-9]*); empty -> latest -> 0 -> latest; disabled/untrusted constraints=0; full-text catalog=1' })
             $compatibility = @($proof.recoveryDrillLines | Where-Object { $_ -match 'P09 compatibility drill: P07-shaped synthetic Outbox/Audit rows and v1 ciphertext retained through P08 upgrade, rollback and reapply' })
             $restore = @($proof.recoveryDrillLines | Where-Object { $_ -match 'P09 restore drill: COPY_ONLY/CHECKSUM backup \+ VERIFYONLY \+ new independent restore \+ CHECKDB; tables=([1-9][0-9]*), rows=([1-9][0-9]*); counts unchanged; TLS session, private PNG SHA256, protected visitor receipt and encrypted SMTP delivery recovered; wrong Outbox key rejected' })
             Require-P09 ($migration.Count -eq 1 -and $compatibility.Count -eq 1 -and $restore.Count -eq 1) 'S02 cannot substitute schema inspection, mocks or an unexecuted restore for its real drills.'
         }
-        if ($index -eq 3) {
+        if ($index -in @(3,7)) {
             $journey = $proof.journey
             $postman = $journey.postman
             Require-P09 ($journey.sourceHead -eq $head -and $journey.status -eq 'Passed' -and
@@ -124,7 +192,7 @@ for ($index = 1; $index -le 7; $index++) {
                 Require-P09 ($cases.Count -eq 1 -and $cases[0].passedCases -gt 0) "S03 has no actual SQL/time-boundary cases for $class"
             }
         }
-        if ($index -eq 4) {
+        if ($index -in @(4,7)) {
             $performance = $proof.performance
             Require-P09 ($proof.performancePassedCases -eq 1 -and $performance.sourceHead -eq $head -and
                 $performance.status -eq 'Passed' -and $performance.kind -eq 'Real HTTPS SQL FTS and Hangfire performance baseline') 'S04 requires its actual same-head performance case, not a planned dataset or collection timing.'
@@ -173,7 +241,7 @@ for ($index = 1; $index -le 7; $index++) {
             Require-P09 ($sql -match 'CONTAINSTABLE' -and $sql.Contains('[analytics].[Events]') -and
                 $sql.Contains('[catalog].[Products]') -and $sql.Contains('[merchants].[Stores]')) 'S04 cannot replace measured query plans with a schema/index inventory.'
         }
-        if ($index -in @(5,6)) {
+        if ($index -in @(5,6,7)) {
             $clean = $proof.cleanRoom
             Require-P09 ($clean.kind -eq 'Actual fresh-clone Docker clean-room' -and $clean.status -eq 'Passed' -and
                 $clean.sourceHead -eq $head -and $clean.clone.headSha -eq $head -and $clean.clone.independentGitObjects -and
@@ -238,7 +306,7 @@ for ($index = 1; $index -le 7; $index++) {
                 $configuration.health -eq 200 -and $configuration.session -eq 200 -and $configuration.scalar -eq 404 -and
                 $configuration.openapi -eq 404 -and -not $configuration.deployment -and -not $configuration.productionMailTested) 'S05 documentation configuration probes must be actual and cannot imply a production deployment or production email verification.'
         }
-        if ($index -eq 6) {
+        if ($index -in @(6,7)) {
             $static = $proof.documentationStatic
             Require-P09 ($static.kind -eq 'Static documentation source/link/config consistency' -and $static.status -eq 'Passed' -and
                 $static.sourceHead -eq $head -and -not $static.sourceHasUncommittedChanges -and $static.markdownFiles -gt 0 -and
