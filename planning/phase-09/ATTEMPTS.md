@@ -167,3 +167,33 @@ appsettings600، يبني التغليف السابق من revision أعلاه �
 تفشل القراءة القديمة وتنجح الجديدة، ثم تنفذ bootstrap والرحلات على الصورة
 المصححة. نجاح المقارنة والتشغيل الكامل مازال Pending حتى CI الجديدة؛ لا تخفيف
 لشرط non-root/read-only أو أذونات التخزين الخاصة أو assertions أو timeouts.
+
+## 2026-12-18 — اكتمال S05 وبوابة تاريخية في baseline
+
+[CI50199455785](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50199455785)
+نجحت على `41d87228bbe6560677a5bc85858a8699978d78bb`: المقارنة الفعلية أعادت
+فشل قراءة ملفات600 تحت UID1654 بالتغليف السابق، ونجاح ملفات644 بالتغليف المصحح،
+ثم نجح bootstrap و88 بندًا في Docker والاستمرار والصلاحيات والتنظيف.
+[دليل S05](evidence/S05-ci.json) و[التقرير](CLEAN_ROOM_REVIEW.md) منفصلان عن المحاولات الفاشلة.
+
+[baseline50199461871](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50199461871)
+على نفس الرأس فشلت إجمالًا في Documentation، رغم نجاح1084 اختبارًا والصور.
+fixture بوابة D029 كانت تنسخ Dockerfile الحالية ثم تقارنها بـhash مراجعة D030
+التاريخية. إصلاح التغليف المأذون كشف هذا الخلط. حفظت المحاولة Failed في
+[إيصال مستقل](evidence/S05-baseline-documentation-failed.json).
+
+التصحيح في fixture فقط: نسختا Dockerfile وworkflow من Git blob عند رأس D030
+المراجع، مع نفس manifest ونفس فاحص الإغلاق دون تغيير. أضيف رفض تعديل النسختين؛
+نجحت31 حالة رفض محليًا. بوابات P09 تفحص المصدر الحالي بشكل مستقل؛ ليست هذه
+النسخ التاريخية دليلًا على صلاحية تغليف P09.
+
+## 2026-12-18 — S06 اختبارات التوثيق قبل الإصلاح وبعده
+
+اختبار Cookie/security policy فشل قبل إضافة metadata الصحيحة، واختبار مخططات
+problem+json فشل قبل إغلاق المخططات على الحقول الخمسة الحالية. نجح الاثنان
+بعد التصحيح، ثم Release build وFormat و457 حالة محلية، منها55 Architecture.
+لا تغيير لعقود HTTP التنفيذية أو Business أو packages أو migrations.
+
+الفحص الثابت الأول على Windows فشل بسبب encoding الافتراضية عند قراءة Collection؛
+صُحح إلى UTF-8 صريحة، ثم نجح. لا يصنف هذا الفحص أو ApiFactory كتشغيل Docker
+أو walkthrough HTTPS فعلية. نتائج CI الخاصة بـS06 ما زالت Pending.

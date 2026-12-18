@@ -101,7 +101,9 @@ builder.Services.AddLocationsReferenceData();
 builder.Services.AddSearchReferenceData();
 builder.Services.AddApiErrorHandling().AddMvcOptions(options => options.Conventions.Add(new ApiV1RouteConvention()));
 builder.Services.AddHealthChecks();
-builder.Services.AddOpenApi("v1", options => options.AddDocumentTransformer<ApiDocumentTransformer>());
+builder.Services.AddOpenApi("v1", options => options
+    .AddDocumentTransformer<ApiDocumentTransformer>()
+    .AddOperationTransformer<ApiSecurityOperationTransformer>());
 var app = builder.Build();
 app.UseApiErrorHandling();
 app.UseRouting();

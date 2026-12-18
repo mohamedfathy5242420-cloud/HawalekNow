@@ -108,3 +108,20 @@ are recorded in [PACKAGES](../PACKAGES.md).
 
 Automated technical runs do not stand for the user's personal Scalar/Postman
 trial or teaching session. Those remain Deferred until actually performed.
+
+## Documentation walkthrough
+
+[P09_OPERATIONS](../P09_OPERATIONS.md) documents configuration, HTTP contracts,
+safe errors, operation/recovery and the remaining human checks. Run the static
+source/link/config check with a new output path:
+
+```bash
+python3 backend/p09/verify-docs.py --output /tmp/p09-docs-check.json
+```
+
+Both runtime harnesses run `verify-api-docs.cjs` against the actual owned HTTPS
+API with its trusted CA before Postman. It checks the generated cookie/policy
+metadata, every mutation's CSRF documentation, every response's correlation
+header, closed ProblemDetails schemas, critical media contracts, actual Scalar
+HTML and actual safe404/405 responses. Static checks and this automated technical
+walkthrough remain separate from a personal trial or teaching session.

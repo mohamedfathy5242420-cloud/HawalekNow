@@ -154,5 +154,22 @@ if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S05-ci.json')) {
     Reject-P09 'production email falsely certified' $cleanPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.productionConfigurationProbe.productionMailTested=$true; $record|ConvertTo-Json -Depth 80 }
 }
 Check-P09Fixture
+if (Test-Path (Join-Path $fixture 'planning/phase-09/evidence/S06-ci.json')) {
+    $docsPath = 'planning/phase-09/evidence/S06-ci.json'
+    Reject-P09 'documentation from different source' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.documentationStatic.sourceHead=('a'*40); $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'uncommitted documentation source' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.documentationStatic.sourceHasUncommittedChanges=$true; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'documentation links not checked' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.documentationStatic.localLinksChecked=0; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'configuration inventory omitted' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.documentationStatic.documentedConfigurationKeys=@(); $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'static check substituted for runtime' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.documentationStatic.runtimeExecutionClaimed=$true; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'mock substituted for HTTPS documentation' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.documentation.kind='Mock document'; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'walkthrough from different source' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.documentation.sourceHead=('a'*40); $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'walkthrough requests not executed' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.documentation.networkRequests=0; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'walkthrough check omitted' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.cleanRoom.bootstrap.documentation.checks=@($record.cleanRoom.bootstrap.documentation.checks|Select-Object -Skip 1); $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'walkthrough failed check hidden' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.documentation.checks[0].passed=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'walkthrough certificate validation disabled' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.documentation.tlsCertificateValidation=$false; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'OpenAPI regression not executed' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.documentationTestCoverage[1].passedCases=0; $record|ConvertTo-Json -Depth 80 }
+    Reject-P09 'technical walkthrough recast as personal trial' $docsPath { param($text) $record=$text|ConvertFrom-Json; $record.journey.documentation.personalTrial='Passed'; $record|ConvertTo-Json -Depth 80 }
+}
+Check-P09Fixture
 Write-Output "PASS: P09 execution baseline; $script:p09Rejections invalid authorization/approval/production/predecessor/audit/preservation/evidence claims rejected. No runtime or user approval inferred."
 exit 0

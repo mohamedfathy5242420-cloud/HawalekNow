@@ -159,6 +159,10 @@ def main():
         api = subprocess.Popen(['dotnet', dll], cwd=ROOT, env=env, stdout=private_log, stderr=private_log)
         tls = ssl.create_default_context(cafile=str(cert))
         wait(lambda: urllib.request.urlopen(base + '/api/v1/health/live', context=tls, timeout=3).status == 200, 60, 'HTTPS API')
+        stage = 'actual HTTPS documentation walkthrough'
+        documentation = temporary / 'documentation.json'
+        command(['node', 'backend/p09/verify-api-docs.cjs', base, str(cert), str(documentation)])
+        proof['documentation'] = json.loads(documentation.read_text())
         stage = 'real Postman collection'
         # A generated 16x16 opaque RGB PNG, no third-party image/license or private source media.
         def chunk(kind, data):
@@ -185,6 +189,9 @@ def main():
         candidate = temporary / 'result.json'
         if candidate.is_file():
             proof['postman'] = json.loads(candidate.read_text())
+        documentation = temporary / 'documentation.json'
+        if documentation.is_file():
+            proof['documentation'] = json.loads(documentation.read_text())
     finally:
         if api is not None:
             api.terminate()

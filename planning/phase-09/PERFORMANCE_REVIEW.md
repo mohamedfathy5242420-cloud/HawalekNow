@@ -6,9 +6,9 @@ UserApproval: Pending
 ReviewStatus: Pending
 V4: Pending
 
-[خطة القياس](PERFORMANCE_PLAN.md) أعلنت حدودHTTP وOutbox فيf873b04 قبل التنفيذ؛ أضيف حدSearch reconciliation قبل أول قياس أيضًا. لا يوجد قياسPassed في هذا الملف حتى يصل دليل التنفيذ الفعلي.
+[خطة القياس](PERFORMANCE_PLAN.md) أعلنت حدودHTTP وOutbox فيf873b04 قبل التنفيذ؛ أضيف حدSearch reconciliation قبل أول قياس أيضًا. الدليل الفعلي والنتائج مثبتان أدناه على رأسهما.
 
-## ما سينفذ
+## منهج التنفيذ
 
 [PerformanceBaselineTests](../../backend/tests/IntegrationTests/PerformanceBaselineTests.cs) تنشئ قاعدةSQL جديدة عبرحراسSqlDatabase القائمة، ثمProgram/Kestrel فعلية بشهادةاختبار يتأكدمنهاHttpClient. لاTestServer لقياساتHTTP، ولاRateLimit override أوتغييرIP. كلحدودالانتظار والنجاح معلنة قبلالقياس. تظلDocker المحليةUnavailable والتشغيل فيLinux CI.
 
@@ -38,7 +38,7 @@ dotnet test backend/HawalekNow.slnx --configuration Release --no-build --no-rest
 
 ## النتائج والحدود
 
-Pending للتنفيذالفعلية. Build0/0 وUnit370 وArchitecture55 وBootstrapComposition2 نجحت محليًا؛ format Passed. هذهفحوصكودوليستقياساتأداء. النتيجةاللاحقةمحدودةببياناتsynthetic وحجمها وعتادCI؛ لاSLA إنتاجية أوحمل علىخدمةحقيقية. أيفشليحفظبالرأسوالحدالأصلي، دونتحريكthresholds لإخفائه.
+القياس الفعلي نجح في Linux CI كما هو موضح أدناه. الفحوص المحلية للبناء والتنظيم لا تستبدل هذه القياسات. النتيجة محدودة بالبيانات الاصطناعية وعتاد CI، ولا تمنح SLA إنتاجية؛ بقيت الحدود المعلنة دون تحريك لإخفاء فشل.
 
 ## نتيجة34099be الفعلية
 

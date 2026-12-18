@@ -173,7 +173,7 @@ for ($index = 1; $index -le 7; $index++) {
             Require-P09 ($sql -match 'CONTAINSTABLE' -and $sql.Contains('[analytics].[Events]') -and
                 $sql.Contains('[catalog].[Products]') -and $sql.Contains('[merchants].[Stores]')) 'S04 cannot replace measured query plans with a schema/index inventory.'
         }
-        if ($index -eq 5) {
+        if ($index -in @(5,6)) {
             $clean = $proof.cleanRoom
             Require-P09 ($clean.kind -eq 'Actual fresh-clone Docker clean-room' -and $clean.status -eq 'Passed' -and
                 $clean.sourceHead -eq $head -and $clean.clone.headSha -eq $head -and $clean.clone.independentGitObjects -and
@@ -237,6 +237,33 @@ for ($index = 1; $index -le 7; $index++) {
             Require-P09 ($bootstrap.developmentDocs.scalar -eq 200 -and $bootstrap.developmentDocs.openapi -eq 200 -and
                 $configuration.health -eq 200 -and $configuration.session -eq 200 -and $configuration.scalar -eq 404 -and
                 $configuration.openapi -eq 404 -and -not $configuration.deployment -and -not $configuration.productionMailTested) 'S05 documentation configuration probes must be actual and cannot imply a production deployment or production email verification.'
+        }
+        if ($index -eq 6) {
+            $static = $proof.documentationStatic
+            Require-P09 ($static.kind -eq 'Static documentation source/link/config consistency' -and $static.status -eq 'Passed' -and
+                $static.sourceHead -eq $head -and -not $static.sourceHasUncommittedChanges -and $static.markdownFiles -gt 0 -and
+                $static.localLinksChecked -gt 0 -and $static.documentedConfigurationKeys.Count -ge 15 -and $static.lockedProjects -eq 7 -and
+                $static.sdk -eq '10.0.405' -and $static.runtime -eq '10.0.16' -and $static.postmanCli -eq '1.99.0' -and
+                $static.collectionItems -eq 88 -and $static.trackedEnvironmentValuesBlank -and -not $static.runtimeExecutionClaimed) 'S06 needs real same-head clean-source link/config/template checks; static checks cannot claim runtime execution.'
+            foreach ($walkthrough in @($proof.journey.documentation, $proof.cleanRoom.bootstrap.documentation)) {
+                Require-P09 ($walkthrough.kind -eq 'Actual HTTPS API documentation walkthrough' -and $walkthrough.sourceHead -eq $head -and
+                    $walkthrough.status -eq 'Passed' -and $walkthrough.tlsCertificateValidation -and $walkthrough.networkRequests -eq 5 -and
+                    $walkthrough.paths -gt 0 -and $walkthrough.operations -gt 0 -and $walkthrough.mutations -gt 0 -and
+                    $walkthrough.problemResponses -gt 0 -and $walkthrough.documentSha256 -match '^[a-f0-9]{64}$' -and
+                    $walkthrough.personalTrial -eq 'Deferred' -and $walkthrough.teaching -eq 'Deferred') 'S06 needs both actual standalone and Docker documentation walkthroughs, separate from personal review.'
+                $expected = @('Actual liveness contract','Actual OpenAPI over validated HTTPS','OpenAPI v3.1 fixed v1 document',
+                    'Cookie-only session security scheme','Real nonempty route inventory','Correlation input on every operation',
+                    'Correlation output on every response','CSRF on every mutation','All problem schemas match the closed runtime contract',
+                    'Actual authorization policy metadata','Public and AllowAnonymous operations remain public','Login JSON request and 204 contract',
+                    'Report multipart input contract','Private PNG response contract','Explicit analytics event contract','Actual Scalar HTML',
+                    'Actual safe 404 contract','Actual safe 405 contract and Allow')
+                Require-P09 ($walkthrough.checks.Count -eq $expected.Count -and @($walkthrough.checks | Where-Object { -not $_.passed }).Count -eq 0 -and
+                    ((@($walkthrough.checks.name | Sort-Object -Unique) -join '|') -eq (@($expected | Sort-Object) -join '|'))) 'S06 cannot omit or skip contract, policy, CSRF, error or media walkthrough checks.'
+            }
+            foreach ($class in @('ApiFoundationTests','OpenApiSecurityTests','OpenApiProblemTests')) {
+                $coverage = @($proof.documentationTestCoverage | Where-Object testClass -eq $class)
+                Require-P09 ($coverage.Count -eq 1 -and $coverage[0].passedCases -gt 0) "S06 has no actual regression/foundation cases for $class"
+            }
         }
     }
 }

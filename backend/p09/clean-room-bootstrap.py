@@ -237,6 +237,10 @@ def main():
         proof['developmentDocs'] = {'scalar': request('/scalar/v1')[0], 'openapi': request('/openapi/v1.json')[0]}
         if proof['developmentDocs'] != {'scalar': 200, 'openapi': 200}:
             raise RuntimeError('Development documentation routes failed.')
+        stage = 'actual Docker HTTPS documentation walkthrough'
+        documentation = root / 'documentation.json'
+        command(['node', 'backend/p09/verify-api-docs.cjs', base, str(cert), str(documentation)])
+        proof['documentation'] = json.loads(documentation.read_text())
         stage = 'actual Docker Postman journey'
         def chunk(kind, data):
             return struct.pack('!I', len(data)) + kind + data + struct.pack('!I', zlib.crc32(kind + data))
@@ -311,6 +315,9 @@ def main():
         candidate = root / 'journey-result.json'
         if candidate.is_file():
             proof['postman'] = json.loads(candidate.read_text())
+        documentation = root / 'documentation.json'
+        if documentation.is_file():
+            proof['documentation'] = json.loads(documentation.read_text())
     finally:
         cleanup = True
         if close_relays is not None:

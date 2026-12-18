@@ -9,6 +9,15 @@ public sealed class ApiDocumentTransformer : IOpenApiDocumentTransformer
 {
     public Task TransformAsync(OpenApiDocument document, OpenApiDocumentTransformerContext context, CancellationToken cancellationToken)
     {
+        document.Components ??= new OpenApiComponents();
+        document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+        document.Components.SecuritySchemes["SessionCookie"] = new OpenApiSecurityScheme
+        {
+            Type = SecuritySchemeType.ApiKey,
+            In = ParameterLocation.Cookie,
+            Name = "__Host-HawalekNow.Access",
+            Description = "HTTPS-only HttpOnly session cookie set by login. Keep the current cookie jar; do not paste access tokens or use an Authorization header. Mutations also require the current-principal CSRF request token."
+        };
         document.Info.Title = "HawalekNow API";
         document.Info.Version = "v1";
         document.Info.Description = "api/v1 is a fixed controller route prefix, not request version negotiation. " +
@@ -73,6 +82,8 @@ public sealed class ApiDocumentTransformer : IOpenApiDocumentTransformer
                 });
                 foreach (var response in operation.Responses?.Values.OfType<OpenApiResponse>() ?? [])
                 {
+                    if (response.Content?.TryGetValue("application/problem+json", out var problem) == true)
+                        problem.Schema = SafeProblemSchema();
                     if (response.Content?.TryGetValue("image/png", out var image) == true)
                         image.Schema = new OpenApiSchema { Type = JsonSchemaType.String, Format = "binary" };
                     response.Headers ??= new Dictionary<string, IOpenApiHeader>();
