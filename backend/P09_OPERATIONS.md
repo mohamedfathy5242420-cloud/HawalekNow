@@ -1,9 +1,10 @@
 # تشغيل وتجربة Backend — P09
 
-الدليل ده للتطوير والاختبار ومراجعة Release Candidate وفق D035. UserApproval
-و ReviewStatus و V4 لسه Pending؛ التجربة الشخصية في Scalar/Postman والشرح Deferred.
-الحالة الرسمية في [CURRENT_STATE](../docs/CURRENT_STATE.md)، والأدلة في
-[خطة P09](../planning/phase-09/PLAN.md). مفيش نشر إنتاج أو Ready/Merge ضمن التنفيذ.
+الدليل ده للتطوير والاختبار وتشغيل Backend RC المقبولة تقنيًا وفق D036 على
+3bcec7a. UserApproval وReviewStatus وV4 Approved بالأدلة، والتجربة الشخصية والشرح
+Deferred وLearning البشرية Pending. [إغلاق P09](../planning/phase-09/CLOSURE.md)
+يتابع Ready/Squash بعد البوابات وmain والتحقق؛ لا ProductionReady أوإذن نشر أو
+تنفيذ Frontend أوالاستضافة. الحالة الرسمية في [CURRENT_STATE](../docs/CURRENT_STATE.md).
 
 ## المتطلبات والنسخ
 

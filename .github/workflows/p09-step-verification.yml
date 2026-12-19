@@ -1,6 +1,7 @@
 name: P09 sequential hardening checks
 
 on:
+  workflow_dispatch:
   push:
     branches: [codex/p09-harden-backend-and-prepare-delivery]
 

@@ -1,17 +1,21 @@
 # تقرير تسليم Backend Release Candidate — P09
 
-Status: InReview
+Status: Done
 Authorization: D035
-UserApproval: Pending
-ReviewStatus: Pending
-V4: Pending
+AcceptanceDecision: D036
+ReviewedHead: 3bcec7a4a7f7f90836d6f369d98c2b6305491141
+AcceptanceBasis: ExplicitTechnicalEvidence
+UserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
 ProductionReady: NotGranted
 UserScalarReview: Deferred
 UserPostmanReview: Deferred
 EducationalWalkthrough: Deferred
 HumanLearningReview: Pending
 
-P09 S01–S07 Verified تقنيًا، والمرحلة **InReview في Draft PR17 واحدة**، دون Ready أو دمج أو نشر أو Release عامة أو Registry push.
+P09 S01–S07 **Approved تقنيًا وفق D036** على الرأس المراجع، والإغلاق قيد التحقق.
+Ready/Squash لـPR17 مأذونان بعد بوابات الإغلاق وCI رأسها؛ لا نشر أوRelease عامة أوRegistry push.
 [PR17](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/17)،
 [مراجعة RC](RC_REVIEW.md)، [مطابقة المتطلبات](REQUIREMENTS_TRACEABILITY.md)،
 [القيود والقرارات](KNOWN_ISSUES.md)، [سجل الأدلة](verification.json).
@@ -165,13 +169,14 @@ git diff --check
 واستخدم Cookie jar و CSRF حديثة، ثم راجع الرحلات في الدليل؛ لا insecure TLS أو قيم سرية
 في Collection المتتبعة. تعليمات الفحص المستقل والنسخ والاستعادة وحدودها في الدليل.
 
-## توصية المراجعة
+## توصية المراجعة والإغلاق
 
-التوصية **ReadyForTechnicalReview** استنادًا إلى نتائج S07 الفعلية على الرأس المعبأ
-أعلاه، مع اشتراط نجاح CI commit التسليم النهائي المستقلة قبل إرسال التسليم.
-الرأس النهائي وروابط فحوصه المحددة تنشر في PR17 ورسالة التسليم؛ هذا الملف يحفظ
-SourceHead للأدلة المعبأة ولا يدعي SHA ذاتية المرجع. لا Ready للـ PR أو اعتماد مستخدم.
-جاهزية الإنتاج غير ممنوحة بسبب الاستضافة والبريد والسياسة والسعة والتحقق البشري
-المتبقي. GET وحدها لا تسجل القياس، Mailpit تطويرفقط والتكرار الخارجي ممكن، والاحتفاظ
-النهائي قرار مستقل Pending. [Known Issues](KNOWN_ISSUES.md) تحدد الأثر والخطورة.
-التجربة الشخصية والشرح Deferred، و UserApproval/ReviewStatus/V4 Pending.
+**TechnicallyApproved** وفق D036. UserApproval وReviewStatus وV4 Approved قبولًا
+تقنيًا صريحًا بالتنفيذ والأدلة والقيود على الرأس المراجع، وليس تنفيذًا للتجربة
+الشخصية أوالشرح. [إغلاق D036](CLOSURE.md) يتابع فحوصًا جديدة وCI رأس الإغلاق
+ثم Ready/Squash وmain وما بعد الدمج وإيصال الفرع المحفوظ.
+
+ProductionReady غير ممنوحة. الاستضافة والبريد الإنتاجي والاحتفاظ النهائي والسعة
+تحتاج قرارات مستقلة؛ Mailpit تطوير فقط والتكرار الخارجي ممكن وGET لا تسجل القياس.
+[Known Issues](KNOWN_ISSUES.md) تحفظ الأثر والخطورة. التجربة والشرح Deferred
+وLearning البشرية Pending؛ Frontend والاستضافة والنشر غير منفذة وغير مأذونة هنا.

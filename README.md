@@ -1,5 +1,8 @@
 # HawalekNow — حوالك ناو
 
+D036 —2026-12-18: P09 S01–S07 Approved تقنيًا على `3bcec7a4a7f7f90836d6f369d98c2b6305491141`. الإغلاق وReady/Squash لـPR17 مأذونان بعد البوابات وCI رأس الإغلاق ثم main والتحقق بعد الدمج، وفق [سجل الإغلاق](planning/phase-09/CLOSURE.md). لا ProductionReady أوإذن نشر أوFrontend أوالاستضافة. التجربة والشرح Deferred وLearning البشرية Pending؛ الأوصاف الأقدم أدناه تاريخية.
+
+
 P09 S01–S07 Verified تقنيًا، والمرحلة InReview. [حزمة RC](planning/phase-09/DELIVERY_REPORT.md) و[دليل التشغيل](backend/P09_OPERATIONS.md) و[القيود المفتوحة](planning/phase-09/KNOWN_ISSUES.md). التسليم في Draft PR17 واحدة؛ اعتماد المستخدم وReviewStatus وV4 Pending، والتجربة والشرح Deferred، وProductionReady غير ممنوحة. السجلات الأقدم أدناه تاريخية.
 
 D035 —2026-12-16: بدأ تنفيذ P09-S01–S07 من main24de586ecc1ac51d88a0c33a640546e672235d16 بعد التحقق منPR16 وCI49566625164 وإيصالP08 المحفوظ. [خطة التحقق](planning/phase-09/PLAN.md)؛ النهاية Draft PR/InReview واعتمادالمستخدم وV4 Pending والتجربةوالشرح Deferred. لاReady أوMerge أوإنتاج. فقرات منعP09 الأقدم تاريخية قبل هذا الإذن.

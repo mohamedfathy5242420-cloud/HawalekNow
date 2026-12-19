@@ -1,0 +1,52 @@
+# P09-S03 اختبارات الرحلات الكاملة
+
+Status: InReview
+Phase: P09
+Authorization: D035
+PreviousStep: P09-S02
+NextStep: P09-S04
+ExecutionMode: Phase
+ExecutionStatus: Verified
+VerificationStatus: Passed
+SourceHead: bc31ed9f16450f6075dcaeaf13a411fe0ef20cc3
+UserApproval: Pending
+ReviewStatus: Pending
+V4: Pending
+
+## الهدف والسبب
+
+تشغيل Postman Collection قابلة للتكرار على API فعلية عبر HTTPS وSQL/FTS وMailpit معزولة، لإثبات الرحلات المتكاملة وعقود الفشل والصلاحيات.
+
+## مصادر واعتمادات
+
+S02 Verified على505407b فيCI49783341809 بعد464اختبارًا واستعادة حقيقية مستقلة. [خطة المرحلة](../PLAN.md) و[التسليم](../handoffs/S02-to-S03.md)، D035 وD012. الاعتماد البشري Pending.
+
+## Scope
+
+التسجيل وOTP والدخول والصلاحيات؛ إعدادPending ثم موافقةAdmin والمتجر وفرعين ومنتج وصورة ونشر؛ بحث المنطقة والموقع بسعرين؛ المفضلة والبلاغ ومرفقه الخاص ومراجعة الإدارة وإشعار التاجر؛ أحداث الزائر والمسجل وفصل التاريخ وأرقام التاجر. الفشل والملكية والتعارض والتكرار وفق العقود القائمة، معحدود الزمن الطويلة داخلSQL/TimeProvider tests فقط.
+
+## الشرح قبل التنفيذ
+
+التشغيل الآلي منفصل عن تجربة المستخدم الشخصية وجلسة الشرح. لا ساعة اختبار أوbackdoor داخل API الإنتاج. كل أسرار البيئة الجارية مولدة ومحفوظة خارجGit؛ القالب المتتبع فارغ.
+
+## تسلسل التنفيذ
+
+جهزت[Collection](../../../backend/postman/HawalekNow.P09.postman_collection.json) وbootstrap محمية تشغلProgram/Kestrel مستقلة بشهادة اختبار يتأكد منها العميل، وحاويتيSQL/FTS وMailpit جديدتين، وكل33migration وأوامرSeed الحالية. أصلح عيبDI المثبت فيأوامرCLI بتسجيلات محددة فيالوحدات المالكة، معالمدققات وخياراتIdentity نفسها. [تقرير الرحلات](../E2E_JOURNEYS.md) يشرحالأداة والبيئة والتغطية والأوامر والحدود؛ [المحاولات](../ATTEMPTS.md) تحفظالفشل والتصحيح منفصلين.
+
+## التحقق
+
+[CI49795352901](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49795352901) Passed علىSourceHead أعلاه:370Unit و55Architecture و106Integration =531، بلافشل أوتخطٍ. نفذتPostman كل88اسمطلب؛211طلبشبكة تشملCSRF وpolling، و163عينةCollection، و399assertion ناجحة دونفشل أوskip. المراجعة والمرفق الخاص والإشعار والأرقام النهائية نجحت. [الدليل الفعلي](../evidence/S03-ci.json) يثبتTLS و33migration وCLI والخدمات وتنظيفمواردها المملوكة.
+
+مجموعاتSQL/TimeProvider الأربع نجحت بـ32حالة:4AnalyticsDeduplication و17AccountLifecycle و3ProductTrashPersistence و8OtpOutbox. لمتُخففassertions أوtimeouts. [Full baseline49795366835](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49795366835) نجحت علىنفسالرأس بـ1082اختبارًا (370/55/657)، معDocker/storage؛ [الدليل](../evidence/S03-baseline-ci.json). Docker المحليةUnavailable، لاPassed.
+
+## Definition of Done
+
+المخرجات والتشغيل الآلي الفعلي والحدود الزمنية والدليل المنقح مكتملة تقنيًا. التجربة الشخصية والشرحDeferred؛ UserApproval/ReviewStatus/V4 Pending. لاProductionReady.
+
+## سجل التنفيذ والمراجعة
+
+بدأتS03 بعدبوابةS02. محاولة436cd06 فشلت قبلPostman عندSeed؛ أعيد إثبات عيبDI باختبارين فاشلين ثم نجحا بعدالإصلاح. محاولةf873b04 وصلت72من88طلبًا ثم فشلت عندتوقعخاطئ لمنع تكرار البلاغ؛ صححتCollection إلى200 بإيصال مستقل وفقالعقد القائم دونتغييرBackend. نجاحbc31ed9 كامل، ولايحوّل المحاولتين إلىPassed.
+
+## Handoff
+
+S04 InternalReady بعدالبوابة التقنية؛ [التسليم](../handoffs/S03-to-S04.md). S05–S07 لمتبدأ. الاعتماد البشري Pending.

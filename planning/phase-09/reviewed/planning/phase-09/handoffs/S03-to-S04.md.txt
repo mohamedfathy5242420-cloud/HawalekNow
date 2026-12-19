@@ -1,0 +1,13 @@
+# P09 S03 إلى S04
+
+Status: InternalReady
+Authorization: D035
+SourceHead: bc31ed9f16450f6075dcaeaf13a411fe0ef20cc3
+TechnicalVerification: Passed
+UserApproval: Pending
+ReviewStatus: Pending
+V4: Pending
+
+نجحت[CI49795352901](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49795352901):531اختبارًا، وكل88طلبًا مستقلًا فيPostman و399assertion بلافشل أوتخطٍ. [الدليل](../evidence/S03-ci.json) يثبتSQL/FTS و33migration وCLI وProgram/HTTPS وMailpit والتنظيفالمملوك، و32حالةSQL/TimeProvider منفصلة. [التفاصيل والحدود والمحاولات](../E2E_JOURNEYS.md).
+
+S04 مأذونة تقنيًا وفق[خطة القياس](../PERFORMANCE_PLAN.md) المعلنةقبلأيقياس؛ S05–S07 لمتبدأ. التجربةالشخصيةوالشرحDeferred، ولاProductionReady أوReady/Merge.

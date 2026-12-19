@@ -1,6 +1,54 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-12-16
+آخر تحديث: 2026-12-18
+
+## D036 قبول P09 تقنيًا وإغلاقها ودمج PR17
+
+Status: Approved
+ApprovalDate: 2026-12-18
+ReviewedHead: 3bcec7a4a7f7f90836d6f369d98c2b6305491141
+AcceptanceBasis: ExplicitTechnicalEvidence
+PhaseUserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
+ClosureAuthorization: Approved
+MergeAuthorization: Approved
+MergeMethod: Squash
+ProductionReady: NotGranted
+FrontendExecution: NotAuthorized
+HostingExecution: NotAuthorized
+Deployment: NotAuthorized
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+HumanLearningReview: Pending
+AnalyticsMeasurement: ExplicitClientEventsOnly
+MailVerification: DevelopmentMailpitOnly
+ProductionMail: NotVerified
+ExternalEmailGuarantee: NotExactlyOnce
+ReportRetentionPolicy: SeparateDecisionPending
+
+اعتمد المستخدم S01–S07 قبولًا تقنيًا صريحًا استنادًا إلى التنفيذ والأدلة والقيود
+المعلنة على الرأس أعلاه. V4 هنا قبول بشري تقني بالأدلة، وليس تنفيذ تجربة شخصية
+أو جلسة شرح. يسمح إغلاق P09 وCommit/Push لتعديلات الوثائق وفاحصات الإغلاق اللازمة
+فقط على نفس فرع PR17، ثم Ready وSquash بعد نجاح بوابات الإغلاق وCI الرأس نفسه
+وفحص الحماية والمراجعات والـthreads والتعارضات دون bypass أوforce push أوتغيير حماية.
+
+تحدث main باستخدام fast-forward فقط، وتفحص على SHA الدمج نفسها بما فيها التشغيل
+المعزول. الإيصال الفعلي وحزمة نهاية خطة Backend يحفظان على فرع P09 المحتفظ به؛
+لا Commit مباشر على main أو إعادة كتابة تاريخ لنقل الإيصال. تحفظ الفروع والـworktrees
+وWord وSeed وتراخيصها والبيانات والخدمات والـvolumes والجدول دون تعديل أوstaging.
+
+لا تغيير Business أوالحزم أوSDK أوMigrations أوHTTP/Validation/ProblemDetails، ولا
+تخفيف assertions أوtimeouts أوthresholds أوNuGetAudit. SDK10.0.405 وRuntime10.0.16
+المعزولتان وLinux CI فقط للفحوص المتاحة؛ المضيف العام وDocker المحلية غير المتاحة
+لا يسجلان مصححين أوPassed. كلSQL/restore/load على موارد اختبار جديدة معلومة الملكية.
+
+الاستضافة وأسرار الإنتاج وبريده والاحتفاظ النهائي والسعة قرارات مستقلة. Mailpit
+تطوير فقط والتكرار الخارجي ممكن، وGET وحدها لا تسجل Analytics. لا ProductionReady
+أو نشر أوGitHub Release أوRegistry push، ولا بدء Frontend أوالاستضافة أوأي نطاق جديد.
+التجربة الشخصية والشرح Deferred وLearning البشرية Pending. [الإغلاق](../planning/phase-09/CLOSURE.md)
+يحفظ البوابات ووقائعها؛ D035 وما قبلها تظل أذونًا ولقطات تاريخية في نطاقها.
 
 ## D035 إذن تنفيذ P09 كاملة حتى Draft PR
 

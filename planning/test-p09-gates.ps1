@@ -16,6 +16,15 @@ foreach ($path in @($paths | Sort-Object -Unique)) {
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     Copy-Item -LiteralPath (Join-Path $Root $path) -Destination $target
 }
+# D035 review rejection cases retain their original Pending state after D036.
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D036\r?$') {
+    $snapshots = Get-Content (Join-Path $Root 'planning/phase-09/reviewed/manifest.json') -Raw | ConvertFrom-Json
+    foreach ($property in $snapshots.files.PSObject.Properties) {
+        $target = Join-Path $fixture $property.Name
+        [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
+        Copy-Item (Join-Path $Root ('planning/phase-09/reviewed/' + $property.Name + '.txt')) $target -Force
+    }
+}
 function Check-P09Fixture { & (Join-Path $PSScriptRoot 'verify-p09.ps1') -Root $fixture | Out-Null }
 $script:p09Rejections = 0
 function Reject-P09([string]$name, [string]$path, [scriptblock]$mutate) {

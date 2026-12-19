@@ -1,5 +1,8 @@
 # Backend
 
+D036 —2026-12-18: P09 S01–S07 Approved تقنيًا على `3bcec7a4a7f7f90836d6f369d98c2b6305491141`. الإغلاق وReady/Squash لـPR17 مأذونان بعد البوابات وCI رأس الإغلاق ثم main والتحقق بعد الدمج، وفق [سجل الإغلاق](../planning/phase-09/CLOSURE.md). لا ProductionReady أوإذن نشر أوFrontend أوالاستضافة. التجربة والشرح Deferred وLearning البشرية Pending؛ الأوصاف الأقدم أدناه تاريخية.
+
+
 P09 InReview وفق D035: S01–S07 Verified تقنيًا. دليل التشغيل
 والعقود الجاري هو [P09_OPERATIONS](P09_OPERATIONS.md)، مع
 [التجربة النظيفة وأدلتها](../planning/phase-09/CLEAN_ROOM_REVIEW.md).

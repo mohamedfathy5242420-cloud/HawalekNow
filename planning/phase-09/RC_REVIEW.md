@@ -1,22 +1,25 @@
 # مراجعة Backend Release Candidate
 
-Status: InReview
+Status: Done
 Authorization: D035
-UserApproval: Pending
-ReviewStatus: Pending
-V4: Pending
+AcceptanceDecision: D036
+ReviewedHead: 3bcec7a4a7f7f90836d6f369d98c2b6305491141
+AcceptanceBasis: ExplicitTechnicalEvidence
+UserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
 ProductionReady: NotGranted
 UserScalarReview: Deferred
 UserPostmanReview: Deferred
 EducationalWalkthrough: Deferred
 HumanLearningReview: Pending
 
-التوصية **ReadyForTechnicalReview**. S01–S07 Verified تقنيًا، وحزمة Backend
-InReview في Draft PR17. نتيجة S07 على 5bc89de شملت 1086 اختبارًا كاملة و 513
-معزولة، و restore/audit7/7/build/format والبوابات و Docker والاستعادة والأداء
-والرحلات والتوثيق. [الأدلة](verification.json) و[التقرير](DELIVERY_REPORT.md).
-قرار المستخدم مستقل؛ لا اعتماد ذاتي أو إغلاق أو نشر. فحوص commit التسليم النهائي
-شرط مستقل بعد تعبئة هذه الإيصالات، وتنشر SHA وروابطها في PR17 ورسالة التسليم.
+التوصية **TechnicallyApproved** وفق قبول D036 الصريح للنطاق والقيود على
+الرأس المراجع. S01–S07 معتمدة تقنيًا وV4 Approved بالأدلة، وليست تجربة شخصية
+أوشرحًا منفذًا. إغلاق المرحلة وReady/Squash لـPR17 مأذونان بعد البوابات وCI
+رأس الإغلاق وفحص الحماية، ثم main والتحقق على SHA الدمج. [CLOSURE](CLOSURE.md)
+تحفظ الوقائع، و[اللقطة السابقة](reviewed/planning/phase-09/RC_REVIEW.md.txt) تحفظ
+الحالة التاريخية دون إعادة تصنيف أدلتها. لا ProductionReady أوإذن نشر أوواجهة.
 
 ## ما يراجعه المستخدم
 
@@ -48,8 +51,8 @@ NuGetAudit. لا تُمنح Passed لفحص غير متاح أو عدد اختب
 
 مراجعة Scalar/Postman الشخصية تحتاج بيئة اختبار مملوكة متاحة للمستخدم وحسابات
 اختبار خاصة وقناة أسرار منفصلة. يراجع تسجيل العميل والتاجر و Pending/Admin والنشر
-والبحث والبلاغ الخاص والإحصائيات والحدود، ثم يسجل ملاحظاته وقرار الاعتماد.
+والبحث والبلاغ الخاص والإحصائيات والحدود، ثم يسجل ملاحظاته على التجربة؛ القبول التقني بالأدلة سُجل منفصلًا في D036.
 جلسة الشرح و Learning البشرية مهمة مستقلة، لم تُنفذ نيابة عنه.
 
 تسليم [Frontend](handoffs/S07-to-Frontend.md) و[الاستضافة](handoffs/S07-to-Hosting.md)
-Draft/NotStarted. لا Ready/Merge أو Release عامة أو Registry push أوتغيير حماية فرع.
+Draft/NotStarted دون تنفيذ. Ready/Squash لـPR17 فقط مشروطان ببوابات D036؛ لا Release عامة أوRegistry push أوتغيير حماية.

@@ -1,0 +1,50 @@
+# P09-S06 توثيق API والتشغيل
+
+Status: InReview
+Phase: P09
+Authorization: D035
+PreviousStep: P09-S05
+NextStep: P09-S07
+ExecutionMode: Phase
+ExecutionStatus: Verified
+VerificationStatus: Passed
+SourceHead: e3c704eb3dcf2564477328bf6d4cd2c7b400eb99
+UserApproval: Pending
+ReviewStatus: Pending
+V4: Pending
+
+## الهدف والسبب
+
+استكمال عقود OpenAPI/Scalar وPostman ودليل الإعداد والتشغيل والتعافي، والتحقق منها على API فعلية. يفصل التشغيل الآلي عن تجربة المستخدم والشرح البشري.
+
+## مصادر واعتمادات
+
+S05 Verified على41d8722 في [CI50199455785](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50199455785)، مع446 اختبارًا وclean-room ورحلات وصلاحيات واستمرار فعلية. [التسليم](../handoffs/S05-to-S06.md) و[تقرير S05](../CLEAN_ROOM_REVIEW.md)، وفق D035 وD012.
+
+## Scope
+
+توثيق المسارات والعقود والصلاحيات وCookie/CSRF وCorrelation وProblemDetails والأمثلة، وConfiguration وbootstrap والتوقف والاستعادة والملفات والمفاتيح والبريد والقياس. فحص روابط وإعدادات وwalkthrough تقني قابل للتكرار؛ إصلاح نقص metadata الموثق دون تغيير Business أوHTTP behavior.
+
+## الشرح قبل التنفيذ
+
+وصف نصي عام لا يعوض metadata دقيقة على كل عملية، ولا يكفي وجود Collection أوصفحة Scalar لإثبات تشغيل العقود. الاختبارات ستقرأ OpenAPI الفعلية عبر HTTPS وتعيد الرحلات على البيئة المعزولة. التجربة الشخصية والشرح Deferred.
+
+## تسلسل التنفيذ
+
+مراجعة metadata والروابط والإعدادات الحالية، اختبار أي نقص قبل إصلاحه، استكمال الدليل والأمثلة، فحص ثابت، build/architecture/format والاختبارات المتأثرة، ثم walkthrough وPostman وDocker على الرأس نفسه وحفظ النتائج.
+
+## التحقق
+
+[CI50205133151](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50205133151) نجحت على SourceHead أعلاه: 475 اختبارًا (370 Unit و55 Architecture و50 Integration)، وفحص ثابت لـ26 ملفًا و186 رابطًا و15 اسم إعداد و7 lockfiles. نجحت walkthrough عبر HTTPS في البيئتين:115 مسارًا و147 عملية و86 كتابة و765 مخطط خطأ، وكل18 فحصًا. الرحلة المستقلة نفذت88 بندًا و381 assertion؛ Docker88 بندًا و388 assertion، دون فشل أوتخطٍ، مع bootstrap والأذونات والاستمرار والتنظيف. [الدليل](../evidence/S06-ci.json) و[المراجعة](../DOCUMENTATION_REVIEW.md). Docker المحلية Unavailable؛ التنفيذ الحقيقي في Linux CI، والتجربة والشرح البشريان Deferred.
+
+## Definition of Done
+
+عقود وإعدادات وروابط متسقة، وأمثلة آمنة، وتعليمات تشغيل وتعافٍ مجربة، وwalkthrough تقني فعلي على الرأس المحدد. كل القيود والقرارات المفتوحة واضحة، واعتماد المستخدم وReviewStatus وV4 Pending.
+
+## سجل التنفيذ والمراجعة
+
+بدأت S06 بعد نجاح بوابة S05 و102 حالة رفض. نجح الاختباران الجديدان بعد إثبات فشلهما قبل التصحيح، ثم التشغيل الفعلي. لا تغيير Business أوعقودHTTP التنفيذية أوPackages أوMigrations. S07 تنتظر نجاح بوابة S06.
+
+## Handoff
+
+S07 مؤهلة بعد نجاح بوابة S06 التقنية وفق D012؛ لا ProductionReady أواعتماد تلقائي.

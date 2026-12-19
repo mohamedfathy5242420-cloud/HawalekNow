@@ -1,10 +1,13 @@
 # P09 — خطة التقوية والتحقق
 
 Authorization: D035
-Status: InReview
-UserApproval: Pending
-ReviewStatus: Pending
-V4: Pending
+AcceptanceDecision: D036
+ReviewedHead: 3bcec7a4a7f7f90836d6f369d98c2b6305491141
+AcceptanceBasis: ExplicitTechnicalEvidence
+Status: Done
+UserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
 ProductionReady: NotGranted
 UserScalarReview: Deferred
 UserPostmanReview: Deferred

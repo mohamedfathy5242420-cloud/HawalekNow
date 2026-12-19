@@ -1,13 +1,13 @@
 {
   "phase": "P09",
   "authorization": "D035",
-  "status": "InReview",
-  "rcRecommendation": "ReadyForTechnicalReview",
+  "status": "Done",
+  "rcRecommendation": "TechnicallyApproved",
   "packageSourceHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
   "finalCommitCi": "ExternalFinalHeadReceiptRequired",
-  "userApproval": "Pending",
-  "reviewStatus": "Pending",
-  "V4": "Pending",
+  "userApproval": "Approved",
+  "reviewStatus": "Approved",
+  "V4": "Approved",
   "productionReady": "NotGranted",
   "userScalarReview": "Deferred",
   "userPostmanReview": "Deferred",
@@ -327,5 +327,30 @@
     "readOnlyRootfs": true,
     "originalResourcesUsed": false,
     "ownedCleanup": "Passed"
+  },
+  "acceptance": {
+    "decision": "D036",
+    "reviewedHead": "3bcec7a4a7f7f90836d6f369d98c2b6305491141",
+    "basis": "ExplicitTechnicalEvidence",
+    "closureAuthorized": true,
+    "readySquashAuthorizedAfterGates": true,
+    "productionReady": "NotGranted",
+    "frontendExecution": "NotAuthorized",
+    "hostingExecution": "NotAuthorized"
+  },
+  "closure": {
+    "decision": "D036",
+    "status": "Verified",
+    "reviewedFreshReplay": {
+      "kind": "Actual D036 fresh reviewed-head verification",
+      "sourceHead": "3bcec7a4a7f7f90836d6f369d98c2b6305491141",
+      "fullEvent": "workflow_dispatch",
+      "runtimeEvent": "push",
+      "fullProof": "planning/phase-09/evidence/closure-reviewed-full.json",
+      "runtimeProof": "planning/phase-09/evidence/closure-reviewed-runtime-attempt2.json",
+      "planDirectory": "planning/phase-09/evidence/closure-reviewed-performance"
+    },
+    "mergeStatus": "Pending",
+    "postMergeVerification": "Pending"
   }
 }

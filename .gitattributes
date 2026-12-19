@@ -8,3 +8,7 @@ backend/src/HawalekNow.Infrastructure/Shared/Storage/ThirdParty/Magick.NET-15.1.
 
 # P09 RC evidence checksums cover the exact sanitized SQL plan bytes.
 planning/phase-09/evidence/rc-performance/*.sqlplan -text
+
+# D036 preserves exact Git bytes of the accepted historical review snapshots.
+planning/phase-09/reviewed/** -text
+planning/phase-09/evidence/*-performance/*.sqlplan -text

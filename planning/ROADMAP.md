@@ -871,7 +871,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S01 مراجعة أمنية
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
 
 - الاعتمادات السابقة: [P08-S09](#p08-s09) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: Checklist للأسرار وCookies وCSRF وRate Limits والرفع والصلاحيات.
@@ -881,7 +881,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S02 مراجعة قاعدة البيانات
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
 
 - الاعتمادات السابقة: [P09-S01](#p09-s01).
 - المخرج المطلوب: فهارس وقيود وMigrations من الصفر وBackup/restore محلي.
@@ -891,7 +891,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S03 اختبارات الرحلات الكاملة
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
 
 - الاعتمادات السابقة: [P09-S02](#p09-s02).
 - المخرج المطلوب: Postman Collection لحسابات وتاجر ومنتج وبحث وبلاغ.
@@ -901,7 +901,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S04 اختبارات الأداء الأساسية
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
 
 - الاعتمادات السابقة: [P09-S03](#p09-s03).
 - المخرج المطلوب: Baselines للبحث والقوائم وAnalytics والJobs.
@@ -911,7 +911,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S05 اختبار Docker clean-room
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
 
 - الاعتمادات السابقة: [P09-S04](#p09-s04).
 - المخرج المطلوب: تشغيل من Clone جديد وتعليمات bootstrap.
@@ -921,7 +921,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S06 توثيق API والتشغيل
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
 
 - الاعتمادات السابقة: [P09-S05](#p09-s05).
 - المخرج المطلوب: Scalar كامل وPostman وConfiguration وTroubleshooting.
@@ -931,7 +931,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S07 Release candidate review
 
-- Status: InReview؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Pending؛ ReviewStatus: Pending؛ V4: Pending؛ Authorization: D035.
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
 - ملف العمل: [S07](phase-09/steps/S07.md).
 
 - الاعتمادات السابقة: [P09-S06](#p09-s06).
