@@ -1,0 +1,2985 @@
+{
+  "info": {
+    "name": "HawalekNow P09 repeatable real journeys",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run only against newly owned test SQL/FTS, standalone HTTPS API and local Mailpit. The protected bootstrap creates a new database, seeds references/Admin explicitly, and generates credentials, image and TLS trust. Full collection is sequential. Runtime environment/cookies/mail must never be exported or committed. Real workers retain their minute schedule; mail and projection polls have a declared 120-second budget. Personal user trial and teaching remain Deferred. No production test-clock/backdoor."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "",
+          "const base = pm.environment.get('baseUrl');",
+          "const mail = pm.environment.get('mailpitUrl');",
+          "if (!/^https:\\/\\/(localhost|127\\.0\\.0\\.1):\\d+$/.test(base || '')) throw new Error('Use only owned loopback HTTPS with certificate validation.');",
+          "if (!/^http:\\/\\/127\\.0\\.0\\.1:\\d+$/.test(mail || '')) throw new Error('Use only isolated loopback Mailpit.');",
+          "if (!['GET','HEAD','OPTIONS'].includes(pm.request.method.toUpperCase()) && !pm.info.requestName.startsWith('Missing CSRF')) {",
+          "  pm.sendRequest({ url: base + '/api/v1/identity/csrf', method: 'GET' }, (error, response) => {",
+          "    if (error || response.code !== 200) throw new Error('CSRF bootstrap failed.');",
+          "    const token = response.json();",
+          "    pm.request.headers.upsert({ key: token.headerName, value: token.requestToken });",
+          "  });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Anonymous Admin operations denied",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/operations"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(401); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid registration terms denied",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/customers/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"invalid_{{runId}}\",\n  \"email\": \"invalid-{{runId}}@p09.example\",\n  \"password\": \"{{testPassword}}\",\n  \"acceptTerms\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(400); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register merchant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/merchants/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"merchant_{{runId}}\",\n  \"email\": \"merchant-{{runId}}@p09.example\",\n  \"password\": \"{{testPassword}}\",\n  \"acceptTerms\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register other",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/merchants/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"other_{{runId}}\",\n  \"email\": \"other-{{runId}}@p09.example\",\n  \"password\": \"{{testPassword}}\",\n  \"acceptTerms\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/customers/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"customer_{{runId}}\",\n  \"email\": \"customer-{{runId}}@p09.example\",\n  \"password\": \"{{testPassword}}\",\n  \"acceptTerms\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login unconfirmed merchant (1)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Merchant\",\n  \"identifier\": \"merchant-{{runId}}@p09.example\",\n  \"password\": \"{{testPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Secure session cookies', () => { const h = pm.response.headers.all().filter(x => x.key.toLowerCase() === 'set-cookie'); pm.expect(h.some(x => x.value.includes('__Host-HawalekNow.Access=') && /secure/i.test(x.value) && /httponly/i.test(x.value))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unconfirmed merchant setup denied",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/store"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(403); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Duplicate registration keeps generic contract",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/customers/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"customer_{{runId}}\",\n  \"email\": \"customer-{{runId}}@p09.example\",\n  \"password\": \"{{testPassword}}\",\n  \"acceptTerms\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wait for merchant verification email",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{mailpitUrl}}/api/v1/messages?limit=100"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "",
+              "const address = 'merchant-' + pm.environment.get('runId') + '@p09.example';",
+              "const matches = pm.response.json().messages.filter(m => m.To.some(t => t.Address === address) && (m.Subject === 'HawalekNow verification code'));",
+              "const deadlineKey = 'merchantMailDeadline';",
+              "if (!matches.length) {",
+              "  const deadline = Number(pm.environment.get(deadlineKey)) || Date.now() + 120000;",
+              "  pm.environment.set(deadlineKey, deadline);",
+              "  pm.test('Mail delivery within predeclared 120-second budget', () => pm.expect(Date.now() < deadline).to.eql(true));",
+              "  if (Date.now() < deadline) { setTimeout(() => {}, 2000); pm.execution.setNextRequest(pm.info.requestName); }",
+              "} else {",
+              "  pm.test('Exactly one matching SMTP message', () => pm.expect(matches.length).to.eql(1));",
+              "  pm.environment.set('mailId', matches[0].ID);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read merchant test OTP",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{mailpitUrl}}/api/v1/message/{{mailId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "const match = /Code: (\\d{6})/.exec(pm.response.json().Text);",
+              "pm.test('Actual delivered OTP available', () => pm.expect(Boolean(match)).to.eql(true));",
+              "if (match) pm.environment.set('merchantOtp', match[1]);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirm merchant email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/email/verify",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Merchant\",\n  \"email\": \"merchant-{{runId}}@p09.example\",\n  \"code\": \"{{merchantOtp}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.unset('merchantOtp');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wait for other verification email",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{mailpitUrl}}/api/v1/messages?limit=100"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "",
+              "const address = 'other-' + pm.environment.get('runId') + '@p09.example';",
+              "const matches = pm.response.json().messages.filter(m => m.To.some(t => t.Address === address) && (m.Subject === 'HawalekNow verification code'));",
+              "const deadlineKey = 'otherMailDeadline';",
+              "if (!matches.length) {",
+              "  const deadline = Number(pm.environment.get(deadlineKey)) || Date.now() + 120000;",
+              "  pm.environment.set(deadlineKey, deadline);",
+              "  pm.test('Mail delivery within predeclared 120-second budget', () => pm.expect(Date.now() < deadline).to.eql(true));",
+              "  if (Date.now() < deadline) { setTimeout(() => {}, 2000); pm.execution.setNextRequest(pm.info.requestName); }",
+              "} else {",
+              "  pm.test('Exactly one matching SMTP message', () => pm.expect(matches.length).to.eql(1));",
+              "  pm.environment.set('mailId', matches[0].ID);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read other test OTP",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{mailpitUrl}}/api/v1/message/{{mailId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "const match = /Code: (\\d{6})/.exec(pm.response.json().Text);",
+              "pm.test('Actual delivered OTP available', () => pm.expect(Boolean(match)).to.eql(true));",
+              "if (match) pm.environment.set('otherOtp', match[1]);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirm other email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/email/verify",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Merchant\",\n  \"email\": \"other-{{runId}}@p09.example\",\n  \"code\": \"{{otherOtp}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.unset('otherOtp');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wait for customer verification email",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{mailpitUrl}}/api/v1/messages?limit=100"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "",
+              "const address = 'customer-' + pm.environment.get('runId') + '@p09.example';",
+              "const matches = pm.response.json().messages.filter(m => m.To.some(t => t.Address === address) && (m.Subject === 'HawalekNow verification code'));",
+              "const deadlineKey = 'customerMailDeadline';",
+              "if (!matches.length) {",
+              "  const deadline = Number(pm.environment.get(deadlineKey)) || Date.now() + 120000;",
+              "  pm.environment.set(deadlineKey, deadline);",
+              "  pm.test('Mail delivery within predeclared 120-second budget', () => pm.expect(Date.now() < deadline).to.eql(true));",
+              "  if (Date.now() < deadline) { setTimeout(() => {}, 2000); pm.execution.setNextRequest(pm.info.requestName); }",
+              "} else {",
+              "  pm.test('Exactly one matching SMTP message', () => pm.expect(matches.length).to.eql(1));",
+              "  pm.environment.set('mailId', matches[0].ID);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read customer test OTP",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{mailpitUrl}}/api/v1/message/{{mailId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "const match = /Code: (\\d{6})/.exec(pm.response.json().Text);",
+              "pm.test('Actual delivered OTP available', () => pm.expect(Boolean(match)).to.eql(true));",
+              "if (match) pm.environment.set('customerOtp', match[1]);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirm customer email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/email/verify",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Customer\",\n  \"email\": \"customer-{{runId}}@p09.example\",\n  \"code\": \"{{customerOtp}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.unset('customerOtp');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login admin (1)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Admin\",\n  \"identifier\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Secure session cookies', () => { const h = pm.response.headers.all().filter(x => x.key.toLowerCase() === 'set-cookie'); pm.expect(h.some(x => x.value.includes('__Host-HawalekNow.Access=') && /secure/i.test(x.value) && /httponly/i.test(x.value))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Seeded activities visible",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/catalog/activities?language=en&pageSize=30"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Explicit approved reference seed present', () => pm.expect(pm.response.json().items.length).to.eql(4)); pm.environment.set('activityId', pm.response.json().items[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create compatible category",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/catalog/categories",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"activityId\": \"{{activityId}}\",\n  \"nameAr\": \"اختبار الرحلات\",\n  \"nameEn\": \"Journey category {{runId}}\",\n  \"isActive\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('categoryId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create owned test governorate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/locations/governorates",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nameAr\": \"محافظة اختبار {{runId}}\",\n  \"nameEn\": \"Journey governorate {{runId}}\",\n  \"isActive\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('governorateId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create owned test city",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/locations/cities",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nameAr\": \"مدينة اختبار {{runId}}\",\n  \"nameEn\": \"Journey city {{runId}}\",\n  \"isActive\": true,\n  \"governorateId\": \"{{governorateId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('cityId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create owned test area",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/locations/areas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nameAr\": \"منطقة اختبار {{runId}}\",\n  \"nameEn\": \"Journey area {{runId}}\",\n  \"isActive\": true,\n  \"governorateId\": \"{{governorateId}}\",\n  \"cityId\": \"{{cityId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('areaId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login merchant (2)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Merchant\",\n  \"identifier\": \"merchant-{{runId}}@p09.example\",\n  \"password\": \"{{testPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Secure session cookies', () => { const h = pm.response.headers.all().filter(x => x.key.toLowerCase() === 'set-cookie'); pm.expect(h.some(x => x.value.includes('__Host-HawalekNow.Access=') && /secure/i.test(x.value) && /httponly/i.test(x.value))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirmed Pending merchant state",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/review"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('merchantReviewId', pm.response.json().id);",
+              "pm.environment.set('merchantReviewVersion', pm.response.json().rowVersion);",
+              "pm.test('Pending and confirmed', () => { pm.expect(pm.response.json().status).to.eql('Pending'); pm.expect(pm.response.json().emailConfirmed).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Merchant Admin operation denied",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/operations"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(403); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Pending store privately",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/store",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"activityId\": \"{{activityId}}\",\n  \"details\": {\n    \"name\": \"Journey Store {{runId}}\",\n    \"phone\": \"01012345678\",\n    \"whatsApp\": \"01012345678\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('storeId', pm.response.json().id);",
+              "pm.environment.set('storeVersion', pm.response.json().rowVersion);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pending store is not public",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(404); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Pending branch 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/stores/{{storeId}}/branches",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kind\": \"Branch\",\n  \"name\": \"Journey branch 1\",\n  \"address\": \"Synthetic public test address 1\",\n  \"governorateId\": \"{{governorateId}}\",\n  \"cityId\": \"{{cityId}}\",\n  \"areaId\": \"{{areaId}}\",\n  \"latitude\": 30.0454,\n  \"longitude\": 31.236700000000003,\n  \"publicFixedAddressConfirmed\": true,\n  \"phone\": \"01012345678\",\n  \"hours\": [\n    {\n      \"day\": 0,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 1,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 2,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 3,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 4,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 5,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 6,\n      \"closed\": true,\n      \"periods\": []\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('branch1Id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Pending branch 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/stores/{{storeId}}/branches",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kind\": \"Branch\",\n  \"name\": \"Journey branch 2\",\n  \"address\": \"Synthetic public test address 2\",\n  \"governorateId\": \"{{governorateId}}\",\n  \"cityId\": \"{{cityId}}\",\n  \"areaId\": \"{{areaId}}\",\n  \"latitude\": 30.0464,\n  \"longitude\": 31.2377,\n  \"publicFixedAddressConfirmed\": true,\n  \"phone\": \"01012345678\",\n  \"hours\": [\n    {\n      \"day\": 0,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 1,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 2,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 3,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 4,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 5,\n      \"closed\": true,\n      \"periods\": []\n    },\n    {\n      \"day\": 6,\n      \"closed\": true,\n      \"periods\": []\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('branch2Id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Pending draft product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/stores/{{storeId}}/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Journeyphone {{runId}}\",\n  \"details\": \"Synthetic repeatable journey product\",\n  \"categoryId\": \"{{categoryId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('productId', pm.response.json().id);",
+              "pm.environment.set('productVersion', pm.response.json().rowVersion);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pending publish denied",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/publish",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rowVersion\": \"{{productVersion}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(403); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Save branch 1 price",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/listings/{{branch1Id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productRowVersion\": \"{{productVersion}}\",\n  \"price\": 125.5,\n  \"availability\": \"Available\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('productVersion', pm.response.json().rowVersion);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Save branch 2 price",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/listings/{{branch2Id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productRowVersion\": \"{{productVersion}}\",\n  \"price\": 149.75,\n  \"availability\": \"Available\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('productVersion', pm.response.json().rowVersion);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Upload product image",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/images",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "RowVersion",
+              "type": "text",
+              "value": "{{productVersion}}"
+            },
+            {
+              "key": "File",
+              "type": "file",
+              "src": "{{fixturePath}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('productVersion', pm.response.json().rowVersion);",
+              "pm.environment.set('imageId', pm.response.json().images[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pending product is not public",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(404); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Remember pre-edit version",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('staleVersion', pm.response.json().rowVersion);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Edit draft with current version",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rowVersion\": \"{{productVersion}}\",\n  \"name\": \"Journeyphone {{runId}}\",\n  \"details\": \"Updated synthetic journey details\",\n  \"categoryId\": \"{{categoryId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('productVersion', pm.response.json().rowVersion);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stale product write conflicts",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rowVersion\": \"{{staleVersion}}\",\n  \"name\": \"Stale overwrite\",\n  \"details\": \"must not replace\",\n  \"categoryId\": \"{{categoryId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 409', () => pm.response.to.have.status(409));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(409); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login other (1)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Merchant\",\n  \"identifier\": \"other-{{runId}}@p09.example\",\n  \"password\": \"{{testPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Secure session cookies', () => { const h = pm.response.headers.all().filter(x => x.key.toLowerCase() === 'set-cookie'); pm.expect(h.some(x => x.value.includes('__Host-HawalekNow.Access=') && /secure/i.test(x.value) && /httponly/i.test(x.value))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Other merchant cannot read product",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(404); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Other merchant cannot read Analytics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/me/analytics/stores/{{storeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(404); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login admin (2)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Admin\",\n  \"identifier\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Secure session cookies', () => { const h = pm.response.headers.all().filter(x => x.key.toLowerCase() === 'set-cookie'); pm.expect(h.some(x => x.value.includes('__Host-HawalekNow.Access=') && /secure/i.test(x.value) && /httponly/i.test(x.value))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Approve prepared merchant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/merchants/{{merchantReviewId}}/approve",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rowVersion\": \"{{merchantReviewVersion}}\",\n  \"reason\": \"P09 synthetic journey review\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Approved', () => pm.expect(pm.response.json().status).to.eql('Approved'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login approved merchant (3)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Merchant\",\n  \"identifier\": \"merchant-{{runId}}@p09.example\",\n  \"password\": \"{{testPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Secure session cookies', () => { const h = pm.response.headers.all().filter(x => x.key.toLowerCase() === 'set-cookie'); pm.expect(h.some(x => x.value.includes('__Host-HawalekNow.Access=') && /secure/i.test(x.value) && /httponly/i.test(x.value))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refresh draft version after approval",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('productVersion', pm.response.json().rowVersion);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publish eligible product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/products/{{productId}}/publish",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rowVersion\": \"{{productVersion}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('productVersion', pm.response.json().rowVersion);",
+              "pm.test('Published', () => pm.expect(pm.response.json().status).to.eql('Published'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public product has both branch prices",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Two distinct approved prices', () => { const prices = pm.response.json().listings.map(x => x.price).sort((a,b)=>a-b); pm.expect(prices).to.eql([125.50,149.75]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public product image bytes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/products/{{productId}}/images/{{imageId}}/display"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('PNG public derivative', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('image/png'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search by area after real worker projection",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/search/products?areaId={{areaId}}&text=Journeyphone&pageSize=20"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "",
+              "const matches = pm.response.json().items.filter(x => x.productId === pm.environment.get('productId'));",
+              "if (matches.length !== 2) {",
+              "  const deadline = Number(pm.environment.get('projectionDeadline')) || Date.now() + 120000;",
+              "  pm.environment.set('projectionDeadline', deadline);",
+              "  pm.test('Real worker projection and FTS within 120 seconds', () => pm.expect(Date.now() < deadline).to.eql(true));",
+              "  if (Date.now() < deadline) { setTimeout(() => {}, 2000); pm.execution.setNextRequest(pm.info.requestName); }",
+              "} else pm.test('Area search retains both branch identities and prices', () => { pm.expect(matches.map(x => x.price).sort((a,b)=>a-b)).to.eql([125.50,149.75]); pm.expect(new Set(matches.map(x => x.branchId)).size).to.eql(2); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Precise location search distances",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/search?latitude=30.0444&longitude=31.2357&text=Journeyphone&kind=Products&sort=Nearest"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Precise scope and distances', () => { const p = pm.response.json(); pm.expect(p.scope.mode).to.eql('Precise'); pm.expect(p.products.items.filter(x => x.productId === pm.environment.get('productId')).length).to.eql(2); p.products.items.forEach(x => pm.expect(x.distanceMeters).to.be.at.least(0)); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid mixed search scope rejected",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/search?areaId={{areaId}}&latitude=30&longitude=31"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(400); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET alone does not create views",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/me/analytics/stores/{{storeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('No implicit GET metrics', () => pm.expect(pm.response.json().counts.productViews).to.eql(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logout before visitor journey",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/logout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Visitor receipt from real HTTPS",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/analytics/visitor"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('eventId', pm.variables.replaceIn('{{$guid}}')); pm.test('Protected no-store visitor receipt', () => { pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); pm.expect(pm.response.headers.all().some(x => x.key.toLowerCase() === 'set-cookie' && x.value.includes('__Host-HawalekNow.Analytics=') && /httponly/i.test(x.value) && /secure/i.test(x.value))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Visitor product view",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/analytics/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"eventType\": \"ProductView\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Visitor same event retry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/analytics/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"eventType\": \"ProductView\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login customer (1)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Customer\",\n  \"identifier\": \"customer-{{runId}}@p09.example\",\n  \"password\": \"{{testPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Secure session cookies', () => { const h = pm.response.headers.all().filter(x => x.key.toLowerCase() === 'set-cookie'); pm.expect(h.some(x => x.value.includes('__Host-HawalekNow.Access=') && /secure/i.test(x.value) && /httponly/i.test(x.value))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirmed customer session",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Confirmed customer only', () => { pm.expect(pm.response.json().accountType).to.eql('Customer'); pm.expect(pm.response.json().emailConfirmed).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing CSRF logout denied",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/logout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(400); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rejected CSRF did not revoke session",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Same event identifier after login has separate history",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/analytics/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"eventType\": \"ProductView\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registered same event retry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/analytics/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"eventType\": \"ProductView\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid client save event rejected",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/analytics/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"eventType\": \"ProductSave\",\n  \"targetType\": \"Product\",\n  \"targetId\": \"{{productId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(400); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer Admin operations denied",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/operations"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(403); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer merchant setup denied",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/merchants/store"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(403); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Save product favorite",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/me/favorites/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repeat product favorite is idempotent",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/me/favorites/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Save store favorite",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/me/favorites/stores/{{storeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer product favorite list",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/me/favorites/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('One favorite despite retry', () => pm.expect(pm.response.json().items.length).to.eql(1));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create product report with private attachment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/reports/products/{{productId}}",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "Reason",
+              "type": "text",
+              "value": "WrongPrice"
+            },
+            {
+              "key": "Note",
+              "type": "text",
+              "value": "p09-private-note"
+            },
+            {
+              "key": "File",
+              "type": "file",
+              "src": "{{fixturePath}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('reportId', pm.response.json().id);",
+              "pm.test('Private attachment accepted', () => pm.expect(pm.response.json().hasAttachment).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repeated report creates an independent receipt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/reports/products/{{productId}}",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "Reason",
+              "type": "text",
+              "value": "WrongPrice"
+            },
+            {
+              "key": "Note",
+              "type": "text",
+              "value": "repeat submission"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Existing report multiplicity contract retained', () => { const r = pm.response.json(); pm.expect(r.id).not.to.eql(pm.environment.get('reportId')); pm.expect(r.targetId).to.eql(pm.environment.get('productId')); pm.expect(r.status).to.eql('Open'); pm.expect(r.hasAttachment).to.eql(false); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer cannot fetch Admin attachment",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}/attachment"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(403); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guessed public attachment route is absent",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/reports/{{reportId}}/attachment"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(404); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login admin (3)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Admin\",\n  \"identifier\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Secure session cookies', () => { const h = pm.response.headers.all().filter(x => x.key.toLowerCase() === 'set-cookie'); pm.expect(h.some(x => x.value.includes('__Host-HawalekNow.Access=') && /secure/i.test(x.value) && /httponly/i.test(x.value))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin reads private report metadata",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('reportVersion', pm.response.json().rowVersion);",
+              "pm.test('Review sees private note only here', () => pm.expect(pm.response.json().note).to.eql('p09-private-note'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin downloads private PNG",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}/attachment"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('PNG and no-store', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('image/png'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Move report UnderReview",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}/review",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"UnderReview\",\n  \"rowVersion\": \"{{reportVersion}}\",\n  \"reason\": \"P09 synthetic evidence checked\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('oldReportVersion', pm.environment.get('reportVersion'));",
+              "pm.environment.set('reportVersion', pm.response.json().rowVersion);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stale report review conflicts",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}/review",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Resolved\",\n  \"rowVersion\": \"{{oldReportVersion}}\",\n  \"reason\": \"stale decision must not apply\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 409', () => pm.response.to.have.status(409));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(409); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Resolve reviewed report and enqueue merchant notice",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}/review",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Resolved\",\n  \"rowVersion\": \"{{reportVersion}}\",\n  \"reason\": \"P09 review confirms synthetic mismatch\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.environment.set('reportVersion', pm.response.json().rowVersion);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repeat final decision conflicts",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}/review",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Resolved\",\n  \"rowVersion\": \"{{reportVersion}}\",\n  \"reason\": \"no duplicate notice\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 409', () => pm.response.to.have.status(409));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(409); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin aggregate operations only",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/operations"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Aggregate health without payloads', () => { const p = pm.response.json(); pm.expect(p).to.have.property('jobs'); pm.expect(JSON.stringify(p)).not.to.include('protectedPayload'); pm.expect(JSON.stringify(p)).not.to.include('p09-private-note'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wait for resolved report email",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{mailpitUrl}}/api/v1/messages?limit=100"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "",
+              "const address = 'merchant-' + pm.environment.get('runId') + '@p09.example';",
+              "const matches = pm.response.json().messages.filter(m => m.To.some(t => t.Address === address) && (m.Subject.includes('report') || m.Subject.includes('Report')));",
+              "const deadlineKey = 'notificationMailDeadline';",
+              "if (!matches.length) {",
+              "  const deadline = Number(pm.environment.get(deadlineKey)) || Date.now() + 120000;",
+              "  pm.environment.set(deadlineKey, deadline);",
+              "  pm.test('Mail delivery within predeclared 120-second budget', () => pm.expect(Date.now() < deadline).to.eql(true));",
+              "  if (Date.now() < deadline) { setTimeout(() => {}, 2000); pm.execution.setNextRequest(pm.info.requestName); }",
+              "} else {",
+              "  pm.test('Exactly one matching SMTP message', () => pm.expect(matches.length).to.eql(1));",
+              "  pm.environment.set('mailId', matches[0].ID);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read private-safe report notification",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{mailpitUrl}}/api/v1/message/{{mailId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "const text = pm.response.json().Text;",
+              "pm.test('Report reference reached merchant; reporter privacy retained', () => { pm.expect(text).to.include(pm.environment.get('reportId').replace(/-/g, '')); pm.expect(text).not.to.include('p09-private-note'); pm.expect(text).not.to.include('customer-' + pm.environment.get('runId') + '@p09.example'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login merchant checks final counts (4)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Merchant\",\n  \"identifier\": \"merchant-{{runId}}@p09.example\",\n  \"password\": \"{{testPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Secure session cookies', () => { const h = pm.response.headers.all().filter(x => x.key.toLowerCase() === 'set-cookie'); pm.expect(h.some(x => x.value.includes('__Host-HawalekNow.Access=') && /secure/i.test(x.value) && /httponly/i.test(x.value))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Merchant aggregate counts prove history separation and favorite idempotency",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/me/analytics/stores/{{storeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Two separate views and one actual save per target', () => { const p = pm.response.json(); pm.expect(p.counts.productViews).to.eql(2); pm.expect(p.counts.productSaves).to.eql(1); pm.expect(p.counts.storeSaves).to.eql(1); pm.expect(p.currentProductFavorites).to.eql(1); pm.expect(p.currentStoreFavorites).to.eql(1); pm.expect(p).not.to.have.property('events'); pm.expect(p).not.to.have.property('visitorId'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Merchant product count page",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/me/analytics/stores/{{storeId}}/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Scoped product counters only', () => { const p = pm.response.json(); pm.expect(p.items.length).to.eql(1); pm.expect(p.items[0].counts.productViews).to.eql(2); pm.expect(p.items[0].currentFavorites).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Merchant private report denied",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              "pm.test('Safe ProblemDetails', () => { const p = pm.response.json(); pm.expect(p.status).to.eql(403); pm.expect(p).to.have.property('correlationId'); pm.expect(p).to.have.property('code'); pm.expect(p).not.to.have.property('errors'); pm.expect(p).not.to.have.property('stackTrace'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

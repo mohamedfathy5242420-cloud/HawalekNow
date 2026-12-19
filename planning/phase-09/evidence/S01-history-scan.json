@@ -1,0 +1,9 @@
+{
+  "observedAt": "2026-12-16T10:22:57.470130+00:00",
+  "sourceHead": "f12741a6f0b33a7857abb98afa1768c42b0468ce",
+  "scope": "Recognizable private key, GitHub and AWS token patterns in text blobs reachable from all current local Git refs. No values logged. Does not detect every secret format, inspect external unreachable objects or prove an exhaustive security audit.",
+  "textBlobs": 3418,
+  "bytes": 35630998,
+  "rules": 4,
+  "findings": []
+}

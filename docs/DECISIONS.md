@@ -1,6 +1,80 @@
 # سجل قرارات HawalekNow
 
-آخر تحديث: 2026-12-15
+آخر تحديث: 2026-12-18
+
+## D036 قبول P09 تقنيًا وإغلاقها ودمج PR17
+
+Status: Approved
+ApprovalDate: 2026-12-18
+ReviewedHead: 3bcec7a4a7f7f90836d6f369d98c2b6305491141
+AcceptanceBasis: ExplicitTechnicalEvidence
+PhaseUserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
+ClosureAuthorization: Approved
+MergeAuthorization: Approved
+MergeMethod: Squash
+ProductionReady: NotGranted
+FrontendExecution: NotAuthorized
+HostingExecution: NotAuthorized
+Deployment: NotAuthorized
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+HumanLearningReview: Pending
+AnalyticsMeasurement: ExplicitClientEventsOnly
+MailVerification: DevelopmentMailpitOnly
+ProductionMail: NotVerified
+ExternalEmailGuarantee: NotExactlyOnce
+ReportRetentionPolicy: SeparateDecisionPending
+
+اعتمد المستخدم S01–S07 قبولًا تقنيًا صريحًا استنادًا إلى التنفيذ والأدلة والقيود
+المعلنة على الرأس أعلاه. V4 هنا قبول بشري تقني بالأدلة، وليس تنفيذ تجربة شخصية
+أو جلسة شرح. يسمح إغلاق P09 وCommit/Push لتعديلات الوثائق وفاحصات الإغلاق اللازمة
+فقط على نفس فرع PR17، ثم Ready وSquash بعد نجاح بوابات الإغلاق وCI الرأس نفسه
+وفحص الحماية والمراجعات والـthreads والتعارضات دون bypass أوforce push أوتغيير حماية.
+
+تحدث main باستخدام fast-forward فقط، وتفحص على SHA الدمج نفسها بما فيها التشغيل
+المعزول. الإيصال الفعلي وحزمة نهاية خطة Backend يحفظان على فرع P09 المحتفظ به؛
+لا Commit مباشر على main أو إعادة كتابة تاريخ لنقل الإيصال. تحفظ الفروع والـworktrees
+وWord وSeed وتراخيصها والبيانات والخدمات والـvolumes والجدول دون تعديل أوstaging.
+
+لا تغيير Business أوالحزم أوSDK أوMigrations أوHTTP/Validation/ProblemDetails، ولا
+تخفيف assertions أوtimeouts أوthresholds أوNuGetAudit. SDK10.0.405 وRuntime10.0.16
+المعزولتان وLinux CI فقط للفحوص المتاحة؛ المضيف العام وDocker المحلية غير المتاحة
+لا يسجلان مصححين أوPassed. كلSQL/restore/load على موارد اختبار جديدة معلومة الملكية.
+
+الاستضافة وأسرار الإنتاج وبريده والاحتفاظ النهائي والسعة قرارات مستقلة. Mailpit
+تطوير فقط والتكرار الخارجي ممكن، وGET وحدها لا تسجل Analytics. لا ProductionReady
+أو نشر أوGitHub Release أوRegistry push، ولا بدء Frontend أوالاستضافة أوأي نطاق جديد.
+التجربة الشخصية والشرح Deferred وLearning البشرية Pending. [الإغلاق](../planning/phase-09/CLOSURE.md)
+يحفظ البوابات ووقائعها؛ D035 وما قبلها تظل أذونًا ولقطات تاريخية في نطاقها.
+
+## D035 إذن تنفيذ P09 كاملة حتى Draft PR
+
+Status: Approved
+ApprovalDate: 2026-12-16
+ExecutionMode: Phase
+AuthorizedPhase: P09
+PhaseUserApproval: Pending
+ReviewStatus: Pending
+V4: Pending
+MergeAuthorization: NotAuthorized
+ProductionReady: NotGranted
+BaseMain: 24de586ecc1ac51d88a0c33a640546e672235d16
+PredecessorAcceptance: D034
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+HumanLearningReview: Pending
+
+أذن المستخدم بتنفيذ S01–S07 بالتتابع وفق D012 بعد نجاح التحقق التقني: مراجعة أمن وقاعدة بيانات وrestore حقيقية ورحلاتPostman فعلية وأداء وclone/Docker clean-room وتوثيق وحزمةBackend RC. يشمل الإصلاحات المثبتة داخل نطاق التقوية والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظارCI الرأس النهائي؛ لا اعتماد مخرجات P09 أوReady أوMerge أوإنتاج أوRelease عامة أوRegistry خارجية أوتغييرحمايةالفروع. النهاية P09 InReview مع UserApproval/ReviewStatus/V4 Pending؛ التجربة والشرح Deferred ولا تسجلPassed.
+
+تحققت البداية من GitHub: PR16 closed/merged وmain24de586ecc1ac51d88a0c33a640546e672235d16 وCIpush49566625164 completed/success. قرئ إيصال6b9a4ebc13dcf2faf65db3544198e2d60db9ab22 قبل الانتقال من فرعP08، وحفظت مراجعها دون إعادةدمج أوكتابةتاريخ. عبارات منعP09 فيD034 وماقبلها تاريخية قبل هذا الإذن. [خطة التحقق](../planning/phase-09/PLAN.md) تربط المخرجات بالأدلة والبيئات.
+
+تحفظ Clean Architecture وContracts وAGENTS.md وRequestHandlerLayoutTests وعقودHTTP/Validation/ProblemDetails وBusiness. SDK10.0.405 وRuntime10.0.16 معزولتان أوCI دونPATH عام، ولا تحديثحزم إلا لإصلاحمثبت موثق رسميًا. لا تخفيفassertions/timeouts/audit أوUnavailable→Passed. مواردSQL/Mailpit/Docker جديدة معزولة ومعلومةالملكية فقط؛ لاMigration أوBackup/Restore أوحذف على قاعدةالتطبيقالأصلية، ولاreset/prune/حذفجماعي. Word وSeed وتراخيصها والفروع وworktree والبيانات والخدمات والvolumes والجدول محفوظة، وTARGET_SCHEDULE دون تعديل أوstaging.
+
+القياس بأحداثالواجهة الصريحة وGET وحدها لاتسجل. Mailpit للتطوير فقط والإنتاجغيرمتحقق والتكرارالخارجي ممكن. الاحتفاظالنهائيبالبلاغات قرارهالمستقلPending ولايخترع. لاFrontend أوMaps أوتكاملاتمدفوعة أوأسرارإنتاج أوحملعلىخدمةحقيقية. المراجعة الأمنية محدودة وليستشهادةشاملة؛ نسخSQL وحدها لاتثبتاستعادةالملفاتوالمفاتيح. يستمرالعملالمستقلعندوجودمانعمعالتصريحبه، دونتزييفبوابةالانتقال.
 
 ## D034 قبول P08 تقنيًا وإغلاقها ودمج PR16 فقط
 

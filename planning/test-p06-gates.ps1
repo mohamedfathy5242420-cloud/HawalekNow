@@ -7,7 +7,7 @@ foreach ($path in @('docs/CURRENT_STATE.md', 'docs/DECISIONS.md', 'planning/ROAD
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     [IO.File]::Copy((Join-Path $Root $path),$target)
 }
-if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[78]\r?$') {
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[789]\r?$') {
     Copy-Item (Join-Path $Root 'docs/P06_CLOSED_STATE.md') (Join-Path $fixture 'docs/CURRENT_STATE.md') -Force
 }
 if ((Get-Content (Join-Path $fixture 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- AcceptanceDecision: D028\r?$') {

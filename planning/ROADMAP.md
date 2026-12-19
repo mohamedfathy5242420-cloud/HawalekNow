@@ -1,5 +1,7 @@
 # خريطة مراحل HawalekNow واعتماداتها
 
+D035 —2026-12-16: بدأ تنفيذ P09-S01–S07 من main24de586ecc1ac51d88a0c33a640546e672235d16 بعد التحقق منPR16 وCI49566625164 وإيصالP08 المحفوظ. [خطة التحقق](phase-09/PLAN.md)؛ النهاية Draft PR/InReview واعتمادالمستخدم وV4 Pending والتجربةوالشرح Deferred. لاReady أوMerge أوإنتاج. فقرات منعP09 الأقدم تاريخية قبل هذا الإذن.
+
 قبول D034 بتاريخ 2026-12-15: P08 Approved تقنيًا عند `efe261bbff0d063aaff51843ed19e97fe2d1ebfe`، وإغلاقها وReady/Squash لـPR16 مأذونان بعد البوابات وCI رأس الإغلاق. الدمج وما بعده Pending، وتسليم P09 Draft حتى بوابته وP09 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ القياس بأحداث الواجهة الصريحة، والبريد Mailpit للتطوير فقط والتكرار الخارجي ممكن، والاحتفاظ النهائي قرار مستقل. [سجل الإغلاق](phase-08/CLOSURE.md). الفقرات الأقدم أدناه تاريخية.
 
 Updated: 2026-11-10
@@ -869,7 +871,7 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S01 مراجعة أمنية
 
-- Status: NotStarted؛ Handoff P08 Draft حتى نجاح بوابة ما بعد الدمج؛ Execution: NotAuthorized.
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
 
 - الاعتمادات السابقة: [P08-S09](#p08-s09) + Phase Review وHandoff للمرحلة السابقة.
 - المخرج المطلوب: Checklist للأسرار وCookies وCSRF وRate Limits والرفع والصلاحيات.
@@ -879,6 +881,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S02 مراجعة قاعدة البيانات
 
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
+
 - الاعتمادات السابقة: [P09-S01](#p09-s01).
 - المخرج المطلوب: فهارس وقيود وMigrations من الصفر وBackup/restore محلي.
 - بوابة التحقق: V3 clean database وrestore drill.
@@ -886,6 +890,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p09-s03"></a>
 
 ### P09-S03 اختبارات الرحلات الكاملة
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
 
 - الاعتمادات السابقة: [P09-S02](#p09-s02).
 - المخرج المطلوب: Postman Collection لحسابات وتاجر ومنتج وبحث وبلاغ.
@@ -895,6 +901,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S04 اختبارات الأداء الأساسية
 
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
+
 - الاعتمادات السابقة: [P09-S03](#p09-s03).
 - المخرج المطلوب: Baselines للبحث والقوائم وAnalytics والJobs.
 - بوابة التحقق: V3 load profile وthresholds موثقة.
@@ -902,6 +910,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p09-s05"></a>
 
 ### P09-S05 اختبار Docker clean-room
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
 
 - الاعتمادات السابقة: [P09-S04](#p09-s04).
 - المخرج المطلوب: تشغيل من Clone جديد وتعليمات bootstrap.
@@ -911,6 +921,8 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 
 ### P09-S06 توثيق API والتشغيل
 
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
+
 - الاعتمادات السابقة: [P09-S05](#p09-s05).
 - المخرج المطلوب: Scalar كامل وPostman وConfiguration وTroubleshooting.
 - بوابة التحقق: V1 broken-link/config check وV4 walkthrough.
@@ -918,6 +930,9 @@ D005: الهوية وOTP وCookies والأدوار ثابتة. D006: Hangfire/O
 <a id="p09-s07"></a>
 
 ### P09-S07 Release candidate review
+
+- Status: Done؛ ExecutionStatus: Verified؛ VerificationStatus: Passed؛ UserApproval: Approved؛ ReviewStatus: Approved؛ V4: Approved؛ Authorization: D035؛ AcceptanceDecision: D036.
+- ملف العمل: [S07](phase-09/steps/S07.md).
 
 - الاعتمادات السابقة: [P09-S06](#p09-s06).
 - المخرج المطلوب: قائمة Known Issues وDeferred Scope وقرار جاهزية.

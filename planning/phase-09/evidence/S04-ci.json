@@ -1,0 +1,4615 @@
+{
+  "id": 50014744745,
+  "headSha": "34099be34cec4d2f7b21d223030539c8f6887c86",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "attempt": 1,
+  "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50014744745",
+  "observedAt": "2026-12-17T09:05:12.0224434+00:00",
+  "jobs": [
+    {
+      "id": 154172939447,
+      "name": "Restore, build, tests and format",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50014744745/job/154172939447",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-17T08:54:16Z",
+          "completed_at": "2026-12-17T08:54:17Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-17T08:54:17Z",
+          "completed_at": "2026-12-17T08:54:18Z"
+        },
+        {
+          "name": "Read the pinned SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-17T08:54:18Z",
+          "completed_at": "2026-12-17T08:54:18Z"
+        },
+        {
+          "name": "Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-17T08:54:18Z",
+          "completed_at": "2026-12-17T08:54:27Z"
+        },
+        {
+          "name": "Verify the selected SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-17T08:54:27Z",
+          "completed_at": "2026-12-17T08:54:27Z"
+        },
+        {
+          "name": "Audit the locked direct and transitive dependency graph",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-17T08:54:27Z",
+          "completed_at": "2026-12-17T08:54:41Z"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-17T08:54:41Z",
+          "completed_at": "2026-12-17T08:55:12Z"
+        },
+        {
+          "name": "Build the pinned SQL Server Full Text image for search integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-17T08:55:12Z",
+          "completed_at": "2026-12-17T08:57:10Z"
+        },
+        {
+          "name": "Start isolated SQL Server for actual migrations and transaction tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-17T08:57:10Z",
+          "completed_at": "2026-12-17T08:57:18Z"
+        },
+        {
+          "name": "Start isolated local Mailpit for SMTP acceptance and lost-ACK tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-17T08:57:18Z",
+          "completed_at": "2026-12-17T08:57:19Z"
+        },
+        {
+          "name": "Test the current P09 step and every architecture rule",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-17T08:57:19Z",
+          "completed_at": "2026-12-17T08:59:18Z"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-17T08:59:18Z",
+          "completed_at": "2026-12-17T08:59:22Z"
+        },
+        {
+          "name": "Install and audit the pinned isolated Postman CLI without installation hooks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-17T08:59:22Z",
+          "completed_at": "2026-12-17T08:59:34Z"
+        },
+        {
+          "name": "Run actual P09 Postman journeys on new owned services and standalone HTTPS API",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-17T08:59:34Z",
+          "completed_at": "2026-12-17T09:03:03Z"
+        },
+        {
+          "name": "Verify existing P07 Postman contracts and CSRF script",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-17T09:03:03Z",
+          "completed_at": "2026-12-17T09:03:03Z"
+        },
+        {
+          "name": "Verify P08 Postman contracts and safe local scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-17T09:03:03Z",
+          "completed_at": "2026-12-17T09:03:03Z"
+        },
+        {
+          "name": "Verify format without modifying files",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-17T09:03:03Z",
+          "completed_at": "2026-12-17T09:03:58Z"
+        },
+        {
+          "name": "Remove only this run's SQL container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-17T09:03:58Z",
+          "completed_at": "2026-12-17T09:03:58Z"
+        },
+        {
+          "name": "Remove only this run's Mailpit container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-17T09:03:58Z",
+          "completed_at": "2026-12-17T09:03:59Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-17T09:03:59Z",
+          "completed_at": "2026-12-17T09:03:59Z"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-17T09:03:59Z",
+          "completed_at": "2026-12-17T09:03:59Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-17T09:03:59Z",
+          "completed_at": "2026-12-17T09:03:59Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-17T09:03:59Z",
+          "completed_at": "2026-12-17T09:03:59Z"
+        }
+      ]
+    }
+  ],
+  "testResults": [
+    {
+      "total": 55,
+      "failed": 0,
+      "project": "Architecture",
+      "passed": 55,
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "skipped": 0,
+      "rawSummary": "2026-12-17T08:57:59.9452735Z Test Run Successful.\n2026-12-17T08:57:59.9453347Z Total tests: 55\n2026-12-17T08:57:59.9453854Z      Passed: 55\n2026-12-17T08:57:59.9454641Z  Total time: 39.1021 Seconds"
+    },
+    {
+      "total": 20,
+      "failed": 0,
+      "project": "Integration",
+      "passed": 20,
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "skipped": 0,
+      "rawSummary": "2026-12-17T08:59:18.2079695Z Test Run Successful.\n2026-12-17T08:59:18.2080171Z Total tests: 20\n2026-12-17T08:59:18.2080539Z      Passed: 20\n2026-12-17T08:59:18.2082137Z  Total time: 1.9477 Minutes"
+    },
+    {
+      "total": 370,
+      "failed": 0,
+      "project": "Unit",
+      "passed": 370,
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "skipped": 0,
+      "rawSummary": "2026-12-17T08:57:26.4645605Z Test Run Successful.\n2026-12-17T08:57:26.4647271Z Total tests: 370\n2026-12-17T08:57:26.4648356Z      Passed: 370\n2026-12-17T08:57:26.4648919Z  Total time: 4.9889 Seconds"
+    }
+  ],
+  "audit": {
+    "low": 0,
+    "moderateHighCritical": 0,
+    "directAndTransitive": true,
+    "freshForcedLockedRestore": true,
+    "sourceFailureRejected": true,
+    "projectsAudited": 7
+  },
+  "securityCoverage": [
+    {
+      "testClass": "BrowserSecurityTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "AuthorizationTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "SessionTests",
+      "passedCases": 17
+    },
+    {
+      "testClass": "AccountSecurityTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "OtpOutboxTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "LocalFileStorageTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "ProductImageStorageTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "ProductImageHttpTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "ProductAdministrationSecurityTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "ProductReportTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "PickupPointReportTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "ReportReviewTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "ReportNotificationTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "AnalyticsCaptureTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "AnalyticsDeduplicationTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "MerchantAnalyticsTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "AdminOperationsTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "OutboxRecoveryTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "OutboxAtomicityTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "AuditInterceptorTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "ApiErrorTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "ApiFoundationTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "PipelineTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "OutboxTraceTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "OutboxLoggingTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "LoggerIsolationTests",
+      "passedCases": 0
+    }
+  ],
+  "recoveryDrillLines": [],
+  "recoveryPassedCases": 0,
+  "journey": {
+    "schema": 1,
+    "kind": "Actual Postman v2.1 run",
+    "status": "Passed",
+    "sourceHead": "34099be34cec4d2f7b21d223030539c8f6887c86",
+    "environment": "Linux Docker SQL/FTS + Mailpit, standalone Program/Kestrel HTTPS; generated test secrets",
+    "runtime": "10.0.16",
+    "personalTrial": "Deferred",
+    "teaching": "Deferred",
+    "migrationCount": 33,
+    "postman": {
+      "status": "Passed",
+      "runner": "Postman CLI 1.99.0",
+      "cliExitCode": 0,
+      "allRequestsExecuted": true,
+      "distinctRequests": 88,
+      "expectedRequests": 88,
+      "requests": {
+        "executed": 190,
+        "errors": 0
+      },
+      "assertions": {
+        "executed": 357,
+        "failed": 0,
+        "passed": 357,
+        "skipped": 0
+      },
+      "prerequestScripts": {
+        "executed": 142,
+        "errors": 0
+      },
+      "testScripts": {
+        "executed": 142,
+        "errors": 0
+      },
+      "failures": [],
+      "samples": [
+        {
+          "name": "Anonymous Admin operations denied",
+          "status": 401,
+          "durationMs": 76,
+          "assertions": [
+            {
+              "name": "Expected HTTP 401",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Invalid registration terms denied",
+          "status": 400,
+          "durationMs": 116,
+          "assertions": [
+            {
+              "name": "Expected HTTP 400",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Register merchant",
+          "status": 204,
+          "durationMs": 636,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Register other",
+          "status": 204,
+          "durationMs": 149,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Register customer",
+          "status": 204,
+          "durationMs": 102,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login unconfirmed merchant (1)",
+          "status": 204,
+          "durationMs": 326,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Unconfirmed merchant setup denied",
+          "status": 403,
+          "durationMs": 75,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Duplicate registration keeps generic contract",
+          "status": 204,
+          "durationMs": 92,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 9,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 5,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for merchant verification email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Exactly one matching SMTP message",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Read merchant test OTP",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Actual delivered OTP available",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Confirm merchant email",
+          "status": 204,
+          "durationMs": 59,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for other verification email",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Exactly one matching SMTP message",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Read other test OTP",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Actual delivered OTP available",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Confirm other email",
+          "status": 204,
+          "durationMs": 20,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for customer verification email",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Exactly one matching SMTP message",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Read customer test OTP",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Actual delivered OTP available",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Confirm customer email",
+          "status": 204,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login admin (1)",
+          "status": 204,
+          "durationMs": 125,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Seeded activities visible",
+          "status": 200,
+          "durationMs": 46,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Explicit approved reference seed present",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create compatible category",
+          "status": 200,
+          "durationMs": 128,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create owned test governorate",
+          "status": 200,
+          "durationMs": 55,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create owned test city",
+          "status": 200,
+          "durationMs": 102,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create owned test area",
+          "status": 200,
+          "durationMs": 52,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login merchant (2)",
+          "status": 204,
+          "durationMs": 91,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Confirmed Pending merchant state",
+          "status": 200,
+          "durationMs": 41,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Pending and confirmed",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Merchant Admin operation denied",
+          "status": 403,
+          "durationMs": 6,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create Pending store privately",
+          "status": 200,
+          "durationMs": 106,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Pending store is not public",
+          "status": 404,
+          "durationMs": 48,
+          "assertions": [
+            {
+              "name": "Expected HTTP 404",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create Pending branch 1",
+          "status": 200,
+          "durationMs": 322,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create Pending branch 2",
+          "status": 200,
+          "durationMs": 25,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create Pending draft product",
+          "status": 200,
+          "durationMs": 139,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Pending publish denied",
+          "status": 403,
+          "durationMs": 96,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Save branch 1 price",
+          "status": 200,
+          "durationMs": 110,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Save branch 2 price",
+          "status": 200,
+          "durationMs": 23,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Upload product image",
+          "status": 200,
+          "durationMs": 163,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Pending product is not public",
+          "status": 404,
+          "durationMs": 40,
+          "assertions": [
+            {
+              "name": "Expected HTTP 404",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Remember pre-edit version",
+          "status": 200,
+          "durationMs": 46,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Edit draft with current version",
+          "status": 200,
+          "durationMs": 52,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Stale product write conflicts",
+          "status": 409,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 409",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login other (1)",
+          "status": 204,
+          "durationMs": 88,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Other merchant cannot read product",
+          "status": 404,
+          "durationMs": 14,
+          "assertions": [
+            {
+              "name": "Expected HTTP 404",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Other merchant cannot read Analytics",
+          "status": 404,
+          "durationMs": 25,
+          "assertions": [
+            {
+              "name": "Expected HTTP 404",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login admin (2)",
+          "status": 204,
+          "durationMs": 86,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Approve prepared merchant",
+          "status": 200,
+          "durationMs": 53,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Approved",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login approved merchant (3)",
+          "status": 204,
+          "durationMs": 88,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Refresh draft version after approval",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Publish eligible product",
+          "status": 200,
+          "durationMs": 40,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Published",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Public product has both branch prices",
+          "status": 200,
+          "durationMs": 64,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Two distinct approved prices",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Public product image bytes",
+          "status": 200,
+          "durationMs": 53,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "PNG public derivative",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 545,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 22,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 27,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 18,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 19,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 20,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 19,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 19,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 18,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 19,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 22,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 18,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 19,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 18,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 41,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 15,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 17,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 15,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 16,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 20,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Real worker projection and FTS within 120 seconds",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Search by area after real worker projection",
+          "status": 200,
+          "durationMs": 24,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Area search retains both branch identities and prices",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Precise location search distances",
+          "status": 200,
+          "durationMs": 174,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Precise scope and distances",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Invalid mixed search scope rejected",
+          "status": 400,
+          "durationMs": 9,
+          "assertions": [
+            {
+              "name": "Expected HTTP 400",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "GET alone does not create views",
+          "status": 200,
+          "durationMs": 63,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "No implicit GET metrics",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Logout before visitor journey",
+          "status": 204,
+          "durationMs": 58,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Visitor receipt from real HTTPS",
+          "status": 204,
+          "durationMs": 7,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Protected no-store visitor receipt",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Visitor product view",
+          "status": 204,
+          "durationMs": 120,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Visitor same event retry",
+          "status": 204,
+          "durationMs": 20,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login customer (1)",
+          "status": 204,
+          "durationMs": 80,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Confirmed customer session",
+          "status": 200,
+          "durationMs": 14,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Confirmed customer only",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Missing CSRF logout denied",
+          "status": 400,
+          "durationMs": 6,
+          "assertions": [
+            {
+              "name": "Expected HTTP 400",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Rejected CSRF did not revoke session",
+          "status": 200,
+          "durationMs": 6,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Same event identifier after login has separate history",
+          "status": 204,
+          "durationMs": 45,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Registered same event retry",
+          "status": 204,
+          "durationMs": 18,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Invalid client save event rejected",
+          "status": 400,
+          "durationMs": 7,
+          "assertions": [
+            {
+              "name": "Expected HTTP 400",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Customer Admin operations denied",
+          "status": 403,
+          "durationMs": 5,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Customer merchant setup denied",
+          "status": 403,
+          "durationMs": 5,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Save product favorite",
+          "status": 204,
+          "durationMs": 45,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Repeat product favorite is idempotent",
+          "status": 204,
+          "durationMs": 12,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Save store favorite",
+          "status": 204,
+          "durationMs": 39,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Customer product favorite list",
+          "status": 200,
+          "durationMs": 40,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "One favorite despite retry",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Create product report with private attachment",
+          "status": 200,
+          "durationMs": 85,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Private attachment accepted",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Repeated report creates an independent receipt",
+          "status": 200,
+          "durationMs": 20,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Existing report multiplicity contract retained",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Customer cannot fetch Admin attachment",
+          "status": 403,
+          "durationMs": 5,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Guessed public attachment route is absent",
+          "status": 404,
+          "durationMs": 6,
+          "assertions": [
+            {
+              "name": "Expected HTTP 404",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login admin (3)",
+          "status": 204,
+          "durationMs": 79,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Admin reads private report metadata",
+          "status": 200,
+          "durationMs": 32,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Review sees private note only here",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Admin downloads private PNG",
+          "status": 200,
+          "durationMs": 34,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "PNG and no-store",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Move report UnderReview",
+          "status": 200,
+          "durationMs": 49,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Stale report review conflicts",
+          "status": 409,
+          "durationMs": 13,
+          "assertions": [
+            {
+              "name": "Expected HTTP 409",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Resolve reviewed report and enqueue merchant notice",
+          "status": 200,
+          "durationMs": 53,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Repeat final decision conflicts",
+          "status": 409,
+          "durationMs": 10,
+          "assertions": [
+            {
+              "name": "Expected HTTP 409",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Admin aggregate operations only",
+          "status": 200,
+          "durationMs": 124,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Aggregate health without payloads",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 4,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 2,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Mail delivery within predeclared 120-second budget",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Wait for resolved report email",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Exactly one matching SMTP message",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Read private-safe report notification",
+          "status": 200,
+          "durationMs": 3,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Report reference reached merchant; reporter privacy retained",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Login merchant checks final counts (4)",
+          "status": 204,
+          "durationMs": 85,
+          "assertions": [
+            {
+              "name": "Expected HTTP 204",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Secure session cookies",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Merchant aggregate counts prove history separation and favorite idempotency",
+          "status": 200,
+          "durationMs": 39,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Two separate views and one actual save per target",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Merchant product count page",
+          "status": 200,
+          "durationMs": 64,
+          "assertions": [
+            {
+              "name": "Expected HTTP 200",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Scoped product counters only",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        },
+        {
+          "name": "Merchant private report denied",
+          "status": 403,
+          "durationMs": 5,
+          "assertions": [
+            {
+              "name": "Expected HTTP 403",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Correlation returned",
+              "passed": true,
+              "skipped": false
+            },
+            {
+              "name": "Safe ProblemDetails",
+              "passed": true,
+              "skipped": false
+            }
+          ],
+          "executionErrors": 0
+        }
+      ],
+      "durationMs": 132046
+    },
+    "tlsCertificateValidation": true,
+    "database": "new fixture-owned database",
+    "sqlImage": "hawaleknow/sql-fts:p06-tests",
+    "mailpitImage": "axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387",
+    "bootstrap": "33 migrations, explicit reference seed and Admin CLI; HTTP registration/OTP for business accounts",
+    "ownedContainersRemoved": true
+  },
+  "timeBoundaryCoverage": [
+    {
+      "testClass": "AnalyticsDeduplicationTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "AccountLifecycleTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "ProductTrashPersistenceTests",
+      "passedCases": 0
+    },
+    {
+      "testClass": "OtpOutboxTests",
+      "passedCases": 0
+    }
+  ],
+  "performance": {
+    "schema": 1,
+    "kind": "Real HTTPS SQL FTS and Hangfire performance baseline",
+    "sourceHead": "34099be34cec4d2f7b21d223030539c8f6887c86",
+    "status": "Passed",
+    "http": [
+      {
+        "name": "Search",
+        "concurrency": 1,
+        "warmup": 4,
+        "samples": 20,
+        "latenciesMs": [
+          20.8338,
+          22.8408,
+          20.674,
+          18.3027,
+          19.345,
+          20.2905,
+          18.9762,
+          17.759,
+          20.4528,
+          19.5782,
+          18.8089,
+          17.614,
+          19.4208,
+          20.1401,
+          29.0971,
+          17.8893,
+          21.2796,
+          21.4815,
+          19.927,
+          17.6026
+        ],
+        "p95Ms": 22.8408,
+        "maximumMs": 29.0971,
+        "elapsedMs": 407.0511,
+        "throughput": 49.13388024255431,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "AdminStores",
+        "concurrency": 1,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          11.3535,
+          11.1297,
+          10.6287,
+          10.8854,
+          10.9564,
+          10.4951,
+          14.4447,
+          12.201,
+          12.3347,
+          12.6608,
+          14.1327,
+          12.3935,
+          32.4009,
+          13.711,
+          13.057,
+          14.1547,
+          13.7479,
+          12.9792,
+          13.2026,
+          14.0644,
+          12.762,
+          13.1106,
+          12.623,
+          12.6072,
+          15.2054,
+          12.0134,
+          12.529,
+          12.6077,
+          12.6696,
+          12.1176,
+          12.208,
+          12.3796,
+          13.0575,
+          12.7279,
+          12.733,
+          13.0343,
+          12.2373,
+          12.8132,
+          14.6663,
+          16.7651
+        ],
+        "p95Ms": 15.2054,
+        "maximumMs": 32.4009,
+        "elapsedMs": 532.3326,
+        "throughput": 75.14099268014019,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "MerchantProducts",
+        "concurrency": 1,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          8.857,
+          8.6924,
+          8.6938,
+          8.4187,
+          8.7778,
+          10.449,
+          8.7567,
+          9.4994,
+          9.0554,
+          9.7898,
+          9.0443,
+          10.047,
+          9.0519,
+          8.4936,
+          8.4436,
+          8.4269,
+          8.6939,
+          12.0438,
+          10.1049,
+          9.9393,
+          11.0222,
+          9.544,
+          10.657,
+          9.3654,
+          17.3161,
+          11.8374,
+          12.2051,
+          9.6239,
+          8.9383,
+          12.8913,
+          10.1212,
+          13.5857,
+          9.9651,
+          10.0622,
+          10.1458,
+          9.9236,
+          10.2911,
+          9.0583,
+          8.741,
+          8.6451
+        ],
+        "p95Ms": 12.8913,
+        "maximumMs": 17.3161,
+        "elapsedMs": 399.5553,
+        "throughput": 100.11129873637016,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "StoreAnalytics",
+        "concurrency": 1,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          11.8258,
+          11.6153,
+          11.6251,
+          11.779,
+          11.5536,
+          11.6126,
+          12.1036,
+          11.4574,
+          11.5315,
+          16.5567,
+          15.1879,
+          13.9981,
+          14.9588,
+          14.3987,
+          11.4667,
+          12.1921,
+          12.0966,
+          11.5972,
+          11.7822,
+          12.1013,
+          11.7048,
+          11.7731,
+          12.9262,
+          12.8961,
+          17.9953,
+          15.0639,
+          17.2704,
+          16.6493,
+          15.9849,
+          15.5961,
+          13.4575,
+          16.9321,
+          13.2308,
+          13.3938,
+          13.4919,
+          13.2297,
+          13.0637,
+          12.9127,
+          12.9435,
+          14.0426
+        ],
+        "p95Ms": 16.9321,
+        "maximumMs": 17.9953,
+        "elapsedMs": 536.3727,
+        "throughput": 74.57501099515318,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "ProductAnalytics",
+        "concurrency": 1,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          18.0513,
+          14.4121,
+          13.2543,
+          13.6524,
+          14.435,
+          15.2833,
+          14.0431,
+          13.8027,
+          13.0654,
+          13.1195,
+          13.3627,
+          15.7753,
+          13.6708,
+          12.6706,
+          13.2531,
+          13.1754,
+          13.1477,
+          13.4246,
+          17.9034,
+          14.2821,
+          15.3319,
+          15.2227,
+          16.6676,
+          14.8542,
+          18.2421,
+          16.5477,
+          14.7954,
+          14.645,
+          14.7593,
+          15.0217,
+          15.6252,
+          15.0818,
+          14.6873,
+          15.3394,
+          14.7469,
+          14.9566,
+          16.0588,
+          15.7792,
+          14.9679,
+          15.6182
+        ],
+        "p95Ms": 17.9034,
+        "maximumMs": 18.2421,
+        "elapsedMs": 593.1119,
+        "throughput": 67.44089943229936,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "Search",
+        "concurrency": 4,
+        "warmup": 4,
+        "samples": 20,
+        "latenciesMs": [
+          374.4842,
+          49.5126,
+          428.5737,
+          148.9196,
+          27.8525,
+          24.0964,
+          22.972,
+          230.6295,
+          22.9284,
+          27.2849,
+          23.6341,
+          20.1231,
+          22.8256,
+          24.6916,
+          25.2815,
+          23.6415,
+          26.0429,
+          37.9895,
+          57.6621,
+          54.3472
+        ],
+        "p95Ms": 374.4842,
+        "maximumMs": 428.5737,
+        "elapsedMs": 428.8708,
+        "throughput": 46.634091199494115,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "AdminStores",
+        "concurrency": 4,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          26.0184,
+          30.246,
+          28.6125,
+          30.2675,
+          28.2985,
+          26.5842,
+          26.6455,
+          26.0243,
+          22.3761,
+          20.0606,
+          18.0783,
+          26.858,
+          18.5065,
+          20.4968,
+          16.2786,
+          18.6281,
+          21.0149,
+          20.7636,
+          21.0275,
+          21.8524,
+          21.5087,
+          19.1877,
+          19.5435,
+          20.0435,
+          22.2057,
+          20.1257,
+          15.5553,
+          18.4159,
+          17.3483,
+          19.7911,
+          18.8275,
+          20.6816,
+          19.6697,
+          20.4758,
+          19.5317,
+          20.8423,
+          21.0759,
+          17.517,
+          18.6109,
+          13.8872
+        ],
+        "p95Ms": 28.6125,
+        "maximumMs": 30.2675,
+        "elapsedMs": 218.3061,
+        "throughput": 183.2289615361183,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "MerchantProducts",
+        "concurrency": 4,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          27.5416,
+          27.5314,
+          29.8838,
+          32.6729,
+          18.7475,
+          18.497,
+          15.2109,
+          17.6976,
+          20.897,
+          20.3385,
+          21.7984,
+          18.4292,
+          12.8379,
+          15.4438,
+          13.7267,
+          19.2245,
+          15.1151,
+          11.9647,
+          14.0118,
+          17.3726,
+          15.2646,
+          16.4739,
+          14.8585,
+          16.3571,
+          15.4002,
+          11.4504,
+          13.9687,
+          14.4436,
+          14.3316,
+          16.2909,
+          14.4894,
+          18.5502,
+          12.9478,
+          16.0528,
+          17.5537,
+          22.9079,
+          17.5861,
+          16.9398,
+          14.5778,
+          10.496
+        ],
+        "p95Ms": 27.5416,
+        "maximumMs": 32.6729,
+        "elapsedMs": 182.7334,
+        "throughput": 218.89813247058285,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "StoreAnalytics",
+        "concurrency": 4,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          16.8185,
+          36.9531,
+          26.7882,
+          45.9643,
+          40.5578,
+          43.2503,
+          47.5136,
+          48.5484,
+          50.5916,
+          50.245,
+          47.0648,
+          45.1022,
+          44.0652,
+          42.2798,
+          40.5407,
+          42.8419,
+          42.532,
+          42.9579,
+          43.2643,
+          42.7857,
+          41.1534,
+          41.8963,
+          40.6483,
+          40.4942,
+          40.8076,
+          39.8419,
+          40.7713,
+          42.2254,
+          42.2962,
+          42.6258,
+          43.2031,
+          40.5273,
+          42.4324,
+          42.0004,
+          41.4769,
+          39.6434,
+          36.0316,
+          32.3552,
+          30.0303,
+          29.95
+        ],
+        "p95Ms": 48.5484,
+        "maximumMs": 50.5916,
+        "elapsedMs": 419.5856,
+        "throughput": 95.3321562989769,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      },
+      {
+        "name": "ProductAnalytics",
+        "concurrency": 4,
+        "warmup": 5,
+        "samples": 40,
+        "latenciesMs": [
+          15.4463,
+          35.0005,
+          24.671,
+          48.4081,
+          42.6562,
+          42.6262,
+          43.3188,
+          39.7174,
+          43.7575,
+          45.9431,
+          46.7252,
+          52.9186,
+          51.4035,
+          52.6688,
+          52.4575,
+          47.4635,
+          47.1369,
+          46.7847,
+          46.9324,
+          47.7688,
+          47.8027,
+          49.9911,
+          49.1962,
+          49.3715,
+          49.6026,
+          46.8089,
+          49.0335,
+          48.9461,
+          48.4993,
+          47.9742,
+          45.4177,
+          46.3743,
+          47.3772,
+          46.2889,
+          47.108,
+          46.3496,
+          43.9105,
+          42.6074,
+          39.5277,
+          35.6251
+        ],
+        "p95Ms": 52.4575,
+        "maximumMs": 52.9186,
+        "elapsedMs": 463.2053,
+        "throughput": 86.35479775382535,
+        "errors": 0,
+        "p95LimitMs": 2000,
+        "maximumLimitMs": 5000,
+        "minimumThroughput": 2,
+        "passed": true
+      }
+    ],
+    "environment": {
+      "os": "Ubuntu 24.04.5 LTS",
+      "runtime": ".NET 10.0.16",
+      "architecture": "X64",
+      "processors": 4,
+      "availableMemoryBytes": 16760315904,
+      "runnerImageVersion": "20261129.29.1",
+      "sqlMemoryLimitRequestedMb": 2048,
+      "scheduling": "Only this benchmark collection isolated from other xUnit collections; measured concurrency1/4 and all existing race assertions retained"
+    },
+    "dataset": {
+      "stores": 12,
+      "branches": 36,
+      "products": 300,
+      "publishedProducts": 300,
+      "listings": 900,
+      "activities": 3,
+      "categories": 6,
+      "synonymGroups": 3,
+      "areas": 2,
+      "analyticsRows": 12000,
+      "actors": "Synthetic independent anonymous/registered hashes, equal flags; no real users",
+      "preparation": "Existing Identity test fixture plus validated Domain constructors and direct owned SQL context; no production seed changes",
+      "images": "Valid image metadata only; no image-transfer latency claim"
+    },
+    "thresholds": {
+      "initialHead": "f873b041281b0a224a3eab1f5391701103b70b43",
+      "planSha256": "7B4FD76635BB2F066BD803A4964AAB18AE71EBCA5075720C60854274AE88BBA6",
+      "httpP95Ms": 2000,
+      "httpMaximumMs": 5000,
+      "httpMinimumRequestsPerSecond": 2,
+      "outbox25MaximumMs": 25000,
+      "outboxMinimumMessagesPerSecond": 1,
+      "searchJobP95Ms": 5000,
+      "searchJobMaximumMs": 10000,
+      "searchJobMinimumPerSecond": 0.2,
+      "declaredBeforeMeasurement": true
+    },
+    "sqlVersion": "17.0.5015.4",
+    "plans": [
+      {
+        "queryHash": "0xCE1099C8AD3FF1C3",
+        "workloads": [
+          "ProductAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 89,
+        "lastReturnedRows": 20,
+        "lastElapsedMicroseconds": 718,
+        "indexes": [
+          "[IX_Events_StoreId_TargetKind_TargetId_Kind_Counted]"
+        ],
+        "operators": [
+          "Compute Scalar",
+          "Concatenation",
+          "Constant Scan",
+          "Index Seek",
+          "Merge Interval",
+          "Nested Loops",
+          "Sort",
+          "Stream Aggregate"
+        ],
+        "xmlSha256": "85ED3D8A315881195AFEEDDBD42368D4F099FF0D15FF97479B46BBA24D6A6671"
+      },
+      {
+        "queryHash": "0x0FB172E060563BC8",
+        "workloads": [
+          "ProductAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 2,
+        "lastReturnedRows": 1,
+        "lastElapsedMicroseconds": 26,
+        "indexes": [
+          "[IX_Products_StoreId]"
+        ],
+        "operators": [
+          "Index Seek",
+          "Stream Aggregate"
+        ],
+        "xmlSha256": "EA9219A69066197C6112C7B9D94BF98386F7060E4DABD813A2823BDB67B61BE7"
+      },
+      {
+        "queryHash": "0xEED7E5715892D849",
+        "workloads": [
+          "ProductAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 17,
+        "lastReturnedRows": 20,
+        "lastElapsedMicroseconds": 294,
+        "indexes": [
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Compute Scalar",
+          "Sort",
+          "Top"
+        ],
+        "xmlSha256": "D304A93A8C58E03DBDDD217E8EEE9E81C7490EE788A6D32C758BA1F489254588"
+      },
+      {
+        "queryHash": "0xBA1796568927B625",
+        "workloads": [
+          "MerchantProducts",
+          "ProductAnalytics",
+          "StoreAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 270,
+        "lastLogicalReads": 2,
+        "lastReturnedRows": 1,
+        "lastElapsedMicroseconds": 27,
+        "indexes": [
+          "[PK_Stores]"
+        ],
+        "operators": [
+          "Clustered Index Seek",
+          "Top"
+        ],
+        "xmlSha256": "4C7F2214DFE536BBB6CD68071F9E005F4E69E0FE13465E9AAD6DE20A4ADC666D"
+      },
+      {
+        "queryHash": "0x3F44C0F7F4573774",
+        "workloads": [
+          "StoreAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 0,
+        "lastReturnedRows": 1,
+        "lastElapsedMicroseconds": 74,
+        "indexes": [
+          "[IX_Products_OwnerId_SavedAt_TargetId]",
+          "[IX_Products_StoreId]"
+        ],
+        "operators": [
+          "Compute Scalar",
+          "Index Scan",
+          "Index Seek",
+          "Nested Loops",
+          "Sort",
+          "Stream Aggregate"
+        ],
+        "xmlSha256": "568C34B8362124C116436D33523962709F106202DB8F2FC8B4E78C03FB2C2161"
+      },
+      {
+        "queryHash": "0x8F611C180946A74F",
+        "workloads": [
+          "StoreAnalytics"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 15,
+        "lastReturnedRows": 1,
+        "lastElapsedMicroseconds": 762,
+        "indexes": [
+          "[IX_Events_StoreId_TargetKind_TargetId_Kind_Counted]"
+        ],
+        "operators": [
+          "Compute Scalar",
+          "Index Seek",
+          "Stream Aggregate",
+          "Top"
+        ],
+        "xmlSha256": "26CD31EA2964A8584B4D1DB8323A24E7FB0149AC0EC0D7B11179DA45C3303786"
+      },
+      {
+        "queryHash": "0x3B1C3BC89F4631FB",
+        "workloads": [
+          "MerchantProducts"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 26,
+        "lastReturnedRows": 21,
+        "lastElapsedMicroseconds": 791,
+        "indexes": [
+          "[PK_ProductImages]",
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Compute Scalar",
+          "Filter",
+          "Merge Join",
+          "Segment",
+          "Sequence Project",
+          "Sort",
+          "Top"
+        ],
+        "xmlSha256": "63008D3D19E7DB01F64E98C7814AC4CB7B6F991469BCA510ECB80FA5E61CBC9C"
+      },
+      {
+        "queryHash": "0x22A465D81B7C41EB",
+        "workloads": [
+          "AdminStores"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 90,
+        "lastLogicalReads": 27,
+        "lastReturnedRows": 12,
+        "lastElapsedMicroseconds": 159,
+        "indexes": [
+          "[PK_Accounts]",
+          "[PK_Stores]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Clustered Index Seek",
+          "Nested Loops",
+          "Top"
+        ],
+        "xmlSha256": "5CB0E7E6B1C970920B43D81E5C6E27F2DAF11FCAA5A1AD54C966CD938B1BF332"
+      },
+      {
+        "queryHash": "0x8C42CC2CB0198D3C",
+        "workloads": [
+          "Search"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 12,
+        "lastLogicalReads": 1704,
+        "lastReturnedRows": 21,
+        "lastElapsedMicroseconds": 27095,
+        "indexes": [
+          "[AK_Categories_Id_ActivityId]",
+          "[IX_Documents_Kind_SourceId]",
+          "[IX_ProductImages_ProductId_Position]",
+          "[IX_ProductImages_ProductId]",
+          "[IX_ProductListings_ProductId_BranchId]",
+          "[PK_ProductListings]",
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Clustered Index Seek",
+          "Compute Scalar",
+          "Filter",
+          "Hash Match",
+          "Index Seek",
+          "Nested Loops",
+          "Segment",
+          "Sequence Project",
+          "Sort",
+          "Stream Aggregate",
+          "Table Spool",
+          "Table-valued function",
+          "Top"
+        ],
+        "xmlSha256": "991887295399FECCE6810495DF27878D49996A0CA6D5203B7F38F8D786A0A7B6"
+      },
+      {
+        "queryHash": "0xC38F058F28B8BE8F",
+        "workloads": [
+          "Search"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 12,
+        "lastLogicalReads": 1972,
+        "lastReturnedRows": 21,
+        "lastElapsedMicroseconds": 29774,
+        "indexes": [
+          "[AK_Categories_Id_ActivityId]",
+          "[IX_ProductImages_ProductId_Position]",
+          "[IX_ProductImages_ProductId]",
+          "[IX_ProductListings_ProductId_BranchId]",
+          "[PK_Documents]",
+          "[PK_ProductListings]",
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Clustered Index Seek",
+          "Compute Scalar",
+          "Filter",
+          "Hash Match",
+          "Index Scan",
+          "Index Seek",
+          "Nested Loops",
+          "Sort",
+          "Stream Aggregate",
+          "Table-valued function",
+          "Top"
+        ],
+        "xmlSha256": "376C247294040D9B5799C0B647EF4CE956BFF94F4D5488DB6A5DDD31D4F5E335"
+      },
+      {
+        "queryHash": "0xB9913EB617D3CA64",
+        "workloads": [
+          "Search"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 12,
+        "lastLogicalReads": 2075,
+        "lastReturnedRows": 21,
+        "lastElapsedMicroseconds": 11517,
+        "indexes": [
+          "[AK_Categories_Id_ActivityId]",
+          "[IX_ProductImages_ProductId_Position]",
+          "[IX_ProductImages_ProductId]",
+          "[IX_ProductListings_ProductId_BranchId]",
+          "[PK_Documents]",
+          "[PK_ProductListings]",
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Clustered Index Seek",
+          "Compute Scalar",
+          "Filter",
+          "Hash Match",
+          "Index Scan",
+          "Index Seek",
+          "Nested Loops",
+          "Sort",
+          "Stream Aggregate",
+          "Table-valued function",
+          "Top"
+        ],
+        "xmlSha256": "E36CAB4450CE2C6E6D7BA7DFB17429B2020E8EBB5BD80BC76F9BDECA878FD271"
+      },
+      {
+        "queryHash": "0x1CC99AC0766324FF",
+        "workloads": [
+          "Search"
+        ],
+        "kind": "LastKnownActual",
+        "executions": 12,
+        "lastLogicalReads": 1975,
+        "lastReturnedRows": 21,
+        "lastElapsedMicroseconds": 11615,
+        "indexes": [
+          "[AK_Categories_Id_ActivityId]",
+          "[IX_ProductImages_ProductId_Position]",
+          "[IX_ProductImages_ProductId]",
+          "[IX_ProductListings_ProductId_BranchId]",
+          "[PK_Documents]",
+          "[PK_ProductListings]",
+          "[PK_Products]"
+        ],
+        "operators": [
+          "Clustered Index Scan",
+          "Clustered Index Seek",
+          "Compute Scalar",
+          "Filter",
+          "Hash Match",
+          "Index Scan",
+          "Index Seek",
+          "Nested Loops",
+          "Sort",
+          "Stream Aggregate",
+          "Table-valued function",
+          "Top"
+        ],
+        "xmlSha256": "ABD75FA66F1019788BCC499FC094F00D9246E681FCD13195D375B2878FA1DC25"
+      }
+    ],
+    "jobs": {
+      "outbox": {
+        "warmup": 1,
+        "messages": 25,
+        "smtpAccepted": 25,
+        "sent": 25,
+        "errors": 0,
+        "elapsedMs": 2148.4556,
+        "throughput": 11.636265603999451,
+        "maximumMs": 25000,
+        "minimumThroughput": 1,
+        "includesWorkerStartupAndQueue": true,
+        "passed": true
+      },
+      "search": {
+        "name": "SearchReconciliationJob",
+        "concurrency": 1,
+        "warmup": 1,
+        "samples": 5,
+        "latenciesMs": [
+          105.8792,
+          104.7367,
+          105.6552,
+          106.2199,
+          106.1353
+        ],
+        "p95Ms": 106.2199,
+        "maximumMs": 106.2199,
+        "elapsedMs": 528.6263,
+        "throughput": 9.45847756723417,
+        "errors": 0,
+        "p95LimitMs": 5000,
+        "maximumLimitMs": 10000,
+        "minimumThroughput": 0.2,
+        "passed": true
+      }
+    }
+  },
+  "performancePassedCases": 1,
+  "performancePlans": [
+    {
+      "queryHash": "0xCE1099C8AD3FF1C3",
+      "workloads": [
+        "ProductAnalytics"
+      ],
+      "sql": "SELECT [e].[TargetId], COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(1 AS bit) AND [e].[Kind] = 1 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(1 AS bit) AND [e].[Kind] = 2 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(1 AS bit) AND [e].[Kind] = 4 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(1 AS bit) AND [e].[Kind] = 5 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(1 AS bit) AND [e].[Kind] = 6 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e].[Counted] = CAST(0 AS bit) THEN 1\nEND)\nFROM [analytics].[Events] AS [e]\nWHERE [e].[StoreId] = @storeId AND [e].[TargetKind] = 1 AND [e].[TargetId] IN (@ids1, @ids2, @ids3, @ids4, @ids5, @ids6, @ids7, @ids8, @ids9, @ids10, @ids11, @ids12, @ids13, @ids14, @ids15, @ids16, @ids17, @ids18, @ids19, @ids20)\nGROUP BY [e].[TargetId]",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 89,
+      "lastReturnedRows": 20,
+      "lastElapsedMicroseconds": 718,
+      "indexes": [
+        "[IX_Events_StoreId_TargetKind_TargetId_Kind_Counted]"
+      ],
+      "operators": [
+        "Compute Scalar",
+        "Concatenation",
+        "Constant Scan",
+        "Index Seek",
+        "Merge Interval",
+        "Nested Loops",
+        "Sort",
+        "Stream Aggregate"
+      ],
+      "xmlSha256": "85ED3D8A315881195AFEEDDBD42368D4F099FF0D15FF97479B46BBA24D6A6671"
+    },
+    {
+      "queryHash": "0x0FB172E060563BC8",
+      "workloads": [
+        "ProductAnalytics"
+      ],
+      "sql": "SELECT COUNT_BIG(*)\nFROM [catalog].[Products] AS [p]\nWHERE [p].[StoreId] = @storeId",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 2,
+      "lastReturnedRows": 1,
+      "lastElapsedMicroseconds": 26,
+      "indexes": [
+        "[IX_Products_StoreId]"
+      ],
+      "operators": [
+        "Index Seek",
+        "Stream Aggregate"
+      ],
+      "xmlSha256": "EA9219A69066197C6112C7B9D94BF98386F7060E4DABD813A2823BDB67B61BE7"
+    },
+    {
+      "queryHash": "0xEED7E5715892D849",
+      "workloads": [
+        "ProductAnalytics"
+      ],
+      "sql": "SELECT [p].[Id], [p].[StoreId], [p].[Name], CASE\n    WHEN [p].[Status] = 2 THEN N'Published'\n    ELSE N'Draft'\nEND AS [Status], [p].[IsHidden], CASE\n    WHEN [p].[DeletedAt] IS NOT NULL THEN CAST(1 AS bit)\n    ELSE CAST(0 AS bit)\nEND AS [IsDeleted], [p].[CreatedAt]\nFROM [catalog].[Products] AS [p]\nWHERE [p].[StoreId] = @storeId\nORDER BY [p].[CreatedAt] DESC, [p].[Id]\nOFFSET @p ROWS FETCH NEXT @p2 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 17,
+      "lastReturnedRows": 20,
+      "lastElapsedMicroseconds": 294,
+      "indexes": [
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Compute Scalar",
+        "Sort",
+        "Top"
+      ],
+      "xmlSha256": "D304A93A8C58E03DBDDD217E8EEE9E81C7490EE788A6D32C758BA1F489254588"
+    },
+    {
+      "queryHash": "0xBA1796568927B625",
+      "workloads": [
+        "MerchantProducts",
+        "ProductAnalytics",
+        "StoreAnalytics"
+      ],
+      "sql": "SELECT TOP(2) [s].[Id], [s].[ActivityId], [s].[Facebook], [s].[Instagram], [s].[IsHidden], [s].[IsSuspended], [s].[LogoKey], [s].[MerchantAccountId], [s].[Name], [s].[Phone], [s].[RowVersion], [s].[SuspensionReason], [s].[TikTok], [s].[VisibilityReason], [s].[WhatsApp]\nFROM [merchants].[Stores] AS [s]\nWHERE [s].[Id] = @id AND [s].[MerchantAccountId] = @owner_Value_Id",
+      "kind": "LastKnownActual",
+      "executions": 270,
+      "lastLogicalReads": 2,
+      "lastReturnedRows": 1,
+      "lastElapsedMicroseconds": 27,
+      "indexes": [
+        "[PK_Stores]"
+      ],
+      "operators": [
+        "Clustered Index Seek",
+        "Top"
+      ],
+      "xmlSha256": "4C7F2214DFE536BBB6CD68071F9E005F4E69E0FE13465E9AAD6DE20A4ADC666D"
+    },
+    {
+      "queryHash": "0x3F44C0F7F4573774",
+      "workloads": [
+        "StoreAnalytics"
+      ],
+      "sql": "SELECT COALESCE(SUM([p1].[Count]), CAST(0 AS bigint))\nFROM [catalog].[Products] AS [p]\nINNER JOIN (\n    SELECT [p0].[TargetId], COUNT_BIG(*) AS [Count]\n    FROM [favorites].[Products] AS [p0]\n    GROUP BY [p0].[TargetId]\n) AS [p1] ON [p].[Id] = [p1].[TargetId]\nWHERE [p].[StoreId] = @storeId",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 0,
+      "lastReturnedRows": 1,
+      "lastElapsedMicroseconds": 74,
+      "indexes": [
+        "[IX_Products_OwnerId_SavedAt_TargetId]",
+        "[IX_Products_StoreId]"
+      ],
+      "operators": [
+        "Compute Scalar",
+        "Index Scan",
+        "Index Seek",
+        "Nested Loops",
+        "Sort",
+        "Stream Aggregate"
+      ],
+      "xmlSha256": "568C34B8362124C116436D33523962709F106202DB8F2FC8B4E78C03FB2C2161"
+    },
+    {
+      "queryHash": "0x8F611C180946A74F",
+      "workloads": [
+        "StoreAnalytics"
+      ],
+      "sql": "SELECT TOP(2) COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 1 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 2 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 3 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 4 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 5 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 6 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(1 AS bit) AND [e0].[Kind] = 7 THEN 1\nEND), COUNT_BIG(CASE\n    WHEN [e0].[Counted] = CAST(0 AS bit) THEN 1\nEND)\nFROM (\n    SELECT [e].[Counted], [e].[Kind], 1 AS [Key]\n    FROM [analytics].[Events] AS [e]\n    WHERE [e].[StoreId] = @storeId\n) AS [e0]\nGROUP BY [e0].[Key]",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 15,
+      "lastReturnedRows": 1,
+      "lastElapsedMicroseconds": 762,
+      "indexes": [
+        "[IX_Events_StoreId_TargetKind_TargetId_Kind_Counted]"
+      ],
+      "operators": [
+        "Compute Scalar",
+        "Index Seek",
+        "Stream Aggregate",
+        "Top"
+      ],
+      "xmlSha256": "26CD31EA2964A8584B4D1DB8323A24E7FB0149AC0EC0D7B11179DA45C3303786"
+    },
+    {
+      "queryHash": "0x3B1C3BC89F4631FB",
+      "workloads": [
+        "MerchantProducts"
+      ],
+      "sql": "SELECT [p1].[Id], [p1].[StoreId], [p1].[CategoryId], [p1].[Name], [p1].[Status], [p1].[CreatedAt], [p1].[LastUpdatedAt], [p1].[RowVersion], [p1].[IsHidden], [p1].[HiddenReason], [p3].[Id], [p3].[Position], [p3].[IsPrimary], [p3].[DisplayWidth], [p3].[DisplayHeight], [p3].[c]\nFROM (\n    SELECT [p].[Id], [p].[StoreId], [p].[CategoryId], [p].[Name], [p].[Status], [p].[CreatedAt], [p].[LastUpdatedAt], [p].[RowVersion], [p].[IsHidden], [p].[HiddenReason]\n    FROM [catalog].[Products] AS [p]\n    WHERE [p].[StoreId] = @access_Value_StoreId AND [p].[DeletedAt] IS NULL AND [p].[Status] IN (1, 2)\n    ORDER BY [p].[CreatedAt], [p].[Id]\n    OFFSET @p ROWS FETCH NEXT @p2 ROWS ONLY\n) AS [p1]\nLEFT JOIN (\n    SELECT [p2].[Id], [p2].[Position], [p2].[IsPrimary], [p2].[DisplayWidth], [p2].[DisplayHeight], [p2].[c], [p2].[ProductId]\n    FROM (\n        SELECT [p0].[Id], [p0].[Position], [p0].[IsPrimary], [p0].[DisplayWidth], [p0].[DisplayHeight], 1 AS [c], [p0].[ProductId], ROW_NUMBER() OVER(PARTITION BY [p0].[ProductId] ORDER BY [p0].[Id]) AS [row]\n        FROM [catalog].[ProductImages] AS [p0]\n        WHERE [p0].[IsPrimary] = CAST(1 AS bit)\n    ) AS [p2]\n    WHERE [p2].[row] <= 1\n) AS [p3] ON [p1].[Id] = [p3].[ProductId]\nORDER BY [p1].[CreatedAt], [p1].[Id]",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 26,
+      "lastReturnedRows": 21,
+      "lastElapsedMicroseconds": 791,
+      "indexes": [
+        "[PK_ProductImages]",
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Compute Scalar",
+        "Filter",
+        "Merge Join",
+        "Segment",
+        "Sequence Project",
+        "Sort",
+        "Top"
+      ],
+      "xmlSha256": "63008D3D19E7DB01F64E98C7814AC4CB7B6F991469BCA510ECB80FA5E61CBC9C"
+    },
+    {
+      "queryHash": "0x22A465D81B7C41EB",
+      "workloads": [
+        "AdminStores"
+      ],
+      "sql": "SELECT [s].[Id], [s].[ActivityId], [s].[Facebook], [s].[Instagram], [s].[IsHidden], [s].[IsSuspended], [s].[LogoKey], [s].[MerchantAccountId], [s].[Name], [s].[Phone], [s].[RowVersion], [s].[SuspensionReason], [s].[TikTok], [s].[VisibilityReason], [s].[WhatsApp], [a].[Id], [a].[ReviewReason], [a].[ReviewedAt], [a].[ReviewedBy], [a].[RowVersion], [a].[Status], [a].[UserId]\nFROM [merchants].[Stores] AS [s]\nINNER JOIN [merchants].[Accounts] AS [a] ON [s].[MerchantAccountId] = [a].[Id]\nORDER BY [s].[Id]\nOFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 90,
+      "lastLogicalReads": 27,
+      "lastReturnedRows": 12,
+      "lastElapsedMicroseconds": 159,
+      "indexes": [
+        "[PK_Accounts]",
+        "[PK_Stores]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Clustered Index Seek",
+        "Nested Loops",
+        "Top"
+      ],
+      "xmlSha256": "5CB0E7E6B1C970920B43D81E5C6E27F2DAF11FCAA5A1AD54C966CD938B1BF332"
+    },
+    {
+      "queryHash": "0x8C42CC2CB0198D3C",
+      "workloads": [
+        "Search"
+      ],
+      "sql": "SELECT [s].[Id] AS [ProductId], [p4].[Id] AS [ListingId], [h1].[StoreId], [h1].[BranchId], [s].[CategoryId], [s].[Name], [h1].[StoreName], [h1].[BranchName], [h1].[AreaId], [p4].[Price], CAST([p4].[Availability] AS int) AS [Availability], CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND AS [LastUpdatedAt], [h1].[DistanceMeters], [h0].[Score]\nFROM [search].[Documents] AS [d]\nINNER JOIN (\n    SELECT [h].[DocumentId], MAX([h].[Score]) AS [Score]\n    FROM (\n        SELECT COALESCE(n.[KEY],b.[KEY]) AS DocumentId,\n               CASE WHEN n.[RANK] IS NULL THEN 0 ELSE 1000000+n.[RANK]*4 END+COALESCE(b.[RANK],0) AS Score\n        FROM CONTAINSTABLE(search.Documents,NameText,@p0,LANGUAGE 0) n\n        FULL OUTER JOIN CONTAINSTABLE(search.Documents,SearchText,@p1,LANGUAGE 0) b ON b.[KEY]=n.[KEY]\n    ) AS [h]\n    GROUP BY [h].[DocumentId]\n) AS [h0] ON [d].[Id] = [h0].[DocumentId]\nINNER JOIN (\n    SELECT [p].[Id], [p].[CategoryId], [p].[LastUpdatedAt], [p].[Name], [p].[StoreId], [c].[ActivityId]\n    FROM [catalog].[Products] AS [p]\n    INNER JOIN [catalog].[Categories] AS [c] ON [p].[CategoryId] = [c].[Id]\n    WHERE [p].[Status] = 2 AND [p].[DeletedAt] IS NULL AND [p].[IsHidden] = CAST(0 AS bit) AND [p].[CategoryId] IS NOT NULL AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p0]\n        WHERE [p].[Id] = [p0].[ProductId]) >= 1 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p1]\n        WHERE [p].[Id] = [p1].[ProductId]) <= 5 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p2]\n        WHERE [p].[Id] = [p2].[ProductId] AND [p2].[IsPrimary] = CAST(1 AS bit)) = 1 AND EXISTS (\n        SELECT 1\n        FROM [catalog].[ProductListings] AS [p3]\n        WHERE [p3].[ProductId] = [p].[Id])\n) AS [s] ON [d].[SourceId] = [s].[Id]\nINNER JOIN [catalog].[ProductListings] AS [p4] ON [s].[Id] = [p4].[ProductId]\nINNER JOIN (\n    SELECT StoreId,ActivityId,StoreName,BranchId,BranchName,AreaId,DistanceMeters\n    FROM OPENJSON(@p2) WITH(\n        StoreId uniqueidentifier '$.StoreId',\n        ActivityId uniqueidentifier '$.ActivityId',\n        StoreName nvarchar(200) '$.StoreName',\n        BranchId uniqueidentifier '$.BranchId',\n        BranchName nvarchar(200) '$.BranchName',\n        AreaId uniqueidentifier '$.AreaId',\n        DistanceMeters float '$.DistanceMeters')\n) AS [h1] ON [p4].[BranchId] = [h1].[BranchId] AND [p4].[StoreId] = [h1].[StoreId]\nWHERE [d].[Kind] = N'Product' AND [s].[StoreId] = [p4].[StoreId] AND [s].[ActivityId] = [h1].[ActivityId] AND [s].[CategoryId] = @categoryIds1\nORDER BY CASE\n    WHEN [p4].[Availability] = 3 THEN 1\n    ELSE 0\nEND, [h0].[Score] DESC, [h1].[DistanceMeters], CAST([p4].[Availability] AS int), CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND DESC, [s].[Id], [h1].[BranchId], [p4].[Id]\nOFFSET @p4 ROWS FETCH NEXT @p5 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 12,
+      "lastLogicalReads": 1704,
+      "lastReturnedRows": 21,
+      "lastElapsedMicroseconds": 27095,
+      "indexes": [
+        "[AK_Categories_Id_ActivityId]",
+        "[IX_Documents_Kind_SourceId]",
+        "[IX_ProductImages_ProductId_Position]",
+        "[IX_ProductImages_ProductId]",
+        "[IX_ProductListings_ProductId_BranchId]",
+        "[PK_ProductListings]",
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Hash Match",
+        "Index Seek",
+        "Nested Loops",
+        "Segment",
+        "Sequence Project",
+        "Sort",
+        "Stream Aggregate",
+        "Table Spool",
+        "Table-valued function",
+        "Top"
+      ],
+      "xmlSha256": "991887295399FECCE6810495DF27878D49996A0CA6D5203B7F38F8D786A0A7B6"
+    },
+    {
+      "queryHash": "0xC38F058F28B8BE8F",
+      "workloads": [
+        "Search"
+      ],
+      "sql": "SELECT [s].[Id] AS [ProductId], [p4].[Id] AS [ListingId], [h1].[StoreId], [h1].[BranchId], [s].[CategoryId], [s].[Name], [h1].[StoreName], [h1].[BranchName], [h1].[AreaId], [p4].[Price], CAST([p4].[Availability] AS int) AS [Availability], CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND AS [LastUpdatedAt], [h1].[DistanceMeters], [h0].[Score]\nFROM [search].[Documents] AS [d]\nINNER JOIN (\n    SELECT [h].[DocumentId], MAX([h].[Score]) AS [Score]\n    FROM (\n        SELECT COALESCE(n.[KEY],b.[KEY]) AS DocumentId,\n               CASE WHEN n.[RANK] IS NULL THEN 0 ELSE 1000000+n.[RANK]*4 END+COALESCE(b.[RANK],0) AS Score\n        FROM CONTAINSTABLE(search.Documents,NameText,@p0,LANGUAGE 0) n\n        FULL OUTER JOIN CONTAINSTABLE(search.Documents,SearchText,@p1,LANGUAGE 0) b ON b.[KEY]=n.[KEY]\n    ) AS [h]\n    GROUP BY [h].[DocumentId]\n) AS [h0] ON [d].[Id] = [h0].[DocumentId]\nINNER JOIN (\n    SELECT [p].[Id], [p].[CategoryId], [p].[LastUpdatedAt], [p].[Name], [p].[StoreId], [c].[ActivityId]\n    FROM [catalog].[Products] AS [p]\n    INNER JOIN [catalog].[Categories] AS [c] ON [p].[CategoryId] = [c].[Id]\n    WHERE [p].[Status] = 2 AND [p].[DeletedAt] IS NULL AND [p].[IsHidden] = CAST(0 AS bit) AND [p].[CategoryId] IS NOT NULL AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p0]\n        WHERE [p].[Id] = [p0].[ProductId]) >= 1 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p1]\n        WHERE [p].[Id] = [p1].[ProductId]) <= 5 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p2]\n        WHERE [p].[Id] = [p2].[ProductId] AND [p2].[IsPrimary] = CAST(1 AS bit)) = 1 AND EXISTS (\n        SELECT 1\n        FROM [catalog].[ProductListings] AS [p3]\n        WHERE [p3].[ProductId] = [p].[Id])\n) AS [s] ON [d].[SourceId] = [s].[Id]\nINNER JOIN [catalog].[ProductListings] AS [p4] ON [s].[Id] = [p4].[ProductId]\nINNER JOIN (\n    SELECT StoreId,ActivityId,StoreName,BranchId,BranchName,AreaId,DistanceMeters\n    FROM OPENJSON(@p2) WITH(\n        StoreId uniqueidentifier '$.StoreId',\n        ActivityId uniqueidentifier '$.ActivityId',\n        StoreName nvarchar(200) '$.StoreName',\n        BranchId uniqueidentifier '$.BranchId',\n        BranchName nvarchar(200) '$.BranchName',\n        AreaId uniqueidentifier '$.AreaId',\n        DistanceMeters float '$.DistanceMeters')\n) AS [h1] ON [p4].[BranchId] = [h1].[BranchId] AND [p4].[StoreId] = [h1].[StoreId]\nWHERE [d].[Kind] = N'Product' AND [s].[StoreId] = [p4].[StoreId] AND [s].[ActivityId] = [h1].[ActivityId] AND [s].[CategoryId] IN (@categoryIds1, @categoryIds2, @categoryIds3, @categoryIds4, @categoryIds5, @categoryIds6, @categoryIds7, @categoryIds8, @categoryIds9, @categoryIds10)\nORDER BY CASE\n    WHEN [p4].[Availability] = 3 THEN 1\n    ELSE 0\nEND, [p4].[Price], [h0].[Score] DESC, [h1].[DistanceMeters], CAST([p4].[Availability] AS int), CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND DESC, [s].[Id], [h1].[BranchId], [p4].[Id]\nOFFSET @p4 ROWS FETCH NEXT @p5 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 12,
+      "lastLogicalReads": 1972,
+      "lastReturnedRows": 21,
+      "lastElapsedMicroseconds": 29774,
+      "indexes": [
+        "[AK_Categories_Id_ActivityId]",
+        "[IX_ProductImages_ProductId_Position]",
+        "[IX_ProductImages_ProductId]",
+        "[IX_ProductListings_ProductId_BranchId]",
+        "[PK_Documents]",
+        "[PK_ProductListings]",
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Hash Match",
+        "Index Scan",
+        "Index Seek",
+        "Nested Loops",
+        "Sort",
+        "Stream Aggregate",
+        "Table-valued function",
+        "Top"
+      ],
+      "xmlSha256": "376C247294040D9B5799C0B647EF4CE956BFF94F4D5488DB6A5DDD31D4F5E335"
+    },
+    {
+      "queryHash": "0xB9913EB617D3CA64",
+      "workloads": [
+        "Search"
+      ],
+      "sql": "SELECT [s].[Id] AS [ProductId], [p4].[Id] AS [ListingId], [h1].[StoreId], [h1].[BranchId], [s].[CategoryId], [s].[Name], [h1].[StoreName], [h1].[BranchName], [h1].[AreaId], [p4].[Price], CAST([p4].[Availability] AS int) AS [Availability], CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND AS [LastUpdatedAt], [h1].[DistanceMeters], [h0].[Score]\nFROM [search].[Documents] AS [d]\nINNER JOIN (\n    SELECT [h].[DocumentId], MAX([h].[Score]) AS [Score]\n    FROM (\n        SELECT COALESCE(n.[KEY],b.[KEY]) AS DocumentId,\n               CASE WHEN n.[RANK] IS NULL THEN 0 ELSE 1000000+n.[RANK]*4 END+COALESCE(b.[RANK],0) AS Score\n        FROM CONTAINSTABLE(search.Documents,NameText,@p0,LANGUAGE 0) n\n        FULL OUTER JOIN CONTAINSTABLE(search.Documents,SearchText,@p1,LANGUAGE 0) b ON b.[KEY]=n.[KEY]\n    ) AS [h]\n    GROUP BY [h].[DocumentId]\n) AS [h0] ON [d].[Id] = [h0].[DocumentId]\nINNER JOIN (\n    SELECT [p].[Id], [p].[CategoryId], [p].[LastUpdatedAt], [p].[Name], [p].[StoreId], [c].[ActivityId]\n    FROM [catalog].[Products] AS [p]\n    INNER JOIN [catalog].[Categories] AS [c] ON [p].[CategoryId] = [c].[Id]\n    WHERE [p].[Status] = 2 AND [p].[DeletedAt] IS NULL AND [p].[IsHidden] = CAST(0 AS bit) AND [p].[CategoryId] IS NOT NULL AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p0]\n        WHERE [p].[Id] = [p0].[ProductId]) >= 1 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p1]\n        WHERE [p].[Id] = [p1].[ProductId]) <= 5 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p2]\n        WHERE [p].[Id] = [p2].[ProductId] AND [p2].[IsPrimary] = CAST(1 AS bit)) = 1 AND EXISTS (\n        SELECT 1\n        FROM [catalog].[ProductListings] AS [p3]\n        WHERE [p3].[ProductId] = [p].[Id])\n) AS [s] ON [d].[SourceId] = [s].[Id]\nINNER JOIN [catalog].[ProductListings] AS [p4] ON [s].[Id] = [p4].[ProductId]\nINNER JOIN (\n    SELECT StoreId,ActivityId,StoreName,BranchId,BranchName,AreaId,DistanceMeters\n    FROM OPENJSON(@p2) WITH(\n        StoreId uniqueidentifier '$.StoreId',\n        ActivityId uniqueidentifier '$.ActivityId',\n        StoreName nvarchar(200) '$.StoreName',\n        BranchId uniqueidentifier '$.BranchId',\n        BranchName nvarchar(200) '$.BranchName',\n        AreaId uniqueidentifier '$.AreaId',\n        DistanceMeters float '$.DistanceMeters')\n) AS [h1] ON [p4].[BranchId] = [h1].[BranchId] AND [p4].[StoreId] = [h1].[StoreId]\nWHERE [d].[Kind] = N'Product' AND [s].[StoreId] = [p4].[StoreId] AND [s].[ActivityId] = [h1].[ActivityId] AND [s].[CategoryId] IN (@categoryIds1, @categoryIds2, @categoryIds3, @categoryIds4, @categoryIds5, @categoryIds6, @categoryIds7, @categoryIds8, @categoryIds9, @categoryIds10)\nORDER BY CASE\n    WHEN [p4].[Availability] = 3 THEN 1\n    ELSE 0\nEND, [h1].[DistanceMeters], [h0].[Score] DESC, CAST([p4].[Availability] AS int), CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND DESC, [s].[Id], [h1].[BranchId], [p4].[Id]\nOFFSET @p4 ROWS FETCH NEXT @p5 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 12,
+      "lastLogicalReads": 2075,
+      "lastReturnedRows": 21,
+      "lastElapsedMicroseconds": 11517,
+      "indexes": [
+        "[AK_Categories_Id_ActivityId]",
+        "[IX_ProductImages_ProductId_Position]",
+        "[IX_ProductImages_ProductId]",
+        "[IX_ProductListings_ProductId_BranchId]",
+        "[PK_Documents]",
+        "[PK_ProductListings]",
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Hash Match",
+        "Index Scan",
+        "Index Seek",
+        "Nested Loops",
+        "Sort",
+        "Stream Aggregate",
+        "Table-valued function",
+        "Top"
+      ],
+      "xmlSha256": "E36CAB4450CE2C6E6D7BA7DFB17429B2020E8EBB5BD80BC76F9BDECA878FD271"
+    },
+    {
+      "queryHash": "0x1CC99AC0766324FF",
+      "workloads": [
+        "Search"
+      ],
+      "sql": "SELECT [s].[Id] AS [ProductId], [p4].[Id] AS [ListingId], [h1].[StoreId], [h1].[BranchId], [s].[CategoryId], [s].[Name], [h1].[StoreName], [h1].[BranchName], [h1].[AreaId], [p4].[Price], CAST([p4].[Availability] AS int) AS [Availability], CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND AS [LastUpdatedAt], [h1].[DistanceMeters], [h0].[Score]\nFROM [search].[Documents] AS [d]\nINNER JOIN (\n    SELECT [h].[DocumentId], MAX([h].[Score]) AS [Score]\n    FROM (\n        SELECT COALESCE(n.[KEY],b.[KEY]) AS DocumentId,\n               CASE WHEN n.[RANK] IS NULL THEN 0 ELSE 1000000+n.[RANK]*4 END+COALESCE(b.[RANK],0) AS Score\n        FROM CONTAINSTABLE(search.Documents,NameText,@p0,LANGUAGE 0) n\n        FULL OUTER JOIN CONTAINSTABLE(search.Documents,SearchText,@p1,LANGUAGE 0) b ON b.[KEY]=n.[KEY]\n    ) AS [h]\n    GROUP BY [h].[DocumentId]\n) AS [h0] ON [d].[Id] = [h0].[DocumentId]\nINNER JOIN (\n    SELECT [p].[Id], [p].[CategoryId], [p].[LastUpdatedAt], [p].[Name], [p].[StoreId], [c].[ActivityId]\n    FROM [catalog].[Products] AS [p]\n    INNER JOIN [catalog].[Categories] AS [c] ON [p].[CategoryId] = [c].[Id]\n    WHERE [p].[Status] = 2 AND [p].[DeletedAt] IS NULL AND [p].[IsHidden] = CAST(0 AS bit) AND [p].[CategoryId] IS NOT NULL AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p0]\n        WHERE [p].[Id] = [p0].[ProductId]) >= 1 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p1]\n        WHERE [p].[Id] = [p1].[ProductId]) <= 5 AND (\n        SELECT COUNT(*)\n        FROM [catalog].[ProductImages] AS [p2]\n        WHERE [p].[Id] = [p2].[ProductId] AND [p2].[IsPrimary] = CAST(1 AS bit)) = 1 AND EXISTS (\n        SELECT 1\n        FROM [catalog].[ProductListings] AS [p3]\n        WHERE [p3].[ProductId] = [p].[Id])\n) AS [s] ON [d].[SourceId] = [s].[Id]\nINNER JOIN [catalog].[ProductListings] AS [p4] ON [s].[Id] = [p4].[ProductId]\nINNER JOIN (\n    SELECT StoreId,ActivityId,StoreName,BranchId,BranchName,AreaId,DistanceMeters\n    FROM OPENJSON(@p2) WITH(\n        StoreId uniqueidentifier '$.StoreId',\n        ActivityId uniqueidentifier '$.ActivityId',\n        StoreName nvarchar(200) '$.StoreName',\n        BranchId uniqueidentifier '$.BranchId',\n        BranchName nvarchar(200) '$.BranchName',\n        AreaId uniqueidentifier '$.AreaId',\n        DistanceMeters float '$.DistanceMeters')\n) AS [h1] ON [p4].[BranchId] = [h1].[BranchId] AND [p4].[StoreId] = [h1].[StoreId]\nWHERE [d].[Kind] = N'Product' AND [s].[StoreId] = [p4].[StoreId] AND [s].[ActivityId] = [h1].[ActivityId] AND [s].[CategoryId] IN (@categoryIds1, @categoryIds2, @categoryIds3, @categoryIds4, @categoryIds5, @categoryIds6, @categoryIds7, @categoryIds8, @categoryIds9, @categoryIds10)\nORDER BY CASE\n    WHEN [p4].[Availability] = 3 THEN 1\n    ELSE 0\nEND, [h0].[Score] DESC, [h1].[DistanceMeters], CAST([p4].[Availability] AS int), CASE\n    WHEN [s].[LastUpdatedAt] > [p4].[LastUpdatedAt] THEN [s].[LastUpdatedAt]\n    ELSE [p4].[LastUpdatedAt]\nEND DESC, [s].[Id], [h1].[BranchId], [p4].[Id]\nOFFSET @p4 ROWS FETCH NEXT @p5 ROWS ONLY",
+      "kind": "LastKnownActual",
+      "executions": 12,
+      "lastLogicalReads": 1975,
+      "lastReturnedRows": 21,
+      "lastElapsedMicroseconds": 11615,
+      "indexes": [
+        "[AK_Categories_Id_ActivityId]",
+        "[IX_ProductImages_ProductId_Position]",
+        "[IX_ProductImages_ProductId]",
+        "[IX_ProductListings_ProductId_BranchId]",
+        "[PK_Documents]",
+        "[PK_ProductListings]",
+        "[PK_Products]"
+      ],
+      "operators": [
+        "Clustered Index Scan",
+        "Clustered Index Seek",
+        "Compute Scalar",
+        "Filter",
+        "Hash Match",
+        "Index Scan",
+        "Index Seek",
+        "Nested Loops",
+        "Sort",
+        "Stream Aggregate",
+        "Table-valued function",
+        "Top"
+      ],
+      "xmlSha256": "ABD75FA66F1019788BCC499FC094F00D9246E681FCD13195D375B2878FA1DC25"
+    }
+  ],
+  "backendLogSha256": "46A4079FCEA525DCB2543DD1328C704573C47AC0CA026B27F95E1688D9D06C21",
+  "testLines": [
+    "2026-12-17T08:57:59.9452735Z Test Run Successful.\n2026-12-17T08:57:59.9453347Z Total tests: 55\n2026-12-17T08:57:59.9453854Z      Passed: 55\n2026-12-17T08:57:59.9454641Z  Total time: 39.1021 Seconds",
+    "2026-12-17T08:59:18.2079695Z Test Run Successful.\n2026-12-17T08:59:18.2080171Z Total tests: 20\n2026-12-17T08:59:18.2080539Z      Passed: 20\n2026-12-17T08:59:18.2082137Z  Total time: 1.9477 Minutes",
+    "2026-12-17T08:57:26.4645605Z Test Run Successful.\n2026-12-17T08:57:26.4647271Z Total tests: 370\n2026-12-17T08:57:26.4648356Z      Passed: 370\n2026-12-17T08:57:26.4648919Z  Total time: 4.9889 Seconds"
+  ]
+}

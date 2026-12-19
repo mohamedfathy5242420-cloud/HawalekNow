@@ -1,0 +1,24 @@
+{
+  "sourceHead": "24de586ecc1ac51d88a0c33a640546e672235d16",
+  "observedAt": "2026-12-15T14:49:04.2851493Z",
+  "sdk": "10.0.405",
+  "runtimes": [
+    "Microsoft.AspNetCore.App 10.0.16 [D:\\HwalekNow\\tmp\\security-dotnet10\\sdk-10.0.405\\shared\\Microsoft.AspNetCore.App]",
+    "Microsoft.NETCore.App 10.0.16 [D:\\HwalekNow\\tmp\\security-dotnet10\\sdk-10.0.405\\shared\\Microsoft.NETCore.App]",
+    "Microsoft.WindowsDesktop.App 10.0.16 [D:\\HwalekNow\\tmp\\security-dotnet10\\sdk-10.0.405\\shared\\Microsoft.WindowsDesktop.App]"
+  ],
+  "forcedLockedRestore": "Passed",
+  "directTransitiveAudit": "Passed",
+  "releaseBuild": "Passed",
+  "unit": "Passed",
+  "architecture": "Passed",
+  "format": "Passed",
+  "integration": "CI only; not run locally",
+  "globalHostRemediated": false,
+  "unitTestLines": [
+    "Passed!  - Failed:     0, Passed:   370, Skipped:     0, Total:   370, Duration: 2 s - HawalekNow.UnitTests.dll (net10.0)"
+  ],
+  "architectureTestLines": [
+    "Passed!  - Failed:     0, Passed:    55, Skipped:     0, Total:    55, Duration: 40 s - HawalekNow.ArchitectureTests.dll (net10.0)"
+  ]
+}

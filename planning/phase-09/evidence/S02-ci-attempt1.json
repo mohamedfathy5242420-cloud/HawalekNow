@@ -1,0 +1,311 @@
+{
+  "id": 49780720650,
+  "headSha": "b8c7ce73252d9204919d761f2d6cb3fb577f50db",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "failure",
+  "attempt": 1,
+  "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49780720650",
+  "observedAt": "2026-12-16T13:06:52.5718107+02:00",
+  "jobs": [
+    {
+      "id": 153363002935,
+      "name": "Restore, build, tests and format",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49780720650/job/153363002935",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T10:59:14Z",
+          "completed_at": "2026-12-16T10:59:15Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T10:59:15Z",
+          "completed_at": "2026-12-16T10:59:17Z"
+        },
+        {
+          "name": "Read the pinned SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T10:59:17Z",
+          "completed_at": "2026-12-16T10:59:17Z"
+        },
+        {
+          "name": "Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T10:59:17Z",
+          "completed_at": "2026-12-16T10:59:24Z"
+        },
+        {
+          "name": "Verify the selected SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T10:59:24Z",
+          "completed_at": "2026-12-16T10:59:24Z"
+        },
+        {
+          "name": "Audit the locked direct and transitive dependency graph",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T10:59:24Z",
+          "completed_at": "2026-12-16T10:59:38Z"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T10:59:38Z",
+          "completed_at": "2026-12-16T11:00:10Z"
+        },
+        {
+          "name": "Build the pinned SQL Server Full Text image for search integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T11:00:10Z",
+          "completed_at": "2026-12-16T11:01:59Z"
+        },
+        {
+          "name": "Start isolated SQL Server for actual migrations and transaction tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T11:01:59Z",
+          "completed_at": "2026-12-16T11:02:08Z"
+        },
+        {
+          "name": "Start isolated local Mailpit for SMTP acceptance and lost-ACK tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-16T11:02:08Z",
+          "completed_at": "2026-12-16T11:02:10Z"
+        },
+        {
+          "name": "Test the current P09 step and every architecture rule",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 11,
+          "started_at": "2026-12-16T11:02:10Z",
+          "completed_at": "2026-12-16T11:04:38Z"
+        },
+        {
+          "name": "Verify existing P07 Postman contracts and CSRF script",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12,
+          "started_at": "2026-12-16T11:04:38Z",
+          "completed_at": "2026-12-16T11:04:38Z"
+        },
+        {
+          "name": "Verify P08 Postman contracts and safe local scripts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13,
+          "started_at": "2026-12-16T11:04:38Z",
+          "completed_at": "2026-12-16T11:04:38Z"
+        },
+        {
+          "name": "Verify format without modifying files",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-12-16T11:04:38Z",
+          "completed_at": "2026-12-16T11:04:38Z"
+        },
+        {
+          "name": "Remove only this run's SQL container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-16T11:04:38Z",
+          "completed_at": "2026-12-16T11:04:38Z"
+        },
+        {
+          "name": "Remove only this run's Mailpit container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-16T11:04:38Z",
+          "completed_at": "2026-12-16T11:04:38Z"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 31,
+          "started_at": "2026-12-16T11:04:38Z",
+          "completed_at": "2026-12-16T11:04:38Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-16T11:04:38Z",
+          "completed_at": "2026-12-16T11:04:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-16T11:04:38Z",
+          "completed_at": "2026-12-16T11:04:39Z"
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "sourceFailureRejected": true,
+    "freshForcedLockedRestore": true,
+    "moderateHighCritical": 0,
+    "low": 0,
+    "projectsAudited": 7,
+    "directAndTransitive": true
+  },
+  "securityCoverage": [
+    {
+      "passedCases": 0,
+      "testClass": "BrowserSecurityTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AuthorizationTests"
+    },
+    {
+      "passedCases": 17,
+      "testClass": "SessionTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AccountSecurityTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OtpOutboxTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "LocalFileStorageTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ProductImageStorageTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ProductImageHttpTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ProductAdministrationSecurityTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ProductReportTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "PickupPointReportTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ReportReviewTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ReportNotificationTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AnalyticsCaptureTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AnalyticsDeduplicationTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "MerchantAnalyticsTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AdminOperationsTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OutboxRecoveryTests"
+    },
+    {
+      "passedCases": 2,
+      "testClass": "OutboxAtomicityTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "AuditInterceptorTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ApiErrorTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "ApiFoundationTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "PipelineTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OutboxTraceTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "OutboxLoggingTests"
+    },
+    {
+      "passedCases": 0,
+      "testClass": "LoggerIsolationTests"
+    }
+  ],
+  "recoveryDrillLines": [
+    "2026-12-16T11:03:11.4673978Z P09 migration drill: migrations=33; empty -> latest -> 0 -> latest; disabled/untrusted constraints=0; full-text catalog=1.",
+    "2026-12-16T11:03:25.1353149Z P09 compatibility drill: P07-shaped synthetic Outbox/Audit rows and v1 ciphertext retained through P08 upgrade, rollback and reapply; no populated Analytics rollback claimed."
+  ],
+  "recoveryPassedCases": 2,
+  "backendLogSha256": "A14D22F96D58CA26B8ACFEEE56B1105257E9AF78AB764C0FE0E05BBB1017355A",
+  "testLines": [],
+  "observedNativeSummaries": [
+    "2026-12-16T11:02:16.8000988Z Test Run Successful.",
+    "2026-12-16T11:02:16.8030615Z Total tests: 370",
+    "2026-12-16T11:02:16.8050643Z      Passed: 370",
+    "2026-12-16T11:02:49.6609475Z Test Run Successful.",
+    "2026-12-16T11:02:49.6610176Z Total tests: 55",
+    "2026-12-16T11:02:49.6610455Z      Passed: 55",
+    "2026-12-16T11:03:02.1520857Z [xUnit.net 00:00:49.48]       Expected: typeof(System.Security.Cryptography.CryptographicException)",
+    "2026-12-16T11:03:02.1522739Z [xUnit.net 00:00:49.48]       Actual:   typeof(System.Security.Cryptography.AuthenticationTagMismatchException)",
+    "2026-12-16T11:03:02.1573958Z Expected: typeof(System.Security.Cryptography.CryptographicException)",
+    "2026-12-16T11:03:02.1574583Z Actual:   typeof(System.Security.Cryptography.AuthenticationTagMismatchException)",
+    "2026-12-16T11:03:11.4671528Z P09 schema inventory: foreignKeys=24; checks=40; indexes=102; rowVersions=20.",
+    "2026-12-16T11:04:38.1380755Z Test Run Failed.",
+    "2026-12-16T11:04:38.1381194Z Total tests: 39",
+    "2026-12-16T11:04:38.1381597Z      Passed: 38",
+    "2026-12-16T11:04:38.1381951Z      Failed: 1"
+  ]
+}

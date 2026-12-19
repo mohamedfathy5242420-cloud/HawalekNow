@@ -1,6 +1,8 @@
 param([string]$Root = (Split-Path $PSScriptRoot -Parent))
 $ErrorActionPreference = 'Stop'
-if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -notmatch '(?m)^- AcceptanceDecision: D034\r?$') { return }
+$sourceState = Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw
+if ($sourceState -match '(?m)^- Phase: P09\r?$') { $sourceState = Get-Content (Join-Path $Root 'docs/P08_CLOSED_STATE.md') -Raw }
+if ($sourceState -notmatch '(?m)^- AcceptanceDecision: D034\r?$') { return }
 $fixture = Join-Path $Root ('tmp/p08-closure-gates-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($fixture) | Out-Null
 $paths = @('docs/CURRENT_STATE.md','docs/DECISIONS.md') + @(Get-ChildItem (Join-Path $Root 'planning/phase-08') -Recurse -File | ForEach-Object { [IO.Path]::GetRelativePath($Root,$_.FullName) })
@@ -9,6 +11,7 @@ foreach ($path in $paths) {
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     Copy-Item -LiteralPath (Join-Path $Root $path) -Destination $target
 }
+[IO.File]::WriteAllText((Join-Path $fixture 'docs/CURRENT_STATE.md'), $sourceState)
 function Check-P08ClosureFixture { & (Join-Path $PSScriptRoot 'verify-p08.ps1') -Root $fixture | Out-Null }
 function Write-P08ClosureFixture($path,$text) { [IO.File]::WriteAllText((Join-Path $fixture $path),$text,[Text.UTF8Encoding]::new($false)) }
 function Set-P08ClosureFixtureField($text,$name,$value,$prefix='') { [regex]::Replace($text,'(?m)^'+[regex]::Escape($prefix+$name)+': [^\r\n]+',$prefix+$name+': '+$value) }

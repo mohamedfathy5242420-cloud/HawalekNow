@@ -1,0 +1,11 @@
+# تسليم S02 إلى S03
+
+From: P09-S02
+To: P09-S03
+Status: InternalReady
+Authorization: D035
+UserApproval: Pending
+ReviewStatus: Pending
+V4: Pending
+
+S02 Verified على505407bbc57c8e2decb9756c8ad12f0b90152c11 فيCI49783341809:464اختبارًا دونفشل أوتخطٍ، والحالاتالثلاثالجديدةنجحتفعليًا. [الأدلة](../evidence/S02-ci.json) و[المراجعة](../DATABASE_REVIEW.md) تحفظ33migration والرجوع/إعادةالتطبيق والتوافق، واستعادةمستقلةلـ37جدولًا و58صفًا وCHECKDB وTLS/session/private PNG/visitor وSMTPمشفرة. المحاولةالأولىFailed منفصلة، ولااعتمادشامللاستعادةنظامإنتاج. الملفاتوالمفاتيحوالأسرارخارجSQL لهاحدودهاالمعلنة. S03 مأذونةتحتD035؛ الشرحوالتجربةDeferred واعتمادالمستخدمPending.

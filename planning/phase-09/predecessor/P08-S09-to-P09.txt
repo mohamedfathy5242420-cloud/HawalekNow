@@ -1,0 +1,23 @@
+# تسليم P08 إلى P09 بعد بوابة ما بعد الدمج
+
+From: P08-S09
+To: P09-S01
+Status: Ready
+AcceptanceDecision: D034
+ApprovalDate: 2026-12-15
+UserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
+TransitionGate: Passed
+P09Status: NotStarted
+P09Authorization: NotAuthorized
+UserScalarReview: Deferred
+UserPostmanReview: Deferred
+EducationalWalkthrough: Deferred
+HumanLearningReview: Pending
+
+P08 S01–S09 Done/Approved تقنيًا وفق D034 وPR16 Merged/Closed بـSquash عند 24de586ecc1ac51d88a0c33a640546e672235d16. نجحت [CI رأس الإغلاق](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49560970155) و[CI main بحدث push](https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49566625164) على رأسيهما الفعليين، وتطابقت main المحلية والبعيدة مع SHA الدمج. [الإيصال](../MERGE_RECEIPT.md) و[الأدلة](../merge-verification.json) محفوظان على فرع P08 دون Commit مباشر على main أو إعادة كتابة التاريخ.
+
+Ready تعني جاهزية التسليم بعد البوابة فقط؛ P09 NotStarted وغير مأذونة ولا ملفات تنفيذ لها. لا يبدأ أي عمل P09 دون إذن مستقل. الشرح والتجربة الشخصية Deferred وLearning البشرية Pending، ولم تسجل أعمالًا منفذة.
+
+Analytics تملك القياس والتجميع، والأعمال في وحداتها وعبر Contracts؛ لا Admin Module. تحفظ الأهلية والخصوصية والمعاملات وOutbox/leases/rowVersion وPayload القديمة. الظهور والمشاهدات والنقرات أحداث صريحة من الواجهة، وGET وحدها لا تسجلها؛ حفظ المفضلة من الحالة الفعلية. البريد Mailpit للتطوير فقط والإنتاج غير متحقق والتكرار الخارجي ممكن ولا exactly-once. الاحتفاظ النهائي بالبلاغات قرار مستقل والقبول ليس اعتماد إنتاج شامل. [دليل التشغيل](../../../backend/P08_OPERATIONS.md) يحفظ الأمثلة والحدود.

@@ -1,0 +1,45 @@
+{
+  "kind": "Local S06 working-tree verification",
+  "environment": "Windows, isolated SDK 10.0.405 / runtime 10.0.16",
+  "baseHead": "41d87228bbe6560677a5bc85858a8699978d78bb",
+  "sourceHasUncommittedChanges": true,
+  "releaseBuild": {
+    "status": "Passed",
+    "warnings": 0,
+    "errors": 0
+  },
+  "format": "Passed",
+  "tests": {
+    "unit": 370,
+    "architecture": 55,
+    "integration": 32,
+    "passed": 457,
+    "failed": 0,
+    "skipped": 0
+  },
+  "regressions": [
+    {
+      "class": "OpenApiSecurityTests",
+      "before": "Failed",
+      "after": "Passed"
+    },
+    {
+      "class": "OpenApiProblemTests",
+      "before": "Failed",
+      "after": "Passed"
+    }
+  ],
+  "dockerLocal": "Unavailable",
+  "httpsWalkthrough": "Pending CI",
+  "personalTrial": "Deferred",
+  "teaching": "Deferred",
+  "logSha256": {
+    "s06-openapi-before.log": "d76030aa19bd3e84540dcad644362ce545a5c990cb1858f47fcdfdf47a43d42b",
+    "s06-openapi-after.log": "5cfb8c6a98c62daa3ee2b509ee47c8aac727c7bb8d0c53b3cee669e92e4074c7",
+    "s06-problem-before.log": "5af0dcbc68435c7b2c1aac85cb00c861d4b5787828782f7b8c4b5b69379d06cf",
+    "s06-contract-after.log": "ef221d6af822f0c5e1ab6586b131fdb138e1ac700740a30c00edd5f69348c2a4",
+    "s06-build.log": "c012376489c26c0fc430bed72e9cd4843f2e0e8d9b08127d907d96b4be4010a4",
+    "s06-format-verify.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "s06-tests-local.log": "854f7d1ad6a50b664b12589b80a5998eb43df94fc96d28c3be9dca8985de702e"
+  }
+}

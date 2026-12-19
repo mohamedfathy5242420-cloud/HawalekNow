@@ -1,0 +1,321 @@
+{
+  "id": 49773577743,
+  "headSha": "f12741a6f0b33a7857abb98afa1768c42b0468ce",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "attempt": 1,
+  "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49773577743",
+  "observedAt": "2026-12-16T10:38:48.1061818+00:00",
+  "jobs": [
+    {
+      "id": 153338265542,
+      "name": "Restore, build, tests and format",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/49773577743/job/153338265542",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T10:19:35Z",
+          "completed_at": "2026-12-16T10:19:37Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T10:19:37Z",
+          "completed_at": "2026-12-16T10:19:41Z"
+        },
+        {
+          "name": "Read the pinned SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T10:19:41Z",
+          "completed_at": "2026-12-16T10:19:41Z"
+        },
+        {
+          "name": "Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T10:19:41Z",
+          "completed_at": "2026-12-16T10:19:51Z"
+        },
+        {
+          "name": "Verify the selected SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T10:19:51Z",
+          "completed_at": "2026-12-16T10:19:51Z"
+        },
+        {
+          "name": "Audit the locked direct and transitive dependency graph",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T10:19:51Z",
+          "completed_at": "2026-12-16T10:20:06Z"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T10:20:06Z",
+          "completed_at": "2026-12-16T10:20:32Z"
+        },
+        {
+          "name": "Build the pinned SQL Server Full Text image for search integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T10:20:32Z",
+          "completed_at": "2026-12-16T10:24:53Z"
+        },
+        {
+          "name": "Start isolated SQL Server for actual migrations and transaction tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T10:24:53Z",
+          "completed_at": "2026-12-16T10:25:01Z"
+        },
+        {
+          "name": "Start isolated local Mailpit for SMTP acceptance and lost-ACK tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-16T10:25:01Z",
+          "completed_at": "2026-12-16T10:25:03Z"
+        },
+        {
+          "name": "Test the current P09 step and every architecture rule",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-16T10:25:03Z",
+          "completed_at": "2026-12-16T10:35:23Z"
+        },
+        {
+          "name": "Verify existing P07 Postman contracts and CSRF script",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-16T10:35:23Z",
+          "completed_at": "2026-12-16T10:35:26Z"
+        },
+        {
+          "name": "Verify P08 Postman contracts and safe local scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-16T10:35:26Z",
+          "completed_at": "2026-12-16T10:35:26Z"
+        },
+        {
+          "name": "Verify format without modifying files",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-16T10:35:26Z",
+          "completed_at": "2026-12-16T10:36:05Z"
+        },
+        {
+          "name": "Remove only this run's SQL container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-16T10:36:05Z",
+          "completed_at": "2026-12-16T10:36:05Z"
+        },
+        {
+          "name": "Remove only this run's Mailpit container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-16T10:36:05Z",
+          "completed_at": "2026-12-16T10:36:05Z"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-16T10:36:05Z",
+          "completed_at": "2026-12-16T10:36:05Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-16T10:36:05Z",
+          "completed_at": "2026-12-16T10:36:06Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-16T10:36:06Z",
+          "completed_at": "2026-12-16T10:36:06Z"
+        }
+      ]
+    }
+  ],
+  "testResults": [
+    {
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "rawSummary": "2026-12-16T10:25:33.6460316Z Test Run Successful.\n2026-12-16T10:25:33.6460815Z Total tests: 55\n2026-12-16T10:25:33.6461119Z      Passed: 55\n2026-12-16T10:25:33.6462185Z  Total time: 28.7385 Seconds",
+      "passed": 55,
+      "failed": 0,
+      "skipped": 0,
+      "total": 55,
+      "project": "Architecture"
+    },
+    {
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "rawSummary": "2026-12-16T10:35:23.7515801Z Test Run Successful.\n2026-12-16T10:35:23.7516145Z Total tests: 296\n2026-12-16T10:35:23.7516404Z      Passed: 296\n2026-12-16T10:35:23.7518255Z  Total time: 10.3092 Minutes",
+      "passed": 296,
+      "failed": 0,
+      "skipped": 0,
+      "total": 296,
+      "project": "Integration"
+    },
+    {
+      "sourceFormat": "Native VSTest normal-verbosity summary cross-checked against fully qualified passed-case lines",
+      "rawSummary": "2026-12-16T10:25:08.5618652Z Test Run Successful.\n2026-12-16T10:25:08.5619143Z Total tests: 370\n2026-12-16T10:25:08.5619511Z      Passed: 370\n2026-12-16T10:25:08.5619908Z  Total time: 3.3746 Seconds",
+      "passed": 370,
+      "failed": 0,
+      "skipped": 0,
+      "total": 370,
+      "project": "Unit"
+    }
+  ],
+  "audit": {
+    "sourceFailureRejected": true,
+    "projectsAudited": 7,
+    "moderateHighCritical": 0,
+    "directAndTransitive": true,
+    "freshForcedLockedRestore": true,
+    "low": 0
+  },
+  "securityCoverage": [
+    {
+      "testClass": "BrowserSecurityTests",
+      "passedCases": 22
+    },
+    {
+      "testClass": "AuthorizationTests",
+      "passedCases": 21
+    },
+    {
+      "testClass": "SessionTests",
+      "passedCases": 17
+    },
+    {
+      "testClass": "AccountSecurityTests",
+      "passedCases": 13
+    },
+    {
+      "testClass": "OtpOutboxTests",
+      "passedCases": 8
+    },
+    {
+      "testClass": "LocalFileStorageTests",
+      "passedCases": 23
+    },
+    {
+      "testClass": "ProductImageStorageTests",
+      "passedCases": 19
+    },
+    {
+      "testClass": "ProductImageHttpTests",
+      "passedCases": 14
+    },
+    {
+      "testClass": "ProductAdministrationSecurityTests",
+      "passedCases": 6
+    },
+    {
+      "testClass": "ProductReportTests",
+      "passedCases": 9
+    },
+    {
+      "testClass": "PickupPointReportTests",
+      "passedCases": 8
+    },
+    {
+      "testClass": "ReportReviewTests",
+      "passedCases": 8
+    },
+    {
+      "testClass": "ReportNotificationTests",
+      "passedCases": 7
+    },
+    {
+      "testClass": "AnalyticsCaptureTests",
+      "passedCases": 7
+    },
+    {
+      "testClass": "AnalyticsDeduplicationTests",
+      "passedCases": 4
+    },
+    {
+      "testClass": "MerchantAnalyticsTests",
+      "passedCases": 6
+    },
+    {
+      "testClass": "AdminOperationsTests",
+      "passedCases": 16
+    },
+    {
+      "testClass": "OutboxRecoveryTests",
+      "passedCases": 4
+    },
+    {
+      "testClass": "OutboxAtomicityTests",
+      "passedCases": 2
+    },
+    {
+      "testClass": "AuditInterceptorTests",
+      "passedCases": 3
+    },
+    {
+      "testClass": "ApiErrorTests",
+      "passedCases": 24
+    },
+    {
+      "testClass": "ApiFoundationTests",
+      "passedCases": 27
+    },
+    {
+      "testClass": "PipelineTests",
+      "passedCases": 18
+    },
+    {
+      "testClass": "OutboxTraceTests",
+      "passedCases": 4
+    },
+    {
+      "testClass": "OutboxLoggingTests",
+      "passedCases": 1
+    },
+    {
+      "testClass": "LoggerIsolationTests",
+      "passedCases": 4
+    }
+  ],
+  "testLines": [
+    "2026-12-16T10:25:33.6460316Z Test Run Successful.\n2026-12-16T10:25:33.6460815Z Total tests: 55\n2026-12-16T10:25:33.6461119Z      Passed: 55\n2026-12-16T10:25:33.6462185Z  Total time: 28.7385 Seconds",
+    "2026-12-16T10:35:23.7515801Z Test Run Successful.\n2026-12-16T10:35:23.7516145Z Total tests: 296\n2026-12-16T10:35:23.7516404Z      Passed: 296\n2026-12-16T10:35:23.7518255Z  Total time: 10.3092 Minutes",
+    "2026-12-16T10:25:08.5618652Z Test Run Successful.\n2026-12-16T10:25:08.5619143Z Total tests: 370\n2026-12-16T10:25:08.5619511Z      Passed: 370\n2026-12-16T10:25:08.5619908Z  Total time: 3.3746 Seconds"
+  ]
+}

@@ -1,5 +1,14 @@
 # Backend
 
+D036 —2026-12-18: P09 S01–S07 Approved تقنيًا على `3bcec7a4a7f7f90836d6f369d98c2b6305491141`. الإغلاق وReady/Squash لـPR17 مأذونان بعد البوابات وCI رأس الإغلاق ثم main والتحقق بعد الدمج، وفق [سجل الإغلاق](../planning/phase-09/CLOSURE.md). لا ProductionReady أوإذن نشر أوFrontend أوالاستضافة. التجربة والشرح Deferred وLearning البشرية Pending؛ الأوصاف الأقدم أدناه تاريخية.
+
+
+P09 InReview وفق D035: S01–S07 Verified تقنيًا. دليل التشغيل
+والعقود الجاري هو [P09_OPERATIONS](P09_OPERATIONS.md)، مع
+[التجربة النظيفة وأدلتها](../planning/phase-09/CLEAN_ROOM_REVIEW.md).
+UserApproval وReviewStatus وV4 Pending؛ التجربة الشخصية والشرح Deferred.
+الفقرات التالية سجل تاريخي، وعبارات منع P09 فيها سبقت إذن D035.
+
 قبول D034 بتاريخ 2026-12-15: P08 Approved تقنيًا عند `efe261bbff0d063aaff51843ed19e97fe2d1ebfe`، وإغلاقها وReady/Squash لـPR16 مأذونان بعد البوابات وCI رأس الإغلاق. الدمج وما بعده Pending، وتسليم P09 Draft حتى بوابته وP09 NotStarted دون تنفيذ. التجربة والشرح Deferred وLearning البشرية Pending؛ القياس بأحداث الواجهة الصريحة، والبريد Mailpit للتطوير فقط والتكرار الخارجي ممكن، والاحتفاظ النهائي قرار مستقل. [سجل الإغلاق](../planning/phase-08/CLOSURE.md). الفقرات الأقدم أدناه تاريخية.
 
 P08 S01–S09 في InReview وفق D033 داخل [Draft PR16](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/16) واحدة. [التقرير](../planning/phase-08/DELIVERY_REPORT.md) و[دليل التشغيل والتجربة](P08_OPERATIONS.md) و[الأدلة](../planning/phase-08/verification.json) يوضحوا الأحداث وOutbox وAudit والتحليلات وأرقام التاجر والتشغيل وCorrelation. فحوص رأس الكود نجحت بـ1077 اختبارًا؛ فحوص رأس التسليم النهائي تُراجع مستقلة في PR Checks. UserApproval وReviewStatus وV4 Pending، وتسليم P09 Draft/NotStarted؛ لاReady أوMerge أوبدء P09. السجلات الأقدم أدناه تاريخية.

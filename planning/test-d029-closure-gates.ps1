@@ -15,8 +15,15 @@ foreach ($file in @($files | Sort-Object -Unique)) {
 foreach ($file in @('merge-verification.json','MERGE_RECEIPT.md')) {
     if (Test-Path (Join-Path $Root ($relative + $file))) { Copy-Item (Join-Path $Root ($relative + $file)) (Join-Path $fixture ($relative + $file)) }
 }
-if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[78]\r?$') {
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[789]\r?$') {
     Copy-Item (Join-Path $Root 'planning/phase-07/predecessor/base-state.txt') (Join-Path $fixture 'docs/CURRENT_STATE.md') -Force
+}
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P09\r?$') {
+    # These are historical D029 inputs, not the current P09 packaging/workflow.
+    # The unchanged closure verifier checks them against D030's SHA256 manifest.
+    foreach ($pair in @(@('Dockerfile.txt','backend/Dockerfile'),@('p01-baseline.yml.txt','.github/workflows/p01-baseline.yml'))) {
+        Copy-Item (Join-Path $Root ('planning/phase-09/predecessor/d029-reviewed/' + $pair[0])) (Join-Path $fixture $pair[1]) -Force
+    }
 }
 function Check-D029 { & (Join-Path $PSScriptRoot 'verify-d029-closure.ps1') -Root $fixture | Out-Null }
 function Write-D029($Path, $Text) { [IO.File]::WriteAllText((Join-Path $fixture $Path), $Text, [Text.UTF8Encoding]::new($false)) }
@@ -42,6 +49,8 @@ Reject-D029 'future post-check preclaimed' ($relative+'closure-verification.json
 Reject-D029 'native falsely passed' ($relative+'native-attempt.json') { param($s) $s.Replace('Failed/Aborted','Passed') }
 Reject-D029 'native count changed' ($relative+'native-attempt.json') { param($s) $x=$s|ConvertFrom-Json;$x.passed=890;$x|ConvertTo-Json -Depth 30 }
 Reject-D029 'SDK/package source changed' 'global.json' { param($s) $s.Replace('10.0.405','10.0.401') }
+Reject-D029 'historical Docker packaging changed' 'backend/Dockerfile' { param($s) $s + "`n# changed historical packaging`n" }
+Reject-D029 'historical CI workflow changed' '.github/workflows/p01-baseline.yml' { param($s) $s + "`n# changed historical workflow`n" }
 Reject-D029 'reviewed CI skipped' ($relative+'closure-verification.json') { param($s) $x=$s|ConvertFrom-Json;$x.reviewedHeadCi.tests.skipped=1;$x|ConvertTo-Json -Depth 30 }
 Reject-D029 'reviewed CI failed' ($relative+'closure-verification.json') { param($s) $x=$s|ConvertFrom-Json;$x.reviewedHeadCi.jobs[0].conclusion='failure';$x|ConvertTo-Json -Depth 30 }
 Reject-D029 'audit finding' ($relative+'closure-verification.json') { param($s) $x=$s|ConvertFrom-Json;$x.reviewedHeadCi.audit.moderateHighCritical=1;$x|ConvertTo-Json -Depth 30 }

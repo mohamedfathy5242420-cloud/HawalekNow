@@ -13,13 +13,14 @@ function Expect([string]$Text, [string]$Name, [string]$Value, [string]$Prefix = 
 }
 $state = Read-Record 'docs/CURRENT_STATE.md'
 $decisions = Read-Record 'docs/DECISIONS.md'
-$p08Active = (Field $state 'Phase' '- ') -eq 'P08'
-$p07Active = (Field $state 'Phase' '- ') -in @('P07','P08')
-$p06Active = (Field $state 'Phase' '- ') -in @('P06','P07','P08')
-$p05Active = (Field $state 'Phase' '- ') -in @('P05', 'P06', 'P07','P08')
-$p04Active = (Field $state 'Phase' '- ') -in @('P04', 'P05', 'P06', 'P07','P08')
-$p03Active = (Field $state 'Phase' '- ') -in @('P03', 'P04', 'P05', 'P06', 'P07','P08')
-$p02Active = (Field $state 'Phase' '- ') -in @('P02', 'P03', 'P04', 'P05', 'P06', 'P07','P08')
+$p09Active = (Field $state 'Phase' '- ') -eq 'P09'
+$p08Active = (Field $state 'Phase' '- ') -in @('P08','P09')
+$p07Active = (Field $state 'Phase' '- ') -in @('P07','P08','P09')
+$p06Active = (Field $state 'Phase' '- ') -in @('P06','P07','P08','P09')
+$p05Active = (Field $state 'Phase' '- ') -in @('P05', 'P06', 'P07','P08','P09')
+$p04Active = (Field $state 'Phase' '- ') -in @('P04', 'P05', 'P06', 'P07','P08','P09')
+$p03Active = (Field $state 'Phase' '- ') -in @('P03', 'P04', 'P05', 'P06', 'P07','P08','P09')
+$p02Active = (Field $state 'Phase' '- ') -in @('P02', 'P03', 'P04', 'P05', 'P06', 'P07','P08','P09')
 if ($p02Active) {
     $p02Authorization = [regex]::Match($decisions, '(?ms)^## D015 .*?(?=^## |\z)').Value
     foreach ($pair in @(@('Status', 'Approved'), @('AuthorizedPhase', 'P02'), @('ExecutionMode', 'Phase'), @('MergeAuthorization', 'NotAuthorized'), @('P03Execution', 'NotAuthorized'))) { Expect $p02Authorization $pair[0] $pair[1] }
@@ -182,7 +183,10 @@ if ($p03Active) {
                 & (Join-Path $PSScriptRoot 'verify-p05.ps1') -Root $Root -StatePath 'docs/P05_CLOSED_STATE.md' -AllowAuthorizedP06
                 if ($p07Active) {
                     & (Join-Path $PSScriptRoot 'verify-p06.ps1') -Root $Root -StatePath 'docs/P06_CLOSED_STATE.md' -AllowAuthorizedP07
-                    if ($p08Active) { & (Join-Path $PSScriptRoot 'verify-p08.ps1') -Root $Root } else { & (Join-Path $PSScriptRoot 'verify-p07.ps1') -Root $Root }
+                    if ($p09Active) {
+                        & (Join-Path $PSScriptRoot 'verify-p08.ps1') -Root $Root -StatePath 'docs/P08_CLOSED_STATE.md' -AllowAuthorizedP09
+                        & (Join-Path $PSScriptRoot 'verify-p09.ps1') -Root $Root
+                    } elseif ($p08Active) { & (Join-Path $PSScriptRoot 'verify-p08.ps1') -Root $Root } else { & (Join-Path $PSScriptRoot 'verify-p07.ps1') -Root $Root }
                 } else { & (Join-Path $PSScriptRoot 'verify-p06.ps1') -Root $Root }
             } else { & (Join-Path $PSScriptRoot 'verify-p05.ps1') -Root $Root }
         } else { & (Join-Path $PSScriptRoot 'verify-p04.ps1') -Root $Root }

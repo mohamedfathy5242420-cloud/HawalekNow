@@ -1,0 +1,331 @@
+{
+  "phase": "P09",
+  "authorization": "D035",
+  "status": "InReview",
+  "rcRecommendation": "ReadyForTechnicalReview",
+  "packageSourceHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
+  "finalCommitCi": "ExternalFinalHeadReceiptRequired",
+  "userApproval": "Pending",
+  "reviewStatus": "Pending",
+  "V4": "Pending",
+  "productionReady": "NotGranted",
+  "userScalarReview": "Deferred",
+  "userPostmanReview": "Deferred",
+  "educationalWalkthrough": "Deferred",
+  "humanLearningReview": "Pending",
+  "pr": {
+    "number": 17,
+    "state": "open",
+    "draft": true,
+    "base": "main"
+  },
+  "baseMain": "24de586ecc1ac51d88a0c33a640546e672235d16",
+  "environments": {
+    "local": "Windows; isolated SDK10.0.405/runtime10.0.16; Docker Linux Unavailable",
+    "runtime": "GitHub Actions Ubuntu24.04; new owned SQL17/FTS/Mailpit/Kestrel HTTPS/Docker resources",
+    "testSecrets": "Generated; values excluded from evidence",
+    "originalResourcesUsed": false
+  },
+  "steps": [
+    {
+      "step": "S01",
+      "status": "Verified",
+      "sourceHead": "f12741a6f0b33a7857abb98afa1768c42b0468ce",
+      "ciId": 49773577743,
+      "receipt": "planning/phase-09/evidence/S01-ci.json"
+    },
+    {
+      "step": "S02",
+      "status": "Verified",
+      "sourceHead": "505407bbc57c8e2decb9756c8ad12f0b90152c11",
+      "ciId": 49783341809,
+      "receipt": "planning/phase-09/evidence/S02-ci.json"
+    },
+    {
+      "step": "S03",
+      "status": "Verified",
+      "sourceHead": "bc31ed9f16450f6075dcaeaf13a411fe0ef20cc3",
+      "ciId": 49795352901,
+      "receipt": "planning/phase-09/evidence/S03-ci.json"
+    },
+    {
+      "step": "S04",
+      "status": "Verified",
+      "sourceHead": "34099be34cec4d2f7b21d223030539c8f6887c86",
+      "ciId": 50014744745,
+      "receipt": "planning/phase-09/evidence/S04-ci.json"
+    },
+    {
+      "step": "S05",
+      "status": "Verified",
+      "sourceHead": "41d87228bbe6560677a5bc85858a8699978d78bb",
+      "ciId": 50199455785,
+      "receipt": "planning/phase-09/evidence/S05-ci.json"
+    },
+    {
+      "step": "S06",
+      "status": "Verified",
+      "sourceHead": "e3c704eb3dcf2564477328bf6d4cd2c7b400eb99",
+      "ciId": 50205133151,
+      "receipt": "planning/phase-09/evidence/S06-ci.json"
+    },
+    {
+      "step": "S07",
+      "status": "Verified",
+      "sourceHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
+      "ciId": 50208677821,
+      "receipt": "planning/phase-09/evidence/S07-ci.json",
+      "runtimeCiId": 50208677888,
+      "runtimeReceipt": "planning/phase-09/evidence/S07-runtime-ci.json"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "P09-S01",
+      "scope": "Backend hardening",
+      "review": "planning/phase-09/SECURITY_REVIEW.md",
+      "evidence": "planning/phase-09/evidence/S01-ci.json",
+      "status": "Verified"
+    },
+    {
+      "id": "P09-S02",
+      "scope": "Backend hardening",
+      "review": "planning/phase-09/DATABASE_REVIEW.md",
+      "evidence": "planning/phase-09/evidence/S02-ci.json",
+      "status": "Verified"
+    },
+    {
+      "id": "P09-S03",
+      "scope": "Backend hardening",
+      "review": "planning/phase-09/E2E_JOURNEYS.md",
+      "evidence": "planning/phase-09/evidence/S03-ci.json",
+      "status": "Verified"
+    },
+    {
+      "id": "P09-S04",
+      "scope": "Backend hardening",
+      "review": "planning/phase-09/PERFORMANCE_REVIEW.md",
+      "evidence": "planning/phase-09/evidence/S04-ci.json",
+      "status": "Verified"
+    },
+    {
+      "id": "P09-S05",
+      "scope": "Backend hardening",
+      "review": "planning/phase-09/CLEAN_ROOM_REVIEW.md",
+      "evidence": "planning/phase-09/evidence/S05-ci.json",
+      "status": "Verified"
+    },
+    {
+      "id": "P09-S06",
+      "scope": "Backend hardening",
+      "review": "planning/phase-09/DOCUMENTATION_REVIEW.md",
+      "evidence": "planning/phase-09/evidence/S06-ci.json",
+      "status": "Verified"
+    },
+    {
+      "id": "P09-S07",
+      "scope": "Backend hardening",
+      "review": "planning/phase-09/RC_REVIEW.md",
+      "evidence": "planning/phase-09/evidence/S07-ci.json",
+      "status": "Verified"
+    },
+    {
+      "id": "REQ-Identity",
+      "scope": "Existing approved Backend capability; frontend outside scope",
+      "review": "backend/IDENTITY_OPERATIONS.md",
+      "tests": "backend/tests/IntegrationTests/SessionTests.cs",
+      "status": "CoveredByExistingTestsAndJourney"
+    },
+    {
+      "id": "REQ-Merchant",
+      "scope": "Existing approved Backend capability; frontend outside scope",
+      "review": "backend/MERCHANT_OPERATIONS.md",
+      "tests": "backend/tests/IntegrationTests/MerchantAccountStateTests.cs",
+      "status": "CoveredByExistingTestsAndJourney"
+    },
+    {
+      "id": "REQ-Products",
+      "scope": "Existing approved Backend capability; frontend outside scope",
+      "review": "backend/PRODUCT_OPERATIONS.md",
+      "tests": "backend/tests/IntegrationTests/ProductDraftPersistenceTests.cs",
+      "status": "CoveredByExistingTestsAndJourney"
+    },
+    {
+      "id": "REQ-Search",
+      "scope": "Existing approved Backend capability; frontend outside scope",
+      "review": "backend/SEARCH_OPERATIONS.md",
+      "tests": "backend/tests/IntegrationTests/SearchFullTextTests.cs",
+      "status": "CoveredByExistingTestsAndJourney"
+    },
+    {
+      "id": "REQ-Reports",
+      "scope": "Existing approved Backend capability; frontend outside scope",
+      "review": "backend/P07_OPERATIONS.md",
+      "tests": "backend/tests/IntegrationTests/ReportReviewTests.cs",
+      "status": "CoveredByExistingTestsAndJourney"
+    },
+    {
+      "id": "REQ-Analytics",
+      "scope": "Existing approved Backend capability; frontend outside scope",
+      "review": "backend/P08_OPERATIONS.md",
+      "tests": "backend/tests/IntegrationTests/MerchantAnalyticsTests.cs",
+      "status": "CoveredByExistingTestsAndJourney"
+    },
+    {
+      "id": "REQ-Reference",
+      "scope": "Existing approved Backend capability; frontend outside scope",
+      "review": "backend/REFERENCE_DATA_OPERATIONS.md",
+      "tests": "backend/tests/IntegrationTests/ReferenceSeedTests.cs",
+      "status": "CoveredByExistingTestsAndJourney"
+    },
+    {
+      "id": "REQ-Architecture",
+      "scope": "Clean Architecture and request/handler layout",
+      "review": "backend/CODE_ORGANIZATION.md",
+      "tests": "backend/tests/ArchitectureTests/RequestHandlerLayoutTests.cs",
+      "status": "CoveredByArchitectureSuite"
+    },
+    {
+      "id": "REQ-Frontend",
+      "scope": "Angular Responsive RTL/LTR and Maps",
+      "review": "planning/phase-09/handoffs/S07-to-Frontend.md",
+      "status": "Deferred"
+    },
+    {
+      "id": "REQ-Hosting",
+      "scope": "Hosting, production email/keys/backups/capacity",
+      "review": "planning/phase-09/handoffs/S07-to-Hosting.md",
+      "status": "Deferred"
+    }
+  ],
+  "knownIssues": [
+    "KI01",
+    "KI02",
+    "KI03",
+    "KI04",
+    "KI05",
+    "KI06",
+    "KI07",
+    "KI08",
+    "KI09",
+    "KI10"
+  ],
+  "deferredScope": [
+    "Frontend",
+    "Google Maps integration",
+    "Hosting",
+    "Production email",
+    "Paid integrations",
+    "Production secrets",
+    "Final report retention decision",
+    "Personal trials",
+    "Teaching"
+  ],
+  "packageFiles": [
+    "DELIVERY_REPORT.md",
+    "RC_REVIEW.md",
+    "REQUIREMENTS_TRACEABILITY.md",
+    "KNOWN_ISSUES.md",
+    "handoffs/S07-to-Frontend.md",
+    "handoffs/S07-to-Hosting.md"
+  ],
+  "dotnetPackageChanges": 0,
+  "newMigrations": 0,
+  "testedExistingMigrations": 33,
+  "testTool": {
+    "name": "Official Postman CLI",
+    "version": "1.99.0",
+    "installHooks": false,
+    "binaryAuditLimit": "npm graph audit does not audit vendor binary; terms documented in backend/PACKAGES.md"
+  },
+  "limits": {
+    "securityCertification": false,
+    "productionSla": false,
+    "mailpitDevelopmentOnly": true,
+    "externalMailDuplicationPossible": true,
+    "analyticsCapture": "Explicit frontend events; GET alone records no analytics",
+    "finalReportRetention": "Independent decision Pending"
+  },
+  "preservationFinalCheck": "Passed at packaged source; final-delivery-head checks required separately in PR17 and final report",
+  "finalHeadEvidenceLocation": "Final commit CI is linked in PR17 and the final chat report, separately from the packaged source receipts.",
+  "ci": {
+    "fullPush": {
+      "id": 50208677821,
+      "sourceHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
+      "status": "Passed",
+      "event": "push"
+    },
+    "runtimePush": {
+      "id": 50208677888,
+      "sourceHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
+      "status": "Passed",
+      "event": "push"
+    },
+    "prMergeRef": {
+      "id": 50208684000,
+      "branchHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
+      "status": "Passed",
+      "event": "pull_request",
+      "scope": "Separate merge-ref execution; exact branch runtime is proven by the two push runs"
+    }
+  },
+  "tests": {
+    "fullSolution": {
+      "unit": 370,
+      "architecture": 55,
+      "integration": 661,
+      "total": 1086,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolatedRuntime": {
+      "unit": 370,
+      "architecture": 55,
+      "integration": 88,
+      "total": 513,
+      "failed": 0,
+      "skipped": 0
+    },
+    "localPhaseGatesBeforeRcReceipts": {
+      "suites": 14,
+      "rejectedClaims": 637,
+      "p09Rejections": 130
+    },
+    "p09VerifiedGateRejections": 149
+  },
+  "audit": {
+    "projects": 7,
+    "forcedLockedRestore": true,
+    "directAndTransitive": true,
+    "findings": 0,
+    "sourceFailureRejected": true,
+    "auditGateFixtures": {
+      "accepted": 2,
+      "rejected": 10
+    }
+  },
+  "runtime": {
+    "migrationDrillsPassed": 3,
+    "existingMigrations": 33,
+    "httpMeasuredSamples": 360,
+    "outboxNotificationsSent": 25,
+    "searchJobsCompleted": 5,
+    "sanitizedFullSuiteSqlPlans": 12,
+    "standalonePostmanItems": 88,
+    "standaloneAssertions": 388,
+    "dockerPostmanItems": 88,
+    "dockerAssertions": 394,
+    "documentationChecksPerEnvironment": 18,
+    "actualDocumentedPaths": 115,
+    "actualDocumentedOperations": 147,
+    "actualDocumentedMutations": 86,
+    "actualDocumentedProblemResponses": 765,
+    "cleanRoom": "Passed",
+    "privatePermissions": "700/600",
+    "runtime": "10.0.16",
+    "uid": 1654,
+    "readOnlyRootfs": true,
+    "originalResourcesUsed": false,
+    "ownedCleanup": "Passed"
+  }
+}

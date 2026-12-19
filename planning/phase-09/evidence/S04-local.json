@@ -1,0 +1,39 @@
+{
+  "step": "S04",
+  "status": "InProgress",
+  "source": "Working tree before first performance commit",
+  "environment": "Windows isolated SDK10.0.405/.NET10.0.16",
+  "build": {
+    "errors": 0,
+    "warnings": 0,
+    "status": "Passed"
+  },
+  "format": {
+    "status": "Passed",
+    "previousWhitespaceFailures": "Preserved in attempts; corrected with formatter"
+  },
+  "tests": {
+    "skipped": 0,
+    "scope": "No SQL benchmark execution locally",
+    "total": 427,
+    "failed": 0,
+    "unit": 370,
+    "bootstrapComposition": 2,
+    "architecture": 55
+  },
+  "performance": {
+    "productionSla": "Not established",
+    "minimumDataset": "12stores/36branches/300products/900listings/3activities/6categories/3synonyms/2areas/12000events",
+    "status": "Pending isolated Linux CI",
+    "thresholds": "Declared before first measurement; unchanged HTTP/Outbox values from f873b04"
+  },
+  "gates": {
+    "p09": "Passed",
+    "roadmap": "Passed",
+    "negativeCases": 55
+  },
+  "packages": "Unchanged",
+  "migrations": "Unchanged",
+  "productionSource": "Unchanged in S04",
+  "dockerLocal": "Unavailable"
+}

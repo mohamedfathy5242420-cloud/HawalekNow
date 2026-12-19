@@ -1,40 +1,43 @@
 # حالة مشروع HawalekNow
 
-آخر تحديث: 2026-12-15
+آخر تحديث: 2026-12-19
 
-- Phase: P08
-- Step: P08-S09
+- Phase: P09
+- Step: P09-S07
 - Status: Done
 - ExecutionMode: Phase
-- ExecutionAuthorization: D033
-- AcceptanceDecision: D034
-- ApprovalDate: 2026-12-15
-- ReviewedHead: efe261bbff0d063aaff51843ed19e97fe2d1ebfe
-- AcceptanceBasis: ExplicitTechnicalEvidence
-- ClosureStatus: Verified
-- MergeStatus: Pending
-- PostMergeVerification: Pending
+- ExecutionAuthorization: D035
 - ExecutionStatus: Verified
 - VerificationStatus: Passed
 - UserApproval: Approved
 - ReviewStatus: Approved
 - V4: Approved
 - HumanLearningReview: Pending
-- BaseMain: 3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22
-- ActiveStepFile: planning/phase-08/steps/S09.md
+- BaseMain: 24de586ecc1ac51d88a0c33a640546e672235d16
+- ActiveStepFile: planning/phase-09/steps/S07.md
 - UserScalarReview: Deferred
 - UserPostmanReview: Deferred
 - EducationalWalkthrough: Deferred
 - P08Status: Done
-- P09Status: NotStarted
-- P09Handoff: Draft
-- NextStep: إغلاق P08 وفق D034؛ Ready/Squash لـPR16 بعد بوابات الإغلاق وCI رأسها. تسليم P09 Draft حتى بوابة ما بعد الدمج، وP09 NotStarted وغير مأذونة.
+- P09Status: Done
+- ProductionReady: NotGranted
+- AcceptanceDecision: D036
+- ReviewedHead: 3bcec7a4a7f7f90836d6f369d98c2b6305491141
+- AcceptanceBasis: ExplicitTechnicalEvidence
+- ClosureStatus: Verified
+- MergeStatus: Pending
+- PostMergeVerification: Pending
+- FrontendStatus: NotStarted
+- FrontendExecution: NotAuthorized
+- HostingStatus: NotStarted
+- HostingExecution: NotAuthorized
+- NextStep: فحوص إغلاق D036 جديدة ثم Commit/Push وCI رأس الإغلاق، وفحص مباشر للحماية وReady/Squash، ثم main وفحوص SHA الدمج وإيصال الفرع المحفوظ. لا نشر أوواجهة أواستضافة.
 - Remote: https://github.com/mohamedfathy5242420-cloud/HawalekNow.git
 
-D034 قبول تقني صريح للرأس efe261bbff0d063aaff51843ed19e97fe2d1ebfe وإذن إغلاق وReady/Squash مشروط بالبوابات، مع فصل التجربة والشرح Deferred وLearning البشرية Pending. [سجل الإغلاق](../planning/phase-08/CLOSURE.md) و[الحالة قبل القبول](P08_REVIEWED_STATE.md). الدمج وما بعده Pending، وتسليم P09 Draft حتى التحقق الفعلي؛ لا تنفيذ P09. الفقرة التالية تحفظ تاريخ التسليم قبل D034.
+D036 قبول تقني صريح وإذن إغلاق وReady/Squash بعد البوابات، مع V4 Approved بالأدلة وليس تجربة شخصية. D035 إذن التنفيذ السابق؛ اللقطة التاريخية محفوظة في reviewed.
 
-D033 إذن مستقل لتنفيذ P08 كاملة مع الكود والاختبارات والتوثيق وCommit/Push وDraft PR واحدة وانتظار CI الرأس النهائي. [التصميم](../planning/phase-08/DESIGN.md) و[حقائق البداية](../planning/phase-08/PREDECESSOR.md) و[المحاولات](../planning/phase-08/ATTEMPTS.md). S01–S09 Verified تقنيًا على رؤوسها الفعلية؛ فحوص الكود الكاملة على26c7fca نجحت بـ1077 اختبارًا. [تقرير التسليم](../planning/phase-08/DELIVERY_REPORT.md) و[الأدلة](../planning/phase-08/verification.json) فيDraft PR16 واحدة؛ CI رأسالتوثيق والبوابات النهائي تُراجع مستقلة بعدPush. اعتماد المرحلة وV4 Pending، والشرح والتجربة الشخصية مهمتان منفصلتان Deferred، ومراجعة Learning البشرية Pending.
+D035 أذن بتنفيذ P09 كاملة حتى Draft PR واحدة وCI الرأس النهائي. [خطة التحقق](../planning/phase-09/PLAN.md) و[المحاولات](../planning/phase-09/ATTEMPTS.md). UserApproval/ReviewStatus/V4 Approved تقنيًا وفق D036 والتجربة والشرح Deferred وLearning البشرية Pending. لا اعتماد إنتاج أوإذن نطاق جديد؛ إغلاق P09 مشروط ببوابات D036.
 
-P07 Done/Approved وفق D032 وPR15 Merged/Closed عند main3ee2bae2b692c76afd72d7f9622c6a0ec3e6ce22، وCI49089461966 Success على نفس SHA. إيصال P07 c081aee محفوظ على فرعها، والصيانة D029 عند56b755b على فرعها. [اللقطات المحفوظة](../planning/phase-08/predecessor/P07-MERGE_RECEIPT.txt) توثق Ready السابق لبدء P08 دون إعادة دمج الكود أوكتابة التاريخ. فقرات منع P08 في الأذونات السابقة تاريخية قبل D033.
+P08 Done/Approved وفق D034 وPR16 Merged/Closed عند main24de586ecc1ac51d88a0c33a640546e672235d16 وCI49566625164 push Success. قرئ الإيصال عند6b9a4ebc13dcf2faf65db3544198e2d60db9ab22 على فرعها قبل الانتقال. [الحالة المغلقة](P08_CLOSED_STATE.md) و[الإيصال المحفوظ](../planning/phase-09/predecessor/P08-MERGE_RECEIPT.txt)؛ سجلت البداية بعد التحقق الفعلي منGitHub دون دمج كود أوكتابة تاريخ.
 
-SDK10.0.405 وRuntime10.0.16 المعزولتان أوCI مستخدمتان للتحقق؛ المضيف العام غير مصحح ولم يتغير. SQLExpress المحلية لا تحتوي FTS وDocker Linux engine غير متاحة؛ الفحوص المعتمدة للمعاملات وHangfire وMailpit تنفذ في CI معزولة وتنسب لكل رأس. البريد متحقق للتطوير فقط ولا exactly-once أوإنتاج متحقق؛ الاحتفاظ النهائي بالبلاغات قرار مستقل. Word وSeed والتراخيص والفروع والبيانات والـvolumes وTARGET_SCHEDULE محفوظة دون تعديل أوstaging للجدول.
+SDK10.0.405 وRuntime10.0.16 معزولتان؛ Docker Linux المحلية Unavailable. الاختبارات التي تحتاج SQL/FTS/Mailpit وDocker تنفذ فعليًا في CI معزولة وتنسب إلىرأسها. البريد Mailpit للتطوير فقط، إنتاجه غير متحقق والتكرار الخارجي ممكن. القياس بأحداث صريحة من الواجهة وGET وحدها لا تسجله. الاحتفاظ النهائي بالبلاغات قرار مستقل Pending. Word وSeed وتراخيصها والفروع والبيانات والخدمات والvolumes والجدول محفوظة؛ TARGET_SCHEDULE دون تعديل أوstaging.

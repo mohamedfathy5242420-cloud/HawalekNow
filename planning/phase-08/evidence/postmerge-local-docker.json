@@ -1,0 +1,8 @@
+{
+  "sourceHead": "24de586ecc1ac51d88a0c33a640546e672235d16",
+  "observedAt": "2026-12-15T14:48:14.0419604Z",
+  "status": "Unavailable",
+  "exitCode": 1,
+  "scope": "Read-only availability; no local service started or resource cleaned.",
+  "reason": "\r\nfailed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\r\n"
+}

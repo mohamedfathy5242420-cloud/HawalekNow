@@ -1,25 +1,25 @@
 param([string]$Root = (Split-Path $PSScriptRoot -Parent))
 $ErrorActionPreference = 'Stop'
 $state = Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw
-if ($state -match '(?m)^- Phase: P0[78]\r?$') { $state = Get-Content (Join-Path $Root 'docs/P06_CLOSED_STATE.md') -Raw }
+if ($state -match '(?m)^- Phase: P0[789]\r?$') { $state = Get-Content (Join-Path $Root 'docs/P06_CLOSED_STATE.md') -Raw }
 if ($state -notmatch '(?m)^- AcceptanceDecision: D028\r?$') { return }
 $fixture = Join-Path $Root ('tmp/p06-closure-gates-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($fixture) | Out-Null
 $paths = @(& git -c "safe.directory=$([IO.Path]::GetFullPath($Root).Replace('\','/'))" -C $Root ls-files --cached --others --exclude-standard)
 if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate closure fixture.' }
 foreach ($path in $paths | Sort-Object -Unique) {
-    if ($path.StartsWith('planning/phase-07/') -or $path.StartsWith('planning/phase-08/')) { continue }
+    if ($path.StartsWith('planning/phase-07/') -or $path.StartsWith('planning/phase-08/') -or $path.StartsWith('planning/phase-09/')) { continue }
     $source = Join-Path $Root $path
     if ($path -eq 'docs/TARGET_SCHEDULE.md' -or -not [IO.File]::Exists($source)) { continue }
     $target = Join-Path $fixture $path
     [IO.Directory]::CreateDirectory((Split-Path $target -Parent)) | Out-Null
     [IO.File]::Copy($source, $target)
 }
-if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[78]\r?$') {
+if ((Get-Content (Join-Path $Root 'docs/CURRENT_STATE.md') -Raw) -match '(?m)^- Phase: P0[789]\r?$') {
     Copy-Item (Join-Path $Root 'docs/P06_CLOSED_STATE.md') (Join-Path $fixture 'docs/CURRENT_STATE.md') -Force
     foreach ($document in Get-ChildItem $fixture -Filter '*.md' -Recurse -File) {
         $text = [IO.File]::ReadAllText($document.FullName)
-        $text = [regex]::Replace($text, '\[([^\]\r\n]+)\]\([^)\r\n]*phase-0[78][^)\r\n]*\)', '$1')
+        $text = [regex]::Replace($text, '\[([^\]\r\n]+)\]\([^)\r\n]*phase-0[789][^)\r\n]*\)', '$1')
         [IO.File]::WriteAllText($document.FullName, $text, [Text.UTF8Encoding]::new($false))
     }
 }

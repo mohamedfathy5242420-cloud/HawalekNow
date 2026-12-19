@@ -1,0 +1,41 @@
+{
+  "kind": "Local D036 closure checks",
+  "source": "Uncommitted closure documents/verifiers; .NET source identical to reviewed3bcec7a; final closure commit CI required separately",
+  "environment": "Windows with isolated SDK10.0.405 / .NET and ASP.NET10.0.16",
+  "forcedLockedRestore": "Passed",
+  "auditProjects": 7,
+  "directAndTransitiveFindings": 0,
+  "auditFixtureAccepted": 2,
+  "auditFixtureRejected": 10,
+  "build": "Passed",
+  "warnings": 0,
+  "errors": 0,
+  "unitPassed": 370,
+  "architecturePassed": 55,
+  "integrationLocal": "NotExecuted; no matching Integration tests under the deliberate local Unit/Architecture filter; full1086 is proven by Linux CI",
+  "format": "Passed",
+  "closureNegativeCases": 52,
+  "historicalP09ReviewRejections": 149,
+  "logSha256": {
+    "local-restore.log": "5219073c2caf5407841b18fb673ce50e1b4d30922c726605754afe2a6bdd3464",
+    "local-audit-gate.log": "28d77fca774b4172c63909d4344f42cfa3920b89342a0fd4ba914ab31154f1de",
+    "local-audit-fixtures.log": "082e445d2dbe93496ac37cd41264c62746efbb3f5573a4e9daec1cea5343a1c5",
+    "local-build.log": "940ecf5b3dbb2600b6a5644424458c7d15b4e8842f96fb9be9cfadb1de4b0ae1",
+    "local-tests.log": "c7daf343c88ca1b295e3b75b5b87d38815b0ba1aa272d16c8da1dd9acc77b947",
+    "local-format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "closure-gates-synthetic.log": "9c45f1d69ce1ab8b9c51367fcb8bb4a81390cb2d6366856cd574e4edb329f65f",
+    "roadmap-closure-final.log": "842040fc999e35a4d3e7d2c346a94db0ba2bbadcf8a1c7672e5d4dad509f03c8",
+    "git-rules-closure-final.log": "ea72de3249ba6e970785de336bfda981c8a391725d843788938bb168fbf5136e",
+    "all-gates-closure-final.log": "5b8fee486292f238fcef3fd1eeecf88608d7968064b9cf0f361ab991a481f9c1",
+    "closure-static-docs.log": "8c6c264554aa7b54b6c232046aedb69aafc05bde7d101998afae89fab2292d17"
+  },
+  "documentation": {
+    "roadmap": "Passed",
+    "gitRules": "Passed",
+    "allPhaseGates": "Passed",
+    "staticMarkdownFiles": 39,
+    "staticLocalLinks": 301,
+    "configurationNames": 15,
+    "stagedWhitespace": "Passed"
+  }
+}

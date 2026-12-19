@@ -1,4 +1,4 @@
-param([string]$Root = (Split-Path $PSScriptRoot -Parent))
+param([string]$Root = (Split-Path $PSScriptRoot -Parent), [string]$StatePath = 'docs/CURRENT_STATE.md', [switch]$AllowAuthorizedP09)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 function Read-P08($path) { Get-Content -LiteralPath (Join-Path $Root $path) -Raw }
@@ -8,7 +8,8 @@ function Field-P08($text, $name, $prefix = '') {
     Require-P08 ($matches.Count -eq 1) "P08 requires exactly one $name"
     $matches[0].Groups[1].Value
 }
-$state = Read-P08 'docs/CURRENT_STATE.md'
+$state = Read-P08 $StatePath
+if ($AllowAuthorizedP09) { & (Join-Path $PSScriptRoot 'verify-p09-predecessor.ps1') -Root $Root }
 $accepted = $state -match '(?m)^- AcceptanceDecision: D034\r?$'
 $approval = if ($accepted) { 'Approved' } else { 'Pending' }
 $handoffStatus = if ($accepted) { Field-P08 $state 'P09Handoff' '- ' } else { 'Draft' }
@@ -121,6 +122,6 @@ if ($status -eq 'InReview' -or $accepted) {
         Require-P08 ((Field-P08 $handoff $pair[0]) -eq $pair[1]) 'P08 cannot authorize or approve its P09 handoff.'
     }
 }
-if ($accepted) { & (Join-Path $PSScriptRoot 'verify-p08-closure.ps1') -Root $Root }
-Require-P08 (-not (Test-Path (Join-Path $Root 'planning/phase-09'))) 'P09 implementation remains unauthorized.'
-Write-Output "PASS: D033 P08 $step $status; P07 captured actual merge/main CI/1001-test/audit gate; prior steps verified; UserApproval/ReviewStatus/V4 $approval; P09 $handoffStatus/NotStarted. Recorded evidence only."
+if ($accepted) { & (Join-Path $PSScriptRoot 'verify-p08-closure.ps1') -Root $Root -StatePath $StatePath -AllowAuthorizedP09:$AllowAuthorizedP09 }
+Require-P08 ($AllowAuthorizedP09 -or -not (Test-Path (Join-Path $Root 'planning/phase-09'))) 'P09 implementation remains unauthorized.'
+Write-Output "PASS: captured D033 P08 $step $status; P07 captured actual merge/main CI/1001-test/audit gate; prior steps verified; UserApproval/ReviewStatus/V4 $approval; historical P09 $handoffStatus/NotStarted. Recorded evidence only."
