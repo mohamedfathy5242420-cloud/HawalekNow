@@ -1,5 +1,7 @@
 # Backend
 
+إغلاق P09 الفعلي وفق D036: PR17 Merged/Closed وmain `b13b62ffea2aa259d14ceda8fdf36b1d10c66e50` متحققة كاملة ومعزولة. [إيصال الدمج](../planning/phase-09/MERGE_RECEIPT.md) و[التسليم النهائي](../planning/phase-09/BACKEND_HANDOVER.md). ProductionReady NotGranted، والتجربة والشرح Deferred وLearning Pending؛ الأوصاف الأقدم تاريخية.
+
 D036 —2026-12-18: P09 S01–S07 Approved تقنيًا على `3bcec7a4a7f7f90836d6f369d98c2b6305491141`. الإغلاق وReady/Squash لـPR17 مأذونان بعد البوابات وCI رأس الإغلاق ثم main والتحقق بعد الدمج، وفق [سجل الإغلاق](../planning/phase-09/CLOSURE.md). لا ProductionReady أوإذن نشر أوFrontend أوالاستضافة. التجربة والشرح Deferred وLearning البشرية Pending؛ الأوصاف الأقدم أدناه تاريخية.
 
 

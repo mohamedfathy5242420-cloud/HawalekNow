@@ -1,5 +1,7 @@
 # مراجعة Backend Release Candidate
 
+وقائع ما بعد الدمج مثبتة في [إيصال PR17](MERGE_RECEIPT.md): Merged/Closed، وmain متحققة على SHA الدمج بفحوص كاملة ومعزولة؛ الإيصال محفوظ على فرع P09 المحتفظ به.
+
 Status: Done
 Authorization: D035
 AcceptanceDecision: D036

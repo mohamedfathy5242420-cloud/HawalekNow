@@ -29,3 +29,29 @@
 baseline50382304435 بحدث workflow_dispatch وruntime50298760663 attempt2 تنفذان
 بإذن D036 على3bcec7a. نتائج المحاولة الأولى للتسليم محفوظة مستقلة؛ لا Passed
 للفحوص الجديدة قبل اكتمالها، ولا تغيير assertions أوtimeouts أوthresholds أوaudit.
+
+## 2026-12-19 — كود خروج أداة تجميع الأدلة
+
+نجحت CI رأس الإغلاق الثلاثة ونجح تقييم full/runtime الفعلي، لكن wrapper محليًا
+قرأ LASTEXITCODE موروثًا من native Git سابق بعدما رجع فاحص PowerShell بنجاح دون
+exit صريح. أضيف exit0 إلى helper الخاص بعد اكتمال التقييم، وأعيد تقييم الأدلة
+نفسها. لا فشل CI أوإعادة تشغيل workflow أومساس بفاحص المشروع أوassertions.
+
+## 2026-12-19 — مقارنة نتيجة الدمج عبر نسختي API
+
+أكد طلب Squash الوحيد UUID e4ee1b4e-c274-474e-8c9f-d834eb758f46 الدمج عند
+b13b62ffea2aa259d14ceda8fdf36b1d10c66e50. رفض observer مقارنة legacy
+merge_commit_sha لأنها null في قراءة PR بتمثيل REST2026. القراءة المستقلة
+بتمثيل REST2022 أكدت نفس SHA مع PR17 Closed/Merged وmain، ثم صحح helper نسخة
+قراءة PR/main فقط مع بقاء كل مقارنات الرأس والـSHA والحدود كما هي. طلب الدمج
+لم يتكرر؛ المتابعات كلها GET لنفس UUID. ليست محاولة دمج فاشلة أوتغيير حماية.
+
+## 2026-12-19 — جلب سجل CI main
+
+توقفت أداة المراقبة بعد3 HttpRequestException عند جلب أدلة main50482235119.
+أثبتت قراءة metadata المستقلة Completed/Success على b13b62f، ثم جُلب سجل backend
+لنفس run/attempt1 وقيّم فعليًا:1086 وrecovery3 وperformance1 وخطط12. Runtime
+main50482409505 منفصلة وناجحة. لا إعادة workflow أواستخدام أدلة A كبديل عن M،
+ولا تغيير assertions أوtimeouts أوthresholds أوaudit؛ الخطأ في جمع السجل فقط.
+
+فحص الفرق الأول للإيصال رفض سطرًا فارغًا زائدًا في نهاية سجل المحاولات بعد الإضافة. أزيل السطر الزائد وأعيد الفحص دون تغيير محتوى الأدلة أوإعداد whitespace.

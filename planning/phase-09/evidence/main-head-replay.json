@@ -1,0 +1,9 @@
+{
+  "kind": "Actual collected CI evidence; exact source/event binding",
+  "sourceHead": "b13b62ffea2aa259d14ceda8fdf36b1d10c66e50",
+  "fullEvent": "push",
+  "runtimeEvent": "workflow_dispatch",
+  "fullProof": "planning/phase-09/evidence/main-head-full.json",
+  "runtimeProof": "planning/phase-09/evidence/main-head-runtime.json",
+  "planDirectory": "planning/phase-09/evidence/main-head-performance"
+}

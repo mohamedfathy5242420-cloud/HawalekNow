@@ -1,5 +1,7 @@
 # Git workflow في HawalekNow
 
+إغلاق D036 الفعلي: PR17 Ready ثم Squash، وmain `b13b62ffea2aa259d14ceda8fdf36b1d10c66e50` حدثت ff-only وتحققت على نفس SHA. [الإيصال](../planning/phase-09/MERGE_RECEIPT.md) محفوظ على فرع P09 دون Commit مباشر على main أوإعادة تاريخ، وكل الفروع والـworktrees محفوظة. الأوصاف الأقدم تاريخية ولا إذن نطاق جديد.
+
 D036 —2026-12-18: P09 S01–S07 Approved تقنيًا على `3bcec7a4a7f7f90836d6f369d98c2b6305491141`. الإغلاق وReady/Squash لـPR17 مأذونان بعد البوابات وCI رأس الإغلاق ثم main والتحقق بعد الدمج، وفق [سجل الإغلاق](../planning/phase-09/CLOSURE.md). لا ProductionReady أوإذن نشر أوFrontend أوالاستضافة. التجربة والشرح Deferred وLearning البشرية Pending؛ الأوصاف الأقدم أدناه تاريخية.
 
 

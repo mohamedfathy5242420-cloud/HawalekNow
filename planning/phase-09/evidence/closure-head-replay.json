@@ -1,0 +1,9 @@
+{
+  "kind": "Actual collected CI evidence; exact source/event binding",
+  "sourceHead": "c93cfb505e08c3020e3fd0073cc5d4b4912266cb",
+  "fullEvent": "push",
+  "runtimeEvent": "push",
+  "fullProof": "planning/phase-09/evidence/closure-head-full.json",
+  "runtimeProof": "planning/phase-09/evidence/closure-head-runtime.json",
+  "planDirectory": "planning/phase-09/evidence/closure-head-performance"
+}

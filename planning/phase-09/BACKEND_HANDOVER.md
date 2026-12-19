@@ -14,7 +14,7 @@ HumanLearningReview: Pending
 
 النطاق المقبول هو خطة Backend الحالية P00–P09 والقيود المعلنة، وفق D036.
 الموافقة لا تعني اكتمال منتج بواجهة أو اعتماد إنتاج. [إغلاق P09](CLOSURE.md)
-يحفظ فحوص ما قبل الدمج؛ وقائع الدمج وCI main وإيصال الفرع المحفوظ تسجل بعد حدوثها.
+يحفظ فحوص ما قبل الدمج؛ وقائع الدمج وCI main مثبتة في [الإيصال الفعلي](MERGE_RECEIPT.md) على فرع P09 المحفوظ.
 
 ## الحالة الفعلية للمراحل
 
@@ -30,7 +30,7 @@ HumanLearningReview: Pending
 | صيانة D029/D030 | ترقيع حزم .NET وصور Runtime المعتمدة دون إصلاح المضيف العام | Done/Approved في نطاقها؛ [الإيصال المحفوظ](../phase-07/predecessor/D029-MERGE_RECEIPT.txt) |
 | P07 | Favorites وبلاغات المنتج ونقطة الاستلام ومرفق خاص ومراجعة وإشعار | Done/Approved؛ [الإيصال المحفوظ](../phase-08/predecessor/P07-MERGE_RECEIPT.txt) |
 | P08 | Domain Events/Outbox/Audit/Analytics وJobs والتعافي والـlogging | Done/Approved؛ [الإيصال](../phase-08/MERGE_RECEIPT.md) |
-| P09 | الأمان وقاعدة البيانات والاستعادة والرحلات والأداء وclean-room والتوثيق وRC | Done/Approved تقنيًا وفق D036، والدمج وما بعده Pending حتى بوابتهما؛ [RC](RC_REVIEW.md) و[التقرير](DELIVERY_REPORT.md) |
+| P09 | الأمان وقاعدة البيانات والاستعادة والرحلات والأداء وclean-room والتوثيق وRC | Done/Approved تقنيًا وفق D036، وPR17 Merged/Closed وmain متحققة على SHA الدمج؛ [RC](RC_REVIEW.md) و[التقرير](DELIVERY_REPORT.md) |
 
 ## ما تم تسليمه
 

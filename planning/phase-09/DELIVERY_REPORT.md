@@ -14,7 +14,7 @@ UserPostmanReview: Deferred
 EducationalWalkthrough: Deferred
 HumanLearningReview: Pending
 
-P09 S01–S07 **Approved تقنيًا وفق D036** على الرأس المراجع، والإغلاق قيد التحقق.
+P09 S01–S07 **Done/Approved تقنيًا وفق D036**؛ PR17 Merged/Closed وmain متحققة على SHA الدمج. [الإيصال الفعلي](MERGE_RECEIPT.md) يربط CI رأس الإغلاق وmain كلًا بمصدره.
 Ready/Squash لـPR17 مأذونان بعد بوابات الإغلاق وCI رأسها؛ لا نشر أوRelease عامة أوRegistry push.
 [PR17](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/17)،
 [مراجعة RC](RC_REVIEW.md)، [مطابقة المتطلبات](REQUIREMENTS_TRACEABILITY.md)،

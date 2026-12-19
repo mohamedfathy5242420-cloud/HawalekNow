@@ -1,0 +1,138 @@
+{
+  "observedAt": "2026-12-19T11:32:57.4564746+00:00",
+  "reviewedHead": "3bcec7a4a7f7f90836d6f369d98c2b6305491141",
+  "pr": {
+    "url": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/17",
+    "baseSha": "24de586ecc1ac51d88a0c33a640546e672235d16",
+    "base": "main",
+    "state": "open",
+    "draft": false,
+    "mergeable": true,
+    "nodeId": "PR_kwDOU2zM8s8AAAABXXIvGg",
+    "headBranch": "codex/p09-harden-backend-and-prepare-delivery",
+    "merged": false,
+    "headSha": "c93cfb505e08c3020e3fd0073cc5d4b4912266cb",
+    "mergeableState": "clean",
+    "number": 17
+  },
+  "main": "24de586ecc1ac51d88a0c33a640546e672235d16",
+  "repository": {
+    "permissions": {
+      "admin": true,
+      "maintain": true,
+      "push": true,
+      "triage": true,
+      "pull": true
+    },
+    "allowSquashMerge": true,
+    "deleteBranchOnMerge": false
+  },
+  "reviews": [],
+  "issueComments": [],
+  "reviewComments": [],
+  "activeMainRules": [],
+  "classicProtectionStatus": "HTTP404",
+  "classicProtection": null,
+  "graphql": {
+    "viewerPermission": "ADMIN",
+    "defaultBranchRef": {
+      "name": "main",
+      "target": {
+        "oid": "24de586ecc1ac51d88a0c33a640546e672235d16"
+      },
+      "branchProtectionRule": null
+    },
+    "pullRequest": {
+      "id": "PR_kwDOU2zM8s8AAAABXXIvGg",
+      "number": 17,
+      "state": "OPEN",
+      "isDraft": false,
+      "headRefOid": "c93cfb505e08c3020e3fd0073cc5d4b4912266cb",
+      "baseRefOid": "24de586ecc1ac51d88a0c33a640546e672235d16",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": null,
+      "reviewRequests": {
+        "totalCount": 0,
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      },
+      "reviewThreads": {
+        "totalCount": 0,
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": []
+      },
+      "commits": {
+        "nodes": [
+          {
+            "commit": {
+              "oid": "c93cfb505e08c3020e3fd0073cc5d4b4912266cb",
+              "statusCheckRollup": {
+                "state": "SUCCESS",
+                "contexts": {
+                  "totalCount": 8,
+                  "pageInfo": {
+                    "hasNextPage": false
+                  },
+                  "nodes": [
+                    {
+                      "name": "Documentation and Git rules",
+                      "status": "COMPLETED",
+                      "conclusion": "SUCCESS",
+                      "detailsUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50479726664/job/155758941258"
+                    },
+                    {
+                      "name": "Documentation and Git rules",
+                      "status": "COMPLETED",
+                      "conclusion": "SUCCESS",
+                      "detailsUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50479720419/job/155758922531"
+                    },
+                    {
+                      "name": "Restore, build, tests and format",
+                      "status": "COMPLETED",
+                      "conclusion": "SUCCESS",
+                      "detailsUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50479720428/job/155758922392"
+                    },
+                    {
+                      "name": "Restore, build, tests and format",
+                      "status": "COMPLETED",
+                      "conclusion": "SUCCESS",
+                      "detailsUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50479726664/job/155758941245"
+                    },
+                    {
+                      "name": "Restore, build, tests and format",
+                      "status": "COMPLETED",
+                      "conclusion": "SUCCESS",
+                      "detailsUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50479720419/job/155758922309"
+                    },
+                    {
+                      "name": "Fresh-clone Docker bootstrap and persistence",
+                      "status": "COMPLETED",
+                      "conclusion": "SUCCESS",
+                      "detailsUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50479720428/job/155758922163"
+                    },
+                    {
+                      "name": "API and SQL image builds",
+                      "status": "COMPLETED",
+                      "conclusion": "SUCCESS",
+                      "detailsUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50479726664/job/155758940929"
+                    },
+                    {
+                      "name": "API and SQL image builds",
+                      "status": "COMPLETED",
+                      "conclusion": "SUCCESS",
+                      "detailsUrl": "https://github.com/mohamedfathy5242420-cloud/HawalekNow/actions/runs/50479720419/job/155758922551"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "kind": "D036 source/branch/worktree preservation",
+  "status": "Passed",
+  "head": "b13b62ffea2aa259d14ceda8fdf36b1d10c66e50",
+  "observedAt": "2026-12-19T11:44:41.764949+00:00",
+  "protectedInputs": [
+    {
+      "Path": "D:\\HwalekNow\\AGENTS.md",
+      "Hash": "6F1C110645EE646A63B7F8BD14FED09E140B76EF5CDA5C3CDD508D830EE8CCEF"
+    },
+    {
+      "Path": "D:\\HwalekNow\\Hawalek_Now_Approved_Requirements_AR.docx",
+      "Hash": "364BAEDD73E1759ADE17CE5DB78722232A175DE6F05096CB3A1200CAD7682635"
+    },
+    {
+      "Path": "D:\\HwalekNow\\Hawalek_Now_Backend_Master_Execution_Plan_AR.docx",
+      "Hash": "03925C464A065AC46473C951EC3D362B1B952C94722B76C17877100CC9CC01CC"
+    },
+    {
+      "Path": "D:\\HwalekNow\\docs\\TARGET_SCHEDULE.md",
+      "Hash": "26DC5102E591FA55D245C9294C3B2222B72DD6A57EA2E32AC29F999FDB5C2403"
+    }
+  ],
+  "retainedBranches": {
+    "chore/p00-s04-setup-git-workflow": "95810eb82debb9d02e4773899e832eaf47441f6c",
+    "chore/p01-s01-create-monorepo-and-solution": "b91dde829232ba7014763418d4b8ce78f035e3f4",
+    "chore/p01-s02-create-clean-architecture-projects": "380c1e852c4b08c5edd3fd5252f7facc1f6f658f",
+    "codex/p01-s03-establish-module-boundaries": "475de1362de297da654899c919056ede7cd0e332",
+    "codex/p01-s04-establish-cqrs-pipeline": "e2e158e8c17c61f6e2f6abb3578b7feba852c0c9",
+    "codex/p01-s05-standardize-results-and-api-errors": "d143d2b36e767c97a7319ef954723f5da42f885c",
+    "codex/p01-s06-configure-local-docker-services": "7ee4b3954ef7e2cb34977336d0139d135d32a2d4",
+    "codex/p01-s07-document-and-version-api": "fd7174b70cb3c17a9c65763bb00dc63230d41b61",
+    "codex/p02-implement-identity-and-account-security": "f8f8d659c62ec8b02a4b5d30560f4c9c62996d98",
+    "codex/p03-implement-reference-data-and-locations": "e15ee40971a384dd364094308d80499854e89907",
+    "codex/p04-implement-merchants-stores-and-branches": "9dae84a91263e378667431229506c7ac8667d565",
+    "codex/p05-implement-products-listings-and-image-storage": "6de8c6e0511d5dda15c013daa3888b93a09f83e9",
+    "codex/p06-implement-local-product-search": "0d847a242f887d58900ec4ba338703f61af52ba3",
+    "codex/p07-implement-favorites-reports-and-merchant-notifications": "c081aee89554725bef9809830d6e1dbc0b5c8441",
+    "codex/p08-implement-analytics-audit-and-processing-reliability": "6b9a4ebc13dcf2faf65db3544198e2d60db9ab22",
+    "codex/p09-harden-backend-and-prepare-delivery": "c93cfb505e08c3020e3fd0073cc5d4b4912266cb",
+    "codex/security-patch-dotnet10-dependencies-and-runtime": "56b755b6facc6ed99cf9a241bdf233d8c3ccd184",
+    "main": "b13b62ffea2aa259d14ceda8fdf36b1d10c66e50"
+  },
+  "existingWorktrees": {
+    "D:/HwalekNow": "b13b62ffea2aa259d14ceda8fdf36b1d10c66e50",
+    "D:/HwalekNow/tmp/p05-s08-regression-fix": "f480db7e337b48f2755a1c876b70b4b1a2af6391"
+  },
+  "seedVendorBlobs": 7,
+  "exactP08ReceiptImports": 18,
+  "expectedMain": "b13b62ffea2aa259d14ceda8fdf36b1d10c66e50",
+  "scheduleStaged": false,
+  "scheduleTracked": false,
+  "originalApplicationResources": "Not used; all database/runtime evidence belongs to owned CI resources."
+}

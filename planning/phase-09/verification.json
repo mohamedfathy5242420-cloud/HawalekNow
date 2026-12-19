@@ -4,7 +4,7 @@
   "status": "Done",
   "rcRecommendation": "TechnicallyApproved",
   "packageSourceHead": "5bc89dec220513142d377a780b260d0a8c674ca5",
-  "finalCommitCi": "ExternalFinalHeadReceiptRequired",
+  "finalCommitCi": "ActualClosureAndMainCiRecordedOnRetainedP09Branch",
   "userApproval": "Approved",
   "reviewStatus": "Approved",
   "V4": "Approved",
@@ -15,9 +15,12 @@
   "humanLearningReview": "Pending",
   "pr": {
     "number": 17,
-    "state": "open",
-    "draft": true,
-    "base": "main"
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "base": "main",
+    "headSha": "c93cfb505e08c3020e3fd0073cc5d4b4912266cb",
+    "mergeSha": "b13b62ffea2aa259d14ceda8fdf36b1d10c66e50"
   },
   "baseMain": "24de586ecc1ac51d88a0c33a640546e672235d16",
   "environments": {
@@ -352,5 +355,7 @@
     },
     "mergeStatus": "Pending",
     "postMergeVerification": "Pending"
-  }
+  },
+  "mergeReceipt": "planning/phase-09/MERGE_RECEIPT.md",
+  "mergeVerification": "planning/phase-09/merge-verification.json"
 }

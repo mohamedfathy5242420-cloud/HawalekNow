@@ -1,0 +1,27 @@
+{
+  "kind": "Pre-commit actual merge receipt documentation/gate checks",
+  "status": "Passed",
+  "sourceHeadAtVerification": "c93cfb505e08c3020e3fd0073cc5d4b4912266cb",
+  "sourceHasUncommittedReceipt": true,
+  "actualMergeSha": "b13b62ffea2aa259d14ceda8fdf36b1d10c66e50",
+  "observedAt": "2026-12-19T12:02:51.4749766+00:00",
+  "positiveActualMergeGate": "Passed",
+  "historicalReviewRejections": 149,
+  "closureRejections": 59,
+  "roadmap": "Passed",
+  "gitRules": "Passed",
+  "staticMarkdownFiles": 40,
+  "staticLocalLinks": 314,
+  "configurationNames": 15,
+  "whitespace": "Passed",
+  "runtimeExecutionClaimed": false,
+  "actualMainRuntimeProof": "planning/phase-09/evidence/main-head-replay.json",
+  "actualMainLocalChecks": "planning/phase-09/evidence/main-local-checks.json",
+  "logSha256": {
+    "receipt-roadmap.log": "debd67b0717a3263d0c5e9b6e681fe5f9a1497bcc55a2f81163cbe3d391dc15b",
+    "receipt-static-docs.log": "9d86686906e2a9af289b495f990b95e9363508b955e670032a0982d2e1d8bb24",
+    "receipt-git-rules.log": "ea72de3249ba6e970785de336bfda981c8a391725d843788938bb168fbf5136e",
+    "receipt-historical-149.log": "80fe61f25042665b9486fe3ee223fe3549ad6a76613aa8a4cd734a1985e8601d",
+    "receipt-closure-cases.log": "c0346460b4833afd25a9ced09ad14b041e5cb9ffab6d9b451fd94fc0dfd5686a"
+  }
+}
