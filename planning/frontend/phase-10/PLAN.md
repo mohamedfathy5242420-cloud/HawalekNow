@@ -2,7 +2,12 @@
 
 Phase: P10
 PlanStatus: Proposed
-ExecutionStatus: InProgress
+Status: InReview
+ExecutionStatus: Verified
+VerificationStatus: Passed
+ReviewStatus: Pending
+EducationalWalkthrough: Pending
+NextPhaseHandoff: Draft
 UserApproval: Pending
 V4: Pending
 UserJourneyStatus: Pending
@@ -14,7 +19,8 @@ UserJourneyStatus: Pending
 البداية تتطلب Backend P09 المقبولة وتسليم الواجهة، واعتماد UI. تنفيذ الخطوات داخل المرحلة بالتتابع بعد نجاح V1–V3
 المطلوبة، وتجربتك تُجمع في نهاية المرحلة وفق [قواعد الخطة](../ROADMAP.md).
 خطة الخطوة تُكتب بالتفصيل عند بدئها من [القالب الأصلي](../../templates/STEP_TEMPLATE.md)؛
-هذه جداول تخطيط وليست سجلات تنفيذ أو دليل Passed.
+هذه جداول التخطيط. سجل التنفيذ والأدلة في [مراجعة المرحلة](PHASE_REVIEW.md)
+و[تقرير التسليم](DELIVERY_REPORT.md).
 
 ## الخطوات والمخرجات
 
@@ -42,8 +48,9 @@ UserJourneyStatus: Pending
 
 ## Scripts
 
-تُنشأ أوامر npm الأساسية في P10 ثم يعاد استخدامها وفق
-[عقد الأوامر](../ROADMAP.md#scripts). هذه أوامر مخططة وليست ادعاء أنها متاحة الآن.
+أوامر P10 في [package.json](../../../frontend/package.json) تتبع
+[عقد الأوامر](../ROADMAP.md#scripts). اتبع [دليل التجهيز](../../../frontend/README.md)
+وشغّل الخدمات بعد البناء وقبل E2E.
 
 ```powershell
 npm --prefix frontend ci
@@ -90,8 +97,8 @@ npm --prefix frontend run e2e -- --grep '@p10'
 
 ## Handoff
 
-عند التنفيذ: يحدّث CURRENT_STATE الخاص بالواجهة، وتكتب PHASE_REVIEW.md وDELIVERY_REPORT.md
-وMANUAL_REVIEW.md وCODE_WALKTHROUGH_AR.md وhandoffs/P10-to-P11.md.
+راجع [الحالة](../CURRENT_STATE.md) و[تجربة المستخدم](MANUAL_REVIEW.md)
+و[شرح الملفات](CODE_WALKTHROUGH_AR.md) و[التسليم](handoffs/P10-to-P11.md).
 يبقى Handoff Draft أثناء InReview. P11 لا يبدأ تحت إذن تنفيذ P10.
 
 ## مراجع Backend

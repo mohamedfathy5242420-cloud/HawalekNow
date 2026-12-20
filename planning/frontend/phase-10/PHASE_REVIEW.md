@@ -1,0 +1,55 @@
+# مراجعة P10 التقنية
+
+Phase: P10
+Status: InReview
+ReviewedHead: cdfedf3cb99850f61468057c8b584e41d962ff08
+ExecutionStatus: Verified
+VerificationStatus: Passed
+UserApproval: Pending
+ReviewStatus: Pending
+V4: Pending
+UserJourneyStatus: Pending
+EducationalWalkthrough: Pending
+NextPhaseHandoff: Draft
+ProductionReady: NotGranted
+
+## السلوك المسلم وحدوده
+
+[خريطة الشاشات](../../../docs/frontend/SCREEN_MAP.md) و[خطة P10](PLAN.md) تحددان النطاق.
+تقدر تفتح الموقع كزائر، تشوف الأنشطة وتحدد محافظة ومدينة ومنطقة، وتبدّل اللغة وتحدّث
+الصفحة. الاختيارات تُحفظ على الجهاز وتُراجع مقابل البيانات النشطة. تغيير الأب يلغي
+الطلبات القديمة والاختيارات التابعة. الخدمة تعرض الفراغ والفشل وإعادة المحاولة.
+
+- [S01](steps/S01.md) و[S02](steps/S02.md) للأدوات وHTTPS وAngular Standalone وSSR وSSG وCSR.
+- [S03](steps/S03.md) و[S04](steps/S04.md) للهوية وPrimeNG وSCSS واتجاه الصفحة والترجمة.
+- [S05](steps/S05.md) و[S06](steps/S06.md) لقراءات عامة حقيقية، GET csrf ومكان تابع.
+- [S07](steps/S07.md) للتشغيل المتكرر والفحوص والتسليم في [مسودة واحدة](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/18).
+
+الصفحة العامة قابلة للقراءة في HTML قبل JavaScript. لا صفحات منتج أو متجر أو بحث
+أو دخول أو لوحة إدارة هنا. عقد التعديل مختبر بمعزل فقط. إعدادات العناوين والثقة خاصة
+بالتجربة المحلية ولا تعني تجهيز إنتاج أو فهرسة فعلية.
+
+## التحقق V1–V4
+
+| الطبقة | الأمر أو الرحلة | SHA والبيئة | النتيجة الفعلية والدليل |
+| --- | --- | --- | --- |
+| V1 Static | ci وls وbuild وlint وformat:check وcheck:translations وaudit:ci وفحوص الخطة وGit | 0637639 لمصدر الواجهة على Windows وcdfedf3 في Ubuntu | بناء strict مع SSR وملفين مولّدين للخطأ، 34 مفتاحًا، لا تنبيهات تدقيق متبقية. |
+| V2 Automated | test:ci وArchitecture وUnit | نفس مصدر الواجهة محليًا وعلى CI، وBackend من b13b62f | 19 اختبار واجهة. محليًا 55 للمعمارية و370 للوحدات. |
+| V3 Integration | e2e -- --grep '@p10' | Windows وUbuntu، API من b13b62f، تفاصيل الرؤوس في التقرير | 12 حالة على Firefox باللغتين والعرضين. اتصال HTTPS وCookie وبيانات SQL وإيقاف وإعادة API فعلية. |
+| V4 Manual Business | [U01–U06](MANUAL_REVIEW.md) | نسخة المستخدم عند التجربة | Pending |
+
+[تقرير التسليم](DELIVERY_REPORT.md) يفصل خطأ إعداد CI ثم تعذر إعادة التشغيل على Linux وإصلاحه،
+والرؤوس الأولية وبيئة كل فحص. ReviewedHead آخر تعديل تنفيذي. يثبت وصف المسودة الرأس
+النهائي المتضمن لمستندات التسليم ونتائج GitHub الخاصة به، دون نسب فحص قديم لرأس جديد.
+
+## التجربة والشرح
+
+ابدأ من [دليل التشغيل](../../../frontend/README.md) وافتح [الموقع](https://127.0.0.1:4443/ar)
+داخل متصفح التجربة، ثم [خطوات المستخدم](MANUAL_REVIEW.md) و[شرح الملفات والطلبات](CODE_WALKTHROUGH_AR.md).
+لم نسجل أي تجربة شخصية أو جلسة مناقشة. دليل الشرح متاح، وتبقى الجلسة Pending.
+
+## الاعتماد والتسليم
+
+[تسليم P11](handoffs/P10-to-P11.md) في حالة Draft. لا يبدأ تنفيذها هنا.
+تُسجل ملاحظاتك لكل رحلة والنسخة التي جربتها، ويُعاد فحص أي تصحيح قبل طلب الاعتماد.
+لا إغلاق أو دمج أو نشر بموجب هذه المراجعة.
