@@ -12,9 +12,7 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "isolatedModules": true,
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "outDir": "./out-tsc"
   },
   "angularCompilerOptions": {
@@ -22,11 +20,6 @@
     "strictInputAccessModifiers": true,
     "strictTemplates": true
   },
-  "include": [
-    "src/**/*.ts"
-  ],
-  "exclude": [
-    "src/**/*.spec.ts",
-    "src/**/Fixtures/**/*"
-  ]
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts", "src/**/Fixtures/**/*"]
 }

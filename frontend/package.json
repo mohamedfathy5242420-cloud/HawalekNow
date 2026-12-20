@@ -9,11 +9,13 @@
   "packageManager": "npm@11.21.3",
   "scripts": {
     "audit:ci": "npm audit --audit-level=moderate",
-    "build": "node tools/boundaries.mjs && tsc -p tsconfig.json --noEmit && ng build",
+    "build": "node tools/boundaries.mjs && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.e2e.json --noEmit && ng build",
     "test:ci": "ng test --watch=false",
     "format:check": "prettier --check .",
     "e2e": "playwright test",
-    "check:translations": "node tools/translations.mjs"
+    "check:translations": "node tools/translations.mjs",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "@angular/cdk": "21.2.14",

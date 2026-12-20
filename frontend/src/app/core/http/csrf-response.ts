@@ -1,4 +1,4 @@
 export interface CsrfResponse {
- headerName:string;
- requestToken:string;
+  headerName: string;
+  requestToken: string;
 }

@@ -19,9 +19,7 @@
             "outputPath": "dist/web",
             "tsConfig": "tsconfig.json",
             "inlineStyleLanguage": "scss",
-            "styles": [
-              "src/styles.scss"
-            ],
+            "styles": ["src/styles.scss"],
             "assets": [
               {
                 "glob": "**/*",
@@ -34,10 +32,7 @@
               "entry": "src/server.ts"
             },
             "security": {
-              "allowedHosts": [
-                "127.0.0.1",
-                "localhost"
-              ]
+              "allowedHosts": ["127.0.0.1", "localhost"]
             },
             "budgets": [
               {

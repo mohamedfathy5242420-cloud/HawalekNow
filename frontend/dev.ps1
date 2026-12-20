@@ -60,7 +60,8 @@ function Start-P10Process([string]$Name, [string]$Executable, [string[]]$Argumen
     if ($IsWindows) { $options.WindowStyle = 'Hidden' }
     $process = Start-Process @options
     if ($process.WaitForExit(400)) { throw "Failed to launch P10 $Name" }
-    @{id=$process.Id; started=$process.StartTime.ToUniversalTime().Ticks; path=[IO.Path]::GetFullPath($options.FilePath); owner=$owner} |
+    $live = Get-Process -Id $process.Id
+    @{id=$live.Id; started=$live.StartTime.ToUniversalTime().Ticks; path=$live.Path; owner=$owner} |
         ConvertTo-Json | Set-Content "$state/$Name.json"
 }
 
