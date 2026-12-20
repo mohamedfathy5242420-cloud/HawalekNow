@@ -42,10 +42,14 @@ function Get-P10Process([string]$Name) {
     $record = Get-Content "$state/$Name.json" -Raw | ConvertFrom-Json
     $process = Get-Process -Id $record.id -ErrorAction SilentlyContinue
     if ($process -and $process.StartTime.ToUniversalTime().Ticks -eq $record.started -and
-        $process.Path -eq $record.path -and $record.owner -eq $owner) { return $process }
+        $process.Path -eq [IO.Path]::GetFullPath($record.path) -and $record.owner -eq $owner) { return $process }
 }
 
 function Start-P10Process([string]$Name, [string]$Executable, [string[]]$Arguments) {
+    $port = if ($Name -eq 'web') { 4443 } else { 5743 }
+    if ([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port -contains $port) {
+        throw "Port $port already has a listener."
+    }
     $options = @{
         FilePath = (Get-Command $Executable -CommandType Application | Select-Object -First 1).Source
         ArgumentList = $Arguments
@@ -55,7 +59,8 @@ function Start-P10Process([string]$Name, [string]$Executable, [string[]]$Argumen
     }
     if ($IsWindows) { $options.WindowStyle = 'Hidden' }
     $process = Start-Process @options
-    @{id=$process.Id; started=$process.StartTime.ToUniversalTime().Ticks; path=$process.Path; owner=$owner} |
+    if ($process.WaitForExit(400)) { throw "Failed to launch P10 $Name" }
+    @{id=$process.Id; started=$process.StartTime.ToUniversalTime().Ticks; path=[IO.Path]::GetFullPath($options.FilePath); owner=$owner} |
         ConvertTo-Json | Set-Content "$state/$Name.json"
 }
 

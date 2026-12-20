@@ -1,0 +1,8 @@
+@let t=locale.text();
+<button type="button" class="skip" (click)="content.focus()">{{t.skip}}</button>
+<header><div class="container bar">
+ <a class="brand" [routerLink]="['/',locale.lang()]"><img src="pin.svg" alt="" width="40" height="44">{{locale.lang()==='ar'?'حوالك':'Hawalek'}} <span>{{locale.lang()==='ar'?'ناو':'Now'}}</span></a>
+ <a class="language" [routerLink]="['/',locale.alternate()]" [attr.lang]="locale.alternate()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>{{t.switch}}</a>
+</div></header>
+<main #content id="content" tabindex="-1"><router-outlet /></main>
+<footer><div class="container">© 2026 {{t.name}}</div></footer>

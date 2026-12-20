@@ -11,7 +11,7 @@
 | Angular وcompiler | 21.2.28 | MIT، [LTS](https://angular.dev/reference/releases) و[توافق](https://angular.dev/reference/versions) مع Node 24 وTypeScript 5.9.3 وRxJS 7.8.2 (الأخيران Apache-2.0) |
 | CLI وbuild وSSR وCDK | 21.2.34 وCDK 21.2.14 | MIT، تطابق major مع Angular |
 | PrimeNG وPrimeUIX Themes | 21.1.10 و2.0.3 | MIT في [سلسلة 21](https://registry.npmjs.org/primeng/21.1.10) و[Themes 2](https://registry.npmjs.org/@primeuix/themes/2.0.3). تشترط PrimeNG 21 نظائر Angular وCDK من 21 |
-| Cairo Variable وLucide | 5.3.1 و1.94.0 | OFL-1.1 وISC مع إشعارات الأيقونات. تُخدم الأصول محليًا |
+| Cairo Variable | 5.3.1 | OFL-1.1. تُخدم الأصول محليًا |
 | Playwright Test وFirefox الخاص به | 1.66.1 | Apache-2.0 للأداة. Firefox يخضع لشروط موزيلا وMPL-2.0 ومكونات أخرى. تنزيل اختباري منفصل |
 | tslib و@types/node | 2.9.1 و24.10.1 | 0BSD وMIT |
 | ESLint وangular-eslint وtypescript-eslint وPrettier وjsdom وVitest | الإصدارات الدقيقة في devDependencies | MIT، Vitest 4 يطابق peer للباني |
@@ -41,3 +41,11 @@
 للاختبار فقط) وMailpit v1.31.6 من صور المستودع. تحصر
 [سياسة شهادات Firefox](https://mozilla.github.io/policy-templates/#certificates--install)
 الثقة في متصفح Playwright داخل هذا المشروع. لا تعديل لشهادة النظام.
+
+## اللغة
+
+قواميس JSON محلية typed مع Signal داخل خدمة Angular لكل تطبيق. لا طلب ملف لغة
+أثناء الإماهة، ويقرأ PrimeNG نفس العبارات. يكفي ذلك لعدد الرسائل الحالي من دون
+تحميل مكتبة إضافية. ngx-translate 18.2.0 مرشح متوافق مع peer Angular 18+
+عند الحاجة إلى تحميل مجزأ أو رسائل مركبة. البيانات المرجعية تُطلب بلغتها من
+الخادم، وتظل أي نصوص تاجر حرة كما هي. يستعمل الجذر Cookie لغة غير حساسة فقط.
