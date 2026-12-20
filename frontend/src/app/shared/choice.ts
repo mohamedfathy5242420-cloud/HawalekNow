@@ -1,14 +1,14 @@
 import {Component,input,output,effect} from '@angular/core';
 import {ReactiveFormsModule,FormControl} from '@angular/forms';
 import {Select} from 'primeng/select';
-import {Option} from './option';
+import {Option} from '../core/option';
 @Component({selector:'app-choice',imports:[ReactiveFormsModule,Select],styles:`
  :host{display:grid;min-width:0;gap:.55rem}
  label{font-weight:750}
  p-select{min-width:0;width:100%;align-items:center;min-height:3.35rem;border-radius:.85rem}
 `,template:`
 <label [for]="field()">{{label()}}</label>
-<p-select [inputId]="field()" [ariaLabel]="label()" [options]="options()" optionLabel="name" optionValue="id"
+<p-select [autofocus]="false" [pt]="{dropdown:{'aria-label':placeholder()}}" [inputId]="field()" [ariaLabel]="label()" [options]="options()" optionLabel="name" optionValue="id"
   [placeholder]="placeholder()" [formControl]="control" (onChange)="choose.emit($event.value)" />
 `})
 export class Choice {

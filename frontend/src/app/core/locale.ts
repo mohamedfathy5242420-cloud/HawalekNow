@@ -24,7 +24,7 @@ export class Locale{
  this.prime.setTranslation({
    emptyMessage:t.empty,emptyFilterMessage:t.empty, emptySearchMessage:t.empty,
    selectionMessage:t.selection,emptySelectionMessage:t.noSelection,searchMessage:t.results,
-   clear:t.clear,choose:t.select,
+   clear:t.clear,choose:t.select,aria:{...this.prime.translation.aria,listLabel:t.options},
  });
  if(this.browser){
  try {this.doc.cookie='hn-lang='+language+'; Path=/; Max-Age=31536000; Secure; SameSite=Strict';}catch{ /* URL still determines language. */ }

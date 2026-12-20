@@ -31,5 +31,6 @@
   "noSelection": "No option selected",
   "results": "{0} results available",
   "select": "Select",
-  "clear": "Clear"
+  "clear": "Clear",
+  "options": "Option list"
 }
