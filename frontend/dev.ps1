@@ -37,12 +37,23 @@ function Initialize-P10 {
     & "$PSScriptRoot/tools/certificate.ps1" $state
 }
 
+function Get-P10StartMarker([Diagnostics.Process]$Process) {
+    if (!$IsLinux) { return $Process.StartTime.ToUniversalTime().Ticks }
+    # Linux converts boot-relative ticks to wall time separately in each pwsh.
+    # Keep the raw kernel starttime (field 22) and boot ID across invocations.
+    $stat = [IO.File]::ReadAllText("/proc/$($Process.Id)/stat")
+    $fields = $stat.Substring($stat.LastIndexOf(')') + 2).Split(' ')
+    $boot = [IO.File]::ReadAllText('/proc/sys/kernel/random/boot_id').Trim()
+    return "$boot/$($fields[19])"
+}
+
 function Get-P10Process([string]$Name) {
     if (!(Test-Path "$state/$Name.json")) { return }
     $record = Get-Content "$state/$Name.json" -Raw | ConvertFrom-Json
     $process = Get-Process -Id $record.id -ErrorAction SilentlyContinue
-    if ($process -and $process.StartTime.ToUniversalTime().Ticks -eq $record.started -and
-        $process.Path -eq [IO.Path]::GetFullPath($record.path) -and $record.owner -eq $owner) { return $process }
+    if ($process -and $record.owner -ceq $owner -and
+        $process.Path -ceq [IO.Path]::GetFullPath($record.path) -and
+        (Get-P10StartMarker $process) -ceq $record.started) { return $process }
 }
 
 function Start-P10Process([string]$Name, [string]$Executable, [string[]]$Arguments) {
@@ -61,7 +72,7 @@ function Start-P10Process([string]$Name, [string]$Executable, [string[]]$Argumen
     $process = Start-Process @options
     if ($process.WaitForExit(400)) { throw "Failed to launch P10 $Name" }
     $live = Get-Process -Id $process.Id
-    @{id=$live.Id; started=$live.StartTime.ToUniversalTime().Ticks; path=$live.Path; owner=$owner} |
+    @{id=$live.Id; started=(Get-P10StartMarker $live); path=$live.Path; owner=$owner} |
         ConvertTo-Json | Set-Content "$state/$Name.json"
 }
 
