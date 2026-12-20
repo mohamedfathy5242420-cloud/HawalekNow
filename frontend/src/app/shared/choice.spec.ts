@@ -5,7 +5,7 @@ it('disables an empty choice, then displays a label for a selected ID', async ()
   const f = TestBed.createComponent(Choice);
   for (const [key, val] of Object.entries({
     field: 'city',
-    label: 'City',
+    label: 'District',
     value: null,
     options: [],
     placeholder: 'Pick',

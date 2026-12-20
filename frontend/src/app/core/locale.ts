@@ -23,8 +23,8 @@ export class Locale {
     this.doc.title = t.name;
     this.prime.setTranslation({
       emptyMessage: t.empty,
-      emptyFilterMessage: t.empty,
-      emptySearchMessage: t.empty,
+      emptyFilterMessage: t.noMatches,
+      emptySearchMessage: t.noMatches,
       selectionMessage: t.selection,
       emptySelectionMessage: t.noSelection,
       searchMessage: t.results,

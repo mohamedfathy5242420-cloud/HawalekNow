@@ -32,9 +32,13 @@ test('@p10 real activities, cascading options, language, persistence, empty list
   await expect(field).toHaveAttribute('aria-disabled', 'false');
   await field.focus();
   await page.keyboard.press('ArrowDown');
-  await expect(page.getByRole('option').first()).toBeVisible();
-  await page.keyboard.press('Home');
-  await page.keyboard.press('Enter');
+  const filter = page.getByRole('searchbox', { name: 'ابحث في المنطقة' });
+  await expect(filter).toBeFocused();
+  await expect(page.getByRole('option', { name: 'معاديالخبيريالشرقية' })).toBeVisible();
+  // Home now moves the caret in the filter. ArrowDown focuses the first result.
+  await filter.press('Home');
+  await filter.press('ArrowDown');
+  await filter.press('Enter');
   await expect(page.getByText('تم حفظ المنطقة على هذا الجهاز')).toBeVisible();
   const stored = () => page.evaluate(() => localStorage.getItem('hn-place'));
   const saved = await stored();
@@ -50,7 +54,7 @@ test('@p10 real activities, cascading options, language, persistence, empty list
   await expect(page.getByText(/No areas are available/)).toBeVisible();
   expect(JSON.parse((await stored())!).area).toBeNull();
   await choose(page, 0, 'Giza');
-  await expect(page.locator('app-choice').nth(1)).toContainText('Choose a city');
+  await expect(page.locator('app-choice').nth(1)).toContainText('Choose a district');
   expect(JSON.parse((await stored())!).city).toBeNull();
   await page.getByRole('button', { name: 'Clear selection' }).click();
   expect(await stored()).toBeNull();
