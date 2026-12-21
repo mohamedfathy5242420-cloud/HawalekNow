@@ -2,15 +2,15 @@
 
 Phase: P10
 PlanStatus: Proposed
-Status: InReview
+Status: Done
 ExecutionStatus: Verified
 VerificationStatus: Passed
-ReviewStatus: Pending
+ReviewStatus: Approved
 EducationalWalkthrough: Pending
 NextPhaseHandoff: Draft
-UserApproval: Pending
-V4: Pending
-UserJourneyStatus: Pending
+UserApproval: Approved
+V4: Approved
+UserJourneyStatus: Passed
 
 ## الهدف والاعتماد
 
@@ -69,8 +69,7 @@ npm --prefix frontend run e2e -- --grep '@p10'
 
 ## رحلتك أنت كيوزر
 
-السيناريوهات الآتية تُنقل إلى MANUAL_REVIEW.md عند التسليم مع روابط فعلية،
-وحسابات اختبار عبر قناة محلية آمنة وأوامر تجهيز وإيقاف موثقة. حالتها Pending.
+نتيجة السيناريوهات في [سجل المستخدم](MANUAL_REVIEW.md) و[الإغلاق](CLOSURE.md).
 
 | السيناريو | تعمل إيه؟ | النتيجة المتوقعة |
 | --- | --- | --- |

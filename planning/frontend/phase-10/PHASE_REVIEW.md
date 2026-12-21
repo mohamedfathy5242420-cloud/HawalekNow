@@ -1,14 +1,14 @@
 # مراجعة P10 التقنية
 
 Phase: P10
-Status: InReview
+Status: Done
 ReviewedHead: 2606e23f3256e389d33d934eb24c7e1fb9be3ef8
 ExecutionStatus: Verified
 VerificationStatus: Passed
-UserApproval: Pending
-ReviewStatus: Pending
-V4: Pending
-UserJourneyStatus: Pending
+UserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
+UserJourneyStatus: Passed
 EducationalWalkthrough: Pending
 NextPhaseHandoff: Draft
 ProductionReady: NotGranted
@@ -50,10 +50,7 @@ ProductionReady: NotGranted
 
 ابدأ من [دليل التشغيل](../../../frontend/README.md) وافتح [الموقع](https://127.0.0.1:4443/ar)
 داخل متصفح التجربة، ثم [خطوات المستخدم](MANUAL_REVIEW.md) و[شرح الملفات والطلبات](CODE_WALKTHROUGH_AR.md).
-أكد المستخدم نجاح U01 قبل التعديل وينتظر U02 إعادة التجربة. دليل الشرح متاح، وتبقى الجلسة Pending.
-
-## الاعتماد والتسليم
-
-[تسليم P11](handoffs/P10-to-P11.md) في حالة Draft. لا يبدأ تنفيذها هنا.
-تُسجل ملاحظاتك لكل رحلة والنسخة التي جربتها، ويُعاد فحص أي تصحيح قبل طلب الاعتماد.
-لا إغلاق أو دمج أو نشر بموجب هذه المراجعة.
+أكد المستخدم U01 ثم أعاد تجربة U02 بعد التعديل وأكمل U03–U06. في 21 ديسمبر 2026 اعتمد
+المرحلة بعد مراجعتها وتجربتها بنفسه وأذن بإغلاقها ودمجها. بدأ الشرح بجزء التشغيل،
+وتظل الجلسة الكاملة Pending. راجع [حدود الاعتماد وفحوص الإغلاق](CLOSURE.md).
+يبقى [تسليم P11](handoffs/P10-to-P11.md) Draft حتى نجاح بوابة ما بعد الدمج.
