@@ -12,7 +12,7 @@ V4: Pending
 NextPhaseHandoff: Draft
 ProductionReady: NotGranted
 Branch: codex/p10-establish-angular-foundation
-ReviewedHead: 879d713daa0a7146ff39948f597bc15592f45eb3
+ReviewedHead: 2606e23f3256e389d33d934eb24c7e1fb9be3ef8
 BackendHead: b13b62ffea2aa259d14ceda8fdf36b1d10c66e50
 
 ## جرّب الموقع
@@ -45,6 +45,15 @@ SQL Server 17.0.5015.4 مع FTS وMailpit. أذن المستخدم ببدء Dock
 في نسخة Firefox المعزولة. الـAPI في Development مع Background مغلق. لا إرسال بريد أو إنشاء jobs من التصفح.
 
 ## U02
+
+بعد ملاحظة المستخدم على قائمة المطرية، عُدّل عرض أسماء المواقع العربية في
+2606e23f3256e389d33d934eb24c7e1fb9be3ef8. في 21 ديسمبر 2026 على Windows،
+قورنت 6108 تسميات من [المصدر المحلي](../../../backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/SOURCE.md).
+تغيّر عرض 2705 تسميات بمسافات فقط مع ثبات الحروف. ده فحص لاتساق الحروف، ومش تصديق
+جغرافي لكل اسم. لم تتغير بيانات المصدر. نجح البناء والتنسيق وLint وفحص الترجمة،
+و37 اختبارًا للواجهة و14 حالة متصفح محلية حتى 10:23 بتوقيت القاهرة.
+شملت الاختبارات البحث عن «شجرةمريم» وظهورها «شجرة مريم» حتى بعد إعادة التحميل.
+حالتا قطع API ضمن CI فقط في هذه الإعادة. تجربة المستخدم لـU02 ما زالت Pending.
 
 في 21 ديسمبر 2026 أكّد المستخدم U01 على 97b9e65. طلب تعديل اسم الحقل وإتاحة البحث في القوائم الثلاث لكل المحافظات، مع ترك توسيع البيانات للـBackend. تبقى U02 Pending لإعادة التجربة.
 

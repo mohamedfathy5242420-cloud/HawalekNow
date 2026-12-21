@@ -20,7 +20,7 @@ ProductionReady: NotGranted
 PublicSeo: RequiredFromFirstLaunch
 RenderingPlan: HybridPublicSSRPrivateCSR
 Status: InReview
-ReviewedHead: 879d713daa0a7146ff39948f597bc15592f45eb3
+ReviewedHead: 2606e23f3256e389d33d934eb24c7e1fb9be3ef8
 PR: [#18 Draft](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/18)
 BaseMain: b13b62ffea2aa259d14ceda8fdf36b1d10c66e50
 Branch: codex/p10-establish-angular-foundation
