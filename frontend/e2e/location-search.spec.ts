@@ -19,7 +19,7 @@ test('@p10 filter all three lists, clear a miss and keep the real selection', as
   const district = await openList(page, 'الحي', 'ابحث في الحي');
   await expect(page.getByText('النتائج 42 من 42')).toBeVisible();
   await district.fill('مصر الجديدة');
-  await expect(page.getByRole('option', { name: 'قسم مصرالجديدة' })).toBeVisible();
+  await expect(page.getByRole('option', { name: 'قسم مصر الجديدة' })).toBeVisible();
   await district.fill('المعادى');
   await page.getByRole('option', { name: 'قسم المعادي', exact: true }).click();
   const area = await openList(page, 'المنطقة', 'ابحث في المنطقة');
@@ -40,4 +40,25 @@ test('@p10 filter all three lists, clear a miss and keep the real selection', as
   await districtEn.fill('MAADI');
   await expect(page.getByRole('option', { name: 'Maadi', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('@p10 show word spaces in Matariya options and the saved label', async ({ page }) => {
+  await page.goto('/ar');
+  await openList(page, 'المحافظة', 'ابحث في المحافظة');
+  await page.getByRole('option', { name: 'القاهرة', exact: true }).click();
+  const district = await openList(page, 'الحي', 'ابحث في الحي');
+  await district.fill('المطرية');
+  await page.getByRole('option', { name: 'قسم المطرية', exact: true }).click();
+  const area = await openList(page, 'المنطقة', 'ابحث في المنطقة');
+  for (const name of ['المطرية البحرية', 'المطرية الغربية', 'المطرية القبلية', 'شجرة مريم']) {
+    await expect(page.getByRole('option', { name, exact: true })).toBeVisible();
+  }
+  await area.fill('شجرةمريم');
+  await page.getByRole('option', { name: 'شجرة مريم', exact: true }).click();
+  await expect(page.getByText('تم حفظ المنطقة على هذا الجهاز')).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('combobox', { name: 'المنطقة' })).toContainText('شجرة مريم');
+  const reopened = await openList(page, 'المنطقة', 'ابحث في المنطقة');
+  await reopened.fill('المطرية البح');
+  await expect(page.getByRole('option', { name: 'المطرية البحرية', exact: true })).toBeVisible();
 });

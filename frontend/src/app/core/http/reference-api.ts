@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { EMPTY, expand, map, reduce } from 'rxjs';
 import { Language } from '../language';
 import { Option } from '../option';
+import { arabicPlaceLabel } from '../place-label';
 
 interface Page {
   items: Option[];
@@ -27,6 +28,7 @@ export class ReferenceApi {
   }
 
   private list(path: string, params: Record<string, string>) {
+    const spaceNames = path.startsWith('locations/') && params['language'] === 'ar';
     const fetchPage = (page: number) =>
       this.http.get<Page>('/api/v1/' + path, { params: { ...params, page, pageSize: 100 } }).pipe(
         map((data) => {
@@ -48,7 +50,7 @@ export class ReferenceApi {
             data.items.map(({ id, name }) => {
               if (typeof id !== 'string' || typeof name !== 'string')
                 throw new Error('Invalid option');
-              return { id, name };
+              return { id, name: spaceNames ? arabicPlaceLabel(name) : name };
             }),
           ),
         [] as Option[],

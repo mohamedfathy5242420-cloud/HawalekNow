@@ -34,7 +34,7 @@ test('@p10 real activities, cascading options, language, persistence, empty list
   await page.keyboard.press('ArrowDown');
   const filter = page.getByRole('searchbox', { name: 'ابحث في المنطقة' });
   await expect(filter).toBeFocused();
-  await expect(page.getByRole('option', { name: 'معاديالخبيريالشرقية' })).toBeVisible();
+  await expect(page.getByRole('option', { name: 'معادي الخبيري الشرقية' })).toBeVisible();
   // Home now moves the caret in the filter. ArrowDown focuses the first result.
   await filter.press('Home');
   await filter.press('ArrowDown');
