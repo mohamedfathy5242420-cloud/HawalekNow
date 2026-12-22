@@ -1,3 +1,5 @@
+import { RequestEmailCodeRequest } from './models/RequestEmailCodeRequest';
+import { VerifyEmailCodeRequest } from './models/VerifyEmailCodeRequest';
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { RegisterCustomerRequest } from './models/RegisterCustomerRequest';
@@ -12,5 +14,11 @@ export class IdentityApi {
   }
   registerMerchant(input: RegisterMerchantRequest) {
     return this.http.post<void>(this.base + 'merchants/register', input);
+  }
+  requestEmail(input: RequestEmailCodeRequest) {
+    return this.http.post<void>(this.base + 'email/request', input);
+  }
+  verifyEmail(input: VerifyEmailCodeRequest) {
+    return this.http.post<void>(this.base + 'email/verify', input);
   }
 }

@@ -1,13 +1,52 @@
-import { Component, inject } from '@angular/core';
-import { Locale } from '../../core/locale';
+import { Component, inject, signal } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { confirmForm } from './account-forms';
+import { IdentityApi } from './identity-api';
+import { CodeWait } from './code-wait';
+import { MailStep } from './mail-step';
+import { Field } from './field';
+import { ActionState } from './action-state';
+import { ActionMessage } from './action-message';
+
 @Component({
   selector: 'app-confirm',
+  imports: [ReactiveFormsModule, Field, ActionMessage],
   styleUrl: 'account.scss',
-  template: `<section class="panel">
-    <h1>{{ locale.text().confirmTitle }}</h1>
-    <p>{{ locale.text().sentMaybe }}</p>
-  </section>`,
+  templateUrl: 'confirm.html',
 })
-export class Confirm {
-  readonly locale = inject(Locale);
+export class Confirm extends ActionState {
+  private api = inject(IdentityApi);
+  private entry = inject(MailStep).take();
+  readonly wait = new CodeWait();
+  readonly form = confirmForm(this.entry?.accountType ?? 'Customer');
+  readonly sent = signal(!!this.entry);
+  readonly verified = signal(false);
+  constructor() {
+    super();
+    if (this.entry) {
+      this.form.controls.email.setValue(this.entry.email);
+      this.wait.start(this.entry.sentAt);
+    }
+  }
+  resend() {
+    if (this.wait.seconds() || !this.valid(this.form.controls.email)) return;
+    const { accountType, email } = this.form.getRawValue();
+    this.form.controls.code.reset();
+    this.sent.set(false);
+    this.run(this.api.requestEmail({ accountType, email }), () => {
+      this.wait.start();
+      this.sent.set(true);
+    });
+  }
+  submit() {
+    if (!this.valid(this.form)) return;
+    this.run(
+      this.api.verifyEmail(this.form.getRawValue()),
+      () => {
+        this.form.reset();
+        this.verified.set(true);
+      },
+      this.locale.text().invalidCode,
+    );
+  }
 }

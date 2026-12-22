@@ -2,7 +2,12 @@ import { request } from 'node:https';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { apiOrigin, csrfPath, publicReads, siteOrigin } from './app/core/http/api-paths';
 
-const identityPosts = new Set(['customers/register', 'merchants/register']);
+const identityPosts = new Set([
+  'customers/register',
+  'merchants/register',
+  'email/request',
+  'email/verify',
+]);
 function permitted(method: string, path: string) {
   const identity = path.startsWith('/api/v1/identity/')
     ? path.slice('/api/v1/identity/'.length)

@@ -91,6 +91,26 @@ button.secondary {
   color: var(--green);
   border-color: #a8d5c2;
 }
+select {
+  font: inherit;
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #b0c5bb;
+  border-radius: 0.75rem;
+  padding-inline: 0.75rem;
+}
+label {
+  font-weight: 700;
+}
+.success {
+  color: var(--green);
+  background: #edf9f2;
+  padding: 0.7rem;
+  border-radius: 0.75rem;
+}
 .eyebrow {
   font-weight: 700;
   color: var(--green);

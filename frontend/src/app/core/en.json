@@ -70,5 +70,12 @@
   "failedSubmit": "We couldn’t complete the request. Check your details and try again.",
   "networkIssue": "We couldn’t confirm the result. Check your connection and account before trying again.",
   "wait": "Wait",
-  "details": "Account details"
+  "details": "Account details",
+  "verify": "Verify code",
+  "resend": "Send another code",
+  "codeHint": "Codes expire in ten minutes. Use the latest message for this account.",
+  "invalidCode": "Invalid or expired code. Check the email, account type and code.",
+  "verified": "Email confirmed. You can now sign in.",
+  "sendCode": "Send code",
+  "mailLimit": "Wait one minute between requests. Up to 3 emails every 15 minutes."
 }
