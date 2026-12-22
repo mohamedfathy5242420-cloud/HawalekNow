@@ -1,0 +1,65 @@
+name: P10 frontend
+on:
+  push:
+    branches: [main, codex/p10-establish-angular-foundation]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: p10-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NG_CLI_ANALYTICS: 'false'
+      NG_BUILD_MAX_WORKERS: '2'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Scope SDK and browser downloads to the runner
+        run: |
+          echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/dotnet" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=$GITHUB_WORKSPACE/tmp/p10/browsers" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: frontend/.node-version
+          package-manager-cache: false
+      - name: Locked dependencies, formatting, type checks, hybrid build and tests
+        run: |
+          node --version
+          npm --version
+          npm --prefix frontend ci
+          npm --prefix frontend ls --all > "$RUNNER_TEMP/frontend-deps.txt"
+          npm --prefix frontend run audit:ci
+          npm --prefix frontend run format:check
+          npm --prefix frontend run lint
+          npm --prefix frontend run check:translations
+          npm --prefix frontend run build
+          npm --prefix frontend run test:ci
+          pwsh -NoProfile -File planning/frontend/verify-plan.ps1
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: '10.0.405'
+      - name: Build the real API and prepare isolated Firefox
+        run: |
+          dotnet tool restore
+          dotnet restore backend/HawalekNow.slnx --locked-mode
+          dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1
+          frontend/node_modules/.bin/playwright install --with-deps firefox
+      - name: Exercise real SQL Full Text, Mailpit, HTTPS, SSR and browser journeys
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          . ./frontend/tools/activate.ps1
+          try {
+            & ./frontend/dev.ps1 start
+            npm --prefix frontend run e2e -- --grep '@p10'
+          } finally {
+            & ./frontend/dev.ps1 stop
+          }

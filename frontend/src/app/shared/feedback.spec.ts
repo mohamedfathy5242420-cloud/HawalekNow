@@ -1,0 +1,24 @@
+import { TestBed } from '@angular/core/testing';
+import { it, expect, vi } from 'vitest';
+import { Feedback } from './feedback';
+it('makes retry available only on actionable errors and blocks early attempts', () => {
+  const fixture = TestBed.createComponent(Feedback);
+  const retry = vi.fn();
+  fixture.componentInstance.retry.subscribe(retry);
+  const element: HTMLElement = fixture.nativeElement;
+  fixture.componentRef.setInput('message', 'Empty');
+  fixture.detectChanges();
+  expect(element.querySelector('[role=status]')?.textContent).toContain('Empty');
+  expect(element.querySelector('button')).toBeNull();
+  fixture.componentRef.setInput('message', 'Offline');
+  fixture.componentRef.setInput('action', 'Retry');
+  fixture.componentRef.setInput('disabled', true);
+  fixture.detectChanges();
+  expect(element.querySelector('[role=alert]')?.textContent).toContain('Offline');
+  element.querySelector('button')!.click();
+  expect(retry).not.toHaveBeenCalled();
+  fixture.componentRef.setInput('disabled', false);
+  fixture.detectChanges();
+  element.querySelector('button')!.click();
+  expect(retry).toHaveBeenCalledTimes(1);
+});
