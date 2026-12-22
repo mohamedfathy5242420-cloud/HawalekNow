@@ -2,11 +2,13 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 export class ApiFailure {
   readonly message: 'unauthorized' | 'forbidden' | 'conflict' | 'limited' | 'unavailable';
+  readonly status: number;
   readonly retryAt: number;
   readonly correlationId?: string;
 
   constructor(error: unknown) {
     const http = error instanceof HttpErrorResponse ? error : null;
+    this.status = http?.status ?? 0;
     const id = http?.headers.get('X-Correlation-ID') ?? http?.error?.correlationId;
     if (typeof id === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(id)) this.correlationId = id;
     this.message =

@@ -1,20 +1,55 @@
 import { request } from 'node:https';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { apiOrigin, csrfPath, publicReads } from './app/core/http/api-paths';
+import { apiOrigin, csrfPath, publicReads, siteOrigin } from './app/core/http/api-paths';
 
-// The test web host publishes only the five P10 GET contracts on the same origin.
+const identityPosts = new Set(['customers/register', 'merchants/register']);
+function permitted(method: string, path: string) {
+  const identity = path.startsWith('/api/v1/identity/')
+    ? path.slice('/api/v1/identity/'.length)
+    : '';
+  if (method === 'POST') return identityPosts.has(identity);
+  return method === 'GET' && (publicReads.has(path) || path === csrfPath);
+}
 export function relay(req: IncomingMessage, res: ServerResponse, url: URL) {
-  if (req.method !== 'GET' || (!publicReads.has(url.pathname) && url.pathname !== csrfPath)) {
+  const method = req.method ?? '';
+  const write = method !== 'GET';
+  const privateCall = !publicReads.has(url.pathname);
+  if (!permitted(method, url.pathname) || (privateCall && url.search)) {
     res.writeHead(404).end();
     return;
   }
   const headers: Record<string, string> = { accept: 'application/json' };
   const id = req.headers['x-correlation-id'];
   if (typeof id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(id)) headers['x-correlation-id'] = id;
-  if (url.pathname === csrfPath && req.headers.cookie) headers['cookie'] = req.headers.cookie;
+  if (privateCall && req.headers.cookie) {
+    headers['cookie'] = req.headers.cookie
+      .split(/; */)
+      .filter((c) => /^__Host-HawalekNow\.(Csrf|Access|Refresh|Analytics)=/.test(c))
+      .join('; ');
+  }
+  if (write) {
+    const csrf = req.headers['x-csrf-token'];
+    if (req.headers.origin !== siteOrigin || typeof csrf !== 'string' || !csrf) {
+      res.writeHead(403).end();
+      return;
+    }
+    if (
+      req.headers['content-type'] &&
+      !/^application\/json(?:;|$)/i.test(req.headers['content-type'])
+    ) {
+      res.writeHead(415).end();
+      return;
+    }
+    if (Number(req.headers['content-length']) > 8192) {
+      res.writeHead(413).end();
+      return;
+    }
+    headers['x-csrf-token'] = csrf;
+    headers['content-type'] = 'application/json';
+  }
   const upstream = request(
     apiOrigin + url.pathname + url.search,
-    { headers, timeout: 15000 },
+    { method, headers, timeout: 15000 },
     (response) => {
       const status = response.statusCode ?? 502;
       if (status >= 300 && status < 400) {
@@ -26,7 +61,7 @@ export function relay(req: IncomingMessage, res: ServerResponse, url: URL) {
         const value = response.headers[key];
         if (value) res.setHeader(key, value);
       }
-      if (url.pathname === csrfPath && response.headers['set-cookie'])
+      if (privateCall && response.headers['set-cookie'])
         res.setHeader('set-cookie', response.headers['set-cookie']);
       res.writeHead(status);
       response.on('error', () => res.destroy()).pipe(res);
@@ -38,5 +73,6 @@ export function relay(req: IncomingMessage, res: ServerResponse, url: URL) {
     res.end();
   });
   res.on('close', () => upstream.destroy());
-  upstream.end();
+  if (write) req.pipe(upstream);
+  else upstream.end();
 }

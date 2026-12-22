@@ -132,6 +132,7 @@ if ($Action -in 'start','status') {
     if ((Get-P10Container $mail) -eq 'running') {
         $url = "http://127.0.0.1:$(Get-P10Port $mail 8025)"
         Invoke-WebRequest "$url/readyz" | Out-Null
+        Set-Content "$state/mailpit-url" $url
         Write-Host "Mailpit $url"
     }
     if (Get-P10Process api) { Wait-P10Url 'https://127.0.0.1:5743/api/v1/catalog/activities' }

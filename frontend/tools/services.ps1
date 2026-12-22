@@ -60,7 +60,7 @@ function Start-P10Api {
     if (Get-P10Process 'api') { return }
     Start-P10Resources
     $port = Get-P10Port $sql 1433
-    $env:ConnectionStrings__Application = "Server=127.0.0.1,$port;Database=HN_P10_$owner;User ID=sa;Password=$($config.password);Encrypt=True;TrustServerCertificate=True"
+    $env:ConnectionStrings__Application = "Server=127.0.0.1,$port;Database=HN_P11_$owner;User ID=sa;Password=$($config.password);Encrypt=True;TrustServerCertificate=True"
     $env:DOTNET_ENVIRONMENT = $env:ASPNETCORE_ENVIRONMENT = 'Development'
     $env:ASPNETCORE_URLS = 'https://127.0.0.1:5743'
     $env:Kestrel__Certificates__Default__Path = "$state/localhost.pem"
@@ -74,16 +74,16 @@ function Start-P10Api {
     $env:Jwt__Audience = "$owner-client"
     $env:Security__KeyRingPath = "$state/keys"
     $env:FileStorage__Root = "$state/files"
-    # Public reads do not enqueue work. Keep the development host small on 8 GB laptops.
-    $env:Background__Enabled = 'false'
+    # Only the dedicated P11 database uses the email and deletion workers.
+    $env:Background__Enabled = 'true'
     $env:DOTNET_gcServer = '0'
     $env:Email__SmtpHost = '127.0.0.1'
     $env:Email__SmtpPort = Get-P10Port $mail 1025
     $api = 'backend/src/HawalekNow.Api/bin/Release/net10.0/HawalekNow.Api.dll'
-    if (!(Test-Path "$state/seeded")) {
+    if (!(Test-Path "$state/seeded-p11")) {
         dotnet tool run dotnet-ef database update --project backend/src/HawalekNow.Infrastructure --configuration Release --no-build *> "$state/migrate.log"
         dotnet $api --seed-reference-data
-        Set-Content "$state/seeded" $owner
+        Set-Content "$state/seeded-p11" $owner
     }
     Start-P10Process api dotnet @($api)
     Wait-P10Url 'https://127.0.0.1:5743/api/v1/catalog/activities'

@@ -66,7 +66,17 @@ export const reqHandler = createNodeRequestHandler(async (req, res) => {
       res.writeHead(404).end();
       return;
     }
-    if (!/^\/(ar|en)\/?$/.test(path)) {
+    const route = path.replace(/^\/(ar|en)\//, '').replace(/\/$/, '');
+    const known =
+      /^\/(ar|en)\//.test(path) &&
+      [
+        'terms',
+        'privacy',
+        'auth/register/customer',
+        'auth/register/merchant',
+        'auth/confirm-email',
+      ].includes(route);
+    if (!/^\/(ar|en)\/?$/.test(path) && !known) {
       response.headers.set('X-Robots-Tag', 'noindex');
       await writeResponseToNodeResponse(
         new Response(response.body, { status: 404, headers: response.headers }),

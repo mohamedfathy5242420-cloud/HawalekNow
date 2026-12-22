@@ -57,5 +57,18 @@
   "privacy": "Privacy",
   "localOnly": "Local testing only",
   "termsBody": "Use fictional accounts and data only. Confirming an email does not approve a merchant or enable sales or payments on the platform.",
-  "privacyBody": "Account and session data are stored in the test database. Messages go to local Mailpit. Deleted accounts can be recovered within the server’s 30-day window."
+  "privacyBody": "Account and session data are stored in the test database. Messages go to local Mailpit. Deleted accounts can be recovered within the server’s 30-day window.",
+  "register": "Sign up",
+  "joinCustomer": "Create a customer account",
+  "joinMerchant": "Create a merchant account",
+  "registerIntro": "Enter your details to confirm your email in the next step.",
+  "consent": "I agree to the",
+  "and": "and",
+  "continueAction": "Continue",
+  "sentMaybe": "If eligible, you’ll receive a code by email. Check Mailpit to continue.",
+  "confirmTitle": "Confirm email",
+  "failedSubmit": "We couldn’t complete the request. Check your details and try again.",
+  "networkIssue": "We couldn’t confirm the result. Check your connection and account before trying again.",
+  "wait": "Wait",
+  "details": "Account details"
 }

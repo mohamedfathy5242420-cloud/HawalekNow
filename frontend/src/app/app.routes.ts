@@ -14,6 +14,20 @@ export const routes: Routes = [
         pathMatch: 'full' as const,
         loadComponent: () => import('./features/home/home').then((m) => m.Home),
       },
+      {
+        path: 'terms',
+        loadComponent: () => import('./features/account/policy').then((m) => m.Policy),
+        data: { policy: 'terms' },
+      },
+      {
+        path: 'privacy',
+        loadComponent: () => import('./features/account/policy').then((m) => m.Policy),
+        data: { policy: 'privacy' },
+      },
+      {
+        path: 'auth',
+        loadChildren: () => import('./features/account/auth-routes').then((m) => m.authRoutes),
+      },
       { path: '404', loadComponent: missing },
       { path: '**', loadComponent: missing },
     ],
