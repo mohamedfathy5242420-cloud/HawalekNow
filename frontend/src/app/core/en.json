@@ -105,5 +105,20 @@
   "logout": "Sign out",
   "logoutAll": "Sign out everywhere",
   "confirmAll": "Confirm sign out everywhere",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "forgot": "Forgot password?",
+  "resetTitle": "Reset password",
+  "resetHelp": "If eligible, you’ll get a code. Changing the password ends previous sessions.",
+  "resetDone": "Password changed. Sign in with the new password.",
+  "recover": "Recover a deleted account",
+  "recoverIntro": "Recover within 30 days of deletion using an email code. Previous sessions stay closed.",
+  "recovered": "Account recovered. Please sign in again.",
+  "deleteAccount": "Delete account",
+  "deleteWarning": "Your account will be disabled immediately. All sessions and previous codes will be revoked. Request recovery by email before 30 days pass. After that, recovery ends and removal is scheduled. Operational records and business data may remain.",
+  "acknowledge": "I understand the consequences and confirm this is a dedicated test account.",
+  "deleted": "Account disabled. You can recover it within 30 days from now.",
+  "deleteError": "Unable to delete the account. Check the password and account status.",
+  "currentPassword": "Current password",
+  "haveCode": "I already have a code",
+  "newCode": "Request another code"
 }

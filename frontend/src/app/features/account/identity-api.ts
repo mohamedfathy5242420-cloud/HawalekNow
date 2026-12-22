@@ -9,6 +9,11 @@ import { LoginRequest } from './models/LoginRequest';
 import { SessionActor } from './models/SessionActor';
 import { CustomerProfile } from './models/CustomerProfile';
 import { MerchantAccount } from './models/MerchantAccount';
+import { DeleteAccountRequest } from './models/DeleteAccountRequest';
+import { RequestPasswordResetRequest } from './models/RequestPasswordResetRequest';
+import { ResetPasswordRequest } from './models/ResetPasswordRequest';
+import { RequestAccountRecoveryRequest } from './models/RequestAccountRecoveryRequest';
+import { RecoverAccountRequest } from './models/RecoverAccountRequest';
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { RegisterCustomerRequest } from './models/RegisterCustomerRequest';
@@ -65,5 +70,20 @@ export class IdentityApi {
     return this.owned(actor, () =>
       this.http.post<void>(this.base + (all ? 'logout-all' : 'logout'), null),
     );
+  }
+  requestPassword(input: RequestPasswordResetRequest) {
+    return this.http.post<void>(this.base + 'password/request', input);
+  }
+  reset(input: ResetPasswordRequest) {
+    return this.http.post<void>(this.base + 'password/reset', input);
+  }
+  requestRecovery(input: RequestAccountRecoveryRequest) {
+    return this.http.post<void>(this.base + 'recovery/request', input);
+  }
+  recover(input: RecoverAccountRequest) {
+    return this.http.post<void>(this.base + 'recovery/verify', input);
+  }
+  deleteAccount(actor: SessionActor, body: DeleteAccountRequest) {
+    return this.owned(actor, () => this.http.delete<void>(this.base + 'account', { body }));
   }
 }

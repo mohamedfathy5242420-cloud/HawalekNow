@@ -35,6 +35,14 @@
     </button>
   </form>
   <nav class="links">
+    <a
+      [routerLink]="['/', locale.lang(), 'auth', 'forgot-password']"
+      [queryParams]="admin ? { admin: 1 } : {}"
+      >{{ t.forgot }}</a
+    >
+    @if (!admin) {
+      <a [routerLink]="['/', locale.lang(), 'auth', 'recover-account']">{{ t.recover }}</a>
+    }
     @if (admin) {
       <a [routerLink]="['/', locale.lang(), 'auth', 'login']">{{ t.login }}</a>
     } @else {

@@ -168,6 +168,7 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
   expect(await page.evaluate(async () => (await fetch('/api/v1/merchants/account')).status)).toBe(
     403,
   );
+  await expect(page.locator('app-delete-account')).toHaveCount(0);
   await page.click('#logout');
   await expect(page).toHaveURL(/admin\/login/);
   expect(
@@ -175,6 +176,51 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
       (c) => c.name.endsWith('.Access') || c.name.endsWith('.Refresh'),
     ),
   ).toBe(false);
+
+  const other = await browser.newPage({ baseURL: 'https://127.0.0.1:4443' });
+  await login(other, 'Customer', email, password);
+  const changed = randomBytes(20).toString('hex');
+  await page.goto('/ar/auth/forgot-password');
+  await page.fill('#email', email);
+  await submit(page, 'password/request');
+  const reset = await inbox.next('PasswordReset');
+  await page.fill('#code', reset === '000000' ? '000001' : '000000');
+  await page.fill('#newPassword', changed);
+  await submit(page, 'password/reset', 400);
+  await expect(page.getByRole('alert')).toBeVisible();
+  await page.fill('#code', reset);
+  await submit(page, 'password/reset');
+  await expect(page.locator('.success')).toBeVisible();
+  const me = () => other.evaluate(async () => (await fetch('/api/v1/identity/me')).status);
+  expect(await me()).toBe(401);
+  await page.goto('/en/auth/login');
+  await page.fill('#identifier', email);
+  await page.fill('#password', password);
+  await submit(page, 'login', 401);
+  await login(page, 'Customer', email, changed);
+  await login(other, 'Customer', email, changed);
+  await page.click('summary');
+  await page.fill('#password', changed);
+  await page.click('#delete-account');
+  await expect(page.locator('.field-error')).toBeVisible();
+  expect(await me()).toBe(200);
+  await page.check('#acknowledge');
+  await submit(page, 'account');
+  expect(await me()).toBe(401);
+  await page.click('#recover');
+  await page.fill('#email', email);
+  await submit(page, 'recovery/request');
+  const recovery = await inbox.next('AccountRecovery');
+  await page.fill('#code', recovery === '000000' ? '000001' : '000000');
+  await submit(page, 'recovery/verify', 400);
+  await page.fill('#code', recovery);
+  await submit(page, 'recovery/verify');
+  await expect(page.locator('.success')).toBeVisible();
+  expect(await me()).toBe(401);
+  await other.close();
+  expect(await page.evaluate(async () => (await fetch('/api/v1/identity/me')).status)).toBe(401);
+  await login(page, 'Customer', email, changed);
+  await expect(page.locator('dd[dir=ltr]')).toHaveText(email);
 });
 
 test('@p11 expired confirmation is rejected by the real API after ten minutes', async ({

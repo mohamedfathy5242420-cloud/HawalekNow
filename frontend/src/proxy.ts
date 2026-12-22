@@ -11,13 +11,20 @@ const identityPosts = new Set([
   'logout',
   'logout-all',
   'refresh',
+  'password/request',
+  'password/reset',
+  'recovery/request',
+  'recovery/verify',
 ]);
 function permitted(method: string, path: string) {
   const identity = path.startsWith('/api/v1/identity/')
     ? path.slice('/api/v1/identity/'.length)
     : '';
   if (method === 'DELETE')
-    return /^sessions\/[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(identity);
+    return (
+      identity === 'account' ||
+      /^sessions\/[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(identity)
+    );
   if (method === 'POST') return identityPosts.has(identity);
   return (
     method === 'GET' &&
@@ -57,10 +64,18 @@ export function relay(req: IncomingMessage, res: ServerResponse, url: URL) {
       res.writeHead(415).end();
       return;
     }
-    if (Number(req.headers['content-length']) > 8192) {
+    // Node does not automatically use chunked framing on DELETE. Forward the
+    // validated byte length for the unchanged JSON stream, including account deletion.
+    const length = req.headers['content-length'] ?? '0';
+    if (req.headers['transfer-encoding'] || !/^\d+$/.test(length)) {
+      res.writeHead(411).end();
+      return;
+    }
+    if (Number(length) > 8192) {
       res.writeHead(413).end();
       return;
     }
+    headers['content-length'] = length;
     headers['x-csrf-token'] = csrf;
     headers['content-type'] = 'application/json';
   }

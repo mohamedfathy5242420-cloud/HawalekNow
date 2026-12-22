@@ -1,3 +1,4 @@
+import { DeleteAccount } from './delete-account';
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ActionState } from './action-state';
@@ -9,7 +10,7 @@ import { MerchantAccount } from './models/MerchantAccount';
 
 @Component({
   selector: 'app-profile',
-  imports: [RouterLink, ActionMessage],
+  imports: [DeleteAccount, RouterLink, ActionMessage],
   templateUrl: 'profile.html',
   styleUrl: 'account.scss',
 })
@@ -18,6 +19,7 @@ export class Profile extends ActionState {
   private api = inject(IdentityApi);
   readonly customer = signal<CustomerProfile | null>(null);
   readonly merchant = signal<MerchantAccount | null>(null);
+  readonly deleted = signal(false);
   readonly admin = signal(false);
   private router = inject(Router);
   readonly confirmAll = signal(false);

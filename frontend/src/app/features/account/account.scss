@@ -1,3 +1,4 @@
+@use './fields';
 :host {
   display: block;
   padding: clamp(1rem, 4vw, 3rem) 4%;
@@ -91,25 +92,25 @@ button.secondary {
   color: var(--green);
   border-color: #a8d5c2;
 }
-select {
-  font: inherit;
-  display: block;
-  width: 100%;
-  min-height: 46px;
-  color: var(--ink);
-  background: white;
-  border: 1px solid #b0c5bb;
-  border-radius: 0.75rem;
-  padding-inline: 0.75rem;
+#consent label {
+  margin-inline-end: 0.32em;
 }
-label {
-  font-weight: 700;
+#consent a {
+  display: inline-block;
 }
 .success {
   color: var(--green);
   background: #edf9f2;
   padding: 0.7rem;
   border-radius: 0.75rem;
+}
+details {
+  padding-top: 1.4rem;
+}
+summary {
+  cursor: pointer;
+  color: #a12332;
+  font-weight: 750;
 }
 .session {
   padding-block: 1.15rem;

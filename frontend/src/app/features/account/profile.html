@@ -77,6 +77,14 @@
         {{ t.logoutAll }}
       </button>
     }
+    @if (actor.accountType !== 'Admin') {
+      <app-delete-account [actor]="actor" (removed)="deleted.set(true); session.actor.set(null)" />
+    }
+  } @else if (deleted()) {
+    <p class="success" role="status">{{ t.deleted }}</p>
+    <a id="recover" [routerLink]="['/', locale.lang(), 'auth', 'recover-account']">{{
+      t.recover
+    }}</a>
   } @else if (session.failure(); as issue) {
     <p role="alert">{{ t[issue.message] }}</p>
   }
