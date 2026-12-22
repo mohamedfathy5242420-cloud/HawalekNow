@@ -1,8 +1,9 @@
 # P11 — الحسابات والتأكيد والجلسات
 
 Phase: P11
-PlanStatus: Proposed
-ExecutionStatus: NotStarted
+PlanStatus: Authorized
+Status: InProgress
+ExecutionStatus: InProgress
 UserApproval: Pending
 V4: Pending
 UserJourneyStatus: Pending
