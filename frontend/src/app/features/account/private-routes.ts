@@ -23,6 +23,8 @@ export const signedIn: CanActivateFn = (route, state) => {
         view.actor.set(actor);
         if (admin && actor.accountType !== 'Admin')
           return router.parseUrl('/' + language + '/account');
+        if (!admin && actor.accountType === 'Admin' && state.url.endsWith('/sessions'))
+          return router.parseUrl('/' + language + '/admin/account/sessions');
         if (!admin && actor.accountType === 'Admin')
           return router.parseUrl('/' + language + '/admin/account');
         return true;
@@ -30,17 +32,24 @@ export const signedIn: CanActivateFn = (route, state) => {
       catchError((e: ApiFailure) => {
         view.actor.set(null);
         if (e.status === 401)
-          return of(router.parseUrl('/' + language + (admin ? '/admin/login' : '/auth/login')));
+          return of(
+            router.createUrlTree(['/', language, admin ? 'admin' : 'auth', 'login'], {
+              queryParams: state.url.endsWith('/sessions') ? { returnTo: state.url } : {},
+            }),
+          );
         view.failure.set(e);
         return of(true);
       }),
     );
 };
+const sessions = () => import('./sessions').then((m) => m.Sessions);
 const account = () => import('./profile').then((m) => m.Profile);
 export const privateRoutes: Routes = [
+  { path: 'sessions', canActivate: [signedIn], loadComponent: sessions },
   { path: '', pathMatch: 'full', canActivate: [signedIn], loadComponent: account },
 ];
 export const adminRoutes: Routes = [
+  { path: 'sessions', data: { admin: true }, canActivate: [signedIn], loadComponent: sessions },
   {
     path: '',
     pathMatch: 'full',

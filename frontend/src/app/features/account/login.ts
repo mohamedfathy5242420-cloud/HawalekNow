@@ -1,3 +1,4 @@
+import { destination } from './destination';
 import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -26,7 +27,11 @@ export class Login extends ActionState {
       () => {
         this.form.reset();
         void this.router.navigateByUrl(
-          '/' + this.locale.lang() + (this.admin ? '/admin/account' : '/account'),
+          destination(
+            this.locale.lang(),
+            this.admin,
+            this.route.snapshot.queryParamMap.get('returnTo'),
+          ),
           { replaceUrl: true },
         );
       },

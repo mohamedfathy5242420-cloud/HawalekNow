@@ -79,6 +79,8 @@ export const reqHandler = createNodeRequestHandler(async (req, res) => {
         'admin/login',
         'account',
         'admin/account',
+        'account/sessions',
+        'admin/account/sessions',
       ].includes(route);
     if (!/^\/(ar|en)\/?$/.test(path) && !known) {
       response.headers.set('X-Robots-Tag', 'noindex');

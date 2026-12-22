@@ -1,3 +1,8 @@
+import { PrivateReads } from './private-reads';
+import { AccountSession } from './models/AccountSession';
+import { switchMap, throwError, Observable } from 'rxjs';
+import { ApiFailure } from '../../core/http/api-failure';
+import { HttpErrorResponse } from '@angular/common/http';
 import { RequestEmailCodeRequest } from './models/RequestEmailCodeRequest';
 import { VerifyEmailCodeRequest } from './models/VerifyEmailCodeRequest';
 import { LoginRequest } from './models/LoginRequest';
@@ -12,6 +17,7 @@ import { RegisterMerchantRequest } from './models/RegisterMerchantRequest';
 @Injectable({ providedIn: 'root' })
 export class IdentityApi {
   private http = inject(HttpClient);
+  private reads = inject(PrivateReads);
   private base = '/api/v1/identity/';
   registerCustomer(input: RegisterCustomerRequest) {
     return this.http.post<void>(this.base + 'customers/register', input);
@@ -29,15 +35,35 @@ export class IdentityApi {
     return this.http.post<void>(this.base + 'login', input);
   }
   me() {
-    return this.http.get<SessionActor>(this.base + 'me');
+    return this.reads.get<SessionActor>(this.base + 'me');
   }
   customer() {
-    return this.http.get<CustomerProfile>(this.base + 'customer-profile');
+    return this.reads.get<CustomerProfile>(this.base + 'customer-profile');
   }
   merchant() {
-    return this.http.get<MerchantAccount>('/api/v1/merchants/account');
+    return this.reads.get<MerchantAccount>('/api/v1/merchants/account');
   }
   admin() {
-    return this.http.get<SessionActor>(this.base + 'admin/session');
+    return this.reads.get<SessionActor>(this.base + 'admin/session');
+  }
+  sessions() {
+    return this.reads.get<AccountSession[]>(this.base + 'sessions');
+  }
+  private owned(actor: SessionActor, operation: () => Observable<void>) {
+    return this.me().pipe(
+      switchMap((current) =>
+        current.sessionId === actor.sessionId && current.userId === actor.userId
+          ? operation()
+          : throwError(() => new ApiFailure(new HttpErrorResponse({ status: 409 }))),
+      ),
+    );
+  }
+  revoke(actor: SessionActor, id: string) {
+    return this.owned(actor, () => this.http.delete<void>(this.base + 'sessions/' + id));
+  }
+  logout(actor: SessionActor, all: boolean) {
+    return this.owned(actor, () =>
+      this.http.post<void>(this.base + (all ? 'logout-all' : 'logout'), null),
+    );
   }
 }

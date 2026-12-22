@@ -8,17 +8,22 @@ const identityPosts = new Set([
   'email/request',
   'email/verify',
   'login',
+  'logout',
+  'logout-all',
+  'refresh',
 ]);
 function permitted(method: string, path: string) {
   const identity = path.startsWith('/api/v1/identity/')
     ? path.slice('/api/v1/identity/'.length)
     : '';
+  if (method === 'DELETE')
+    return /^sessions\/[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(identity);
   if (method === 'POST') return identityPosts.has(identity);
   return (
     method === 'GET' &&
     (publicReads.has(path) ||
       path === csrfPath ||
-      ['me', 'customer-profile', 'admin/session'].includes(identity) ||
+      ['me', 'customer-profile', 'admin/session', 'sessions'].includes(identity) ||
       path === '/api/v1/merchants/account')
   );
 }

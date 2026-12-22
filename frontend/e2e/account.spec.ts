@@ -25,7 +25,10 @@ async function login(
   await submit(page, 'login');
   await expect(page.locator('#role')).toBeVisible();
 }
-test('@p11 separate accounts with the same email, actual HTTPS and SQL', async ({ page }) => {
+test('@p11 separate accounts with the same email, actual HTTPS and SQL', async ({
+  page,
+  browser,
+}) => {
   test.setTimeout(800000);
   const username = 'p11' + randomUUID().replaceAll('-', '');
   const email = username + '@example.test';
@@ -124,12 +127,54 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
   await expect(page).toHaveURL(/\/ar\/account$/);
   await login(page, 'Merchant', username, password);
   await expect(page.locator('#merchant-status')).toHaveText('Pending');
+  const secondTab = await page.context().newPage();
+  let rotations = 0;
+  page.context().on('request', (r) => {
+    if (r.url().endsWith('/identity/refresh')) rotations++;
+  });
+  await page.context().clearCookies({ name: '__Host-HawalekNow.Access' });
+  await Promise.all([page.reload(), secondTab.goto('/en/account')]);
+  await expect(page.locator('#merchant-status')).toBeVisible();
+  await expect(secondTab.locator('#merchant-status')).toBeVisible();
+  expect(rotations).toBe(1);
+  await secondTab.close();
+
+  const extra = await browser.newPage({ baseURL: 'https://127.0.0.1:4443' });
+  await extra.goto('/en/account/sessions');
+  await expect(extra).toHaveURL(/auth\/login\?returnTo=/);
+  await extra.selectOption('#accountType', 'Merchant');
+  await extra.fill('#identifier', email);
+  await extra.fill('#password', password);
+  await submit(extra, 'login');
+  await expect(extra.locator('article.session')).toHaveCount(2);
+  await page.click('#sessions');
+  await expect(page.locator('article.session')).toHaveCount(2);
+  await page.click('.revoke');
+  await page.click('#confirm-revoke');
+  await expect(page.locator('article.session')).toHaveCount(1);
+  const rejected = extra.waitForResponse((r) => r.url().endsWith('/identity/refresh'));
+  await extra.reload();
+  expect((await rejected).status()).toBe(401);
+  await expect(extra).toHaveURL(/auth\/login/);
+  await extra.close();
+  await page.goto('/en/account');
+  await page.click('#logout-all');
+  await page.click('#confirm-all');
+  await expect(page).toHaveURL(/auth\/login/);
+  expect(await page.evaluate(async () => (await fetch('/api/v1/identity/me')).status)).toBe(401);
   const admin = JSON.parse(readFileSync(resolve('../tmp/p10/private/p11-admin.json'), 'utf8'));
   await login(page, 'Admin', admin.email, admin.password);
   await expect(page.locator('#admin')).toBeVisible();
   expect(await page.evaluate(async () => (await fetch('/api/v1/merchants/account')).status)).toBe(
     403,
   );
+  await page.click('#logout');
+  await expect(page).toHaveURL(/admin\/login/);
+  expect(
+    (await page.context().cookies()).some(
+      (c) => c.name.endsWith('.Access') || c.name.endsWith('.Refresh'),
+    ),
+  ).toBe(false);
 });
 
 test('@p11 expired confirmation is rejected by the real API after ten minutes', async ({
@@ -142,12 +187,20 @@ test('@p11 expired confirmation is rejected by the real API after ten minutes', 
   await page.goto('/en/auth/register/customer');
   await page.fill('#username', name);
   await page.fill('#email', email);
-  await page.fill('#password', randomBytes(20).toString('hex'));
+  const password = randomBytes(20).toString('hex');
+  await page.fill('#password', password);
   await page.check('#terms');
   await submit(page, 'customers/register');
+  const signed = await page.context().newPage();
+  await login(signed, 'Customer', email, password);
   const expiresAfter = Date.now() + 602000;
   const code = await inbox.next();
   await delay(Math.max(0, expiresAfter - Date.now()));
+  const rotated = signed.waitForResponse((r) => r.url().endsWith('/identity/refresh'));
+  await signed.reload();
+  expect((await rotated).status()).toBe(204);
+  await expect(signed.locator('#unconfirmed')).toBeVisible();
+  await signed.close();
   await page.fill('#code', code);
   await submit(page, 'email/verify', 400);
   await expect(page.getByRole('alert')).toContainText('expired');

@@ -46,7 +46,36 @@
       @if (pending()) {
         <p role="status">{{ t.loading }}</p>
       }
-      <app-action-message [action]="this" />
+    }
+    <app-action-message [action]="this" />
+    <div class="links">
+      <a id="sessions" [routerLink]="['sessions']">{{ t.sessions }}</a>
+    </div>
+    <button
+      type="button"
+      id="logout"
+      (click)="logout(false)"
+      [disabled]="pending() || remaining() > 0"
+    >
+      {{ t.logout }}
+    </button>
+    @if (confirmAll()) {
+      <button
+        type="button"
+        id="confirm-all"
+        class="danger"
+        (click)="logout(true)"
+        [disabled]="pending() || remaining() > 0"
+      >
+        {{ t.confirmAll }}
+      </button>
+      <button type="button" class="secondary" (click)="confirmAll.set(false)">
+        {{ t.cancel }}
+      </button>
+    } @else {
+      <button type="button" id="logout-all" class="secondary" (click)="confirmAll.set(true)">
+        {{ t.logoutAll }}
+      </button>
     }
   } @else if (session.failure(); as issue) {
     <p role="alert">{{ t[issue.message] }}</p>

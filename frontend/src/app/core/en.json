@@ -92,5 +92,18 @@
   "pendingNote": "Email confirmation does not grant merchant approval.",
   "noDetails": "Account details aren’t available with this permission.",
   "adminVerified": "Administrator access verified.",
-  "secureAccount": "Secure sign-in"
+  "secureAccount": "Secure sign-in",
+  "sessions": "Active sessions",
+  "sessionsHint": "Times use this device’s clock. Revoking a session blocks its next request.",
+  "currentSession": "This session",
+  "anotherSession": "Other session",
+  "sessionStart": "Started",
+  "sessionExpiry": "Expires",
+  "revoke": "Revoke session",
+  "endSession": "Confirm revocation",
+  "revoked": "Session revoked.",
+  "logout": "Sign out",
+  "logoutAll": "Sign out everywhere",
+  "confirmAll": "Confirm sign out everywhere",
+  "cancel": "Cancel"
 }

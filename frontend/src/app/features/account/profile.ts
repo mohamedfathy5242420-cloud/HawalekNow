@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ActionState } from './action-state';
 import { ActionMessage } from './action-message';
 import { IdentityApi } from './identity-api';
@@ -19,6 +19,19 @@ export class Profile extends ActionState {
   readonly customer = signal<CustomerProfile | null>(null);
   readonly merchant = signal<MerchantAccount | null>(null);
   readonly admin = signal(false);
+  private router = inject(Router);
+  readonly confirmAll = signal(false);
+  logout(all: boolean) {
+    const actor = this.session.actor();
+    if (!actor || (all && !this.confirmAll())) return;
+    this.run(this.api.logout(actor, all), () => {
+      this.session.actor.set(null);
+      void this.router.navigate(
+        ['/', this.locale.lang(), actor.accountType === 'Admin' ? 'admin' : 'auth', 'login'],
+        { replaceUrl: true },
+      );
+    });
+  }
   constructor() {
     super();
     const actor = this.session.actor();
