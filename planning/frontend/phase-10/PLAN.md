@@ -7,7 +7,7 @@ ExecutionStatus: Verified
 VerificationStatus: Passed
 ReviewStatus: Approved
 EducationalWalkthrough: Pending
-NextPhaseHandoff: Draft
+NextPhaseHandoff: Ready
 UserApproval: Approved
 V4: Approved
 UserJourneyStatus: Passed
@@ -105,3 +105,5 @@ npm --prefix frontend run e2e -- --grep '@p10'
 - [IDENTITY_OPERATIONS.md](../../../backend/IDENTITY_OPERATIONS.md)
 - [REFERENCE_DATA_OPERATIONS.md](../../../backend/REFERENCE_DATA_OPERATIONS.md)
 - [P09_OPERATIONS.md](../../../backend/P09_OPERATIONS.md)
+
+نجح الدمج والتحقق على main وأصبح تسليم P11 جاهزًا وفق [الإيصال](MERGE_RECEIPT.md).

@@ -10,7 +10,7 @@ ReviewStatus: Approved
 V4: Approved
 UserJourneyStatus: Passed
 EducationalWalkthrough: Pending
-NextPhaseHandoff: Draft
+NextPhaseHandoff: Ready
 ProductionReady: NotGranted
 
 ## السلوك المسلم وحدوده
@@ -53,4 +53,6 @@ ProductionReady: NotGranted
 أكد المستخدم U01 ثم أعاد تجربة U02 بعد التعديل وأكمل U03–U06. في 21 ديسمبر 2026 اعتمد
 المرحلة بعد مراجعتها وتجربتها بنفسه وأذن بإغلاقها ودمجها. بدأ الشرح بجزء التشغيل،
 وتظل الجلسة الكاملة Pending. راجع [حدود الاعتماد وفحوص الإغلاق](CLOSURE.md).
-يبقى [تسليم P11](handoffs/P10-to-P11.md) Draft حتى نجاح بوابة ما بعد الدمج.
+يبقى [تسليم P11](handoffs/P10-to-P11.md) Ready بعد نجاح بوابة ما بعد الدمج.
+
+نجح الدمج والتحقق على main وأصبح تسليم P11 جاهزًا وفق [الإيصال](MERGE_RECEIPT.md).
