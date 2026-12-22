@@ -28,6 +28,20 @@ export const routes: Routes = [
         path: 'auth',
         loadChildren: () => import('./features/account/auth-routes').then((m) => m.authRoutes),
       },
+      {
+        path: 'account',
+        loadChildren: () =>
+          import('./features/account/private-routes').then((m) => m.privateRoutes),
+      },
+      {
+        path: 'admin/login',
+        loadComponent: () => import('./features/account/login').then((m) => m.Login),
+        data: { admin: true },
+      },
+      {
+        path: 'admin/account',
+        loadChildren: () => import('./features/account/private-routes').then((m) => m.adminRoutes),
+      },
       { path: '404', loadComponent: missing },
       { path: '**', loadComponent: missing },
     ],

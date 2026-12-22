@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { Mailbox } from './mailbox';
 import { setTimeout as delay } from 'node:timers/promises';
 import { test, expect, Page } from '@playwright/test';
@@ -10,12 +11,28 @@ async function submit(page: Page, endpoint: string, status = 204) {
   await page.locator('button[type="submit"]').click();
   expect((await result).status()).toBe(status);
 }
+async function login(
+  page: Page,
+  type: 'Customer' | 'Merchant' | 'Admin',
+  identifier: string,
+  password: string,
+  language = 'en',
+) {
+  await page.goto('/' + language + (type === 'Admin' ? '/admin/login' : '/auth/login'));
+  if (type !== 'Admin') await page.selectOption('#accountType', type);
+  await page.fill('#identifier', identifier);
+  await page.fill('#password', password);
+  await submit(page, 'login');
+  await expect(page.locator('#role')).toBeVisible();
+}
 test('@p11 separate accounts with the same email, actual HTTPS and SQL', async ({ page }) => {
   test.setTimeout(800000);
   const username = 'p11' + randomUUID().replaceAll('-', '');
   const email = username + '@example.test';
   const inbox = new Mailbox(email);
   const password = randomBytes(20).toString('hex');
+  await page.goto('/en/account');
+  await expect(page).toHaveURL(/auth\/login/);
   for (const role of ['customer', 'merchant']) {
     const compact = role === 'merchant';
     await page.setViewportSize(
@@ -46,6 +63,17 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
     );
     await expect(page.locator('#resend')).toBeDisabled();
     const first = await inbox.next();
+    if (!compact) {
+      const unconfirmed = await page.context().newPage();
+      await login(unconfirmed, 'Customer', email, password);
+      await expect(unconfirmed.locator('#unconfirmed')).toBeVisible();
+      expect(
+        await unconfirmed.evaluate(
+          async () => (await fetch('/api/v1/identity/customer-profile')).status,
+        ),
+      ).toBe(403);
+      await unconfirmed.close();
+    }
     await page.fill('#code', first === '000000' ? '000001' : '000000');
     await submit(page, 'email/verify', 400);
     await expect(page.getByRole('alert')).toBeVisible();
@@ -79,6 +107,29 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
     ),
   );
   expect(denied).toEqual([403, 404]);
+  await login(page, 'Customer', email, password, 'ar');
+  await expect(page.locator('dd[dir=ltr]')).toHaveText(email);
+  const cookies = (await page.context().cookies()).filter((c) =>
+    /^__Host-HawalekNow\.(Access|Refresh|Csrf)$/.test(c.name),
+  );
+  expect(cookies.length).toBe(3);
+  expect(
+    cookies.every((c) => c.secure && c.httpOnly && c.sameSite === 'Strict' && c.path === '/'),
+  ).toBe(true);
+  expect(await page.evaluate(() => document.cookie.includes('HawalekNow.'))).toBe(false);
+  expect(
+    await page.evaluate(async () => (await fetch('/api/v1/identity/admin/session')).status),
+  ).toBe(403);
+  await page.goto('/ar/admin/account');
+  await expect(page).toHaveURL(/\/ar\/account$/);
+  await login(page, 'Merchant', username, password);
+  await expect(page.locator('#merchant-status')).toHaveText('Pending');
+  const admin = JSON.parse(readFileSync(resolve('../tmp/p10/private/p11-admin.json'), 'utf8'));
+  await login(page, 'Admin', admin.email, admin.password);
+  await expect(page.locator('#admin')).toBeVisible();
+  expect(await page.evaluate(async () => (await fetch('/api/v1/merchants/account')).status)).toBe(
+    403,
+  );
 });
 
 test('@p11 expired confirmation is rejected by the real API after ten minutes', async ({

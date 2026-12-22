@@ -7,13 +7,20 @@ const identityPosts = new Set([
   'merchants/register',
   'email/request',
   'email/verify',
+  'login',
 ]);
 function permitted(method: string, path: string) {
   const identity = path.startsWith('/api/v1/identity/')
     ? path.slice('/api/v1/identity/'.length)
     : '';
   if (method === 'POST') return identityPosts.has(identity);
-  return method === 'GET' && (publicReads.has(path) || path === csrfPath);
+  return (
+    method === 'GET' &&
+    (publicReads.has(path) ||
+      path === csrfPath ||
+      ['me', 'customer-profile', 'admin/session'].includes(identity) ||
+      path === '/api/v1/merchants/account')
+  );
 }
 export function relay(req: IncomingMessage, res: ServerResponse, url: URL) {
   const method = req.method ?? '';

@@ -1,0 +1,35 @@
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ActionState } from './action-state';
+import { ActionMessage } from './action-message';
+import { IdentityApi } from './identity-api';
+import { SessionView } from './private-routes';
+import { CustomerProfile } from './models/CustomerProfile';
+import { MerchantAccount } from './models/MerchantAccount';
+
+@Component({
+  selector: 'app-profile',
+  imports: [RouterLink, ActionMessage],
+  templateUrl: 'profile.html',
+  styleUrl: 'account.scss',
+})
+export class Profile extends ActionState {
+  readonly session = inject(SessionView);
+  private api = inject(IdentityApi);
+  readonly customer = signal<CustomerProfile | null>(null);
+  readonly merchant = signal<MerchantAccount | null>(null);
+  readonly admin = signal(false);
+  constructor() {
+    super();
+    const actor = this.session.actor();
+    if (!actor?.emailConfirmed) return;
+    if (actor.accountType === 'Customer')
+      this.run(this.api.customer(), (p) => {
+        if (p.userId === actor.userId) this.customer.set(p);
+      });
+    if (actor.accountType === 'Merchant')
+      this.run(this.api.merchant(), (p) => this.merchant.set(p));
+    if (actor.accountType === 'Admin')
+      this.run(this.api.admin(), (p) => this.admin.set(p.sessionId === actor.sessionId));
+  }
+}

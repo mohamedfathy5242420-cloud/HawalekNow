@@ -58,4 +58,7 @@
       {{ pending() ? t.loading : t.continueAction }}
     </button>
   </form>
+  <div class="links">
+    <a [routerLink]="['/', locale.lang(), 'auth', 'login']">{{ t.login }}</a>
+  </div>
 </section>

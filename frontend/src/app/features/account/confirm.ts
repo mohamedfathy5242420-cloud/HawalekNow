@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { confirmForm } from './account-forms';
 import { IdentityApi } from './identity-api';
@@ -10,7 +11,7 @@ import { ActionMessage } from './action-message';
 
 @Component({
   selector: 'app-confirm',
-  imports: [ReactiveFormsModule, Field, ActionMessage],
+  imports: [RouterLink, ReactiveFormsModule, Field, ActionMessage],
   styleUrl: 'account.scss',
   templateUrl: 'confirm.html',
 })

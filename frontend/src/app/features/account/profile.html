@@ -1,0 +1,54 @@
+@let t = locale.text();
+<section class="panel">
+  <h1>{{ t.account }}</h1>
+  @if (session.actor(); as actor) {
+    <p class="eyebrow" id="role">{{ t[actor.accountType] }}</p>
+    @if (!actor.emailConfirmed) {
+      <p id="unconfirmed">{{ t.confirmNeeded }}</p>
+      <a [routerLink]="['/', locale.lang(), 'auth', 'confirm-email']">{{ t.confirmTitle }}</a>
+    } @else {
+      <p class="success">{{ t.confirmed }}</p>
+      @if (customer(); as user) {
+        <dl>
+          <dt>{{ t.username }}</dt>
+          <dd>
+            <bdi>{{ user.username }}</bdi>
+          </dd>
+          <dt>{{ t.email }}</dt>
+          <dd dir="ltr">{{ user.email }}</dd>
+        </dl>
+      }
+      @if (merchant(); as business) {
+        <h2>{{ t.merchantState }}</h2>
+        <p id="merchant-status">
+          @switch (business.status) {
+            @case ('Pending') {
+              {{ t.Pending }}
+            }
+            @case ('Approved') {
+              {{ t.Approved }}
+            }
+            @case ('ChangesRequested') {
+              {{ t.ChangesRequested }}
+            }
+            @default {
+              {{ t.noDetails }}
+            }
+          }
+        </p>
+        @if (!business.isApproved) {
+          <p>{{ t.pendingNote }}</p>
+        }
+      }
+      @if (admin()) {
+        <p id="admin">{{ t.adminVerified }}</p>
+      }
+      @if (pending()) {
+        <p role="status">{{ t.loading }}</p>
+      }
+      <app-action-message [action]="this" />
+    }
+  } @else if (session.failure(); as issue) {
+    <p role="alert">{{ t[issue.message] }}</p>
+  }
+</section>

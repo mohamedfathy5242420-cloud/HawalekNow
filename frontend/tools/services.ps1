@@ -85,6 +85,25 @@ function Start-P10Api {
         dotnet $api --seed-reference-data
         Set-Content "$state/seeded-p11" $owner
     }
+    # Store only generated development credentials inside the owner-only state directory.
+    $accessFile = "$state/p11-admin.json"
+    if (!(Test-Path $accessFile)) {
+        $id = [guid]::NewGuid().ToString('N')
+        @{ username = "admin-$id"; email = "admin-$id@example.test"; password = New-P10Secret } |
+            ConvertTo-Json | Set-Content $accessFile
+    }
+    if (!(Test-Path "$state/admin-p11")) {
+        $admin = Get-Content $accessFile -Raw | ConvertFrom-Json
+        $env:Identity__AdminSeed__Username = $admin.username
+        $env:Identity__AdminSeed__Email = $admin.email
+        $env:Identity__AdminSeed__Password = $admin.password
+        try {
+            dotnet $api --seed-admin *> "$state/admin-bootstrap.log"
+            Set-Content "$state/admin-p11" $owner
+        } finally {
+            Remove-Item Env:Identity__AdminSeed__Username,Env:Identity__AdminSeed__Email,Env:Identity__AdminSeed__Password
+        }
+    }
     Start-P10Process api dotnet @($api)
     Wait-P10Url 'https://127.0.0.1:5743/api/v1/catalog/activities'
 }

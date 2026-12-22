@@ -77,5 +77,20 @@
   "invalidCode": "Invalid or expired code. Check the email, account type and code.",
   "verified": "Email confirmed. You can now sign in.",
   "sendCode": "Send code",
-  "mailLimit": "Wait one minute between requests. Up to 3 emails every 15 minutes."
+  "mailLimit": "Wait one minute between requests. Up to 3 emails every 15 minutes.",
+  "account": "My account",
+  "login": "Sign in",
+  "adminLogin": "Administrator sign-in",
+  "loginHelp": "Choose the account type, even if both accounts share the same email.",
+  "loginRefused": "Unable to sign in. Check the account type and credentials or try again later.",
+  "confirmNeeded": "Confirm your email to access account details.",
+  "confirmed": "Email confirmed",
+  "merchantState": "Merchant status",
+  "Pending": "Pending",
+  "Approved": "Approved",
+  "ChangesRequested": "Changes requested",
+  "pendingNote": "Email confirmation does not grant merchant approval.",
+  "noDetails": "Account details aren’t available with this permission.",
+  "adminVerified": "Administrator access verified.",
+  "secureAccount": "Secure sign-in"
 }
