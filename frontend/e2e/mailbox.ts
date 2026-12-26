@@ -9,7 +9,9 @@ interface Letter {
 export class Mailbox {
   private seen = new Set<string>();
   private origin = readFileSync(resolve('../tmp/p10/private/mailpit-url'), 'utf8').trim();
-  constructor(private email: string) {
+  private readonly email: string;
+  constructor(email: string) {
+    this.email = email;
     if (
       !/^http:\/\/127\.0\.0\.1:\d+$/.test(this.origin) ||
       !/^p11[0-9a-f]{32}@example\.test$/.test(email)

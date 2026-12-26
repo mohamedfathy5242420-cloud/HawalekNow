@@ -2,6 +2,8 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
+  // Keep any failure context under the owner-only local state. Never publish browser artifacts.
+  outputDir: '../tmp/p10/private/playwright-results',
   globalSetup: './tools/setup-browser.mjs',
   workers: 1,
   timeout: 90000,

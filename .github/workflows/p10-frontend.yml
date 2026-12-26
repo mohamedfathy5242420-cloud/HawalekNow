@@ -1,7 +1,7 @@
-name: P10 frontend
+name: Angular frontend and account journeys
 on:
   push:
-    branches: [main, codex/p10-establish-angular-foundation]
+    branches: [main, codex/p10-establish-angular-foundation, codex/p11-integrate-angular-account-journeys]
   pull_request:
     branches: [main]
 permissions:
@@ -59,7 +59,7 @@ jobs:
           . ./frontend/tools/activate.ps1
           try {
             & ./frontend/dev.ps1 start
-            npm --prefix frontend run e2e -- --grep '@p10'
+            npm --prefix frontend run e2e
           } finally {
             & ./frontend/dev.ps1 stop
           }

@@ -125,8 +125,26 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
   ).toBe(403);
   await page.goto('/ar/admin/account');
   await expect(page).toHaveURL(/\/ar\/account$/);
+  const customerSession = await page.evaluate(
+    async () => (await (await fetch('/api/v1/identity/me')).json()).sessionId as string,
+  );
   await login(page, 'Merchant', username, password);
   await expect(page.locator('#merchant-status')).toHaveText('Pending');
+  const ownership = await page.evaluate(async (id) => {
+    const base = '/api/v1/identity/';
+    const sessions: { id: string }[] = await (await fetch(base + 'sessions')).json();
+    const csrf = await (await fetch(base + 'csrf')).json();
+    const denied = await fetch(base + 'sessions/' + id, {
+      method: 'DELETE',
+      headers: { 'X-CSRF-TOKEN': csrf.requestToken },
+    });
+    return {
+      hidden: sessions.length === 1 && sessions.every((s) => s.id !== id),
+      status: denied.status,
+      apiRejected: !!denied.headers.get('x-correlation-id'),
+    };
+  }, customerSession);
+  expect(ownership).toEqual({ hidden: true, status: 404, apiRejected: true });
   const secondTab = await page.context().newPage();
   let rotations = 0;
   page.context().on('request', (r) => {
@@ -250,4 +268,27 @@ test('@p11 expired confirmation is rejected by the real API after ten minutes', 
   await page.fill('#code', code);
   await submit(page, 'email/verify', 400);
   await expect(page.getByRole('alert')).toContainText('expired');
+});
+
+test('@p11 respects the API resend quota and Retry-After across reloads', async ({ page }) => {
+  // A nonexistent mailbox consumes only the per-peer HTTP quota. No user receives email.
+  const email = 'p11' + randomUUID().replaceAll('-', '') + '@example.test';
+  // Allow a fixed window that started in the preceding journey to roll over once.
+  for (let attempt = 0; attempt < 11; attempt++) {
+    await page.goto('/en/auth/confirm-email');
+    await page.fill('#email', email);
+    const response = page.waitForResponse((r) => r.url().endsWith('/identity/email/request'));
+    await page.click('#resend');
+    const result = await response;
+    if (result.status() === 429) {
+      expect(Number(result.headers()['retry-after'])).toBeGreaterThan(0);
+      await expect(page.getByRole('alert')).toContainText(/Too many requests.*\d+ seconds/);
+      await expect(page.locator('#resend')).toBeDisabled();
+      await expect(page.locator('button[type=submit]')).toBeDisabled();
+      return;
+    }
+    expect(result.status()).toBe(204);
+    await expect(page.locator('#resend')).toBeDisabled();
+  }
+  throw Error('Expected the send-code quota to reject further requests');
 });
