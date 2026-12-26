@@ -1,4 +1,4 @@
-# بيئة P10
+# بيئة P10 وP11
 
 اختيار Windows وLinux في 20 ديسمبر 2026. النسخ المباشرة مثبتة في
 [package.json](package.json) والشجرة وبصمات الحزم في [package-lock.json](package-lock.json).
@@ -28,6 +28,16 @@
 وminimatch 11.0.19 وtar 8.1.10. بعضها يغيّر major داخل أدوات البناء؛ يجب إعادة
 فحص تثبيت المنصتين والبناء وتنسيق CSS وlint والاختبارات عند تحديث الشجرة.
 لا تجاهل للـpeer dependencies. تُزال القيود عند دعم الحزم الأم للنسخ المصححة.
+
+في 23 ديسمبر 2026 كشف التدقيق في P11 خمس نتائج عالية في شجرة بناء CSS.
+حزمة beasties 0.4.1 كانت تستدعي domutils 3.2.2 عبر css-select وhtmlparser2.
+توضح [النشرة](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) أن الإصلاح يبدأ
+من 4.1.0 وأن سلسلة 3 لا تتضمنه. قيدنا طلب 0.4.1 وحده إلى
+[beasties 0.5.7](https://registry.npmjs.org/beasties/0.5.7) بنفس Apache-2.0.
+يطلب هذا الإصدار Node 20.19 فأحدث ويدعم css-select 7 وhtmlparser2 12،
+وبذلك تستخدم الشجرتان domutils 4.1.2 بترخيص BSD-2-Clause.
+لم تتغير نسخ Angular أو PrimeNG أو أدوات Backend. عند تحديث الباني راجع
+إزالة هذا القيد مع إعادة بناء SSR وSSG والتحقق من التنسيق والرحلات.
 
 ## حدود العرض والتشغيل
 

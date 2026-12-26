@@ -49,6 +49,7 @@
     "vitest": "4.1.12"
   },
   "overrides": {
+    "beasties@0.4.1": "0.5.7",
     "semver@7.7.4": "7.8.6",
     "css-what": "8.1.0",
     "glob": "15.0.9",
