@@ -17,6 +17,8 @@ $ps7 = "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/po
 & $ps7 -NoProfile -File ./frontend/dev.ps1 status
 & $ps7 -NoProfile -File ./frontend/dev.ps1 start
 & $ps7 -NoProfile -File ./frontend/dev.ps1 open
+& $ps7 -NoProfile -File ./frontend/dev.ps1 second
+& $ps7 -NoProfile -File ./frontend/dev.ps1 accounts
 & $ps7 -NoProfile -File ./frontend/dev.ps1 api-stop
 & $ps7 -NoProfile -File ./frontend/dev.ps1 api-start
 & $ps7 -NoProfile -File ./frontend/dev.ps1 stop
@@ -30,6 +32,8 @@ $ps7 = "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/po
 | start | يبدأ SQL وMailpit وAPI وخادم Angular إن لم تكن تعمل، ويفحص HTTPS والأنشطة وجاهزية البريد |
 | status | يعرض العمليات والحاويات وعنوان Mailpit المحلي المتغير ويختبر الخدمات العاملة |
 | open | يفتح بروفايل التجربة في Firefox المملوك فقط |
+| second | يفتح Firefox بملف شخصي ثانٍ داخل مجلد التجربة لاختبار إلغاء جلسة أخرى |
+| accounts | يجهز عميلًا وتاجرًا مؤكدين محليًا إن لم يوجد ملفهما، ويحافظ عليه إن وجد |
 | api-stop وapi-start | يوقف API وحدها ويعيدها لتجربة الفشل مع بقاء الموقع والبيانات |
 | web-stop وweb-start | يعيد تشغيل خادم SSR عند تحديث البناء |
 | stop | يوقف الويب وAPI ثم حاويتي P10 المتحقق من ملكيتهما. أغلق نافذة التجربة بنفسك |
@@ -76,15 +80,28 @@ npm --prefix frontend run build
 على Linux يلزم توفر مكتبات Firefox النظامية في المضيف. CI تجهزها في runner مؤقتة.
 أول تشغيل قد يستغرق دقائق لبناء [صورة SQL](../docker/sql/Dockerfile) وتنفيذ 33 ترحيلًا
 وزرع مراجع D019 في قاعدة **جديدة**. لا تمرر اتصالًا أو مفاتيح خاصة بك.
-لا توجد حسابات مطلوبة. الخادم المحلي يشغّل ناتج البناء ولا يراقب التعديل. بعد تغيير الكود
+الخادم المحلي يشغّل ناتج البناء ولا يراقب التعديل. بعد تغيير الكود
 استخدم web-stop ثم build ثم web-start. تحقق من الفرع بـ git rev-parse HEAD.
+
+## تجربة الحسابات P11
+
+لو انتقلت من P10 وأنت مشغّل المعاينة القديمة، أوقف web وAPI المملوكتين أولًا
+ثم ابنِ وشغّل النسخة الجديدة. شغّل `& ./frontend/dev.ps1 accounts` بعد start.
+قد يستغرق وصول الرسالتين بضع دقائق. افتح محليًا فقط داخل `tmp/p10/private`
+ملف `p11-review.json` للعميل والتاجر وملف `p11-admin.json` للمسؤول الذي يجهزه
+بدء API. لا ترسل محتوياتهما أو رموز البريد. الملف الأول لا يعيد ضبط كلمات المرور
+بعد تغييرها. استخدم حسابًا جديدًا منفصلًا للتغيير والحذف.
+
+افتح [الحساب](https://127.0.0.1:4443/ar/account) أو [الإدارة](https://127.0.0.1:4443/ar/admin/login)
+في Firefox الخاص. انسخ عنوان Mailpit من status بعد كل إعادة تشغيل للحاوية.
+اتبع [دليل الحسابات](../planning/frontend/phase-11/MANUAL_REVIEW.md) و[شرح مسار الطلب](../planning/frontend/phase-11/CODE_WALKTHROUGH_AR.md).
 
 ## سلامة البيئة واستمرارها
 
 - تحت tmp/p10/private يوجد معرّف عشوائي للملكية وإعداد خاص ومفاتيح دائمة وملفات TLS وسجلات محلية وبروفايل المتصفح. لا ترفعه ولا ترسل لقطات له. الاحتفاظ بالحاويات والملفات معًا ضروري.
-- أسماء الحاويتين hn-p10-sql وhn-p10-mail والـvolume hn-p10-data ملحقة بنفس المعرف. قاعدة HN_P10 داخل حاوية التطوير تحمل المعرف أيضًا. المنافذ على loopback فقط. اتصال SQL المحلي مشفر بشهادة SQL الذاتية وفق إعداد اختبارات المستودع. HTTPS إلى Kestrel على 5743 وإلى الويب على 4443 يتحقق من CA الخاصة. لا تغيير في Windows Root.
+- أسماء الحاويتين hn-p10-sql وhn-p10-mail والـvolume hn-p10-data ملحقة بنفس المعرف. قاعدة HN_P11 منفصلة عن HN_P10 وتحمل معرف الملكية. المنافذ على loopback فقط. اتصال SQL المحلي مشفر بشهادة SQL الذاتية وفق إعداد اختبارات المستودع. HTTPS إلى Kestrel على 5743 وإلى الويب على 4443 يتحقق من CA الخاصة. لا تغيير في Windows Root.
 - Firefox داخل tmp/p10/browsers يثق بـCA التجربة فقط كإضافة إلى جذوره العادية. المفتاح الموقِّع مؤقت. شهادة الموقع صالحة 90 يومًا. عند انتهاء المدة، أغلق Firefox وأوقف التجربة، ثم في PowerShell 7 شغّل `& ./frontend/tools/certificate.ps1 (Resolve-Path ./tmp/p10/private).Path` وأعد start وopen. لا تستبدل ملفات الهوية أو SQL.
-- الـAPI في Development. Background مغلق لهذه القراءات فقط. Mailpit محلي؛ لا إرسال أو OTP أو اختبار بريد إنتاج. يثبت status الجاهزية فقط.
+- الـAPI في Development. Background مفعّل لقاعدة P11 مع Hangfire وOutbox. البريد يذهب إلى Mailpit على الجهاز فقط. كل من يستطيع فتح منفذه محليًا يمكنه قراءة الرسائل. استخدم بيانات وهمية. يثبت status الجاهزية، وتثبت رحلة التسجيل تسليم البريد.
 
 ## إذا حصل عطل
 
@@ -108,7 +125,12 @@ npm --prefix frontend run check:translations
 npm --prefix frontend run audit:ci
 npm --prefix frontend run test:ci
 npm --prefix frontend run e2e -- --grep '@p10'
+npm --prefix frontend run e2e -- --grep '@p11'
+npm --prefix frontend run e2e
 & ./planning/frontend/verify-plan.ps1
 ```
 
-[تجربة المستخدم](../planning/frontend/phase-10/MANUAL_REVIEW.md) و[شرح التنفيذ](../planning/frontend/phase-10/CODE_WALKTHROUGH_AR.md).
+اختر أمر e2e واحدًا. الأخير يشمل المرحلتين. اترك نافذة 15 دقيقة بين جولات
+الحسابات إذا استُهلكت حدود الطلبات. يشمل الفحص انتظار انتهاء رمز حقيقي واختبار 429.
+تحتفظ الاختبارات بأدلة الفشل في مجلد خاص فقط. لا ترفع ملفاته.
+[تجربة P10 السابقة](../planning/frontend/phase-10/MANUAL_REVIEW.md) و[شرحها](../planning/frontend/phase-10/CODE_WALKTHROUGH_AR.md).

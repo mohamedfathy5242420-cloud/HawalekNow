@@ -2,8 +2,8 @@
 
 Phase: P11
 PlanStatus: Authorized
-Status: InProgress
-ExecutionStatus: InProgress
+Status: InReview
+ExecutionStatus: Verified
 UserApproval: Pending
 V4: Pending
 UserJourneyStatus: Pending
@@ -91,8 +91,8 @@ npm --prefix frontend run e2e -- --grep @p11
 
 ## Handoff
 
-عند التنفيذ: يحدّث CURRENT_STATE الخاص بالواجهة، وتكتب PHASE_REVIEW.md وDELIVERY_REPORT.md
-وMANUAL_REVIEW.md وCODE_WALKTHROUGH_AR.md وhandoffs/P11-to-P12.md.
+توجد [مراجعة المرحلة](PHASE_REVIEW.md) و[أدلة التحقق](DELIVERY_REPORT.md)
+و[دليل التجربة](MANUAL_REVIEW.md) و[شرح الكود](CODE_WALKTHROUGH_AR.md) و[تسليم P12](handoffs/P11-to-P12.md).
 يبقى Handoff Draft أثناء InReview. P12 لا يبدأ تحت إذن تنفيذ P11.
 
 ## مراجع Backend

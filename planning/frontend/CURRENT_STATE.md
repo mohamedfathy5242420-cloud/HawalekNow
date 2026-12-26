@@ -1,8 +1,8 @@
 # حالة الواجهة
 
 CurrentPhase: P11
-CurrentStep: P11-S06
-Status: InProgress
+CurrentStep: P11-S07
+Status: InReview
 ExecutionAuthorization: P11-S01–S07 only
 ExecutionStatus: Verified
 VerificationStatus: Passed
@@ -20,6 +20,7 @@ NextPhaseHandoff: Draft
 P12Status: NotStarted
 ProductionReady: NotGranted
 
-[خطة الواجهة](ROADMAP.md) و[خطة الحسابات](phase-11/PLAN.md) و[الخطوة](phase-11/steps/S06.md).
+[خطة الواجهة](ROADMAP.md) و[خطة الحسابات](phase-11/PLAN.md) و[الخطوة](phase-11/steps/S07.md).
+[مراجعة P11](phase-11/PHASE_REVIEW.md) و[تقرير التحقق](phase-11/DELIVERY_REPORT.md) و[تجربة الحسابات](phase-11/MANUAL_REVIEW.md) و[تسليم P12](phase-11/handoffs/P11-to-P12.md).
 نجحت [بوابة P10](phase-10/MERGE_RECEIPT.md) بعد تجربة المستخدم واعتماده. جلسة شرح P10 الكاملة غير مؤكدة.
 الإذن المؤرخ 21 ديسمبر 2026 يشمل التنفيذ حتى مسودة P11 فقط. تخص الموافقة على نصوص الشروط والخصوصية التجربة المحلية وحدها.
