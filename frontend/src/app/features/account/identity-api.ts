@@ -1,6 +1,6 @@
 import { PrivateReads } from './private-reads';
 import { AccountSession } from './models/AccountSession';
-import { switchMap, throwError, Observable } from 'rxjs';
+import { switchMap, throwError, Observable, tap } from 'rxjs';
 import { ApiFailure } from '../../core/http/api-failure';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RequestEmailCodeRequest } from './models/RequestEmailCodeRequest';
@@ -37,7 +37,9 @@ export class IdentityApi {
     return this.http.post<void>(this.base + 'email/verify', input);
   }
   login(input: LoginRequest) {
-    return this.http.post<void>(this.base + 'login', input);
+    return this.http
+      .post<void>(this.base + 'login', input)
+      .pipe(tap(() => this.reads.clearRotationMarker()));
   }
   me() {
     return this.reads.get<SessionActor>(this.base + 'me');
