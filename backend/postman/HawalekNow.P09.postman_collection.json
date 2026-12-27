@@ -317,6 +317,45 @@
       ]
     },
     {
+      "name": "Request Customer confirmation before protected features",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Correlation-ID",
+            "value": "p09-{{runId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/identity/email/request",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountType\": \"Customer\",\n  \"email\": \"customer-{{runId}}@p09.example\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Correlation returned', () => pm.expect(pm.response.headers.get('X-Correlation-ID')).to.eql('p09-' + pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "Wait for merchant verification email",
       "request": {
         "method": "GET",

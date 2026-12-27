@@ -12,7 +12,7 @@
 | [core/ar.json](../../../frontend/src/app/core/ar.json) وen.json وstyles.scss | نصوص الحقول والحالات باللغتين، اتجاه الصفحة والتنسيق العام. |
 | [account-forms.ts](../../../frontend/src/app/features/account/account-forms.ts)، validation/email.ts وidentifier.ts وpassword.ts وusername.ts | Reactive Forms لكل عملية. تحقق الشكل والطول والنوع قبل الإرسال. كلمة السر الجديدة تُقاس بنقاط Unicode والرمز نص يحتفظ بالصفر في أوله. تحقق الخادم هو المرجع. |
 | [models](../../../frontend/src/app/features/account/models) | لكل جسم HTTP نوع مستقل باسمه. ملفات RegisterCustomerRequest وRegisterMerchantRequest تحمل الاسم والبريد والسر والموافقة. LoginRequest يضيف النوع بدل الموافقة ويستخدم identifier. RequestEmailCodeRequest وRequestPasswordResetRequest وRequestAccountRecoveryRequest تحمل النوع والبريد. VerifyEmailCodeRequest وRecoverAccountRequest تضيفان الرمز وResetPasswordRequest يضيف الرمز والسر الجديد. DeleteAccountRequest يحمل كلمة السر الحالية. account-type يحدد الأنواع، وSessionActor وCustomerProfile وMerchantAccount وAccountSession تصف القراءة. |
-| [register.ts](../../../frontend/src/app/features/account/register.ts) وregister.html وpolicy.ts | اختيار عميل أو تاجر من المسار، قبول صريح، روابط منفصلة للنصوص المحلية، ثم الانتقال إلى التأكيد برسالة عامة. |
+| [register.ts](../../../frontend/src/app/features/account/register.ts) وregister.html وpolicy.ts | اختيار النوع من المسار، قبول صريح وروابط النصوص المحلية. العميل ينتقل للدخول بإقرار عام، والتاجر ينتقل إلى التأكيد. |
 | [confirm.ts](../../../frontend/src/app/features/account/confirm.ts) وconfirm.html وcode-wait.ts وmail-step.ts | إرسال الرمز والتحقق منه. CodeWait يحسب الستين ثانية من وقت الطلب. MailStep يسلّم البريد والنوع ووقت الإرسال مرة واحدة في الذاكرة إلى الصفحة التالية. |
 | [login.ts](../../../frontend/src/app/features/account/login.ts) وlogin.html وauth-routes.ts وdestination.ts | دخول العميل بالبريد والتاجر بالبريد أو الاسم، ومسار مستقل للمسؤول. العودة بعد الدخول تقبل رابط الجلسات المحلي المطابق للغة والدور فقط. |
 | [private-routes.ts](../../../frontend/src/app/features/account/private-routes.ts) وprofile.ts وprofile.html | الحارس يقرأ me ويستخدم النوع الذي أعاده الخادم. ملف العميل يقرأ بريده واسمه، ملف التاجر يعرض حالة المراجعة، وملف المسؤول يعرض تحقق الصلاحية. |
@@ -42,10 +42,15 @@ sequenceDiagram
     B-->>A: Cookie وrequestToken
     A->>P: POST customers/register مع CSRF
     P->>B: تمرير الجسم إلى المسار المسموح
-    B->>D: معاملة الحساب والموافقة والرمز وOutbox
-    B-->>U: 204 عام ثم صفحة التأكيد
-    W->>D: التقاط نية البريد بعد Commit
-    W->>M: إرسال رسالة OTP
+    B->>D: معاملة الحساب والموافقة من غير OTP
+    B-->>U: 204 عام ثم صفحة الدخول
+    U->>A: دخول بكلمة المرور
+    opt تأكيد البريد لاحقا
+        A->>B: POST email/request بعد طلب العميل
+        B->>D: معاملة تحدي التأكيد وOutbox
+        W->>D: التقاط نية البريد بعد Commit
+        W->>M: إرسال رسالة OTP
+    end
     U->>A: إدخال الرمز
     A->>B: POST email/verify عبر نفس حدود HTTPS وCSRF
     B->>D: التحقق من الغرض والرمز وتحديث EmailConfirmed
@@ -54,7 +59,7 @@ sequenceDiagram
 
 في `Register.submit()` يتحقق `ActionState.valid()` من النموذج ثم تختار الشاشة دالة النوع في `IdentityApi`. يطلب `apiInterceptor` رمزًا جديدًا لـCSRF لكل تعديل، ويضعه في الهيدر لطلب الأصل نفسه. `relay` يفحص الـOrigin وطريقة الطلب والمسار، وينقل Cookies المحددة وخصائصها واستجابة API دون نقل الهوية إلى SSR أو TransferState. يتحقق Authorization filter من CSRF. المتصفح يحتفظ بـAccess وRefresh كـCookies من نوع Secure وHttpOnly وSameSite=Strict.
 
-في الخلفية يرسل RegistrationController الأمر عبر `ISender` إلى RegisterCustomerHandler أو RegisterMerchantHandler. ينفذ AccountRegistration معاملة واحدة تشمل إنشاء User وتاريخ قبول الشروط وملف تاجر Pending عبر عقد Merchants عند الحاجة. ينشئ EmailConfirmationService تحدي OTP ونية `identity.email-otp.v1` داخل المعاملة نفسها. تكرار المعرّف أو تعذر أهلية الحساب قد يعطي نفس 204. عند التأكيد EmailConfirmationController → VerifyEmailCodeHandler → EmailConfirmationService. يحفظ تغيير EmailConfirmed واستهلاك الرمز، أو يسجل المحاولة عند الرفض. لا يصدر هذا الطلب جلسة.
+في الخلفية يرسل RegistrationController الأمر عبر `ISender` إلى RegisterCustomerHandler أو RegisterMerchantHandler. يحفظ AccountRegistration المستخدم وقبول الشروط. في فرع التاجر فقط، ينشئ ملف Pending عبر عقد Merchants، ويضيف EmailConfirmationService التحدي ونية `identity.email-otp.v1` داخل المعاملة نفسها. العميل يحتفظ بحالة بريد غير مؤكد ويقدر يسجل الدخول من غير رمز. عند طلب التأكيد لاحقًا ينشئ EmailConfirmationController وRequestEmailCodeHandler التحدي وOutbox عبر EmailConfirmationService. يثبت VerifyEmailCodeHandler ملكية البريد عند قبول الرمز ويستهلكه، أو يسجّل المحاولة عند الرفض. التسجيل 204 عام حتى مع تكرار المعرّف، والتأكيد لا يصدر جلسة.
 
 ## الدخول والجلسات والعمليات اللاحقة
 

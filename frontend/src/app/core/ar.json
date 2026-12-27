@@ -62,6 +62,8 @@
   "joinCustomer": "إنشاء حساب عميل",
   "joinMerchant": "إنشاء حساب تاجر",
   "registerIntro": "أدخل بيانات حسابك لتأكيد بريدك في الخطوة التالية.",
+  "customerRegisterIntro": "أدخل بياناتك لإنشاء حساب عميل. تقدر تسجّل الدخول بعد التسجيل.",
+  "customerRegistrationReceived": "تم استلام طلب التسجيل. تقدر تجرّب تسجيل الدخول ببياناتك.",
   "consent": "أوافق على",
   "and": "و",
   "continueAction": "متابعة",

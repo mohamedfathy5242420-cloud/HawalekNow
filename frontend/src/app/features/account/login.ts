@@ -19,6 +19,8 @@ export class Login extends ActionState {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   readonly admin = !!this.route.snapshot.data['admin'];
+  readonly registrationReceived =
+    !this.admin && this.route.snapshot.queryParamMap.get('registration') === 'received';
   readonly form = loginForm(this.admin ? 'Admin' : 'Customer');
   submit() {
     if (!this.valid(this.form)) return;

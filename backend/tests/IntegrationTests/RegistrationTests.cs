@@ -5,6 +5,7 @@ using HawalekNow.Domain.Modules.Identity;
 using HawalekNow.Domain.Modules.Merchants;
 using HawalekNow.Infrastructure.Modules.Identity;
 using HawalekNow.Infrastructure.Modules.Merchants;
+using HawalekNow.Infrastructure.Shared.Messaging;
 using HawalekNow.Infrastructure.Shared.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -75,6 +76,14 @@ public sealed class RegistrationTests(SqlDatabase database) : IClassFixture<SqlD
         var profile = await context.Set<MerchantAccount>().SingleAsync(account => account.UserId == users[1].Id);
         Assert.Equal(MerchantApprovalStatus.Pending, profile.Status);
         Assert.False(await context.Set<MerchantAccount>().AnyAsync(account => account.UserId == users[0].Id));
+        Assert.False(await context.Set<OtpChallenge>().AnyAsync(challenge => challenge.UserId == users[0].Id));
+        Assert.False(await context.Set<OutboxMessage>().AnyAsync(message => message.SubjectId == users[0].Id && message.Kind == EmailOtpHandler.MessageKind));
+        Assert.True(await context.Set<OtpChallenge>().AnyAsync(challenge => challenge.UserId == users[1].Id && challenge.Purpose == OtpPurpose.EmailConfirmation));
+        Assert.True(await context.Set<OutboxMessage>().AnyAsync(message => message.SubjectId == users[1].Id && message.Kind == EmailOtpHandler.MessageKind));
+        using var login = await client.PostBrowserJsonAsync("/api/v1/identity/login", new { accountType = "Customer", identifier = details.Email, password = details.Password });
+        Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+        using var protectedProfile = await client.GetAsync("/api/v1/identity/customer-profile");
+        Assert.Equal(HttpStatusCode.Forbidden, protectedProfile.StatusCode);
     }
 
     [Fact]

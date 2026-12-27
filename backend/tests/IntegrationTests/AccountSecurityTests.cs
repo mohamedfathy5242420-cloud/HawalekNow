@@ -162,6 +162,8 @@ public sealed class AccountSecurityTests : IAsyncLifetime
     public async Task Confirmation_and_reset_codes_cannot_cross_purposes_and_weak_password_does_not_consume_reset()
     {
         var account = await RegisterAsync();
+        using (var requested = await client.PostBrowserJsonAsync("/api/v1/identity/email/request", new { accountType = "Customer", email = account.Email }))
+            Assert.Equal(HttpStatusCode.NoContent, requested.StatusCode);
         var confirmation = await PayloadAsync(account, OtpPurpose.EmailConfirmation);
         await RequestAsync(client, account);
         var reset = await PayloadAsync(account, OtpPurpose.PasswordReset);
@@ -235,7 +237,7 @@ public sealed class AccountSecurityTests : IAsyncLifetime
         await RequestAsync(client, account);
         await using var verify = database.CreateContext();
         Assert.False(await verify.Set<OtpChallenge>().AnyAsync(value => value.Purpose == OtpPurpose.PasswordReset));
-        Assert.Single(await verify.Set<OutboxMessage>().ToArrayAsync());
+        Assert.Empty(await verify.Set<OutboxMessage>().ToArrayAsync());
     }
 
     [Fact]
@@ -368,10 +370,10 @@ public sealed class AccountSecurityTests : IAsyncLifetime
         await PumpAsync();
         await PumpAsync();
         var mail = await MailpitProbe.MessagesAsync(account.Email);
-        Assert.Equal(2, mail.Length);
-        Assert.Single(mail, text => text.Contains("Purpose: PasswordReset", StringComparison.Ordinal) && text.Contains(reset.Code, StringComparison.Ordinal));
+        var message = Assert.Single(mail);
+        Assert.True(message.Contains("Purpose: PasswordReset", StringComparison.Ordinal) && message.Contains(reset.Code, StringComparison.Ordinal), "Reset mail did not contain the issued code.");
         await using var context = database.CreateContext();
-        Assert.Equal(2, await context.Set<OutboxMessage>().CountAsync(value => value.State == OutboxState.Sent && value.ProtectedPayload == ""));
+        Assert.Equal(1, await context.Set<OutboxMessage>().CountAsync(value => value.State == OutboxState.Sent && value.ProtectedPayload == ""));
     }
 
     [Fact]

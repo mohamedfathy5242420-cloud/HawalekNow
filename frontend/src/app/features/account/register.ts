@@ -28,6 +28,12 @@ export class Register extends ActionState {
       this.type === 'Customer' ? this.api.registerCustomer(data) : this.api.registerMerchant(data),
       () => {
         this.form.reset();
+        if (this.type === 'Customer') {
+          void this.router.navigate(['/', this.locale.lang(), 'auth', 'login'], {
+            queryParams: { registration: 'received' },
+          });
+          return;
+        }
         this.mail.set(data.email, this.type);
         void this.router.navigate(['/', this.locale.lang(), 'auth', 'confirm-email']);
       },

@@ -4,6 +4,9 @@
 <section class="panel">
   <span class="eyebrow">{{ t.secureAccount }}</span>
   <h1>{{ admin ? t.adminLogin : t.login }}</h1>
+  @if (registrationReceived) {
+    <p class="success" role="status">{{ t.customerRegistrationReceived }}</p>
+  }
   <form [formGroup]="form" (ngSubmit)="submit()">
     @if (!admin) {
       <p>{{ t.loginHelp }}</p>

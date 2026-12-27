@@ -62,6 +62,8 @@
   "joinCustomer": "Create a customer account",
   "joinMerchant": "Create a merchant account",
   "registerIntro": "Enter your details to confirm your email in the next step.",
+  "customerRegisterIntro": "Enter your details to create a customer account. You can sign in after registration.",
+  "customerRegistrationReceived": "We received your registration request. You can try signing in with your details.",
   "consent": "I agree to the",
   "and": "and",
   "continueAction": "Continue",

@@ -77,6 +77,8 @@ login('merchant', 'unconfirmed merchant');
 request('Unconfirmed merchant setup denied', 'GET', '/merchants/store', 403);
 request('Duplicate registration keeps generic contract', 'POST', '/identity/customers/register', 204,
   { username: 'customer_{{runId}}', email: 'customer-{{runId}}@p09.example', password: '{{testPassword}}', acceptTerms: true });
+request('Request Customer confirmation before protected features', 'POST', '/identity/email/request', 204,
+  { accountType: 'Customer', email: 'customer-{{runId}}@p09.example' });
 for (const role of ['merchant', 'other', 'customer']) mail(role);
 login('admin');
 request('Seeded activities visible', 'GET', '/catalog/activities?language=en&pageSize=30', 200, undefined,

@@ -11,7 +11,7 @@
     }
   </nav>
   <h1>{{ type === 'Customer' ? t.joinCustomer : t.joinMerchant }}</h1>
-  <p>{{ t.registerIntro }}</p>
+  <p>{{ type === 'Customer' ? t.customerRegisterIntro : t.registerIntro }}</p>
   <form [formGroup]="form" (ngSubmit)="submit()">
     <app-field
       name="username"

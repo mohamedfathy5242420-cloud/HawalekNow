@@ -11,6 +11,12 @@ async function submit(page: Page, endpoint: string, status = 204) {
   await page.locator('button[type="submit"]').click();
   expect((await result).status()).toBe(status);
 }
+async function requestConfirmation(page: Page, email: string) {
+  await page.fill('#email', email);
+  const response = page.waitForResponse((r) => r.url().endsWith('/identity/email/request'));
+  await page.click('#resend');
+  expect((await response).status()).toBe(204);
+}
 async function login(
   page: Page,
   type: 'Customer' | 'Merchant' | 'Admin',
@@ -58,6 +64,20 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
     await expect(page.getByRole('alert')).toBeVisible();
     await page.check('#terms');
     await submit(page, role + 's/register');
+    if (role === 'customer') {
+      await expect(page).toHaveURL(/\/ar\/auth\/login\?registration=received$/);
+      await expect(page.getByRole('status')).toContainText('تم استلام طلب التسجيل');
+      await expect(page.locator('#code')).toHaveCount(0);
+      await page.fill('#identifier', email);
+      await page.fill('#password', password);
+      await submit(page, 'login');
+      await expect(page.locator('#unconfirmed')).toBeVisible();
+      expect(
+        await page.evaluate(async () => (await fetch('/api/v1/identity/customer-profile')).status),
+      ).toBe(403);
+      await page.locator('#unconfirmed + a').click();
+      await requestConfirmation(page, email);
+    }
     await expect(page).toHaveURL(/confirm-email$/);
     expect(page.url().includes(username)).toBe(false);
     await expect(page.getByText(compact ? /If eligible/ : /لو كانت البيانات/)).toBeVisible();
@@ -66,26 +86,13 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
     );
     await expect(page.locator('#resend')).toBeDisabled();
     const first = await inbox.next();
-    if (!compact) {
-      const unconfirmed = await page.context().newPage();
-      await login(unconfirmed, 'Customer', email, password);
-      await expect(unconfirmed.locator('#unconfirmed')).toBeVisible();
-      expect(
-        await unconfirmed.evaluate(
-          async () => (await fetch('/api/v1/identity/customer-profile')).status,
-        ),
-      ).toBe(403);
-      await unconfirmed.close();
-    }
     await page.fill('#code', first === '000000' ? '000001' : '000000');
     await submit(page, 'email/verify', 400);
     await expect(page.getByRole('alert')).toBeVisible();
     let code = first;
     if (!compact) {
       await expect(page.locator('#resend')).toBeEnabled({ timeout: 70000 });
-      const resend = page.waitForResponse((r) => r.url().endsWith('/identity/email/request'));
-      await page.locator('#resend').click();
-      expect((await resend).status()).toBe(204);
+      await requestConfirmation(page, email);
       await expect(page.locator('#resend')).toBeDisabled();
       code = await inbox.next();
       expect(code !== first).toBe(true);
@@ -255,8 +262,12 @@ test('@p11 expired confirmation is rejected by the real API after ten minutes', 
   await page.fill('#password', password);
   await page.check('#terms');
   await submit(page, 'customers/register');
+  await expect(page).toHaveURL(/\/en\/auth\/login\?registration=received$/);
+  await expect(page.getByRole('status')).toContainText('We received your registration request');
   const signed = await page.context().newPage();
   await login(signed, 'Customer', email, password);
+  await page.goto('/en/auth/confirm-email');
+  await requestConfirmation(page, email);
   const expiresAfter = Date.now() + 602000;
   const code = await inbox.next();
   await delay(Math.max(0, expiresAfter - Date.now()));

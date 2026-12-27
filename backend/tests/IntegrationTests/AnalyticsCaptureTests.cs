@@ -59,6 +59,8 @@ public sealed class AnalyticsCaptureTests : IAsyncLifetime
         var password = "Test-only-" + Guid.NewGuid().ToString("N");
         using (var registration = await client.PostBrowserJsonAsync("/api/v1/identity/customers/register", new { username, email, password, acceptTerms = true }))
             Assert.Equal(HttpStatusCode.NoContent, registration.StatusCode);
+        using (var confirmation = await client.PostBrowserJsonAsync("/api/v1/identity/email/request", new { accountType = "Customer", email }))
+            Assert.Equal(HttpStatusCode.NoContent, confirmation.StatusCode);
         Guid customerId;
         EmailOtpPayload verification;
         await using (var read = database.CreateContext())

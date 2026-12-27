@@ -19,6 +19,12 @@ async function prepare(browser, role) {
   await page.fill('#password', password);
   await page.check('#terms');
   await page.locator('button[type=submit]').click();
+  if (role === 'Customer') {
+    await page.waitForURL('**/auth/login?registration=received');
+    await page.goto('/en/auth/confirm-email');
+    await page.fill('#email', email);
+    await page.click('#resend');
+  }
   await page.waitForURL('**/auth/confirm-email');
   await page.fill('#code', await inbox.next());
   await page.locator('button[type=submit]').click();
