@@ -1,6 +1,9 @@
 import { ValidatorFn } from '@angular/forms';
 
-// Mirror the development API's common-password list. Count Unicode code points, not UTF-16 units.
+// PasswordRules uses Unicode White_Space and counts .NET runes.
+export const hasNonWhitespace = /[^\p{White_Space}]/u;
+
+// The API's ordinal case-insensitive blocklist contains only ASCII strings.
 const common = new Set([
   'passwordpassword',
   'password123456789',
@@ -12,8 +15,13 @@ const common = new Set([
   'aaaaaaaaaaaaaaa',
 ]);
 export const newPassword: ValidatorFn = ({ value }) => {
-  const length = Array.from(value as string).length;
-  return length >= 8 && length <= 128 && value.trim() && !common.has(value.toLowerCase())
+  const password = value as string;
+  const characters = Array.from(password);
+  const length = characters.length;
+  const blocked =
+    characters.every((character) => character.charCodeAt(0) < 128) &&
+    common.has(password.toLowerCase());
+  return length >= 8 && length <= 128 && hasNonWhitespace.test(password) && !blocked
     ? null
     : { weak: true };
 };

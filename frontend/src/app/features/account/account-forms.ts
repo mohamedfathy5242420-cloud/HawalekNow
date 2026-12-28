@@ -3,11 +3,12 @@ import { AccountType, PublicType } from './models/account-type';
 import { email } from './validation/email';
 import { identifier } from './validation/identifier';
 import { username } from './validation/username';
-import { newPassword } from './validation/password';
+import { hasNonWhitespace, newPassword } from './validation/password';
 
 const text = (...validators: ValidatorFn[]) =>
   new FormControl('', { nonNullable: true, validators: [Validators.required, ...validators] });
-const secret = (limit: number) => text(Validators.pattern(/\S/), Validators.maxLength(limit));
+const secret = (limit: number) =>
+  text(Validators.pattern(hasNonWhitespace), Validators.maxLength(limit));
 const accountType = <T extends AccountType>(type: T) =>
   new FormControl<T>(type, { nonNullable: true });
 const mailbox = <T extends AccountType>(type: T) => ({

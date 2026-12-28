@@ -29,6 +29,7 @@ describe('identity inputs', () => {
     ]) {
       for (const invalid of [
         ' '.repeat(8),
+        '\u0085'.repeat(8),
         '🎯'.repeat(7),
         'x7M!u2P',
         'أ'.repeat(129),
@@ -37,10 +38,21 @@ describe('identity inputs', () => {
         field.setValue(invalid);
         expect(field.invalid).toBe(true);
       }
-      for (const valid of ['x7M!u2Pq', '🎯'.repeat(8), '🎯'.repeat(128)]) {
+      for (const valid of ['x7M!u2Pq', '🎯'.repeat(8), '🎯'.repeat(128), '\ufeff'.repeat(8)]) {
         field.setValue(valid);
         expect(field.valid).toBe(true);
       }
+    }
+  });
+  it('validates existing passwords at sign-in without applying creation rules', () => {
+    const password = loginForm('Customer').controls.password;
+    for (const existing of ['x', '24681035', 'PasswordPassword', '\ufeff']) {
+      password.setValue(existing);
+      expect(password.valid).toBe(true);
+    }
+    for (const invalid of ['', '\u0085', 'x'.repeat(513)]) {
+      password.setValue(invalid);
+      expect(password.invalid).toBe(true);
     }
   });
   it('accepts username only for merchants even after changing type', () => {
