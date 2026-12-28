@@ -80,6 +80,19 @@ function Start-P10Api {
     $env:Email__SmtpHost = '127.0.0.1'
     $env:Email__SmtpPort = Get-P10Port $mail 1025
     $api = 'backend/src/HawalekNow.Api/bin/Release/net10.0/HawalekNow.Api.dll'
+    $identityMaintenance = "$repo/tmp/customer-registration-maintenance"
+    if (Test-Path "$identityMaintenance/.git") {
+        # Run the reviewed local Backend source independently from the frontend branch.
+        $backendHead = git -c "safe.directory=$($identityMaintenance.Replace('\','/'))" -C $identityMaintenance rev-parse HEAD
+        if ($backendHead -ne 'a79c48f29926a7bcb1faa538b70e0511486b8642') {
+            throw 'Review the local Customer maintenance revision before running it.'
+        }
+        $api = "$identityMaintenance/$api"
+        if (!(Test-Path -LiteralPath $api -PathType Leaf)) {
+            throw 'Build the Customer maintenance API in Release before starting this preview.'
+        }
+        Write-Host "API source: Customer maintenance $backendHead"
+    }
     if (!(Test-Path "$state/seeded-p11")) {
         dotnet tool run dotnet-ef database update --project backend/src/HawalekNow.Infrastructure --configuration Release --no-build *> "$state/migrate.log"
         dotnet $api --seed-reference-data

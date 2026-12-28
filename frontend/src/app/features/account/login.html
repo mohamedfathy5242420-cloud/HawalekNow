@@ -50,7 +50,9 @@
       <a [routerLink]="['/', locale.lang(), 'auth', 'login']">{{ t.login }}</a>
     } @else {
       <a [routerLink]="['/', locale.lang(), 'auth', 'register', 'customer']">{{ t.register }}</a>
-      <a [routerLink]="['/', locale.lang(), 'auth', 'confirm-email']">{{ t.confirmTitle }}</a>
+      @if (merchant) {
+        <a [routerLink]="['/', locale.lang(), 'auth', 'confirm-email']">{{ t.confirmTitle }}</a>
+      }
       <a [routerLink]="['/', locale.lang(), 'admin', 'login']">{{ t.adminLogin }}</a>
     }
   </nav>

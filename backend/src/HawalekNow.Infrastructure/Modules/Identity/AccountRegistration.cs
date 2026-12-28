@@ -31,12 +31,8 @@ public sealed class AccountRegistration(UserManager<ApplicationUser> manager, IU
             var result = await manager.CreateAsync(user, details.Password);
             // A valid registration request receives the same acknowledgement for existing or reserved identifiers.
             if (!result.Succeeded) return Result.Success();
-            if (type == AccountType.Merchant)
-            {
-                await merchants.CreatePendingAsync(user.Id, cancellationToken);
-                await confirmation.IssueInsideTransactionAsync(user, OtpPurpose.EmailConfirmation, cancellationToken);
-            }
-
+            if (type == AccountType.Merchant) await merchants.CreatePendingAsync(user.Id, cancellationToken);
+            await confirmation.IssueInsideTransactionAsync(user, OtpPurpose.EmailConfirmation, cancellationToken);
             await work.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
             return Result.Success();

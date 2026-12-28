@@ -3,11 +3,7 @@
   <h1>{{ t.account }}</h1>
   @if (session.actor(); as actor) {
     <p class="eyebrow" id="role">{{ t[actor.accountType] }}</p>
-    @if (!actor.emailConfirmed) {
-      <p id="unconfirmed">{{ t.confirmNeeded }}</p>
-      <a [routerLink]="['/', locale.lang(), 'auth', 'confirm-email']">{{ t.confirmTitle }}</a>
-    } @else {
-      <p class="success">{{ t.confirmed }}</p>
+    @if (actor.accountType === 'Customer') {
       @if (customer(); as user) {
         <dl>
           <dt>{{ t.username }}</dt>
@@ -18,6 +14,11 @@
           <dd dir="ltr">{{ user.email }}</dd>
         </dl>
       }
+    } @else if (actor.accountType === 'Merchant' && !actor.emailConfirmed) {
+      <p id="unconfirmed">{{ t.confirmNeeded }}</p>
+      <a [routerLink]="['/', locale.lang(), 'auth', 'confirm-email']">{{ t.confirmTitle }}</a>
+    } @else if (actor.emailConfirmed) {
+      <p class="success">{{ t.confirmed }}</p>
       @if (merchant(); as business) {
         <h2>{{ t.merchantState }}</h2>
         <p id="merchant-status">
@@ -43,9 +44,9 @@
       @if (admin()) {
         <p id="admin">{{ t.adminVerified }}</p>
       }
-      @if (pending()) {
-        <p role="status">{{ t.loading }}</p>
-      }
+    }
+    @if (pending()) {
+      <p role="status">{{ t.loading }}</p>
     }
     <app-action-message [action]="this" />
     <div class="links">

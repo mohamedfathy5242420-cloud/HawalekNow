@@ -45,21 +45,27 @@ sequenceDiagram
     B->>D: معاملة الحساب والموافقة من غير OTP
     B-->>U: 204 عام ثم صفحة الدخول
     U->>A: دخول بكلمة المرور
-    opt تأكيد البريد لاحقا
-        A->>B: POST email/request بعد طلب العميل
-        B->>D: معاملة تحدي التأكيد وOutbox
-        W->>D: التقاط نية البريد بعد Commit
-        W->>M: إرسال رسالة OTP
-    end
+    A->>B: POST login عبر الوكيل وCSRF
+    B-->>U: جلسة في Cookies
+    A->>B: GET me ثم GET customer-profile
+    B->>D: قراءة الملف بسياسة ActiveCustomer
+    B-->>A: بيانات العميل النشط
+    Note over A,M: التسجيل والتأكيد للتاجر لهما مسار مستقل
+    A->>B: POST merchants/register عبر الوكيل وCSRF
+    B->>D: إنشاء تاجر Pending وتحدي التأكيد وOutbox
+    B-->>U: 204 عام ثم صفحة تأكيد بريد التاجر
+    W->>D: التقاط نية البريد بعد Commit
+    W->>M: إرسال OTP
     U->>A: إدخال الرمز
-    A->>B: POST email/verify عبر نفس حدود HTTPS وCSRF
-    B->>D: التحقق من الغرض والرمز وتحديث EmailConfirmed
-    B-->>U: 204 ثم رابط تسجيل الدخول
+    A->>B: POST email/verify عبر الوكيل وCSRF
+    B->>D: تثبيت تأكيد البريد مع بقاء موافقة التاجر Pending
 ```
 
 في `Register.submit()` يتحقق `ActionState.valid()` من النموذج ثم تختار الشاشة دالة النوع في `IdentityApi`. يطلب `apiInterceptor` رمزًا جديدًا لـCSRF لكل تعديل، ويضعه في الهيدر لطلب الأصل نفسه. `relay` يفحص الـOrigin وطريقة الطلب والمسار، وينقل Cookies المحددة وخصائصها واستجابة API دون نقل الهوية إلى SSR أو TransferState. يتحقق Authorization filter من CSRF. المتصفح يحتفظ بـAccess وRefresh كـCookies من نوع Secure وHttpOnly وSameSite=Strict.
 
-في الخلفية يرسل RegistrationController الأمر عبر `ISender` إلى RegisterCustomerHandler أو RegisterMerchantHandler. يحفظ AccountRegistration المستخدم وقبول الشروط. في فرع التاجر فقط، ينشئ ملف Pending عبر عقد Merchants، ويضيف EmailConfirmationService التحدي ونية `identity.email-otp.v1` داخل المعاملة نفسها. العميل يحتفظ بحالة بريد غير مؤكد ويقدر يسجل الدخول من غير رمز. عند طلب التأكيد لاحقًا ينشئ EmailConfirmationController وRequestEmailCodeHandler التحدي وOutbox عبر EmailConfirmationService. يثبت VerifyEmailCodeHandler ملكية البريد عند قبول الرمز ويستهلكه، أو يسجّل المحاولة عند الرفض. التسجيل 204 عام حتى مع تكرار المعرّف، والتأكيد لا يصدر جلسة.
+يرسل RegistrationController الأمر عبر `ISender` إلى RegisterCustomerHandler أو RegisterMerchantHandler. يحفظ AccountRegistration المستخدم وقبول الشروط. في فرع التاجر ينشئ ملف Pending، ويضيف EmailConfirmationService التحدي ونية `identity.email-otp.v1` داخل المعاملة نفسها. رد التسجيل 204 عام ولا يصدر جلسة. تسجيل العميل يوجّه إلى الدخول، ولا يستدعي أي طلب تأكيد. شاشة Confirm في Angular ترسل Merchant فقط. يستهلك VerifyEmailCodeHandler الرمز الصحيح ويحدّث إثبات البريد. تبقى مكونات طلب رمز تغيير كلمة المرور واسترجاع الحساب مشتركة للأنواع التي يدعمها العقد.
+
+الحارس `signedIn` يعتمد على `GET me` ويوجّه حسب النوع، ويرد إلى الدخول عند 401. في `Profile` يطلب العميل ملفه من `GET customer-profile` بمجرد وجود جلسة Customer. يعرض Angular استجابة API كما هي من دون تعديل `emailConfirmed`. يحصر Backend سياسة ActiveCustomer في جلسة عميل نشط وملفه المملوك. حالة التاجر غير المؤكد تعرض رابط تأكيد، وبعده يقرأ العميل البرمجي حالة Pending من API.
 
 ## الدخول والجلسات والعمليات اللاحقة
 

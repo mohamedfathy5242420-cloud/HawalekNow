@@ -503,31 +503,6 @@
           ]
         },
         {
-          "name": "Request Customer email confirmation",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "url": "{{baseUrl}}/api/v1/identity/email/request",
-            "description": "Request the code explicitly before using features that require a confirmed email.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"accountType\": \"Customer\",\n  \"email\": \"{{customerEmail}}\"\n}",
-              "options": { "raw": { "language": "json" } }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": ["pm.test('Expected status 204', () => pm.response.to.have.status(204));"]
-              }
-            }
-          ]
-        },
-        {
           "name": "Confirm Customer using development Mailpit OTP",
           "request": {
             "method": "POST",

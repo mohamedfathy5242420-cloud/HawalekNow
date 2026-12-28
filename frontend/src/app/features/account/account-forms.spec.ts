@@ -50,7 +50,9 @@ describe('identity inputs', () => {
     expect(f.valid).toBe(true);
   });
   it('keeps code as six ASCII digits including leading zeroes', () => {
-    for (const form of [confirmForm('Customer'), resetForm('Merchant'), recoveryForm('Merchant')]) {
+    const confirmation = confirmForm();
+    expect(confirmation.controls.accountType.value).toBe('Merchant');
+    for (const form of [confirmation, resetForm('Customer'), recoveryForm('Customer')]) {
       for (const code of ['12345', '١٢٣٤٥٦', '1234567', '']) {
         form.controls.code.setValue(code);
         expect(form.controls.code.invalid).toBe(true);

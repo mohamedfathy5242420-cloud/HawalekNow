@@ -36,7 +36,7 @@ export function loginForm(type: AccountType) {
   return form;
 }
 export const requestForm = (type: AccountType) => new FormGroup(mailbox(type));
-export const confirmForm = (type: AccountType) => new FormGroup({ ...mailbox(type), code: code() });
+export const confirmForm = () => new FormGroup({ ...mailbox('Merchant'), code: code() });
 export const resetForm = (type: AccountType) =>
   new FormGroup({ ...mailbox(type), code: code(), newPassword: text(newPassword) });
 export const recoveryForm = (type: PublicType) => new FormGroup({ ...mailbox(type), code: code() });

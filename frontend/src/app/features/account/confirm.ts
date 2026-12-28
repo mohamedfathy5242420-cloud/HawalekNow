@@ -19,12 +19,12 @@ export class Confirm extends ActionState {
   private api = inject(IdentityApi);
   private entry = inject(MailStep).take();
   readonly wait = new CodeWait();
-  readonly form = confirmForm(this.entry?.accountType ?? 'Customer');
-  readonly sent = signal(!!this.entry);
+  readonly form = confirmForm();
+  readonly sent = signal(this.entry?.accountType === 'Merchant');
   readonly verified = signal(false);
   constructor() {
     super();
-    if (this.entry) {
+    if (this.entry?.accountType === 'Merchant') {
       this.form.controls.email.setValue(this.entry.email);
       this.wait.start(this.entry.sentAt);
     }

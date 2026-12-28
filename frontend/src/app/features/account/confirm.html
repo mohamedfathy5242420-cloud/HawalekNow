@@ -10,11 +10,7 @@
       <p role="status">{{ t.sentMaybe }}</p>
     }
     <form [formGroup]="form" (ngSubmit)="submit()">
-      <label for="accountType">{{ t.accountType }}</label>
-      <select id="accountType" formControlName="accountType">
-        <option value="Customer">{{ t.Customer }}</option>
-        <option value="Merchant">{{ t.Merchant }}</option>
-      </select>
+      <p>{{ t.Merchant }}</p>
       <app-field
         name="email"
         complete="email"

@@ -53,9 +53,15 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
     expect(response?.headers()['x-robots-tag']).toBe('noindex');
     await expect(page.locator('#username')).toBeVisible();
     for (const path of ['terms', 'privacy']) {
-      const policy = await page.request.get('/' + language + '/' + path);
-      expect(policy.status()).toBe(200);
-      expect(await policy.text()).toContain(compact ? 'Local testing only' : 'للتجربة المحلية فقط');
+      const policy = await page.evaluate(
+        async (url) => {
+          const response = await fetch(url);
+          return { status: response.status, html: await response.text() };
+        },
+        '/' + language + '/' + path,
+      );
+      expect(policy.status).toBe(200);
+      expect(policy.html).toContain(compact ? 'Local testing only' : 'للتجربة المحلية فقط');
     }
     await page.fill('#username', username);
     await page.fill('#email', email);
@@ -71,12 +77,14 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
       await page.fill('#identifier', email);
       await page.fill('#password', password);
       await submit(page, 'login');
-      await expect(page.locator('#unconfirmed')).toBeVisible();
+      await expect(page.locator('dd[dir=ltr]')).toHaveText(email);
+      await expect(page.locator('a[href$="/auth/confirm-email"]')).toHaveCount(0);
       expect(
-        await page.evaluate(async () => (await fetch('/api/v1/identity/customer-profile')).status),
-      ).toBe(403);
-      await page.locator('#unconfirmed + a').click();
-      await requestConfirmation(page, email);
+        await page.evaluate(
+          async () => (await (await fetch('/api/v1/identity/me')).json()).emailConfirmed,
+        ),
+      ).toBe(false);
+      continue;
     }
     await expect(page).toHaveURL(/confirm-email$/);
     expect(page.url().includes(username)).toBe(false);
@@ -89,16 +97,13 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
     await page.fill('#code', first === '000000' ? '000001' : '000000');
     await submit(page, 'email/verify', 400);
     await expect(page.getByRole('alert')).toBeVisible();
-    let code = first;
-    if (!compact) {
-      await expect(page.locator('#resend')).toBeEnabled({ timeout: 70000 });
-      await requestConfirmation(page, email);
-      await expect(page.locator('#resend')).toBeDisabled();
-      code = await inbox.next();
-      expect(code !== first).toBe(true);
-      await page.fill('#code', first);
-      await submit(page, 'email/verify', 400);
-    }
+    await expect(page.locator('#resend')).toBeEnabled({ timeout: 70000 });
+    await requestConfirmation(page, email);
+    await expect(page.locator('#resend')).toBeDisabled();
+    const code = await inbox.next();
+    expect(code !== first).toBe(true);
+    await page.fill('#code', first);
+    await submit(page, 'email/verify', 400);
     await page.fill('#code', code);
     await submit(page, 'email/verify');
     await expect(page.locator('.success')).toBeVisible();
@@ -246,6 +251,17 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
   expect(await page.evaluate(async () => (await fetch('/api/v1/identity/me')).status)).toBe(401);
   await login(page, 'Customer', email, changed);
   await expect(page.locator('dd[dir=ltr]')).toHaveText(email);
+  execFileSync(
+    process.env['P10_PWSH'] || 'pwsh',
+    ['-NoProfile', '-File', resolve('tools/suspend-test-customer.ps1'), email],
+    { windowsHide: true, stdio: 'ignore' },
+  );
+  expect(await page.evaluate(async () => (await fetch('/api/v1/identity/me')).status)).toBe(401);
+  await page.reload();
+  await expect(page).toHaveURL(/auth\/login/);
+  await page.fill('#identifier', email);
+  await page.fill('#password', changed);
+  await submit(page, 'login', 401);
 });
 
 test('@p11 expired confirmation is rejected by the real API after ten minutes', async ({
@@ -255,19 +271,17 @@ test('@p11 expired confirmation is rejected by the real API after ten minutes', 
   const name = 'p11' + randomUUID().replaceAll('-', '');
   const email = name + '@example.test';
   const inbox = new Mailbox(email);
-  await page.goto('/en/auth/register/customer');
+  await page.goto('/en/auth/register/merchant');
   await page.fill('#username', name);
   await page.fill('#email', email);
   const password = randomBytes(20).toString('hex');
   await page.fill('#password', password);
   await page.check('#terms');
-  await submit(page, 'customers/register');
-  await expect(page).toHaveURL(/\/en\/auth\/login\?registration=received$/);
-  await expect(page.getByRole('status')).toContainText('We received your registration request');
+  await submit(page, 'merchants/register');
+  await expect(page).toHaveURL(/auth\/confirm-email$/);
   const signed = await page.context().newPage();
-  await login(signed, 'Customer', email, password);
-  await page.goto('/en/auth/confirm-email');
-  await requestConfirmation(page, email);
+  await login(signed, 'Merchant', email, password);
+  await expect(signed.locator('#unconfirmed')).toBeVisible();
   const expiresAfter = Date.now() + 602000;
   const code = await inbox.next();
   await delay(Math.max(0, expiresAfter - Date.now()));

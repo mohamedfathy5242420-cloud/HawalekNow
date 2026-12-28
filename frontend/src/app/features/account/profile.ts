@@ -37,11 +37,14 @@ export class Profile extends ActionState {
   constructor() {
     super();
     const actor = this.session.actor();
-    if (!actor?.emailConfirmed) return;
-    if (actor.accountType === 'Customer')
+    if (!actor) return;
+    if (actor.accountType === 'Customer') {
       this.run(this.api.customer(), (p) => {
         if (p.userId === actor.userId) this.customer.set(p);
       });
+      return;
+    }
+    if (!actor.emailConfirmed) return;
     if (actor.accountType === 'Merchant')
       this.run(this.api.merchant(), (p) => this.merchant.set(p));
     if (actor.accountType === 'Admin')

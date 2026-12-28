@@ -10,7 +10,6 @@ async function prepare(browser, role) {
   const username = 'p11' + randomUUID().replaceAll('-', '');
   const email = username + '@example.test';
   const password = randomBytes(18).toString('base64url');
-  const inbox = new Mailbox(email);
   const page = await browser.newPage({ baseURL: site });
   page.setDefaultTimeout(30000);
   await page.goto('/en/auth/register/' + role.toLowerCase());
@@ -21,15 +20,13 @@ async function prepare(browser, role) {
   await page.locator('button[type=submit]').click();
   if (role === 'Customer') {
     await page.waitForURL('**/auth/login?registration=received');
-    await page.goto('/en/auth/confirm-email');
-    await page.fill('#email', email);
-    await page.click('#resend');
+  } else {
+    await page.waitForURL('**/auth/confirm-email');
+    await page.fill('#code', await new Mailbox(email).next());
+    await page.locator('button[type=submit]').click();
+    await page.locator('.success').waitFor();
+    await page.goto('/en/auth/login');
   }
-  await page.waitForURL('**/auth/confirm-email');
-  await page.fill('#code', await inbox.next());
-  await page.locator('button[type=submit]').click();
-  await page.locator('.success').waitFor();
-  await page.goto('/en/auth/login');
   await page.selectOption('#accountType', role);
   await page.fill('#identifier', email);
   await page.fill('#password', password);
@@ -58,7 +55,9 @@ async function run() {
       mode: 0o600,
       flag: 'wx',
     });
-    console.log('Confirmed both demo accounts. Open tmp/p10/private/p11-review.json locally.');
+    console.log(
+      'Prepared Customer and confirmed Merchant. Open tmp/p10/private/p11-review.json locally.',
+    );
   } finally {
     await browser.close();
   }

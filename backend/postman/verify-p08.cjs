@@ -51,11 +51,7 @@ function inspect(item) {
   for (const child of item.item || []) inspect(child);
 }
 inspect(collection);
-assert.equal(requests.length, 28);
-const confirmation = requests.findIndex(request => request.url.endsWith('/identity/email/request'));
-assert.ok(confirmation > requests.findIndex(request => request.url.endsWith('/identity/customers/register')));
-assert.ok(confirmation < requests.findIndex(request => request.url.endsWith('/identity/email/verify')));
-assert.deepEqual(JSON.parse(requests[confirmation].body.raw), {accountType: 'Customer', email: '{{customerEmail}}'});
+assert.equal(requests.length, 27);
 for (const path of ['analytics/visitor','me/analytics/stores/{{storeId}}','admin/operations','admin/operations/outbox?state=Failed&page=1&pageSize=20'])
   assert.ok(requests.some(request => request.method === 'GET' && request.url.endsWith(path)));
 const replay = items.find(item => item.name === 'Replay the identical product view');
