@@ -156,4 +156,57 @@ if (Test-Path (Join-Path $fixture 'planning/phase-09/merge-verification.json')) 
 }
 Check-P09ClosureFixture
 Write-Output "PASS: D036 P09 closure baseline; $script:p09ClosureRejected invalid acceptance/history/fresh-CI/runtime/production/merge/main/worktree claims rejected. Historical149 review cases remain separate; fixtures stay in tmp."
+
+if (Test-Path (Join-Path $Root '.git')) {
+    $safeRoot = [IO.Path]::GetFullPath($Root).Replace('\','/')
+    $historicalMerge = 'b13b62ffea2aa259d14ceda8fdf36b1d10c66e50'
+    $authorizedP11 = '30f6811c784c4479aed7bc714c5d41d2f01d5410'
+    $ancestor = & git -c "safe.directory=$safeRoot" -C $Root merge-base $historicalMerge HEAD
+    if ($LASTEXITCODE -eq 0 -and $ancestor -eq $historicalMerge) {
+        $gitFixture = Join-Path $Root ('tmp/p09-successor-gates-'+[guid]::NewGuid().ToString('N'))
+        & git -c "safe.directory=$safeRoot" clone --local --shared --quiet --no-checkout -- $safeRoot $gitFixture
+        if ($LASTEXITCODE -ne 0) { throw 'Could not clone the P09 successor fixture.' }
+        $safeFixture = [IO.Path]::GetFullPath($gitFixture).Replace('\','/')
+        & git -c "safe.directory=$safeFixture" -C $gitFixture checkout --quiet --detach $authorizedP11
+        if ($LASTEXITCODE -ne 0) { throw 'Could not check out the P11 authorization baseline in the fixture.' }
+        $closureVerifier = Join-Path $PSScriptRoot 'verify-p09-closure.ps1'
+        & $closureVerifier -Root $gitFixture | Out-Null
+
+        function Reject-P09SuccessorChange([string]$ExpectedMessage) {
+            try { & $closureVerifier -Root $gitFixture | Out-Null }
+            catch {
+                if ($_.Exception.Message -eq $ExpectedMessage) { return }
+                throw
+            }
+            throw "P09 successor gate accepted a change that must fail: $ExpectedMessage"
+        }
+
+        $backendFile = Join-Path $gitFixture 'backend/src/HawalekNow.Domain/Modules/Identity/PasswordRules.cs'
+        $backendBytes = [IO.File]::ReadAllBytes($backendFile)
+        try {
+            [IO.File]::AppendAllText($backendFile,"`n// Unauthorized fixture edit.`n")
+            Reject-P09SuccessorChange 'Current Backend changes are outside the authorized P11 snapshot.'
+        } finally { [IO.File]::WriteAllBytes($backendFile,$backendBytes) }
+
+        $manifestFile = Join-Path $gitFixture 'planning/phase-09/reviewed/manifest.json'
+        $snapshotFile = Join-Path $gitFixture 'planning/phase-09/reviewed/docs/CURRENT_STATE.md.txt'
+        $manifestBytes = [IO.File]::ReadAllBytes($manifestFile)
+        $snapshotBytes = [IO.File]::ReadAllBytes($snapshotFile)
+        try {
+            $originalHash = (Get-FileHash -LiteralPath $snapshotFile -Algorithm SHA256).Hash
+            [IO.File]::AppendAllText($snapshotFile,"`nUnauthorized fixture edit.`n")
+            Reject-P09SuccessorChange 'Historical review snapshot changed.'
+
+            $newHash = (Get-FileHash -LiteralPath $snapshotFile -Algorithm SHA256).Hash
+            $manifestText = [IO.File]::ReadAllText($manifestFile)
+            [IO.File]::WriteAllText($manifestFile,($manifestText -ireplace $originalHash,$newHash))
+            Reject-P09SuccessorChange 'P09 archive differs from the recorded merge.'
+        } finally {
+            [IO.File]::WriteAllBytes($snapshotFile,$snapshotBytes)
+            [IO.File]::WriteAllBytes($manifestFile,$manifestBytes)
+        }
+        & $closureVerifier -Root $gitFixture | Out-Null
+        Write-Output 'PASS: P09 accepts the approved P11 backend and rejects extra backend edits, snapshot edits, and rewritten snapshot digests.'
+    }
+}
 exit 0
