@@ -1,3 +1,4 @@
+using HawalekNow.Domain.Modules.Identity;
 using HawalekNow.Infrastructure.Shared.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -13,7 +14,7 @@ internal static class IdentityUserStoreRegistration
         services.AddIdentityCore<ApplicationUser>(options =>
         {
             options.User.RequireUniqueEmail = false; // Custom validation and SQL scope uniqueness to AccountType.
-            options.Password.RequiredLength = 15;
+            options.Password.RequiredLength = PasswordRules.MinimumLength;
             options.Password.RequireDigit = false;
             options.Password.RequireLowercase = false;
             options.Password.RequireUppercase = false;

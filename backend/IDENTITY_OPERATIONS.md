@@ -13,7 +13,7 @@ Status: InReview
 | Identity__IdentifierKey | مفتاح HMAC عشوائي من 32 bytes بصيغة Base64، ثابت ومخزن بأمان خارج Git؛ يلزم للحجز الدائم ولا يعاد توليده بين مرات التشغيل |
 | Identity__AdminSeed__Username | اسم Admin الأول؛ 3–64 من الحروف والأرقام ASCII و._- |
 | Identity__AdminSeed__Email | بريد Admin يحدده المشغل |
-| Identity__AdminSeed__Password | كلمة مرور سرية من 15–128 حرفًا؛ لا توجد قيمة افتراضية |
+| Identity__AdminSeed__Password | كلمة مرور سرية من 8–128 حرفًا؛ لا توجد قيمة افتراضية |
 
 ```powershell
 dotnet run --project backend/src/HawalekNow.Api --configuration Release --no-build --no-launch-profile -- --seed-admin
@@ -33,7 +33,7 @@ S01: Migration وSQL والمعاملات وRowVersion؛ S02: bootstrap والت
 
 ## تأكيد البريد وOutbox
 
-التسجيل يحفظ challenge وintent البريد داخل المعاملة نفسها. POST /api/v1/identity/email/request يستقبل accountType وemail ويعيد 204 عامًا؛ POST /api/v1/identity/email/verify يضيف code ويعيد 204 عند القبول، و400 آمنة عند الخطأ. الـOTP ستة أرقام، صالح عشر دقائق، استخدام واحد؛ خمس محاولات ثم قفل 30 دقيقة، واستمرار المحاولات عبر resend. فاصل 60 ثانية وثلاث رسائل/15 دقيقة لكل حساب وغرض. تأكيد بريد التاجر يبقيه Pending.
+تسجيل التاجر يحفظ تحدي تأكيد البريد ونية الإرسال داخل المعاملة نفسها. العميل يدخل بعد التسجيل مباشرة، ويمكنه طلب رمز تأكيد البريد بشكل مستقل. POST /api/v1/identity/email/request يستقبل accountType وemail ويعيد 204 عامًا؛ POST /api/v1/identity/email/verify يضيف code ويعيد 204 عند القبول، و400 آمنة عند الخطأ. الـOTP ستة أرقام، صالح عشر دقائق، استخدام واحد؛ خمس محاولات ثم قفل 30 دقيقة، واستمرار المحاولات عبر resend. فاصل 60 ثانية وثلاث رسائل/15 دقيقة لكل حساب وغرض. تأكيد بريد التاجر يبقيه Pending.
 
 الإعدادات الإضافية للتشغيل HTTP/Worker، خارج Git:
 
@@ -57,7 +57,7 @@ Outbox تدعي حتى 25 رسالة في كل تشغيل، بlease دقيقتي
 
 POST /api/v1/identity/customers/register وPOST /api/v1/identity/merchants/register يستقبلان username وemail وpassword وacceptTerms=true. لا Admin أو AccountType أو UserId قابل للاختيار. استجابة الطلب الصحيح 204 بلا body أو Cookies سواء أُنشئ الحساب أو كانت المعرّفات مستخدمة/محجوزة؛ لا تتخذها دليلًا على وجود حساب. الحساب الجديد غير مؤكد، والتاجر Pending. تسجيل النوعين بالمعرّفات نفسها ينشئ حسابين مستقلين وفق D014.
 
-تقبل كلمة المرور 15–128 Unicode rune، مع قائمة صغيرة للكلمات الشائعة ودون شروط تركيب؛ لا ترسلها في query أو URL أو تقارير. وقت قبول الشروط يسجل UTC؛ لا يقدم P02 نصوص الشروط أو ادعاء نسخة قانونية منشورة. معاملة واحدة تضم UserManager وMerchantAccount؛ حفظ Identity الداخلي لا يهرب من rollback. المعرّفات النشطة والمحذوفة ناعمًا محجوزة بفهارس SQL؛ بعد purge تحفظ بصمات HMAC في جدول الحجز. فقد مفتاح IdentifierKey أو استبداله يفقد إمكانية مطابقة الحجوزات القديمة؛ يلزم حفظه ونسخه احتياطيًا، وأي rotation مستقبلية تحتاج ترحيلًا صريحًا يحفظ الحجوزات.
+تقبل كلمات المرور الجديدة 8–128 نقطة ترميز Unicode للعميل والتاجر والمسؤول، بما فيها إنشاء المسؤول وإعادة تعيين كلمة المرور. السياسة تطبق عند التعيين. تبقى كلمات المرور الحالية صالحة للدخول وفق آلية التحقق الحالية. تقبل السياسة العبارات الطويلة، مع قائمة صغيرة للكلمات الشائعة ودون شروط تركيب؛ لا ترسلها في query أو URL أو تقارير. وقت قبول الشروط يسجل UTC؛ لا يقدم P02 نصوص الشروط أو ادعاء نسخة قانونية منشورة. معاملة واحدة تضم UserManager وMerchantAccount؛ حفظ Identity الداخلي لا يهرب من rollback. المعرّفات النشطة والمحذوفة ناعمًا محجوزة بفهارس SQL؛ بعد purge تحفظ بصمات HMAC في جدول الحجز. فقد مفتاح IdentifierKey أو استبداله يفقد إمكانية مطابقة الحجوزات القديمة؛ يلزم حفظه ونسخه احتياطيًا، وأي rotation مستقبلية تحتاج ترحيلًا صريحًا يحفظ الحجوزات.
 
 ## الدخول وCookies
 
@@ -90,12 +90,12 @@ IP من Connection.RemoteIpAddress فقط، مع توحيد IPv4-mapped IPv6؛ �
 | identity/me | أي جلسة نشطة؛ UserId/SessionId/AccountType/EmailConfirmed الحالية |
 | identity/sessions | جلسات المالك النشطة، حتى50 مع الحالية أولًا؛ تواريخ وRevokedAt وIsCurrent فقط |
 | identity/sessions/{sessionId} | تفاصيل جلسة المالك؛ غير المملوكة أو المفقودة404 حتى للـAdmin |
-| identity/customer-profile | VerifiedCustomer؛ UserId/Username/Email للعميل المؤكد نفسه |
+| identity/customer-profile | ActiveCustomer، ويعيد UserId وUsername وEmail للعميل النشط صاحب الجلسة |
 | merchants/account | VerifiedMerchantSetup؛ حالة وإمكانات ملف التاجر الخاص به |
 | merchants/account/publishing-access | ApprovedMerchant؛ استحقاق نشر لملف التاجر المعتمد نفسه |
 | identity/admin/session | AdminOnly مؤكد البريد؛ معلومات جلسة Admin الحالية |
 
-الزائر401، والنوع غير المطابق أو البريد غير المؤكد403. Pending وChangesRequested المؤكدتان تدخلان تجهيز الحساب؛ Approved المؤكدة تدخل التجهيز واستحقاق النشر؛ Rejected تدخل me/sessions فقط. Merchant Suspended أو User AccessStatus=Suspended/Deleted يرفض login/refresh وطلبات cookie سابقة401. دعم حالة Deleted هنا guard للمصادقة؛ S09 تضيف انتقال الحذف و30 يومًا والجدولة. لا يتحول Pending إلى Approved بتأكيد البريد.
+الزائر يحصل على 401 والنوع غير المطابق على 403. المسارات التي تشترط تأكيد البريد تعيد 403 للحساب غير المؤكد. Pending وChangesRequested المؤكدتان تدخلان تجهيز الحساب؛ Approved المؤكدة تدخل التجهيز واستحقاق النشر؛ Rejected تدخل me/sessions فقط. Merchant Suspended أو User AccessStatus=Suspended/Deleted يرفض login/refresh وطلبات cookie سابقة401. دعم حالة Deleted هنا guard للمصادقة؛ S09 تضيف انتقال الحذف و30 يومًا والجدولة. لا يتحول Pending إلى Approved بتأكيد البريد.
 
 AccessStatus column من Identity لحالة الوصول العامة، وMerchantApprovalStatus تظل ملك Merchants. Metadata authorization تقرأ النوع وتأكيد البريد من SQL، وMerchant handler يقرأ العقد العام scoped في كل طلب؛ تغيير SQL يؤثر على الطلب التالي دون إصدار JWT جديدة. الطلب الذي بدأ قبل تغيير الحالة قد يكمل؛ mutations الحرجة اللاحقة تحتاج guard داخل معاملتها أيضًا. لا Roles أو UserId من body/query تعطي صلاحيات، ولا تؤخذ claims إضافية من JWT بدل actor المبني من SQL. ملكية الجلسة جزء من WHERE مع UserId الموثوق، وquery identifier لحساب آخر لا يغير المالك.
 

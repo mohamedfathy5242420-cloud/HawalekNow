@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Net;
 using HawalekNow.Domain.Modules.Identity;
 using HawalekNow.Infrastructure.Modules.Identity;
 using HawalekNow.Infrastructure.Shared.Persistence;
@@ -93,7 +94,8 @@ public sealed class AdminSeedTests
         await using var database = new SqlDatabase();
         await database.InitializeAsync();
         var settings = Settings();
-        async Task<(int Exit, string Output)> Run(bool includePassword)
+        const string password = "x7M!u2Pq";
+        async Task<(int Exit, string Output)> Run(string? submittedPassword)
         {
             var info = new ProcessStartInfo("dotnet") { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
             info.ArgumentList.Add(typeof(Program).Assembly.Location);
@@ -103,7 +105,8 @@ public sealed class AdminSeedTests
             info.Environment["Identity__AdminSeed__Username"] = settings.Username;
             info.Environment["Identity__AdminSeed__Email"] = settings.Email;
             info.Environment.Remove("Identity__AdminSeed__Password");
-            if (includePassword) info.Environment["Identity__AdminSeed__Password"] = settings.Password;
+            if (submittedPassword is not null)
+                info.Environment["Identity__AdminSeed__Password"] = submittedPassword;
             using var process = Process.Start(info) ?? throw new InvalidOperationException("Cannot start bootstrap test process.");
             var stdout = process.StandardOutput.ReadToEndAsync();
             var stderr = process.StandardError.ReadToEndAsync();
@@ -111,16 +114,27 @@ public sealed class AdminSeedTests
             try { await process.WaitForExitAsync(timeout.Token); }
             finally { if (!process.HasExited) process.Kill(entireProcessTree: true); }
             var output = await stdout + await stderr;
-            Assert.DoesNotContain(settings.Password!, output);
+            if (submittedPassword is not null)
+                Assert.DoesNotContain(submittedPassword, output);
             Assert.DoesNotContain(settings.Email!, output);
             Assert.DoesNotContain(settings.Username!, output);
             Assert.True(!output.Contains(database.IdentifierKey, StringComparison.Ordinal), "A runtime secret was printed.");
             return (process.ExitCode, output);
         }
-        Assert.Equal(0, (await Run(true)).Exit);
-        Assert.Equal(0, (await Run(true)).Exit);
-        Assert.Equal(1, (await Run(false)).Exit);
+        Assert.Equal(1, (await Run(password[..7])).Exit);
+        Assert.Equal(0, (await Run(password)).Exit);
+        Assert.Equal(0, (await Run(password)).Exit);
+        Assert.Equal(1, (await Run(null)).Exit);
         await using var context = database.CreateContext();
         Assert.Equal(1, await context.Set<ApplicationUser>().CountAsync(user => user.AccountType == AccountType.Admin));
+        await using var factory = new IdentityApiFactory(database);
+        using var client = factory.CreateHttpsClient();
+        using var login = await client.PostBrowserJsonAsync("/api/v1/identity/login", new
+        {
+            accountType = "Admin",
+            identifier = settings.Email,
+            password
+        });
+        Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
     }
 }

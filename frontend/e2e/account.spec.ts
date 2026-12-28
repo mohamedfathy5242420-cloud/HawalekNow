@@ -39,7 +39,7 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
   const username = 'p11' + randomUUID().replaceAll('-', '');
   const email = username + '@example.test';
   const inbox = new Mailbox(email);
-  const password = randomBytes(20).toString('hex');
+  const password = randomBytes(4).toString('hex');
   await page.goto('/en/account');
   await expect(page).toHaveURL(/auth\/login/);
   for (const role of ['customer', 'merchant']) {
@@ -69,6 +69,12 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
     await page.locator('button[type="submit"]').click();
     await expect(page.getByRole('alert')).toBeVisible();
     await page.check('#terms');
+    await page.fill('#password', password.slice(0, 7));
+    await page.locator('button[type="submit"]').click();
+    await expect(page.locator('#password-help.field-error')).toContainText(
+      compact ? '8–128' : '8 إلى 128',
+    );
+    await page.fill('#password', password);
     await submit(page, role + 's/register');
     if (role === 'customer') {
       await expect(page).toHaveURL(/\/ar\/auth\/login\?registration=received$/);
@@ -209,12 +215,15 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
 
   const other = await browser.newPage({ baseURL: 'https://127.0.0.1:4443' });
   await login(other, 'Customer', email, password);
-  const changed = randomBytes(20).toString('hex');
+  const changed = randomBytes(4).toString('hex');
   await page.goto('/ar/auth/forgot-password');
   await page.fill('#email', email);
   await submit(page, 'password/request');
   const reset = await inbox.next('PasswordReset');
   await page.fill('#code', reset === '000000' ? '000001' : '000000');
+  await page.fill('#newPassword', changed.slice(0, 7));
+  await page.locator('button[type="submit"]').click();
+  await expect(page.locator('#newPassword-help.field-error')).toContainText('8 إلى 128');
   await page.fill('#newPassword', changed);
   await submit(page, 'password/reset', 400);
   await expect(page.getByRole('alert')).toBeVisible();

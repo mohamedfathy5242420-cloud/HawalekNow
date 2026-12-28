@@ -47,7 +47,7 @@
   "badName": "Use 3–64 letters A–Z, digits, dots, hyphens or underscores.",
   "badIdentifier": "Enter a valid email or username.",
   "badSecret": "Enter a valid password.",
-  "strongSecret": "Use 15–128 characters and avoid common passwords.",
+  "strongSecret": "Use 8–128 characters and avoid common passwords.",
   "badConsent": "You must agree to continue.",
   "accountType": "Account type",
   "Customer": "Customer",

@@ -91,7 +91,7 @@ public sealed class AuthorizationTests : IAsyncLifetime
         {
             "unconfirmed-customer",
             200,
-            403,
+            200,
             403,
             403,
             403
@@ -299,8 +299,9 @@ public sealed class AuthorizationTests : IAsyncLifetime
         var customer = await CreateAsync(AccountType.Customer, false);
         using (var login = await LoginAsync(client, customer))
             Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
-        using (var denied = await client.GetAsync("/api/v1/identity/customer-profile"))
-            Assert.Equal(HttpStatusCode.Forbidden, denied.StatusCode);
+        using (var allowed = await client.GetAsync("/api/v1/identity/customer-profile"))
+            Assert.Equal(HttpStatusCode.OK, allowed.StatusCode);
+        Assert.False((await client.GetFromJsonAsync<SessionActor>("/api/v1/identity/me"))!.EmailConfirmed);
         await using (var context = database.CreateContext())
         {
             var user = await context.Set<ApplicationUser>().SingleAsync();
@@ -346,8 +347,8 @@ public sealed class AuthorizationTests : IAsyncLifetime
         raw.DefaultRequestHeaders.Add("Cookie", IdentityAuthentication.AccessCookie + "=" + Token(account.Id));
         using (var admin = await raw.GetAsync("/api/v1/identity/admin/session"))
             Assert.Equal(HttpStatusCode.Forbidden, admin.StatusCode);
-        using (var confirmed = await raw.GetAsync("/api/v1/identity/customer-profile"))
-            Assert.Equal(HttpStatusCode.Forbidden, confirmed.StatusCode);
+        var profile = await raw.GetFromJsonAsync<CustomerIdentityInfo>("/api/v1/identity/customer-profile");
+        Assert.Equal(account.Id, profile!.UserId);
         raw.DefaultRequestHeaders.Remove("Cookie");
         raw.DefaultRequestHeaders.Add("Cookie", IdentityAuthentication.AccessCookie + "=" + Token(other.Id));
         using (var wrongOwner = await raw.GetAsync("/api/v1/identity/me"))

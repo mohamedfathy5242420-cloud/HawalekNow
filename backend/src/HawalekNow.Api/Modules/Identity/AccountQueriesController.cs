@@ -17,7 +17,7 @@ public sealed class AccountQueriesController(ISender sender, IAccountSessions se
 {
     private Guid Owner => Guid.ParseExact(User.FindFirstValue("sub")!, "N");
     private Guid CurrentSession => Guid.ParseExact(User.FindFirstValue("sid")!, "N");
-    [HttpGet("customer-profile"), Authorize(Policy = IdentityPolicies.VerifiedCustomer)]
+    [HttpGet("customer-profile"), Authorize(Policy = IdentityPolicies.ActiveCustomer)]
     [ProducesResponseType<CustomerIdentityInfo>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized, "application/problem+json")]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden, "application/problem+json")]

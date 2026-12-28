@@ -13,7 +13,7 @@ const common = new Set([
 ]);
 export const newPassword: ValidatorFn = ({ value }) => {
   const length = Array.from(value as string).length;
-  return length >= 15 && length <= 128 && value.trim() && !common.has(value.toLowerCase())
+  return length >= 8 && length <= 128 && value.trim() && !common.has(value.toLowerCase())
     ? null
     : { weak: true };
 };

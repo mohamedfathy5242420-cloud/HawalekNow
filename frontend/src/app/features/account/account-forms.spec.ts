@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 describe('identity inputs', () => {
   it('requires a separate opt-in and ASCII username', () => {
     const f = registrationForm();
-    f.patchValue({ email: 'demo@example.test', password: '🎯'.repeat(15), username: 'a_3' });
+    f.patchValue({ email: 'demo@example.test', password: '🎯'.repeat(8), username: 'a_3' });
     expect(f.valid).toBe(false);
     f.controls.acceptTerms.setValue(true);
     expect(f.valid).toBe(true);
@@ -24,18 +24,23 @@ describe('identity inputs', () => {
     for (const field of [
       registrationForm().controls.password,
       resetForm('Customer').controls.newPassword,
+      resetForm('Merchant').controls.newPassword,
+      resetForm('Admin').controls.newPassword,
     ]) {
       for (const invalid of [
-        ' '.repeat(15),
-        '🎯'.repeat(14),
+        ' '.repeat(8),
+        '🎯'.repeat(7),
+        'x7M!u2P',
         'أ'.repeat(129),
         'PasswordPassword',
       ]) {
         field.setValue(invalid);
         expect(field.invalid).toBe(true);
       }
-      field.setValue('🎯'.repeat(128));
-      expect(field.valid).toBe(true);
+      for (const valid of ['x7M!u2Pq', '🎯'.repeat(8), '🎯'.repeat(128)]) {
+        field.setValue(valid);
+        expect(field.valid).toBe(true);
+      }
     }
   });
   it('accepts username only for merchants even after changing type', () => {

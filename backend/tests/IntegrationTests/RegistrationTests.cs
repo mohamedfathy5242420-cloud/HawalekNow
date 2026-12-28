@@ -5,6 +5,7 @@ using HawalekNow.Domain.Modules.Identity;
 using HawalekNow.Domain.Modules.Merchants;
 using HawalekNow.Infrastructure.Modules.Identity;
 using HawalekNow.Infrastructure.Modules.Merchants;
+using HawalekNow.Infrastructure.Shared.Messaging;
 using HawalekNow.Infrastructure.Shared.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -20,7 +21,7 @@ public sealed class RegistrationTests(SqlDatabase database) : IClassFixture<SqlD
     private static (string Name, string Email, string Password) Details()
     {
         var name = "reg" + Guid.NewGuid().ToString("N");
-        return (name, name + "@example.invalid", "Test-only-" + Guid.NewGuid().ToString("N"));
+        return (name, name + "@example.invalid", "x7M!u2Pq");
     }
 
     [Fact]
@@ -28,7 +29,7 @@ public sealed class RegistrationTests(SqlDatabase database) : IClassFixture<SqlD
     {
         var details = Details();
         var suppliedId = Guid.CreateVersion7();
-        var clock = new ManualTimeProvider(new(2026, 11, 10, 0, 0, 0, TimeSpan.Zero));
+        var clock = new ManualTimeProvider(DateTimeOffset.UtcNow);
         await using var factory = new IdentityApiFactory(database, clock);
         using var client = factory.CreateHttpsClient();
         var body = new
@@ -44,6 +45,18 @@ public sealed class RegistrationTests(SqlDatabase database) : IClassFixture<SqlD
             },
             userId = suppliedId
         };
+        foreach (var route in new[] { "customers", "merchants" })
+        {
+            using var shortPassword = await client.PostBrowserJsonAsync($"/api/v1/identity/{route}/register", new
+            {
+                username = details.Name,
+                email = details.Email,
+                password = details.Password[..7],
+                acceptTerms = true
+            });
+            Assert.Equal(HttpStatusCode.BadRequest, shortPassword.StatusCode);
+        }
+
         using var customer = await client.PostBrowserJsonAsync("/api/v1/identity/customers/register", body);
         using var merchant = await client.PostBrowserJsonAsync("/api/v1/identity/merchants/register", body);
         foreach (var response in new[]
@@ -72,6 +85,27 @@ public sealed class RegistrationTests(SqlDatabase database) : IClassFixture<SqlD
             Assert.NotEqual(details.Password, user.PasswordHash);
             Assert.Equal(clock.GetUtcNow(), user.TermsAcceptedAt);
         });
+        Assert.False(await context.Set<OtpChallenge>().AnyAsync(value => value.UserId == users[0].Id));
+        Assert.False(await context.Set<OutboxMessage>().AnyAsync(value => value.SubjectId == users[0].Id && value.Kind == EmailOtpHandler.MessageKind));
+        Assert.Equal(OtpPurpose.EmailConfirmation, (await context.Set<OtpChallenge>().SingleAsync(value => value.UserId == users[1].Id)).Purpose);
+        Assert.Single(await context.Set<OutboxMessage>().Where(value => value.SubjectId == users[1].Id && value.Kind == EmailOtpHandler.MessageKind).ToArrayAsync());
+        foreach (var type in new[] { AccountType.Customer, AccountType.Merchant })
+        {
+            using var browser = factory.CreateHttpsClient();
+            using var login = await browser.PostBrowserJsonAsync("/api/v1/identity/login", new
+            {
+                accountType = type.ToString(),
+                identifier = details.Email,
+                password = details.Password
+            });
+            Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+            if (type == AccountType.Customer)
+            {
+                using var customerProfile = await browser.GetAsync("/api/v1/identity/customer-profile");
+                Assert.Equal(HttpStatusCode.OK, customerProfile.StatusCode);
+            }
+        }
+
         var profile = await context.Set<MerchantAccount>().SingleAsync(account => account.UserId == users[1].Id);
         Assert.Equal(MerchantApprovalStatus.Pending, profile.Status);
         Assert.False(await context.Set<MerchantAccount>().AnyAsync(account => account.UserId == users[0].Id));
@@ -134,7 +168,7 @@ public sealed class RegistrationTests(SqlDatabase database) : IClassFixture<SqlD
     {
         var details = Details();
         var name = invalid == "username" ? "invalid@" + details.Name : details.Name;
-        var password = invalid == "password" ? "secret-short" : details.Password;
+        var password = invalid == "password" ? "x7M!u2P" : details.Password;
         await using var factory = new IdentityApiFactory(database);
         using var client = factory.CreateHttpsClient();
         using var response = await client.PostBrowserJsonAsync("/api/v1/identity/customers/register", new { username = name, email = invalid == "email" ? "invalid-email" : details.Email, password, acceptTerms = invalid != "terms" });
