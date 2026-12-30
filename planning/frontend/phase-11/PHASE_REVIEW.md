@@ -1,14 +1,14 @@
 # مراجعة P11
 
 Phase: P11
-Status: InReview
+Status: Done
 InitialReviewedHead: 4b6fa370297fb0af393651100558c7c13e3b6379
 ExecutionStatus: Verified
 VerificationStatus: Passed
-UserApproval: Pending
-ReviewStatus: Pending
-V4: Pending
-UserJourneyStatus: Pending
+UserApproval: Approved
+ReviewStatus: Approved
+V4: Approved
+UserJourneyStatus: Passed
 EducationalWalkthrough: Pending
 NextPhaseHandoff: Draft
 ProductionReady: NotGranted
@@ -25,4 +25,4 @@ ProductionReady: NotGranted
 
 الرأس المسجل أعلاه يخص التسليم الأول. يضم فرع P11 قاعدة 8–128 حرفًا لكلمات المرور الجديدة لجميع أنواع الحسابات، بما في ذلك أداة إنشاء المسؤول. تستخدم المعاينة Backend الفرع نفسه. يسجل العميل ويدخل بدون رمز تأكيد، ويقرأ ملفه عبر سياسة ActiveCustomer. يبقى تأكيد التاجر برمز البريد، وتبقى رموز الاسترجاع وتغيير كلمة المرور حسب العقد. فحوص الرأس الحالي مرتبطة بـ[مسودة P11](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/19). [نتائج V1–V3 وحدودها](DELIVERY_REPORT.md) · [دليل التشغيل](../../../frontend/README.md)
 
-تُسجّل تجربتك واعتمادك في [خطوات التجربة](MANUAL_REVIEW.md) بعد تأكيدك. [شرح الكود المكتوب](CODE_WALKTHROUGH_AR.md) جاهز للنقاش، وتبقى جلسة الشرح Pending. [تسليم P12](handoffs/P11-to-P12.md) في حالة Draft، والبدء غير مأذون ضمن هذه المرحلة.
+جرّب المستخدم الرحلات واعتمد المرحلة في 30 ديسمبر 2026. [نتائج التجربة](MANUAL_REVIEW.md#نتائج-تجربة-المستخدم-في-30-ديسمبر-2026) و[حدود الاعتماد](CLOSURE.md). [شرح الكود المكتوب](CODE_WALKTHROUGH_AR.md) جاهز للنقاش، وتبقى جلسة الشرح Pending. [تسليم P12](handoffs/P11-to-P12.md) في حالة Draft، والبدء غير مأذون ضمن هذه المرحلة.

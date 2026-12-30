@@ -2,11 +2,11 @@
 
 Phase: P11
 PlanStatus: Authorized
-Status: InReview
+Status: Done
 ExecutionStatus: Verified
-UserApproval: Pending
-V4: Pending
-UserJourneyStatus: Pending
+UserApproval: Approved
+V4: Approved
+UserJourneyStatus: Passed
 
 ## الهدف والاعتماد
 
