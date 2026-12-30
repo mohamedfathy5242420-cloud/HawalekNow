@@ -7,6 +7,7 @@ using HawalekNow.Application.Modules.Merchants.Features.Stores.ChangeStoreLogo;
 using HawalekNow.Application.Modules.Merchants.Features.Stores.CreateStore;
 using HawalekNow.Application.Modules.Merchants.Features.Stores.GetOwnStore;
 using HawalekNow.Application.Modules.Merchants.Features.Stores.GetPublicStore;
+using HawalekNow.Application.Modules.Merchants.Features.Stores.GetPublicStorePages;
 using HawalekNow.Application.Modules.Merchants.Features.Stores.GetStoreLogo;
 using HawalekNow.Application.Modules.Merchants.Features.Stores.UpdateStore;
 using HawalekNow.Application.Modules.Merchants.Models;
@@ -65,6 +66,10 @@ public sealed class MerchantStoreController(ISender sender) : ControllerBase
 [ProducesResponseType<ProblemDetails>(503, "application/problem+json")]
 public sealed class PublicStoreController(ISender sender) : ControllerBase
 {
+    // Store addresses for the site map. The page is large, so it shares the anonymous discovery quota.
+    [HttpGet, EnableRateLimiting(SearchRateLimits.Discovery), ProducesResponseType<MerchantPage<PublicStorePageDto>>(200)]
+    [ProducesResponseType<ProblemDetails>(400, "application/problem+json"), ProducesResponseType<ProblemDetails>(429, "application/problem+json")]
+    public async Task<IActionResult> Pages(CancellationToken cancellationToken, [FromQuery] int page = 1, [FromQuery] int pageSize = 1000) => (await sender.Send(new GetPublicStorePagesQuery(page, pageSize), cancellationToken)).ToActionResult(HttpContext);
     [HttpGet("{id:guid}"), ProducesResponseType<PublicStoreDto>(200)]
     public async Task<IActionResult> Read(Guid id, CancellationToken cancellationToken) => (await sender.Send(new GetPublicStoreQuery(id), cancellationToken)).ToActionResult(HttpContext);
     [HttpGet("{id:guid}/logo"), ProducesResponseType<FileContentResult>(200, "image/png")]

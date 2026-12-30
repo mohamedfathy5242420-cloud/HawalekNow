@@ -10,4 +10,5 @@ public sealed class CatalogSearchProduct
     public string Details { get; set; } = "";
     public string? Notes { get; set; }
     public DateTimeOffset LastUpdatedAt { get; set; }
+    public Guid PrimaryImageId { get; set; }
 }

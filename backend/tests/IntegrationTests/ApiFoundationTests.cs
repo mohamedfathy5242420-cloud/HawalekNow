@@ -210,15 +210,18 @@ public sealed class ApiFoundationTests
                 "/api/v1/merchants/stores/{storeId}/branches/{id}",
                 "/api/v1/merchants/stores/{storeId}/products",
                 "/api/v1/merchants/stores/{storeId}/products/trash",
+                "/api/v1/products",
                 "/api/v1/products/{id}",
                 "/api/v1/products/{id}/images/{imageId}/{variant}",
                 "/api/v1/reports/pickup-points/{id}",
                 "/api/v1/reports/products/{id}",
                 "/api/v1/search",
                 "/api/v1/search/products",
+                "/api/v1/stores",
                 "/api/v1/stores/{id}",
                 "/api/v1/stores/{id}/logo",
                 "/api/v1/stores/{storeId}/branches",
+                "/api/v1/stores/{storeId}/products",
             },
             paths.EnumerateObject().Select(path => path.Name).Order(StringComparer.Ordinal).ToArray());
         var operation = paths.GetProperty("/api/v1/health/live").GetProperty("get");

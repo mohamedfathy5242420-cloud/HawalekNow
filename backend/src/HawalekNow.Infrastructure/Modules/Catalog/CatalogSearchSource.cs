@@ -13,7 +13,7 @@ public sealed class CatalogSearchSource(HawalekDbContext context) : ICatalogSear
             value.Images.Count >= 1 && value.Images.Count <= 5 && value.Images.Count(image => image.IsPrimary) == 1 &&
             context.Set<ProductListing>().Any(listing => listing.ProductId == value.Id))
         .Join(context.Set<Category>().AsNoTracking(), value => value.CategoryId, category => (Guid?)category.Id,
-            (value, category) => new CatalogSearchProduct { Id = value.Id, StoreId = value.StoreId, CategoryId = value.CategoryId!.Value, ActivityId = category.ActivityId, Name = value.Name, Details = value.Details, Notes = value.Notes, LastUpdatedAt = value.LastUpdatedAt });
+            (value, category) => new CatalogSearchProduct { Id = value.Id, StoreId = value.StoreId, CategoryId = value.CategoryId!.Value, ActivityId = category.ActivityId, Name = value.Name, Details = value.Details, Notes = value.Notes, LastUpdatedAt = value.LastUpdatedAt, PrimaryImageId = value.Images.Where(image => image.IsPrimary).Select(image => image.Id).FirstOrDefault() });
 
     public IQueryable<CatalogSearchListing> Listings => context.Set<ProductListing>().AsNoTracking()
         .Select(value => new CatalogSearchListing { Id = value.Id, ProductId = value.ProductId, StoreId = value.StoreId, BranchId = value.BranchId, Price = value.Price, Availability = (int)value.Availability, LastUpdatedAt = value.LastUpdatedAt });
