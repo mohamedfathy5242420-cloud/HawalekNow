@@ -13,14 +13,17 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using FailAreaInsert = HawalekNow.IntegrationTests.Fixtures.ReferenceSeed.FailAreaInsert;
+using InvalidationRecorder = HawalekNow.IntegrationTests.Fixtures.ReferenceSeed.InvalidationRecorder;
 
 namespace HawalekNow.IntegrationTests;
 
 public sealed class ReferenceSeedTests
 {
-    private static ServiceProvider Services(SqlDatabase database, DbCommandInterceptor? interceptor = null)
+    private static ServiceProvider Services(SqlDatabase database, DbCommandInterceptor? interceptor = null, InvalidationRecorder? cache = null)
     {
         var services = new ServiceCollection();
+        if (cache is not null)
+            services.AddSingleton<IReferenceOptionsCache>(cache);
         services.AddLogging().AddPersistence(database.ConnectionString).AddCatalogReferenceData().AddLocationsReferenceData();
         if (interceptor is not null)
             services.AddDbContext<HawalekDbContext>(options => options.AddInterceptors(interceptor));
@@ -139,15 +142,14 @@ public sealed class ReferenceSeedTests
         await using var database = new SqlDatabase();
         await database.InitializeAsync();
         var probe = new FailAreaInsert();
-        await using (var provider = Services(database, probe))
+        using var rolledBack = new InvalidationRecorder();
+        await using (var provider = Services(database, probe, rolledBack))
         {
-            var cache = provider.GetRequiredService<IReferenceOptionsCache>();
-            var key = new ReferenceOptionsKey(ReferenceDataFamily.Catalog, "activities", "en", null, null, 1, 30);
             await using (var before = provider.CreateAsyncScope())
                 Assert.Empty((await before.ServiceProvider.GetRequiredService<ICatalogQueries>().ActivitiesAsync("en", 1, 30, default)).Value.Items);
             await Assert.ThrowsAnyAsync<Exception>(() => SeedAsync(provider));
             Assert.True(probe.Fired);
-            Assert.Empty((await cache.GetAsync(key, _ => throw new InvalidOperationException("Rolled back seed invalidated cache."), default)).Value.Items);
+            Assert.Empty(rolledBack.Families);
         }
 
         await using (var context = database.CreateContext())
@@ -160,8 +162,10 @@ public sealed class ReferenceSeedTests
             Assert.Empty(await context.Set<LocationSeedKey>().ToArrayAsync());
         }
 
-        await using var retry = Services(database);
+        using var committed = new InvalidationRecorder();
+        await using var retry = Services(database, cache: committed);
         Assert.Equal(5716, (await SeedAsync(retry)).AreasAdded);
+        Assert.Equal(Enum.GetValues<ReferenceDataFamily>(), committed.Families.Distinct().Order());
     }
 
     [Fact]
