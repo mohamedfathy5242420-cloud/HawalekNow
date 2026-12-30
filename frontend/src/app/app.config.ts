@@ -11,7 +11,7 @@ import {
   withEventReplay,
   withNoHttpTransferCache,
 } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withRouterConfig } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { routes } from './app.routes';
@@ -23,7 +23,7 @@ export const config: ApplicationConfig = {
       withXsrfConfiguration({ cookieName: '__Host-HawalekNow.Csrf', headerName: 'X-CSRF-TOKEN' }),
       withInterceptors([apiInterceptor]),
     ),
-    provideRouter(routes),
+    provideRouter(routes, withRouterConfig({ onSameUrlNavigation: 'reload' })),
     providePrimeNG({ theme: { preset: Aura, options: { darkModeSelector: false } } }),
     provideClientHydration(withEventReplay(), withNoHttpTransferCache()),
   ],

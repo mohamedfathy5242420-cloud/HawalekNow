@@ -35,7 +35,7 @@ it('loads an active Customer profile from the API without changing the email cla
   const { actor, content, customer, details } = render('Customer');
   expect(customer).toHaveBeenCalledTimes(1);
   expect(actor.emailConfirmed).toBe(false);
-  expect(content.querySelector('dd[dir=ltr]')?.textContent).toContain(details.email);
+  expect(content.querySelector('dd bdi[dir=ltr]')?.textContent).toContain(details.email);
   expect(content.querySelector('a[href$="/auth/confirm-email"]')).toBeNull();
   expect(content.querySelector('#unconfirmed')).toBeNull();
 });

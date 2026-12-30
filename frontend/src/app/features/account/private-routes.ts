@@ -46,7 +46,14 @@ const sessions = () => import('./sessions').then((m) => m.Sessions);
 const account = () => import('./profile').then((m) => m.Profile);
 export const privateRoutes: Routes = [
   { path: 'sessions', canActivate: [signedIn], loadComponent: sessions },
-  { path: '', pathMatch: 'full', canActivate: [signedIn], loadComponent: account },
+  {
+    path: '',
+    pathMatch: 'full',
+    canActivate: [signedIn],
+    // The header link rechecks the session even when this page is already open.
+    runGuardsAndResolvers: 'always',
+    loadComponent: account,
+  },
 ];
 export const adminRoutes: Routes = [
   { path: 'sessions', data: { admin: true }, canActivate: [signedIn], loadComponent: sessions },
@@ -55,6 +62,7 @@ export const adminRoutes: Routes = [
     pathMatch: 'full',
     data: { admin: true },
     canActivate: [signedIn],
+    runGuardsAndResolvers: 'always',
     loadComponent: account,
   },
 ];

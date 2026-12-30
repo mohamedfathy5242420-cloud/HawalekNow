@@ -34,7 +34,19 @@ test('@p11 Customer can register, then sign in again with an unconfirmed email',
     await page.fill('#identifier', email);
     await page.fill('#password', password);
     await formButton.click();
-    await expect(page.locator('dd[dir=ltr]')).toHaveText(email);
+    await expect(page.locator('dd bdi[dir=ltr]')).toHaveText(email);
+    // The address reads left to right but starts at the same edge as its label.
+    expect(
+      await page.locator('dl').evaluate((list, rtl) => {
+        const edge = (selector: string) => {
+          const range = document.createRange();
+          range.selectNodeContents(list.querySelector(selector)!);
+          const box = range.getBoundingClientRect();
+          return rtl ? box.right : box.left;
+        };
+        return Math.abs(edge('dt:nth-of-type(2)') - edge('bdi[dir=ltr]'));
+      }, language === 'ar'),
+    ).toBeLessThan(2);
     await expect(confirmation).toHaveCount(0);
     await expect(page.locator('#unconfirmed')).toHaveCount(0);
     const actor = await page.evaluate(

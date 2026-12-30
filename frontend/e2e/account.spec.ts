@@ -83,7 +83,7 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
       await page.fill('#identifier', email);
       await page.fill('#password', password);
       await submit(page, 'login');
-      await expect(page.locator('dd[dir=ltr]')).toHaveText(email);
+      await expect(page.locator('dd bdi[dir=ltr]')).toHaveText(email);
       await expect(page.locator('a[href$="/auth/confirm-email"]')).toHaveCount(0);
       expect(
         await page.evaluate(
@@ -129,7 +129,7 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
   );
   expect(denied).toEqual([403, 404]);
   await login(page, 'Customer', email, password, 'ar');
-  await expect(page.locator('dd[dir=ltr]')).toHaveText(email);
+  await expect(page.locator('dd bdi[dir=ltr]')).toHaveText(email);
   const cookies = (await page.context().cookies()).filter((c) =>
     /^__Host-HawalekNow\.(Access|Refresh|Csrf)$/.test(c.name),
   );
@@ -246,7 +246,10 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
   await page.check('#acknowledge');
   await submit(page, 'account');
   expect(await me()).toBe(401);
-  await page.click('#recover');
+  await expect(page.locator('#recover')).toBeVisible();
+  await page.locator('header a.entry').first().click();
+  await expect(page).toHaveURL(/auth\/login$/);
+  await page.click('a[href$="/auth/recover-account"]');
   await page.fill('#email', email);
   await submit(page, 'recovery/request');
   const recovery = await inbox.next('AccountRecovery');
@@ -259,7 +262,7 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
   await other.close();
   expect(await page.evaluate(async () => (await fetch('/api/v1/identity/me')).status)).toBe(401);
   await login(page, 'Customer', email, changed);
-  await expect(page.locator('dd[dir=ltr]')).toHaveText(email);
+  await expect(page.locator('dd bdi[dir=ltr]')).toHaveText(email);
   execFileSync(
     process.env['P10_PWSH'] || 'pwsh',
     ['-NoProfile', '-File', resolve('tools/suspend-test-customer.ps1'), email],

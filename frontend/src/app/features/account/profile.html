@@ -11,7 +11,9 @@
             <bdi>{{ user.username }}</bdi>
           </dd>
           <dt>{{ t.email }}</dt>
-          <dd dir="ltr">{{ user.email }}</dd>
+          <dd>
+            <bdi dir="ltr">{{ user.email }}</bdi>
+          </dd>
         </dl>
       }
     } @else if (actor.accountType === 'Merchant' && !actor.emailConfirmed) {
