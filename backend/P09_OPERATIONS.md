@@ -128,7 +128,7 @@ Domain. احتفظ بـ Cookie jar؛ مفيش Bearer-header fallback أو tokens
 | --- | --- |
 | health/live و search والخيارات العامة | عامة؛ liveness أساسية فقط، مش readiness لـ SQL أو الـبريد |
 | identity/me و sessions | جلسة حالية؛ حالة الحساب من SQL يعاد فحصها |
-| me/favorites و reports/products أو pickup-points | VerifiedCustomer؛ التاجر لا يحصل على بيانات المبلغ أو الـمرفق |
+| me/favorites و reports/products أو pickup-points | ActiveCustomer، بدون شرط تأكيد البريد؛ التاجر لا يحصل على بيانات المبلغ أو الـمرفق |
 | merchants/account وتجهيز المتجر | VerifiedMerchantSetup؛ Pending المؤكد يجهز، والنشر يحتاج ApprovedMerchant وأهلية المحتوى |
 | admin/reports و admin/operations وإدارة المرجعيات | AdminOnly؛ CSRF للكتابات، و RowVersion/reason حيث يطلب العقد |
 | analytics/visitor و analytics/events | زائر محمي أوحساب فعلي؛ لا actor يرسله العميل |

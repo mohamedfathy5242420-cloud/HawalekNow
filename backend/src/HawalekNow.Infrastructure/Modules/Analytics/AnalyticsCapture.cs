@@ -24,7 +24,8 @@ public sealed class AnalyticsCapture(HawalekDbContext context, IAccountAccess ac
         try
         {
             await using var transaction = await context.BeginAsync(cancellationToken);
-            if (!actor.Anonymous && await accounts.FindForMutationAsync(actor.Id, cancellationToken) is not { EmailConfirmed: true, IsActive: true })
+            if (!actor.Anonymous && await accounts.FindForMutationAsync(actor.Id, cancellationToken) is not
+                ({ AccountType: "Customer", IsActive: true } or { EmailConfirmed: true, IsActive: true }))
                 return Result.Failure(new(ErrorKind.Forbidden));
             var store = await TargetAsync(value.TargetId, targetKind, cancellationToken);
             if (store is null)

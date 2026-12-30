@@ -13,7 +13,7 @@ using Microsoft.AspNetCore.RateLimiting;
 namespace HawalekNow.Api.Modules.Reports;
 
 [ApiController, Route("reports/pickup-points/{id:guid}"), Tags("Pickup Point Reports")]
-[Authorize(Policy = IdentityPolicies.VerifiedCustomer)]
+[Authorize(Policy = IdentityPolicies.ActiveCustomer)]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 [ProducesResponseType<ProblemDetails>(400, "application/problem+json")]
 [ProducesResponseType<ProblemDetails>(401, "application/problem+json")]

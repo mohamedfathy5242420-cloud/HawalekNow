@@ -9,6 +9,7 @@ using HawalekNow.Domain.Modules.Catalog;
 using HawalekNow.Domain.Modules.Identity;
 using HawalekNow.Domain.Modules.Merchants;
 using HawalekNow.Domain.Modules.Reports;
+using HawalekNow.Infrastructure.Modules.Identity;
 using HawalekNow.Infrastructure.Modules.Merchants;
 using HawalekNow.Infrastructure.Shared.Messaging;
 using HawalekNow.Infrastructure.Shared.Storage;
@@ -147,15 +148,47 @@ public sealed class ProductReportTests(SqlDatabase database) : IClassFixture<Sql
     }
 
     [Fact]
-    public async Task Unconfirmed_customer_and_ineligible_target_are_rejected_in_direct_services()
+    public async Task Unconfirmed_customer_reports_products_and_pickup_points_with_and_without_an_image()
+    {
+        var root = StoreTestData.Root();
+        await using var factory = new IdentityApiFactory(database, settings: new Dictionary<string, string?> { ["FileStorage:Root"] = root });
+        var setup = await ProductPublicationTestData.CreateAsync(database, factory);
+        await using (var context = database.CreateContext())
+            Assert.True((await ProductPublicationTestData.Service(context).PublishAsync(setup.Owner.Id, setup.Product.Id,
+                ProductPublicationTestData.Version(setup.Product), default)).IsSuccess);
+        var customer = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer, false);
+        using var client = factory.CreateHttpsClient();
+        await MerchantTestAccounts.LoginAsync(client, customer);
+        foreach (var image in new[] { null, StorageTestImages.Png() })
+        {
+            using var response = await ReportTestData.CreateAsync(client, setup.Product.Id, image: image);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal(image is not null, (await response.Content.ReadFromJsonAsync<ReportReceipt>())!.HasAttachment);
+        }
+        // Past authorization, an unknown pickup point is a missing target rather than a refused account.
+        using var pickup = await ReportTestData.CreateAsync(client, Guid.NewGuid(), "WrongLocation", kind: "pickup-points");
+        Assert.Equal(HttpStatusCode.NotFound, pickup.StatusCode);
+        await using var verify = database.CreateContext();
+        Assert.Equal(2, await verify.Set<Report>().CountAsync(value => value.ReporterId == customer.Id));
+    }
+
+    [Fact]
+    public async Task Merchant_deleted_customer_and_ineligible_target_are_rejected_in_direct_services()
     {
         await using var factory = new IdentityApiFactory(database);
         var setup = await ProductPublicationTestData.CreateAsync(database, factory);
         var customer = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer);
-        var unconfirmed = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer, false);
+        var merchant = await MerchantTestAccounts.CreateAsync(factory, AccountType.Merchant, false);
+        var deleted = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer);
+        await using (var context = database.CreateContext())
+        {
+            (await context.Set<ApplicationUser>().SingleAsync(value => value.Id == deleted.Id)).MarkDeleted();
+            await context.SaveChangesAsync();
+        }
         await using var scope = factory.Services.CreateAsyncScope();
         var service = scope.ServiceProvider.GetRequiredService<IReportService>();
-        Assert.Equal(ErrorKind.Forbidden, (await service.CreateProductAsync(unconfirmed.Id, setup.Product.Id, "Other", null, null, default)).Error!.Kind);
+        foreach (var actor in new[] { merchant.Id, deleted.Id })
+            Assert.Equal(ErrorKind.Forbidden, (await service.CreateProductAsync(actor, setup.Product.Id, "Other", null, null, default)).Error!.Kind);
         Assert.Equal(ErrorKind.NotFound, (await service.CreateProductAsync(customer.Id, setup.Product.Id, "Other", null, null, default)).Error!.Kind);
         Assert.Equal(ErrorKind.NotFound, (await service.CreateProductAsync(customer.Id, setup.Store.Id, "Other", null, null, default)).Error!.Kind);
     }

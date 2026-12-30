@@ -126,5 +126,5 @@ public sealed class FavoriteService(HawalekDbContext context, IAccountAccess acc
         return Result<FavoritePage>.Success(new(items.ToImmutable(), page, pageSize, rows.Count > pageSize));
     }
 
-    private static bool Customer(AccountAccessInfo? account) => account is { AccountType: "Customer", EmailConfirmed: true, IsActive: true };
+    private static bool Customer(AccountAccessInfo? account) => account is { AccountType: "Customer", IsActive: true };
 }

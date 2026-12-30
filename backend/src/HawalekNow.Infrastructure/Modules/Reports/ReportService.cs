@@ -37,7 +37,7 @@ public sealed class ReportService(HawalekDbContext context, IAccountAccess accou
         {
             await using var transaction = await context.BeginAsync(cancellationToken);
             if (await accounts.FindForMutationAsync(actorId, cancellationToken) is not
-                { AccountType: "Customer", EmailConfirmed: true, IsActive: true })
+                { AccountType: "Customer", IsActive: true })
                 return Fail(ErrorKind.Forbidden);
             var target = await TargetAsync(targetId, kind, cancellationToken);
             if (target is null)

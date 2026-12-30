@@ -84,7 +84,7 @@ function safeProblem(response, status, code) {
     const operation = (route, method) => document.paths[route]?.[method];
     const protectedCases = [
       ['/api/v1/identity/me', 'authenticated session'], ['/api/v1/admin/reports', 'AdminOnly'],
-      ['/api/v1/me/favorites/products', 'VerifiedCustomer'], ['/api/v1/merchants/account', 'VerifiedMerchantSetup'],
+      ['/api/v1/me/favorites/products', 'ActiveCustomer'], ['/api/v1/merchants/account', 'VerifiedMerchantSetup'],
       ['/api/v1/merchants/account/publishing-access', 'ApprovedMerchant']
     ];
     check('Actual authorization policy metadata', protectedCases.every(([route, policy]) =>

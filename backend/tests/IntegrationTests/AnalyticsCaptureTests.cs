@@ -216,6 +216,21 @@ public sealed class AnalyticsCaptureTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Unconfirmed_customer_events_are_captured_while_unconfirmed_merchants_are_refused()
+    {
+        await using var factory = new IdentityApiFactory(database);
+        var setup = await AnalyticsTestData.ReadyAsync(database, factory);
+        var customer = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer, false);
+        var merchant = await MerchantTestAccounts.CreateAsync(factory, AccountType.Merchant, false);
+        var input = new AnalyticsWrite(Guid.NewGuid(), "ProductView", "Product", setup.Product.Id);
+        Assert.True((await AnalyticsTestData.CaptureAsync(factory, new(customer.Id, false), input)).IsSuccess);
+        Assert.Equal(ErrorKind.Forbidden, (await AnalyticsTestData.CaptureAsync(factory, new(merchant.Id, false), input)).Error!.Kind);
+        await using var read = database.CreateContext();
+        var row = Assert.Single(await read.Set<AnalyticsEvent>().ToArrayAsync());
+        Assert.Equal(AnalyticsActorKey.Create(new(customer.Id, false)), row.ActorKey);
+    }
+
+    [Fact]
     public async Task Revoked_registered_accounts_cannot_fall_back_to_anonymous_capture_in_direct_access()
     {
         await using var factory = new IdentityApiFactory(database);

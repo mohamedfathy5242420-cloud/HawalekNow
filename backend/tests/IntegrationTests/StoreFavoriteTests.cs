@@ -69,12 +69,12 @@ public sealed class StoreFavoriteTests(SqlDatabase database) : IClassFixture<Sql
     }
 
     [Fact]
-    public async Task Pagination_is_bounded_and_pending_stores_and_unconfirmed_customers_cannot_save()
+    public async Task Pagination_is_bounded_and_pending_stores_and_unconfirmed_merchants_cannot_save()
     {
         await using var factory = new IdentityApiFactory(database);
         var setup = await ProductPublicationTestData.CreateAsync(database, factory, approved: false);
         var customer = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer);
-        var unconfirmed = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer, false);
+        var merchant = await MerchantTestAccounts.CreateAsync(factory, AccountType.Merchant, false);
         await using (var context = database.CreateContext())
         {
             context.AddRange(Enumerable.Range(0, 51).Select(_ => StoreFavorite.Create(customer.Id, Guid.NewGuid(), DateTimeOffset.UtcNow)));
@@ -92,6 +92,6 @@ public sealed class StoreFavoriteTests(SqlDatabase database) : IClassFixture<Sql
         Assert.Empty((await service.StoresAsync(customer.Id, 100000, 50, default)).Value.Items);
         Assert.Equal(ErrorKind.Validation, (await service.StoresAsync(customer.Id, 1, 51, default)).Error!.Kind);
         Assert.Equal(ErrorKind.NotFound, (await service.SetStoreAsync(customer.Id, setup.Store.Id, true, default)).Error!.Kind);
-        Assert.Equal(ErrorKind.Forbidden, (await service.SetStoreAsync(unconfirmed.Id, setup.Store.Id, true, default)).Error!.Kind);
+        Assert.Equal(ErrorKind.Forbidden, (await service.SetStoreAsync(merchant.Id, setup.Store.Id, true, default)).Error!.Kind);
     }
 }
