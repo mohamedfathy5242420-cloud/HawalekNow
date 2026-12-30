@@ -87,6 +87,12 @@ public sealed class AccountLifecycleTests : IAsyncLifetime
     }
 
     private static Task<HttpResponseMessage> RecoverAsync(HttpClient browser, Account account, string code) => browser.PostBrowserJsonAsync("/api/v1/identity/recovery/verify", new { accountType = account.Type.ToString(), email = account.Email, code });
+    private async Task RequestCustomerConfirmationAsync(Account account)
+    {
+        using var response = await client.PostBrowserJsonAsync("/api/v1/identity/email/request", new { accountType = "Customer", email = account.Email });
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+    }
+
     private async Task<EmailOtpPayload> PayloadAsync(Account account, OtpPurpose purpose)
     {
         await using var context = database.CreateContext();
@@ -160,6 +166,9 @@ public sealed class AccountLifecycleTests : IAsyncLifetime
     public async Task Soft_delete_revokes_access_refresh_and_codes_and_recovery_never_revives_sessions(AccountType type)
     {
         var account = await RegisterAsync(type);
+        if (type == AccountType.Customer)
+            await RequestCustomerConfirmationAsync(account);
+
         var confirmation = await PayloadAsync(account, OtpPurpose.EmailConfirmation);
         await LoginAsync(account);
         using var login = await client.PostBrowserJsonAsync("/api/v1/identity/login", new { accountType = type.ToString(), identifier = account.Email, password = account.Password });
@@ -284,6 +293,9 @@ public sealed class AccountLifecycleTests : IAsyncLifetime
     {
         var account = await RegisterAsync(type);
         var other = await RegisterAsync();
+        if (type == AccountType.Customer)
+            await RequestCustomerConfirmationAsync(account);
+        await RequestCustomerConfirmationAsync(other);
         await DeleteAsync(account);
         var deletion = await DeletionAsync(account);
         await using (var context = database.CreateContext())
@@ -380,6 +392,8 @@ public sealed class AccountLifecycleTests : IAsyncLifetime
     public async Task Wrong_durable_key_fails_closed_without_partial_purge_or_reservation_bypass(string setting)
     {
         var account = await RegisterAsync();
+        if (setting == "outbox-key")
+            await RequestCustomerConfirmationAsync(account);
         await DeleteAsync(account);
         var deletion = await DeletionAsync(account);
         clock.Advance(TimeSpan.FromDays(30));

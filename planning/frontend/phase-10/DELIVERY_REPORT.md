@@ -9,7 +9,7 @@ UserApproval: Approved
 UserJourneyStatus: Passed
 EducationalWalkthrough: Pending
 V4: Approved
-NextPhaseHandoff: Draft
+NextPhaseHandoff: Ready
 ProductionReady: NotGranted
 Branch: codex/p10-establish-angular-foundation
 ReviewedHead: 2606e23f3256e389d33d934eb24c7e1fb9be3ef8
@@ -111,3 +111,5 @@ SQL Server 17.0.5015.4 مع FTS وMailpit. أذن المستخدم ببدء Dock
 - الـAPI محصورة في loopback والتجربة تحتاج Docker والملفات المحلية. لا تتجاوز تحذير TLS. استخدم status لمعرفة عنوان Mailpit المتغير. لا ترفع بيانات التجربة أو ملفات الثقة.
 - احتُفظ بملفات التخطيط وخريطة الشاشات. بقي TARGET_SCHEDULE.md خارج staging. لا تغيير في Backend أو فروع الإيصالات أو قواعد المستخدم الأصلية.
 - اعتمد المستخدم P10 بعد المراجعة والتجربة الكاملة. [سجل الإغلاق](CLOSURE.md) يفصّل فحوصها. لا تأكيد باكتمال جلسة الشرح.
+
+نجح الدمج والتحقق على main وأصبح تسليم P11 جاهزًا وفق [الإيصال](MERGE_RECEIPT.md).

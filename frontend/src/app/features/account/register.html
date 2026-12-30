@@ -1,0 +1,64 @@
+@let t = locale.text();
+@let c = form.controls;
+<section class="panel">
+  <nav class="segments" [attr.aria-label]="t.accountType">
+    @for (role of ['Customer', 'Merchant']; track role) {
+      <a
+        [routerLink]="['/', locale.lang(), 'auth', 'register', role.toLowerCase()]"
+        [attr.aria-current]="type === role ? 'page' : null"
+        >{{ role === 'Customer' ? t.Customer : t.Merchant }}</a
+      >
+    }
+  </nav>
+  <h1>{{ type === 'Customer' ? t.joinCustomer : t.joinMerchant }}</h1>
+  <p>{{ type === 'Customer' ? t.customerRegisterIntro : t.registerIntro }}</p>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <app-field
+      name="username"
+      complete="username"
+      [control]="c.username"
+      [label]="t.username"
+      [message]="t.badName"
+    />
+    <app-field
+      name="email"
+      complete="email"
+      kind="email"
+      [control]="c.email"
+      [label]="t.email"
+      [message]="t.badEmail"
+    />
+    <app-field
+      name="password"
+      complete="new-password"
+      kind="password"
+      [control]="c.password"
+      [label]="t.password"
+      [message]="t.strongSecret"
+      [hint]="true"
+    />
+    <div class="opt-in">
+      <input type="checkbox" id="terms" formControlName="acceptTerms" aria-labelledby="consent" />
+      <span id="consent"
+        ><label for="terms">{{ t.consent }}</label>
+        <a target="_blank" rel="noopener" [routerLink]="['/', locale.lang(), 'terms']">{{
+          t.terms
+        }}</a>
+        {{ t.and }}
+        <a target="_blank" rel="noopener" [routerLink]="['/', locale.lang(), 'privacy']">{{
+          t.privacy
+        }}</a></span
+      >
+    </div>
+    @if (c.acceptTerms.touched && c.acceptTerms.invalid) {
+      <small class="field-error" role="alert">{{ t.badConsent }}</small>
+    }
+    <app-action-message [action]="this" />
+    <button [disabled]="pending() || remaining() > 0" type="submit">
+      {{ pending() ? t.loading : t.continueAction }}
+    </button>
+  </form>
+  <div class="links">
+    <a [routerLink]="['/', locale.lang(), 'auth', 'login']">{{ t.login }}</a>
+  </div>
+</section>

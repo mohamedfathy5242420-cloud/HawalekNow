@@ -111,7 +111,9 @@ public sealed class AccountSecurityTests : IAsyncLifetime
             Assert.Equal(HttpStatusCode.NoContent, second.StatusCode);
         await RequestAsync(client, account);
         var payload = await PayloadAsync(account, OtpPurpose.PasswordReset);
-        var nextPassword = Password();
+        const string nextPassword = "x7M!u2Pq";
+        using (var shortPassword = await ResetAsync(client, account, payload.Code, nextPassword[..7]))
+            Assert.Equal(HttpStatusCode.BadRequest, shortPassword.StatusCode);
         using (var reset = await ResetAsync(client, account, payload.Code, nextPassword))
         {
             Assert.Equal(HttpStatusCode.NoContent, reset.StatusCode);
@@ -162,6 +164,8 @@ public sealed class AccountSecurityTests : IAsyncLifetime
     public async Task Confirmation_and_reset_codes_cannot_cross_purposes_and_weak_password_does_not_consume_reset()
     {
         var account = await RegisterAsync();
+        using (var requested = await client.PostBrowserJsonAsync("/api/v1/identity/email/request", new { accountType = "Customer", email = account.Email }))
+            Assert.Equal(HttpStatusCode.NoContent, requested.StatusCode);
         var confirmation = await PayloadAsync(account, OtpPurpose.EmailConfirmation);
         await RequestAsync(client, account);
         var reset = await PayloadAsync(account, OtpPurpose.PasswordReset);
@@ -170,7 +174,7 @@ public sealed class AccountSecurityTests : IAsyncLifetime
             Assert.Equal(HttpStatusCode.BadRequest, wrongPurpose.StatusCode);
         using (var wrongPurpose = await client.PostBrowserJsonAsync("/api/v1/identity/email/verify", new { accountType = "Customer", email = account.Email, code = reset.Code }))
             Assert.Equal(HttpStatusCode.BadRequest, wrongPurpose.StatusCode);
-        using (var weak = await ResetAsync(client, account, reset.Code, "short-test"))
+        using (var weak = await ResetAsync(client, account, reset.Code, "x7M!u2P"))
             Assert.Equal(HttpStatusCode.BadRequest, weak.StatusCode);
         await using (var context = database.CreateContext())
             Assert.Null((await context.Set<OtpChallenge>().SingleAsync(value => value.Purpose == OtpPurpose.PasswordReset)).ConsumedAt);
@@ -219,6 +223,8 @@ public sealed class AccountSecurityTests : IAsyncLifetime
     public async Task Unknown_or_inactive_reset_request_is_identical_and_enqueues_no_reset_message()
     {
         var account = await RegisterAsync();
+        using (var requested = await client.PostBrowserJsonAsync("/api/v1/identity/email/request", new { accountType = "Customer", email = account.Email }))
+            Assert.Equal(HttpStatusCode.NoContent, requested.StatusCode);
         await using (var context = database.CreateContext())
         {
             var user = await context.Set<ApplicationUser>().SingleAsync();
@@ -363,6 +369,8 @@ public sealed class AccountSecurityTests : IAsyncLifetime
     public async Task Password_reset_intent_reaches_real_Mailpit_once_with_its_own_purpose()
     {
         var account = await RegisterAsync();
+        using (var requested = await client.PostBrowserJsonAsync("/api/v1/identity/email/request", new { accountType = "Customer", email = account.Email }))
+            Assert.Equal(HttpStatusCode.NoContent, requested.StatusCode);
         await RequestAsync(client, account);
         var reset = await PayloadAsync(account, OtpPurpose.PasswordReset);
         await PumpAsync();

@@ -10,7 +10,7 @@ public static class AccountPolicies
         services.AddAuthorization(options =>
         {
             options.AddPolicy(IdentityPolicies.AdminOnly, policy => policy.RequireAuthenticatedUser().RequireClaim("account_type", "Admin").RequireClaim("email_confirmed", "true"));
-            options.AddPolicy(IdentityPolicies.VerifiedCustomer, policy => policy.RequireAuthenticatedUser().RequireClaim("account_type", "Customer").RequireClaim("email_confirmed", "true"));
+            options.AddPolicy(IdentityPolicies.ActiveCustomer, policy => policy.RequireAuthenticatedUser().RequireClaim("account_type", "Customer"));
             options.AddPolicy(IdentityPolicies.VerifiedMerchantSetup, policy => policy.RequireAuthenticatedUser().RequireClaim("account_type", "Merchant").RequireClaim("email_confirmed", "true").AddRequirements(new MerchantRequirement(false)));
             options.AddPolicy(IdentityPolicies.ApprovedMerchant, policy => policy.RequireAuthenticatedUser().RequireClaim("account_type", "Merchant").RequireClaim("email_confirmed", "true").AddRequirements(new MerchantRequirement(true)));
         });

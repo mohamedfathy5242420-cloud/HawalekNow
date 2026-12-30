@@ -92,6 +92,35 @@ footer {
     height: 36px;
   }
 }
+.actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.entry {
+  font-weight: 750;
+  white-space: nowrap;
+}
+@media (max-width: 550px) {
+  .bar {
+    flex-wrap: wrap;
+    padding-block: 0.7rem;
+    gap: 0.4rem;
+  }
+  .actions {
+    gap: 0.65rem;
+    font-size: 0.92rem;
+  }
+  .actions .language {
+    padding-inline: 0.65rem;
+  }
+  .actions .signup {
+    display: none;
+  }
+  .actions .language svg {
+    display: none;
+  }
+}
 .language {
   display: inline-flex;
   gap: 0.48rem;
@@ -121,4 +150,35 @@ footer {
 }
 .p-select .p-select-label.p-placeholder {
   color: #536c63;
+}
+app-field {
+  display: grid;
+  gap: 0.32rem;
+  margin-top: 0.9rem;
+  min-width: 0;
+  label {
+    font-weight: 700;
+  }
+  input.p-inputtext {
+    width: 100%;
+    min-width: 0;
+    border-radius: 0.75rem;
+    min-height: 46px;
+    padding: 0.55rem 0.85rem;
+  }
+  input[aria-invalid='true'] {
+    border-color: #ab2939;
+  }
+  small {
+    color: #46665b;
+    line-height: 1.5;
+  }
+}
+app-action-message [role='alert'],
+.field-error,
+app-field .field-error {
+  display: block;
+  color: #a12332;
+  line-height: 1.6;
+  font-weight: 650;
 }

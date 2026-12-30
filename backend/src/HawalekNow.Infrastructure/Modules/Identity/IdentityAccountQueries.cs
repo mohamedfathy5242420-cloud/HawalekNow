@@ -9,7 +9,7 @@ namespace HawalekNow.Infrastructure.Modules.Identity;
 public sealed class IdentityAccountQueries(HawalekDbContext context, TimeProvider clock) : IIdentityAccountQueries
 {
     public Task<CustomerIdentityInfo?> CustomerIdentityAsync(Guid userId, CancellationToken cancellationToken) =>
-        context.Set<ApplicationUser>().AsNoTracking().Where(user => user.Id == userId && user.AccountType == AccountType.Customer && user.EmailConfirmed && user.AccessStatus == AccountAccessStatus.Active)
+        context.Set<ApplicationUser>().AsNoTracking().Where(user => user.Id == userId && user.AccountType == AccountType.Customer && user.AccessStatus == AccountAccessStatus.Active)
             .Select(user => new CustomerIdentityInfo(user.Id, user.UserName!, user.Email!)).SingleOrDefaultAsync(cancellationToken);
 
     public async Task<IReadOnlyList<AccountSessionInfo>> SessionsAsync(Guid userId, Guid currentSessionId, CancellationToken cancellationToken)

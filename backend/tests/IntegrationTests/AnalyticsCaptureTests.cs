@@ -59,6 +59,8 @@ public sealed class AnalyticsCaptureTests : IAsyncLifetime
         var password = "Test-only-" + Guid.NewGuid().ToString("N");
         using (var registration = await client.PostBrowserJsonAsync("/api/v1/identity/customers/register", new { username, email, password, acceptTerms = true }))
             Assert.Equal(HttpStatusCode.NoContent, registration.StatusCode);
+        using (var requested = await client.PostBrowserJsonAsync("/api/v1/identity/email/request", new { accountType = "Customer", email }))
+            Assert.Equal(HttpStatusCode.NoContent, requested.StatusCode);
         Guid customerId;
         EmailOtpPayload verification;
         await using (var read = database.CreateContext())
@@ -211,6 +213,21 @@ public sealed class AnalyticsCaptureTests : IAsyncLifetime
         Assert.All(rows, value => { Assert.Equal(setup.Store.Id, value.StoreId); Assert.Equal(AnalyticsActorKey.Create(actor), value.ActorKey); });
         Assert.Equal(2, rows.Count(value => value.Kind == AnalyticsEventKind.Phone));
         Assert.Equal(2, rows.Count(value => value.Kind == AnalyticsEventKind.WhatsApp));
+    }
+
+    [Fact]
+    public async Task Unconfirmed_customer_events_are_captured_while_unconfirmed_merchants_are_refused()
+    {
+        await using var factory = new IdentityApiFactory(database);
+        var setup = await AnalyticsTestData.ReadyAsync(database, factory);
+        var customer = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer, false);
+        var merchant = await MerchantTestAccounts.CreateAsync(factory, AccountType.Merchant, false);
+        var input = new AnalyticsWrite(Guid.NewGuid(), "ProductView", "Product", setup.Product.Id);
+        Assert.True((await AnalyticsTestData.CaptureAsync(factory, new(customer.Id, false), input)).IsSuccess);
+        Assert.Equal(ErrorKind.Forbidden, (await AnalyticsTestData.CaptureAsync(factory, new(merchant.Id, false), input)).Error!.Kind);
+        await using var read = database.CreateContext();
+        var row = Assert.Single(await read.Set<AnalyticsEvent>().ToArrayAsync());
+        Assert.Equal(AnalyticsActorKey.Create(new(customer.Id, false)), row.ActorKey);
     }
 
     [Fact]

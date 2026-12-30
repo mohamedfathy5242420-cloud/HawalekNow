@@ -1,0 +1,145 @@
+@use './fields';
+:host {
+  display: block;
+  padding: clamp(1rem, 4vw, 3rem) 4%;
+  background: linear-gradient(180deg, #effbf5, white);
+}
+.panel {
+  max-width: 510px;
+  margin: auto;
+  padding: clamp(1.1rem, 4vw, 2.25rem);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  box-shadow: 0 14px 40px #0f59350d;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(1.5rem, 4vw, 1.95rem);
+  margin: 0.65rem 0 0;
+  font-weight: 810;
+  line-height: 1.45;
+}
+h2 {
+  font-size: 1.2rem;
+}
+p {
+  line-height: 1.75;
+  margin: 0.25rem 0 1rem;
+  color: #45635a;
+}
+a {
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.segments {
+  display: flex;
+  border-radius: 0.9rem;
+  background: #eff7f3;
+  padding: 4px;
+  gap: 0.25rem;
+}
+.segments a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 0.7rem;
+  text-decoration: none;
+  color: #416354;
+  min-height: 42px;
+}
+.segments [aria-current] {
+  color: var(--green);
+  background: white;
+  box-shadow: 0 1px 6px #103b261c;
+}
+.opt-in {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  margin-top: 1.15rem;
+}
+input[type='checkbox'] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+  margin: 0.3rem 0;
+}
+button {
+  width: 100%;
+  font: inherit;
+  font-weight: 750;
+  min-height: 48px;
+  cursor: pointer;
+  background: var(--green);
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 0.85rem;
+  padding: 0.5rem 1rem;
+  margin-top: 1rem;
+}
+button:hover {
+  background: #005c3d;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+button.secondary {
+  background: #fff;
+  color: var(--green);
+  border-color: #a8d5c2;
+}
+#consent label {
+  margin-inline-end: 0.32em;
+}
+#consent a {
+  display: inline-block;
+}
+.success {
+  color: var(--green);
+  background: #edf9f2;
+  padding: 0.7rem;
+  border-radius: 0.75rem;
+}
+details {
+  padding-top: 1.4rem;
+}
+summary {
+  cursor: pointer;
+  color: #a12332;
+  font-weight: 750;
+}
+.session {
+  padding-block: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+.session strong {
+  color: var(--green);
+  font-size: 1.1rem;
+}
+button.danger {
+  background: #a42330;
+}
+dd {
+  margin: 0 0 0.5rem;
+  text-align: start;
+}
+dt {
+  font-weight: 700;
+}
+.eyebrow {
+  font-weight: 700;
+  color: var(--green);
+  font-size: 0.95rem;
+}
+.links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.1rem;
+}

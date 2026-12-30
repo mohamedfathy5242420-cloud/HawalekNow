@@ -6,6 +6,7 @@ using HawalekNow.Application.Shared.Results;
 using HawalekNow.Domain.Modules.Catalog;
 using HawalekNow.Domain.Modules.Favorites;
 using HawalekNow.Domain.Modules.Identity;
+using HawalekNow.Infrastructure.Modules.Identity;
 using HawalekNow.Infrastructure.Shared.Persistence;
 using HawalekNow.IntegrationTests.Fixtures.Favorites;
 using Microsoft.EntityFrameworkCore;
@@ -78,7 +79,7 @@ public sealed class ProductFavoriteTests(SqlDatabase database) : IClassFixture<S
     {
         await using var factory = new IdentityApiFactory(database);
         var customer = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer);
-        var unconfirmed = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer, false);
+        var merchant = await MerchantTestAccounts.CreateAsync(factory, AccountType.Merchant, false);
         await using (var context = database.CreateContext())
         {
             context.AddRange(Enumerable.Range(0, 3).Select(_ => ProductFavorite.Create(customer.Id, Guid.NewGuid(), DateTimeOffset.UtcNow)));
@@ -93,8 +94,8 @@ public sealed class ProductFavoriteTests(SqlDatabase database) : IClassFixture<S
         Assert.Single(second.Items);
         Assert.False(second.HasMore);
         Assert.Empty(first.Items.Select(value => value.TargetId).Intersect(second.Items.Select(value => value.TargetId)));
-        Assert.Equal(ErrorKind.Forbidden, (await service.ProductsAsync(unconfirmed.Id, 1, 20, default)).Error!.Kind);
-        Assert.Equal(ErrorKind.Forbidden, (await service.SetProductAsync(unconfirmed.Id, Guid.NewGuid(), true, default)).Error!.Kind);
+        Assert.Equal(ErrorKind.Forbidden, (await service.ProductsAsync(merchant.Id, 1, 20, default)).Error!.Kind);
+        Assert.Equal(ErrorKind.Forbidden, (await service.SetProductAsync(merchant.Id, Guid.NewGuid(), true, default)).Error!.Kind);
         Assert.Equal(ErrorKind.NotFound, (await service.SetProductAsync(customer.Id, Guid.NewGuid(), true, default)).Error!.Kind);
         using var client = factory.CreateHttpsClient();
         await MerchantTestAccounts.LoginAsync(client, customer);
@@ -103,6 +104,41 @@ public sealed class ProductFavoriteTests(SqlDatabase database) : IClassFixture<S
         Assert.DoesNotContain("\"errors\"", await invalid.Content.ReadAsStringAsync());
         using var csrf = await client.PutAsync("/api/v1/me/favorites/products/" + Guid.NewGuid(), null);
         Assert.Equal(HttpStatusCode.BadRequest, csrf.StatusCode);
+    }
+
+    [Fact]
+    public async Task Unconfirmed_customer_can_save_list_and_remove_products_and_stores_until_access_ends()
+    {
+        await using var factory = new IdentityApiFactory(database);
+        var setup = await ProductPublicationTestData.CreateAsync(database, factory);
+        await using (var context = database.CreateContext())
+            Assert.True((await ProductPublicationTestData.Service(context).PublishAsync(setup.Owner.Id, setup.Product.Id,
+                ProductPublicationTestData.Version(setup.Product), default)).IsSuccess);
+        var customer = await MerchantTestAccounts.CreateAsync(factory, AccountType.Customer, false);
+        using var client = factory.CreateHttpsClient();
+        await MerchantTestAccounts.LoginAsync(client, customer);
+        foreach (var (kind, target) in new[] { ("products", setup.Product.Id), ("stores", setup.Store.Id) })
+        {
+            var list = "/api/v1/me/favorites/" + kind;
+            using var saved = await FavoriteTestRequests.SaveAsync(client, $"{list}/{target}");
+            Assert.Equal(HttpStatusCode.NoContent, saved.StatusCode);
+            Assert.Equal(target, Assert.Single((await client.GetFromJsonAsync<FavoritePage>(list))!.Items).TargetId);
+            using var removed = await client.DeleteBrowserAsync($"{list}/{target}");
+            Assert.Equal(HttpStatusCode.NoContent, removed.StatusCode);
+            Assert.Empty((await client.GetFromJsonAsync<FavoritePage>(list))!.Items);
+        }
+        await using (var context = database.CreateContext())
+        {
+            var account = await context.Set<ApplicationUser>().SingleAsync(value => value.Id == customer.Id);
+            Assert.False(account.EmailConfirmed);
+            account.MarkDeleted();
+            await context.SaveChangesAsync();
+        }
+        using var ended = await client.GetAsync("/api/v1/me/favorites/products");
+        Assert.Equal(HttpStatusCode.Unauthorized, ended.StatusCode);
+        await using var scope = factory.Services.CreateAsyncScope();
+        var service = scope.ServiceProvider.GetRequiredService<IFavoriteService>();
+        Assert.Equal(ErrorKind.Forbidden, (await service.SetProductAsync(customer.Id, setup.Product.Id, true, default)).Error!.Kind);
     }
 
     [Theory]

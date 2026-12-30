@@ -101,8 +101,57 @@ if (Test-Path (Join-Path $Root '.git')) {
     $safeRoot = [IO.Path]::GetFullPath($Root).Replace('\','/')
     $paths = @('backend/src','backend/tests','backend/p09','backend/Dockerfile','backend/HawalekNow.slnx',
         'global.json','Directory.Build.props','NuGet.Config','.config/dotnet-tools.json','backend/Directory.Solution.targets','docker')
-    $changed = @(& git -c "safe.directory=$safeRoot" -C $Root diff --name-only $reviewed -- @paths)
-    Require-P09Closure ($LASTEXITCODE -eq 0 -and $changed.Count -eq 0) 'D036 closure cannot change Business/code/tests/packages/SDK/migrations/HTTP or Docker runtime behavior.'
+    # PR 17's squash on main keeps the pre-merge status fields. The actual merge and closure
+    # commits are fixed in the historical P09 receipt kept on its preserved branch.
+    $historicalMerge = 'b13b62ffea2aa259d14ceda8fdf36b1d10c66e50'
+    $historicalClosure = 'c93cfb505e08c3020e3fd0073cc5d4b4912266cb'
+    $ancestor = & {
+        $PSNativeCommandUseErrorActionPreference = $false
+        & git -c "safe.directory=$safeRoot" -C $Root merge-base $historicalMerge HEAD 2>$null
+    }
+    if ($status -eq 'Done' -and $ancestor -eq $historicalMerge) {
+        $closureChanges = @(& git -c "safe.directory=$safeRoot" -C $Root diff --name-only $reviewed $historicalMerge -- @paths)
+        Require-P09Closure ($LASTEXITCODE -eq 0 -and $closureChanges.Count -eq 0) 'D036 closure changed reviewed Backend code or runtime files.'
+        $mergeChanges = @(& git -c "safe.directory=$safeRoot" -C $Root diff --name-only $historicalClosure $historicalMerge --)
+        Require-P09Closure ($LASTEXITCODE -eq 0 -and $mergeChanges.Count -eq 0) 'P09 squash differs from its closure tree.'
+
+        $archive = @('planning/phase-09')
+        $diffModes = @(@{Arguments=@('--name-only')},@{Arguments=@('--cached','--name-only')})
+        foreach ($mode in $diffModes) {
+            $diffArguments = $mode.Arguments
+            $archiveChanges = @(& git -c "safe.directory=$safeRoot" -C $Root diff @diffArguments $historicalMerge -- @archive)
+            Require-P09Closure ($LASTEXITCODE -eq 0 -and $archiveChanges.Count -eq 0) 'P09 archive differs from the recorded merge.'
+        }
+        $archiveNew = @(& git -c "safe.directory=$safeRoot" -C $Root ls-files --others --exclude-standard -- @archive)
+        Require-P09Closure ($LASTEXITCODE -eq 0 -and $archiveNew.Count -eq 0) 'P09 archive contains unrecorded files.'
+
+        # P11 updates ActiveCustomer (profile, favorites, reports, analytics), the shared password policy and the Analytics test setup.
+        # Compare the protected contents with that exact snapshot. An edited file list cannot
+        # authorize broader changes, and later commits can still add Frontend changes and evidence.
+        $authorizedP11 = '4db8c258e085c490339d11669f9c95fe55d9aa6f'
+        $currentPaths = @('backend') + @($paths | Where-Object { $_ -notlike 'backend/*' })
+        $allowed = $false
+        foreach ($baseline in @($historicalMerge,$authorizedP11)) {
+            $comparison = & {
+                $PSNativeCommandUseErrorActionPreference = $false
+                foreach ($mode in $diffModes) {
+                    $diffArguments = $mode.Arguments
+                    $changes = @(& git -c "safe.directory=$safeRoot" -C $Root diff @diffArguments $baseline -- @currentPaths 2>$null)
+                    if ($LASTEXITCODE -ne 0 -or $changes.Count) { return $false }
+                }
+                return $true
+            }
+            if ($comparison) {
+                $allowed = $true
+                break
+            }
+        }
+        $newPaths = @(& git -c "safe.directory=$safeRoot" -C $Root ls-files --others --exclude-standard -- @currentPaths)
+        Require-P09Closure ($LASTEXITCODE -eq 0 -and $allowed -and $newPaths.Count -eq 0) 'Current Backend changes are outside the authorized P11 snapshot.'
+    } else {
+        $changed = @(& git -c "safe.directory=$safeRoot" -C $Root diff --name-only $reviewed -- @paths)
+        Require-P09Closure ($LASTEXITCODE -eq 0 -and $changed.Count -eq 0) 'D036 closure cannot change Business/code/tests/packages/SDK/migrations/HTTP or Docker runtime behavior.'
+    }
 }
 if ($status -eq 'Closing') {
     Require-P09Closure ($record.closureStatus -eq 'Preparing') 'Preparing closure cannot claim verified final checks.'

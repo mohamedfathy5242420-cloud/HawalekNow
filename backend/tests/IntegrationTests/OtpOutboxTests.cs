@@ -67,6 +67,7 @@ public sealed class OtpOutboxTests : IAsyncLifetime
     public async Task Expired_OTP_dead_letter_cannot_be_reactivated_by_recovery()
     {
         await RegisterAsync();
+        await RequestAsync();
         clock.Advance(TimeSpan.FromMinutes(11));
         await using var scope = factory.Services.CreateAsyncScope();
         var context = scope.ServiceProvider.GetRequiredService<HawalekDbContext>();
@@ -113,30 +114,30 @@ public sealed class OtpOutboxTests : IAsyncLifetime
     [Fact]
     public async Task Resend_retains_failed_attempts_and_rate_limits_but_expired_and_unknown_requests_are_generic()
     {
-        await RegisterAsync();
+        await RegisterAsync("merchants");
         var first = await PayloadAsync();
         var wrong = first.Code == "000000" ? "111111" : "000000";
         for (var count = 0; count < 4; count++)
         {
-            using var response = await VerifyAsync(wrong);
+            using var response = await VerifyAsync(wrong, "Merchant");
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         }
 
-        await RequestAsync();
+        await RequestAsync("Merchant");
         await using (var context = database.CreateContext())
             Assert.Equal(1, await context.Set<OutboxMessage>().CountAsync());
         clock.Advance(TimeSpan.FromSeconds(60));
-        await RequestAsync();
+        await RequestAsync("Merchant");
         var second = await PayloadAsync();
         Assert.NotEqual(first.Generation, second.Generation);
         await using (var context = database.CreateContext())
             Assert.Equal(4, (await context.Set<OtpChallenge>().SingleAsync()).FailedAttempts);
         var wrongSecond = second.Code == "000000" ? "111111" : "000000";
-        using (var response = await VerifyAsync(wrongSecond))
+        using (var response = await VerifyAsync(wrongSecond, "Merchant"))
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         clock.Advance(TimeSpan.FromSeconds(60));
-        await RequestAsync();
-        using (var response = await VerifyAsync(second.Code))
+        await RequestAsync("Merchant");
+        using (var response = await VerifyAsync(second.Code, "Merchant"))
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         await using (var context = database.CreateContext())
         {
@@ -145,12 +146,12 @@ public sealed class OtpOutboxTests : IAsyncLifetime
         }
 
         clock.Advance(TimeSpan.FromMinutes(30));
-        await RequestAsync();
+        await RequestAsync("Merchant");
         var unlocked = await PayloadAsync();
         clock.Advance(TimeSpan.FromMinutes(10));
-        using (var expired = await VerifyAsync(unlocked.Code))
+        using (var expired = await VerifyAsync(unlocked.Code, "Merchant"))
             Assert.Equal(HttpStatusCode.BadRequest, expired.StatusCode);
-        await RequestAsync(email: "unknown-" + Email);
+        await RequestAsync("Merchant", "unknown-" + Email);
         await using (var context = database.CreateContext())
         {
             Assert.Equal(3, await context.Set<OutboxMessage>().CountAsync());
@@ -162,6 +163,7 @@ public sealed class OtpOutboxTests : IAsyncLifetime
     public async Task Purpose_and_generation_are_bound_to_the_hash_and_authenticated_encrypted_payload()
     {
         await RegisterAsync();
+        await RequestAsync();
         var payload = await PayloadAsync();
         using var scope = factory.Services.CreateScope();
         var otp = scope.ServiceProvider.GetRequiredService<OtpProtection>();
@@ -208,6 +210,7 @@ public sealed class OtpOutboxTests : IAsyncLifetime
     public async Task Concurrent_pumps_claim_once_and_completed_messages_are_not_resent_to_real_Mailpit()
     {
         await RegisterAsync();
+        await RequestAsync();
         var payload = await PayloadAsync();
         await Task.WhenAll(PumpAsync(), PumpAsync());
         await PumpAsync();
@@ -224,6 +227,7 @@ public sealed class OtpOutboxTests : IAsyncLifetime
     public async Task Expired_claim_is_recovered_after_host_restart_by_actual_Hangfire_SQL_worker()
     {
         await RegisterAsync();
+        await RequestAsync();
         using (var scope = factory.Services.CreateScope())
         {
             var claim = await scope.ServiceProvider.GetRequiredService<OutboxPump>().ClaimAsync(CancellationToken.None);
@@ -283,6 +287,7 @@ public sealed class OtpOutboxTests : IAsyncLifetime
         factory = new(database, clock, settings: new Dictionary<string, string?> { ["Email:SmtpPort"] = proxy.Port.ToString(System.Globalization.CultureInfo.InvariantCulture) });
         client = factory.CreateHttpsClient();
         await RegisterAsync();
+        await RequestAsync();
         var payload = await PayloadAsync();
         await PumpAsync();
         await using (var context = database.CreateContext())

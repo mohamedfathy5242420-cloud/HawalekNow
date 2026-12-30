@@ -1,0 +1,48 @@
+@let t = locale.text();
+@let c = form.controls;
+<section class="panel">
+  <h1>{{ t.recover }}</h1>
+  @if (complete()) {
+    <p role="status" class="success">{{ t.recovered }}</p>
+    <a [routerLink]="['/', locale.lang(), 'auth', 'login']">{{ t.login }}</a>
+  } @else {
+    <p>{{ t.recoverIntro }}</p>
+    @if (sent()) {
+      <p role="status">{{ t.sentMaybe }}</p>
+    }
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <app-mail-fields [role]="c.accountType" [email]="c.email" />
+      @if (showCode()) {
+        <app-field
+          name="code"
+          complete="one-time-code"
+          [control]="c.code"
+          [label]="t.code"
+          [message]="t.badCode"
+        />
+        <small>{{ t.codeHint }}</small>
+      }
+      <app-action-message [action]="this" />
+      <button type="submit" [disabled]="pending() || remaining() > 0">
+        {{ showCode() ? t.verify : t.sendCode }}
+      </button>
+      @if (showCode()) {
+        <button
+          type="button"
+          class="secondary"
+          (click)="request()"
+          [disabled]="pending() || remaining() > 0 || wait.seconds() > 0"
+        >
+          {{ t.newCode }}
+          @if (wait.seconds()) {
+            ({{ wait.seconds() }} {{ t.seconds }})
+          }
+        </button>
+      } @else {
+        <button type="button" class="secondary" (click)="showCode.set(true)">
+          {{ t.haveCode }}
+        </button>
+      }
+    </form>
+  }
+</section>

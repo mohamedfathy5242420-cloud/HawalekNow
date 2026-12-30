@@ -43,7 +43,7 @@ Unavailable؛ نتائج SQL/FTS/Mailpit و Docker الفعلية من Linux CI.
 | `FileStorage__Root` | جذر مستقل للصور و manifests وعلامة المالك. خارج webroot؛ لا تضع marker جديدة فوق ملفات أجنبية |
 | `Background__Enabled` | true لتشغيل Hangfire/Outbox/Search في تجربة Development؛ false يعطل العامل ولا يثبت تسليم بريد |
 | `Email__SmtpHost` و`Email__SmtpPort` | Mailpit في Development على loopback فقط، مثل 127.0.0.1 ومنفذ الاختبار المملوك. لا SMTP إنتاج |
-| `Identity__AdminSeed__Username` و`Identity__AdminSeed__Email` و`Identity__AdminSeed__Password` | إدخال خاص لأمر Admin الأول؛ كلمة مرور 15–128 حرفًا حسب القواعد. لا قيمة سرية افتراضية |
+| `Identity__AdminSeed__Username` و`Identity__AdminSeed__Email` و`Identity__AdminSeed__Password` | إدخال خاص لأمر Admin الأول؛ كلمة مرور 8–128 حرفًا حسب القواعد. لا قيمة سرية افتراضية |
 | `ASPNETCORE_ENVIRONMENT` و`DOTNET_ENVIRONMENT` | Development للتجربة؛ Scalar/OpenAPI غير معينتين في Production |
 | `ASPNETCORE_URLS` | عنوان HTTPS وميناء جديد مملوك للتجربة |
 | `ASPNETCORE_Kestrel__Certificates__Default__Path` و`ASPNETCORE_Kestrel__Certificates__Default__Password` | شهادة الاختبار وكلمتها في مساحة خاصة؛ العميل يتحقق من CA |
@@ -128,7 +128,7 @@ Domain. احتفظ بـ Cookie jar؛ مفيش Bearer-header fallback أو tokens
 | --- | --- |
 | health/live و search والخيارات العامة | عامة؛ liveness أساسية فقط، مش readiness لـ SQL أو الـبريد |
 | identity/me و sessions | جلسة حالية؛ حالة الحساب من SQL يعاد فحصها |
-| me/favorites و reports/products أو pickup-points | VerifiedCustomer؛ التاجر لا يحصل على بيانات المبلغ أو الـمرفق |
+| me/favorites و reports/products أو pickup-points | ActiveCustomer، بدون شرط تأكيد البريد؛ التاجر لا يحصل على بيانات المبلغ أو الـمرفق |
 | merchants/account وتجهيز المتجر | VerifiedMerchantSetup؛ Pending المؤكد يجهز، والنشر يحتاج ApprovedMerchant وأهلية المحتوى |
 | admin/reports و admin/operations وإدارة المرجعيات | AdminOnly؛ CSRF للكتابات، و RowVersion/reason حيث يطلب العقد |
 | analytics/visitor و analytics/events | زائر محمي أوحساب فعلي؛ لا actor يرسله العميل |

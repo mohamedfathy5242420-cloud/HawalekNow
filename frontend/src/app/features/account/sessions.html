@@ -1,0 +1,53 @@
+@let t = locale.text();
+<section class="panel">
+  <a [routerLink]="['/', locale.lang(), 'account']">{{ t.account }}</a>
+  <h1>{{ t.sessions }}</h1>
+  <p>{{ t.sessionsHint }}</p>
+  @if (view.failure(); as failure) {
+    <p role="alert">{{ t[failure.message] }}</p>
+  }
+  @if (pending()) {
+    <p>{{ t.loading }}</p>
+  }
+  <app-action-message [action]="this" />
+  @if (revoked()) {
+    <p role="status" class="success">{{ t.revoked }}</p>
+  }
+  @for (item of list(); track item.id) {
+    @if (active(item)) {
+      <article class="session" [class.current]="item.isCurrent">
+        <strong>{{ item.isCurrent ? t.currentSession : t.anotherSession }}</strong>
+        <div>
+          {{ t.sessionStart }} · <bdi>{{ time(item.createdAt) }}</bdi>
+        </div>
+        <div>
+          {{ t.sessionExpiry }} · <bdi>{{ time(item.expiresAt) }}</bdi>
+        </div>
+        @if (!item.isCurrent) {
+          @if (selection() === item.id) {
+            <button
+              type="button"
+              class="danger"
+              id="confirm-revoke"
+              [disabled]="pending() || remaining() > 0"
+              (click)="revoke(item)"
+            >
+              {{ t.endSession }}
+            </button>
+            <button type="button" class="secondary" (click)="selection.set('')">
+              {{ t.cancel }}
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="secondary revoke"
+              (click)="selection.set(item.id); revoked.set(false)"
+            >
+              {{ t.revoke }}
+            </button>
+          }
+        }
+      </article>
+    }
+  }
+</section>

@@ -1,7 +1,7 @@
 #requires -Version 7.4
 param(
     [Parameter(Position=0)]
-    [ValidateSet('start','status','stop','api-start','api-stop','web-start','web-stop','open')]
+    [ValidateSet('start','status','stop','api-start','api-stop','web-start','web-stop','open','second','accounts')]
     [string]$Action = 'status'
 )
 
@@ -100,7 +100,17 @@ $mail = "hn-p10-mail-$owner"
 $volume = "hn-p10-data-$owner"
 $site = 'https://127.0.0.1:4443/ar'
 
-if ($Action -eq 'open') { node frontend/tools/open.mjs; return }
+if ($Action -in 'open','second') { node frontend/tools/open.mjs $Action; return }
+if ($Action -eq 'accounts') {
+    if (!(Get-P10Process api) -or !(Get-P10Process web) -or (Get-P10Container $mail) -ne 'running') {
+        throw 'Use dev.ps1 start before preparing review accounts.'
+    }
+    $url = "http://127.0.0.1:$(Get-P10Port $mail 8025)"
+    Set-Content "$state/mailpit-url" $url
+    Push-Location "$repo/frontend"
+    try { node tools/prepare-accounts.mjs } finally { Pop-Location }
+    return
+}
 if ($Action -in 'stop','web-stop') { Stop-P10Process web }
 if ($Action -in 'stop','api-stop') { Stop-P10Process api }
 if ($Action -eq 'stop') {
@@ -132,6 +142,7 @@ if ($Action -in 'start','status') {
     if ((Get-P10Container $mail) -eq 'running') {
         $url = "http://127.0.0.1:$(Get-P10Port $mail 8025)"
         Invoke-WebRequest "$url/readyz" | Out-Null
+        Set-Content "$state/mailpit-url" $url
         Write-Host "Mailpit $url"
     }
     if (Get-P10Process api) { Wait-P10Url 'https://127.0.0.1:5743/api/v1/catalog/activities' }

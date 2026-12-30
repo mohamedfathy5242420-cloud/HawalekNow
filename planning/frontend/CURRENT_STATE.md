@@ -1,33 +1,26 @@
-# حالة تخطيط وتنفيذ Frontend
+# حالة الواجهة
 
-Plan: [ROADMAP](ROADMAP.md)
-ScreenMap: [خريطة الشاشات](../../docs/frontend/SCREEN_MAP.md)
-PlanStatus: Proposed
-PlanningStatus: ReadyForReview
-CurrentPhase: P10
-CurrentStep: P10-S07
+CurrentPhase: P11
+CurrentStep: P11-S07
+Status: Done
+ExecutionAuthorization: P11-S01–S07 only
 ExecutionStatus: Verified
 VerificationStatus: Passed
-ExecutionAuthorization: P10 closure, then P11-S01–S07 after main verification
+Branch: codex/p11-integrate-angular-account-journeys
+BaseMain: 2e00308aeda4cbbb966ca3dbfb32d93a450ec42d
+P10Status: Done
+P10Handoff: Ready
 UserApproval: Approved
 ReviewStatus: Approved
 V4: Approved
 UserJourneyStatus: Passed
 EducationalWalkthrough: Pending
-NextPhase: P11
+NextPhase: P12
 NextPhaseHandoff: Draft
+P12Status: NotStarted
 ProductionReady: NotGranted
-PublicSeo: RequiredFromFirstLaunch
-RenderingPlan: HybridPublicSSRPrivateCSR
-Status: Done
-ReviewedHead: 2606e23f3256e389d33d934eb24c7e1fb9be3ef8
-PR: [#18 Draft](https://github.com/mohamedfathy5242420-cloud/HawalekNow/pull/18)
-BaseMain: b13b62ffea2aa259d14ceda8fdf36b1d10c66e50
-Branch: codex/p10-establish-angular-foundation
-P11Status: NotStarted
 
-اعتمد المستخدم P10 بعد المراجعة والتجربة الشخصية في 21 ديسمبر 2026.
-[الإغلاق](phase-10/CLOSURE.md) و[النتائج الشخصية](phase-10/MANUAL_REVIEW.md)
-و[المراجعة](phase-10/PHASE_REVIEW.md) و[التقرير](phase-10/DELIVERY_REPORT.md).
-بدأ الشرح، ولا يوجد تأكيد بإكمال الجلسة. [الدليل](phase-10/CODE_WALKTHROUGH_AR.md) متاح.
-[تسليم P11](phase-10/handoffs/P10-to-P11.md) ينتظر نجاح فحوص main بعد الدمج.
+[خطة الواجهة](ROADMAP.md) و[خطة الحسابات](phase-11/PLAN.md) و[الخطوة](phase-11/steps/S07.md).
+[مراجعة P11](phase-11/PHASE_REVIEW.md) و[تقرير التحقق](phase-11/DELIVERY_REPORT.md) و[تجربة الحسابات](phase-11/MANUAL_REVIEW.md) و[تسليم P12](phase-11/handoffs/P11-to-P12.md).
+نجحت [بوابة P10](phase-10/MERGE_RECEIPT.md) بعد تجربة المستخدم واعتماده. جلسة شرح P10 الكاملة غير مؤكدة.
+الإذن المؤرخ 21 ديسمبر 2026 يشمل التنفيذ حتى مسودة P11 فقط. اعتمد المستخدم P11 وطلب [إقفالها](phase-11/CLOSURE.md) في 30 ديسمبر 2026. تنفيذ P12 يحتاج إذنًا مستقلًا. تخص الموافقة على نصوص الشروط والخصوصية التجربة المحلية وحدها.
