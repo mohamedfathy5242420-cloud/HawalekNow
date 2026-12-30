@@ -129,7 +129,7 @@ if (Test-Path (Join-Path $Root '.git')) {
         # P12 adds the public discovery reads that the owner approved: result images, store products and site map lists.
         # Compare the protected contents with that exact snapshot. An edited file list cannot
         # authorize broader changes, and later commits can still add Frontend changes and evidence.
-        $authorizedP12 = 'f802b451ee4900b5cec4ca5a5ed6b4158a64fe23'
+        $authorizedP12 = 'fb17cf693c3ae4817827503fae6dcc68453e4037'
         $currentPaths = @('backend') + @($paths | Where-Object { $_ -notlike 'backend/*' })
         $allowed = $false
         foreach ($baseline in @($historicalMerge,$authorizedP12)) {
