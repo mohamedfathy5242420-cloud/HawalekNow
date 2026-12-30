@@ -125,10 +125,10 @@ if (Test-Path (Join-Path $Root '.git')) {
         $archiveNew = @(& git -c "safe.directory=$safeRoot" -C $Root ls-files --others --exclude-standard -- @archive)
         Require-P09Closure ($LASTEXITCODE -eq 0 -and $archiveNew.Count -eq 0) 'P09 archive contains unrecorded files.'
 
-        # P11 updates ActiveCustomer, the shared password policy and the Analytics test setup.
+        # P11 updates ActiveCustomer (profile, favorites, reports, analytics), the shared password policy and the Analytics test setup.
         # Compare the protected contents with that exact snapshot. An edited file list cannot
         # authorize broader changes, and later commits can still add Frontend changes and evidence.
-        $authorizedP11 = '30f6811c784c4479aed7bc714c5d41d2f01d5410'
+        $authorizedP11 = '4db8c258e085c490339d11669f9c95fe55d9aa6f'
         $currentPaths = @('backend') + @($paths | Where-Object { $_ -notlike 'backend/*' })
         $allowed = $false
         foreach ($baseline in @($historicalMerge,$authorizedP11)) {

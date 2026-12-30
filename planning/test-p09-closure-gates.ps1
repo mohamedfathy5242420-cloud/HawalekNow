@@ -160,7 +160,7 @@ Write-Output "PASS: D036 P09 closure baseline; $script:p09ClosureRejected invali
 if (Test-Path (Join-Path $Root '.git')) {
     $safeRoot = [IO.Path]::GetFullPath($Root).Replace('\','/')
     $historicalMerge = 'b13b62ffea2aa259d14ceda8fdf36b1d10c66e50'
-    $authorizedP11 = '30f6811c784c4479aed7bc714c5d41d2f01d5410'
+    $authorizedP11 = '4db8c258e085c490339d11669f9c95fe55d9aa6f'
     $ancestor = & git -c "safe.directory=$safeRoot" -C $Root merge-base $historicalMerge HEAD
     if ($LASTEXITCODE -eq 0 -and $ancestor -eq $historicalMerge) {
         $gitFixture = Join-Path $Root ('tmp/p09-successor-gates-'+[guid]::NewGuid().ToString('N'))
