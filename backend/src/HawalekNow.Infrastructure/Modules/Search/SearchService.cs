@@ -108,10 +108,17 @@ public sealed class SearchService(
             Score = match.Score
         };
 
-    private static async Task<SearchPage<ProductSearchResult>> ProductsAsync(IQueryable<ProductSearchCandidate> candidates, SearchOptions options, CancellationToken cancellationToken)
+    private async Task<SearchPage<ProductSearchResult>> ProductsAsync(IQueryable<ProductSearchCandidate> candidates, SearchOptions options, CancellationToken cancellationToken)
     {
         var rows = await SearchOrdering.Apply(candidates, options.Sort)
             .Skip((options.Page - 1) * options.PageSize).Take(options.PageSize + 1).ToArrayAsync(cancellationToken);
+        // Read images only for the returned page. The repeatable read transaction keeps
+        // these products eligible after the candidate query.
+        var productIds = rows.Take(options.PageSize).Select(value => value.ProductId).Distinct().ToArray();
+        var images = productIds.Length == 0
+            ? []
+            : await catalog.Products.Where(value => productIds.Contains(value.Id))
+                .ToDictionaryAsync(value => value.Id, value => value.PrimaryImageId, cancellationToken);
         var items = rows.Take(options.PageSize).Select(value => new ProductSearchResult(
             value.ProductId,
             value.ListingId,
@@ -125,6 +132,7 @@ public sealed class SearchService(
             value.Price,
             value.Availability switch { 1 => "Available", 2 => "Limited", _ => "Unavailable" },
             value.LastUpdatedAt,
+            images[value.ProductId],
             value.DistanceMeters)).ToImmutableArray();
         return new(items, options.Page, options.PageSize, rows.Length > options.PageSize);
     }

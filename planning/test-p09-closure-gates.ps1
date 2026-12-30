@@ -160,15 +160,15 @@ Write-Output "PASS: D036 P09 closure baseline; $script:p09ClosureRejected invali
 if (Test-Path (Join-Path $Root '.git')) {
     $safeRoot = [IO.Path]::GetFullPath($Root).Replace('\','/')
     $historicalMerge = 'b13b62ffea2aa259d14ceda8fdf36b1d10c66e50'
-    $authorizedP11 = '4db8c258e085c490339d11669f9c95fe55d9aa6f'
+    $authorizedP12 = 'f802b451ee4900b5cec4ca5a5ed6b4158a64fe23'
     $ancestor = & git -c "safe.directory=$safeRoot" -C $Root merge-base $historicalMerge HEAD
     if ($LASTEXITCODE -eq 0 -and $ancestor -eq $historicalMerge) {
         $gitFixture = Join-Path $Root ('tmp/p09-successor-gates-'+[guid]::NewGuid().ToString('N'))
         & git -c "safe.directory=$safeRoot" clone --local --shared --quiet --no-checkout -- $safeRoot $gitFixture
         if ($LASTEXITCODE -ne 0) { throw 'Could not clone the P09 successor fixture.' }
         $safeFixture = [IO.Path]::GetFullPath($gitFixture).Replace('\','/')
-        & git -c "safe.directory=$safeFixture" -C $gitFixture checkout --quiet --detach $authorizedP11
-        if ($LASTEXITCODE -ne 0) { throw 'Could not check out the P11 authorization baseline in the fixture.' }
+        & git -c "safe.directory=$safeFixture" -C $gitFixture checkout --quiet --detach $authorizedP12
+        if ($LASTEXITCODE -ne 0) { throw 'Could not check out the P12 authorization baseline in the fixture.' }
         $closureVerifier = Join-Path $PSScriptRoot 'verify-p09-closure.ps1'
         & $closureVerifier -Root $gitFixture | Out-Null
 
@@ -185,7 +185,7 @@ if (Test-Path (Join-Path $Root '.git')) {
         $backendBytes = [IO.File]::ReadAllBytes($backendFile)
         try {
             [IO.File]::AppendAllText($backendFile,"`n// Unauthorized fixture edit.`n")
-            Reject-P09SuccessorChange 'Current Backend changes are outside the authorized P11 snapshot.'
+            Reject-P09SuccessorChange 'Current Backend changes are outside the authorized P12 snapshot.'
         } finally { [IO.File]::WriteAllBytes($backendFile,$backendBytes) }
 
         $manifestFile = Join-Path $gitFixture 'planning/phase-09/reviewed/manifest.json'
@@ -206,7 +206,7 @@ if (Test-Path (Join-Path $Root '.git')) {
             [IO.File]::WriteAllBytes($manifestFile,$manifestBytes)
         }
         & $closureVerifier -Root $gitFixture | Out-Null
-        Write-Output 'PASS: P09 accepts the approved P11 backend and rejects extra backend edits, snapshot edits, and rewritten snapshot digests.'
+        Write-Output 'PASS: P09 accepts the approved P12 backend and rejects extra backend edits, snapshot edits, and rewritten snapshot digests.'
     }
 }
 exit 0

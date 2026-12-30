@@ -5,6 +5,8 @@ using HawalekNow.Application.Modules.Catalog.Features.Products.CreateProduct;
 using HawalekNow.Application.Modules.Catalog.Features.Products.GetOwnProduct;
 using HawalekNow.Application.Modules.Catalog.Features.Products.GetOwnProducts;
 using HawalekNow.Application.Modules.Catalog.Features.Products.GetPublicProduct;
+using HawalekNow.Application.Modules.Catalog.Features.Products.GetPublicProductPages;
+using HawalekNow.Application.Modules.Catalog.Features.Products.GetPublicStoreProducts;
 using HawalekNow.Application.Modules.Catalog.Features.Products.PublishProduct;
 using HawalekNow.Application.Modules.Catalog.Features.Products.RemoveProductListing;
 using HawalekNow.Application.Modules.Catalog.Features.Products.SaveProductListing;
@@ -60,4 +62,21 @@ public sealed class PublicProductController(ISender sender) : ControllerBase
     [HttpGet("{id:guid}"), ProducesResponseType<PublicProductDto>(200)]
     public async Task<IActionResult> Read(Guid id, CancellationToken cancellationToken) =>
         (await sender.Send(new GetPublicProductQuery(id), cancellationToken)).ToActionResult(HttpContext);
+
+    // Product addresses for the site map. The page is large, so it shares the anonymous discovery quota.
+    [HttpGet, EnableRateLimiting(SearchRateLimits.Discovery), ProducesResponseType<CatalogPage<PublicProductPageDto>>(200)]
+    [ProducesResponseType<ProblemDetails>(400, "application/problem+json"), ProducesResponseType<ProblemDetails>(429, "application/problem+json")]
+    public async Task<IActionResult> Pages(CancellationToken cancellationToken, [FromQuery] int page = 1, [FromQuery] int pageSize = 1000) =>
+        (await sender.Send(new GetPublicProductPagesQuery(page, pageSize), cancellationToken)).ToActionResult(HttpContext);
+}
+
+[ApiController, Route("stores/{storeId:guid}/products"), Tags("Public Products"), AllowAnonymous, ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+[ProducesResponseType<ProblemDetails>(400, "application/problem+json")]
+[ProducesResponseType<ProblemDetails>(404, "application/problem+json")]
+[ProducesResponseType<ProblemDetails>(503, "application/problem+json")]
+public sealed class PublicStoreProductController(ISender sender) : ControllerBase
+{
+    [HttpGet, ProducesResponseType<CatalogPage<PublicStoreProductDto>>(200)]
+    public async Task<IActionResult> List(Guid storeId, CancellationToken cancellationToken, [FromQuery] int page = 1, [FromQuery] int pageSize = 20) =>
+        (await sender.Send(new GetPublicStoreProductsQuery(storeId, page, pageSize), cancellationToken)).ToActionResult(HttpContext);
 }

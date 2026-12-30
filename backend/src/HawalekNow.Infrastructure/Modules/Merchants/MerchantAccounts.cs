@@ -68,6 +68,7 @@ public static class MerchantRegistration
         .AddScoped<LogoCleanup>().AddScoped<LogoReconciliationJob>()
         .AddOutboxHandler<LogoDeleteHandler>(LogoDeleteHandler.KindName)
         .AddScoped<StoreService>().AddScoped<IStoreService>(provider => provider.GetRequiredService<StoreService>())
+        .AddScoped<IPublicStoreDirectory, PublicStoreDirectory>()
         .AddScoped<BranchService>().AddScoped<IBranchService>(provider => provider.GetRequiredService<BranchService>())
         .AddScoped<IStoreAdministration, StoreAdministration>().AddScoped<IActivityChangeService, ActivityChangeService>().AddHostedService<MerchantMaintenanceScheduler>();
 }

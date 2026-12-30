@@ -15,4 +15,5 @@ public sealed record ProductSearchResult(
     decimal Price,
     string Availability,
     DateTimeOffset LastUpdatedAt,
+    Guid ImageId,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? DistanceMeters);

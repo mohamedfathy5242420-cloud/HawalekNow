@@ -101,6 +101,16 @@ Admin نشط ومؤكد فقط، وسبب غير فارغ حتى 1000 حرف د�
 | POST | `/admin/products/{id}/restore` | `{rowVersion,reason}`؛ يبقي الإخفاء |
 | GET | `/admin/products/{id}/audit` | page/pageSize ؛ متاح بعد purge أيضًا |
 
+## قراءة عامة لواجهة الاكتشاف (P12)
+
+أضيفت ثلاث قراءات بقرار المالك أثناء P12، دون Migration أو حزمة جديدة:
+
+- كل نتيجة في `GET search/products` و`GET search` تحمل `imageId` للصورة الأساسية، وتعرض من `GET products/{id}/images/{imageId}/thumbnail`.
+- `GET stores/{id}/products?page=1&pageSize=20` (حتى 50): منتجات المتجر العامة، الأحدث أولًا، مع سعر وتوافر كل فرع. المتجر غير العام يعيد 404.
+- `GET products` و`GET stores` (حتى 1000 في الصفحة وضمن حصة البحث): معرّفات الصفحات العامة لخريطة الموقع فقط، ومع المنتج وقت آخر تحديث.
+
+القوائم تطبق شروط صفحة المنتج أو المتجر نفسها وقت الطلب، فلا تعيد رابطًا يعطي 404 لمنتج مخفي أو Draft أو تصنيف أو تاجر غير فعال.
+
 ## الصور والتخزين والمعاملة
 
 IFileStorage و LocalFileStorage و Magick.NET15.1.0 القائمة توسعت دون حزمة أو SDK جديد. فقط PNG/JPEG بحسب المحتوى و magic ؛ رفض التزوير والتلف و APNG/الإطارات المتعددة والمحتوى غير المسموح. Product حتى 8MiB وكل بعد 4096 ، و Logo يبقى 2MiB وحتى 2048. AutoOrient ثم Strip و sRGB و PNG depth8 تزيل EXIF/GPS والتعليقات. display داخل 1600×1600 و thumbnail داخل 320×320 دون تكبير؛ كل ناتج حتى 8MiB. غلاف multipart حتى 8MiB+8192 والملف نفسه 8MiB. لا حفظ للخام أوالاسم أوالمسار المرسل.

@@ -126,12 +126,13 @@ if (Test-Path (Join-Path $Root '.git')) {
         Require-P09Closure ($LASTEXITCODE -eq 0 -and $archiveNew.Count -eq 0) 'P09 archive contains unrecorded files.'
 
         # P11 updates ActiveCustomer (profile, favorites, reports, analytics), the shared password policy and the Analytics test setup.
+        # P12 adds the public discovery reads that the owner approved: result images, store products and site map lists.
         # Compare the protected contents with that exact snapshot. An edited file list cannot
         # authorize broader changes, and later commits can still add Frontend changes and evidence.
-        $authorizedP11 = '4db8c258e085c490339d11669f9c95fe55d9aa6f'
+        $authorizedP12 = 'f802b451ee4900b5cec4ca5a5ed6b4158a64fe23'
         $currentPaths = @('backend') + @($paths | Where-Object { $_ -notlike 'backend/*' })
         $allowed = $false
-        foreach ($baseline in @($historicalMerge,$authorizedP11)) {
+        foreach ($baseline in @($historicalMerge,$authorizedP12)) {
             $comparison = & {
                 $PSNativeCommandUseErrorActionPreference = $false
                 foreach ($mode in $diffModes) {
@@ -147,7 +148,7 @@ if (Test-Path (Join-Path $Root '.git')) {
             }
         }
         $newPaths = @(& git -c "safe.directory=$safeRoot" -C $Root ls-files --others --exclude-standard -- @currentPaths)
-        Require-P09Closure ($LASTEXITCODE -eq 0 -and $allowed -and $newPaths.Count -eq 0) 'Current Backend changes are outside the authorized P11 snapshot.'
+        Require-P09Closure ($LASTEXITCODE -eq 0 -and $allowed -and $newPaths.Count -eq 0) 'Current Backend changes are outside the authorized P12 snapshot.'
     } else {
         $changed = @(& git -c "safe.directory=$safeRoot" -C $Root diff --name-only $reviewed -- @paths)
         Require-P09Closure ($LASTEXITCODE -eq 0 -and $changed.Count -eq 0) 'D036 closure cannot change Business/code/tests/packages/SDK/migrations/HTTP or Docker runtime behavior.'
