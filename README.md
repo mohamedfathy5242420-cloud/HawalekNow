@@ -47,7 +47,7 @@ D030: قبول تقني صريح للصيانة D029 على `3ae396d`، مع إ�
 | [docker/](docker/README.md) | Compose محلي لـSQL Server 2025 Full Text وMailpit؛ أوامر التشغيل والفحص |
 | global.json | اختيار .NET SDK |
 
-الواجهة مؤجلة؛ لم ينشأ مجلد frontend أو Angular أو أدواته. مرجعا المتطلبات وخطة Backend في جذر المستودع محفوظان دون تعديل.
+الواجهة (Angular) وخططها وخريطة شاشاتها في ريبو مستقل: [HawalekNow-Frontend](https://github.com/mohamedfathy5242420-cloud/HawalekNow-Frontend). فحصه على GitHub يبني فرع main من هذا الريبو ويجرب الرحلات عليه. مرجعا المتطلبات وخطة Backend في جذر المستودع محفوظان دون تعديل.
 
 ## متطلبات التطوير
 
